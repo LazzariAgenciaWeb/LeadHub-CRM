@@ -13,6 +13,68 @@ const STATUS_LABEL: Record<string, string> = {
   AGUARDANDO_CLIENTE: "Aguardando você", APROVADO: "Aprovado",
 };
 
+const CHAMADO_LABEL: Record<string, string> = {
+  OPEN: "Aberto", IN_PROGRESS: "Em andamento", RESOLVED: "Resolvido", CLOSED: "Encerrado",
+};
+
+/**
+ * Chamados do cliente que tiveram movimento no mês: abertos dentro da janela
+ * ou resolvidos dentro dela. Chamado interno (isInternal / type INTERNAL)
+ * nunca aparece.
+ *
+ * Ticket não guarda "resolvido em": a data vem da última mudança de status pra
+ * RESOLVED/CLOSED no histórico (Activity). Sem histórico (status mudado por
+ * ClickUp/automação), cai em autoClosedAt/confirmedAt e, por último, updatedAt.
+ */
+async function chamadosDoMes(clientCompanyId: string, de: Date, ate: Date) {
+  const tickets = await prisma.ticket.findMany({
+    where: {
+      clientCompanyId,
+      isInternal: false,
+      type:       "SUPPORT",
+      OR: [
+        { createdAt: { gte: de, lt: ate } },
+        { status: { in: ["RESOLVED", "CLOSED"] }, updatedAt: { gte: de } },
+      ],
+    },
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true, title: true, status: true, createdAt: true, updatedAt: true,
+      autoClosedAt: true, confirmedAt: true, publicToken: true,
+      projeto: { select: { name: true } },
+    },
+  });
+  if (tickets.length === 0) return [];
+
+  const mudancas = await prisma.activity.findMany({
+    where:   { ticketId: { in: tickets.map((t) => t.id) }, type: "STATUS_CHANGED" },
+    orderBy: { createdAt: "asc" },
+    select:  { ticketId: true, meta: true, createdAt: true },
+  });
+  const fechouEm = new Map<string, Date>();
+  for (const m of mudancas) {
+    const to = (m.meta as { to?: string } | null)?.to;
+    if (m.ticketId && (to === "RESOLVED" || to === "CLOSED")) fechouEm.set(m.ticketId, m.createdAt);
+  }
+
+  const dentro = (d: Date) => d >= de && d < ate;
+  return tickets
+    .map((t) => {
+      const resolvido = t.status === "RESOLVED" || t.status === "CLOSED";
+      const resolvidoEm = resolvido
+        ? fechouEm.get(t.id) ?? t.autoClosedAt ?? t.confirmedAt ?? t.updatedAt
+        : null;
+      return {
+        id: t.id, title: t.title, status: t.status, createdAt: t.createdAt,
+        publicToken: t.publicToken, projeto: t.projeto?.name ?? null,
+        resolvido, resolvidoEm,
+        abertoNoMes:    dentro(t.createdAt),
+        resolvidoNoMes: !!resolvidoEm && dentro(resolvidoEm),
+      };
+    })
+    .filter((c) => c.abertoNoMes || c.resolvidoNoMes);
+}
+
 /** "2026-09" → janela [início do mês, início do mês seguinte). */
 function janela(mes: string) {
   const [a, m] = mes.split("-").map(Number);
@@ -48,29 +110,26 @@ export default async function RelatoriosPage({
     orderBy: [{ createdAt: "desc" }],
     select:  { id: true, name: true },
   });
-  if (projetos.length === 0) {
-    return (
-      <div className="wrap">
-        <h1>Relatórios</h1>
-        <p className="vazio">Nenhum projeto ativo por aqui ainda.</p>
-        <Estilo />
-      </div>
-    );
-  }
-  const projetoId = sp.projeto && projetos.some((p) => p.id === sp.projeto) ? sp.projeto! : projetos[0].id;
-  const projeto = projetos.find((p) => p.id === projetoId)!;
+  const projetoId = sp.projeto && projetos.some((p) => p.id === sp.projeto) ? sp.projeto! : projetos[0]?.id ?? null;
+  const projeto = projetos.find((p) => p.id === projetoId) ?? null;
 
   // Eventos do mês + tarefas visíveis ao cliente. Tarefa interna nunca aparece.
-  const [eventos, tarefas] = await Promise.all([
-    prisma.projectTaskEvent.findMany({
-      where:   { projectId: projetoId, createdAt: { gte: de, lt: ate } },
-      orderBy: { createdAt: "asc" },
-      select:  { type: true, fromText: true, toText: true, byClient: true, createdAt: true, taskId: true },
-    }),
-    prisma.projectTask.findMany({
-      where:   { projectId: projetoId, visibleToClient: true, ignoredAt: null },
-      select:  { id: true, title: true, status: true, done: true, createdAt: true, completedAt: true, dueDate: true },
-    }),
+  // Chamados vêm junto: são do cliente inteiro (nem todo chamado tem projeto).
+  const [eventos, tarefas, chamados] = await Promise.all([
+    projetoId
+      ? prisma.projectTaskEvent.findMany({
+          where:   { projectId: projetoId, createdAt: { gte: de, lt: ate } },
+          orderBy: { createdAt: "asc" },
+          select:  { type: true, fromText: true, toText: true, byClient: true, createdAt: true, taskId: true },
+        })
+      : [],
+    projetoId
+      ? prisma.projectTask.findMany({
+          where:   { projectId: projetoId, visibleToClient: true, ignoredAt: null },
+          select:  { id: true, title: true, status: true, done: true, createdAt: true, completedAt: true, dueDate: true },
+        })
+      : [],
+    chamadosDoMes(companyId, de, ate),
   ]);
   const porId = new Map(tarefas.map((t) => [t.id, t]));
   const visivel = (taskId: string) => porId.has(taskId);
@@ -97,20 +156,22 @@ export default async function RelatoriosPage({
     (e) => e.type === "STATUS" && e.fromText === "AGUARDANDO_CLIENTE" && e.toText === "EM_PRODUCAO" && visivel(e.taskId),
   );
 
-  const semDados = entregues.length === 0 && abertasNoMes.length === 0 && interacoes.length === 0;
+  const semTarefas = entregues.length === 0 && abertasNoMes.length === 0 && interacoes.length === 0;
+  const chamadosResolvidos = chamados.filter((c) => c.resolvidoNoMes);
+  const chamadosAbertosNoMes = chamados.filter((c) => c.abertoNoMes);
 
   return (
     <div className="wrap">
       <div className="head">
         <div>
           <h1>Relatório mensal</h1>
-          <p className="sub">O que andou no seu projeto em {MESES[mesIdx]} de {ano}.</p>
+          <p className="sub">O que fizemos por você em {MESES[mesIdx]} de {ano}: tarefas dos projetos e chamados atendidos.</p>
         </div>
       </div>
 
       <form className="filtros">
         {projetos.length > 1 && (
-          <select name="projeto" defaultValue={projetoId}>
+          <select name="projeto" defaultValue={projetoId ?? undefined}>
             {projetos.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
         )}
@@ -120,7 +181,10 @@ export default async function RelatoriosPage({
         <button type="submit">Ver</button>
       </form>
 
-      {semDados ? (
+      <h2 className="bloco">📁 Projeto{projeto ? `: ${projeto.name}` : ""}</h2>
+      {!projeto ? (
+        <p className="vazio">Nenhum projeto ativo por aqui ainda.</p>
+      ) : semTarefas ? (
         <p className="vazio">Nada registrado neste mês em <strong>{projeto.name}</strong>.</p>
       ) : (
         <>
@@ -181,6 +245,42 @@ export default async function RelatoriosPage({
           )}
         </>
       )}
+
+      <h2 className="bloco">🎧 Chamados</h2>
+      {chamados.length === 0 ? (
+        <p className="vazio">Nenhum chamado aberto ou resolvido neste mês.</p>
+      ) : (
+        <>
+          <div className="kpis">
+            <div className="kpi"><b>{chamadosAbertosNoMes.length}</b><span>aberto{chamadosAbertosNoMes.length === 1 ? "" : "s"} no mês</span></div>
+            <div className="kpi"><b>{chamadosResolvidos.length}</b><span>resolvido{chamadosResolvidos.length === 1 ? "" : "s"} no mês</span></div>
+            <div className="kpi"><b>{chamados.filter((c) => !c.resolvido).length}</b><span>em atendimento agora</span></div>
+          </div>
+          <section>
+            <ul className="lista">
+              {chamados.map((c) => {
+                const corpo = (
+                  <>
+                    <span className="tit">{c.title}</span>
+                    <span className="meta">
+                      aberto {fmtD(c.createdAt)}
+                      {c.resolvidoEm
+                        ? <> · resolvido {fmtD(c.resolvidoEm)} · {dias(c.createdAt, c.resolvidoEm)}d</>
+                        : <> · {CHAMADO_LABEL[c.status] ?? c.status}</>}
+                      {c.projeto && <> · {c.projeto}</>}
+                    </span>
+                  </>
+                );
+                return (
+                  <li key={c.id}>
+                    {c.publicToken ? <Link href={`/acompanhar/${c.publicToken}`} className="lnk">{corpo}</Link> : corpo}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        </>
+      )}
       <Estilo />
     </div>
   );
@@ -212,6 +312,10 @@ function Estilo() {
       .meta { display: block; font-size: 11px; color: #8a93a6; margin-top: 3px; }
       .alerta .lista li { border-color: rgba(245,158,11,.4); background: rgba(245,158,11,.07); }
       .vazio { color: #6b7385; font-size: 13px; }
+      .bloco { font-size: 16px; font-weight: 600; margin: 28px 0 12px; color: #fff; padding-top: 18px; border-top: 1px solid #1e2d45; }
+      .bloco:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+      .lnk { display: block; text-decoration: none; color: inherit; }
+      .lnk:hover .tit { color: #a5b4fc; }
       @media (max-width: 640px) { .wrap { padding: 16px; } }
     `}</style>
   );

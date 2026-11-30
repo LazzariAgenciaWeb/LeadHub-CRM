@@ -36,6 +36,7 @@ export default function ClientShell({
           {PORTAL_FINANCEIRO_ATIVO && (
             <Link href="/meu-espaco/financeiro" className="cshlink">Financeiro</Link>
           )}
+          <Link href="/meu-espaco/relatorios" className="cshlink">Relatório do mês</Link>
           <Link href="/meu-espaco/arquivos" className="cshlink">Arquivos</Link>
           {showEmails && (
             <Link href="/meu-espaco/emails" className="cshlink">E-mails e site</Link>

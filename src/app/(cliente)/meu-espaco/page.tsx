@@ -305,6 +305,15 @@ export default async function MeuEspacoPage() {
               </div>
             </Link>
           )}
+          <Link href="/meu-espaco/relatorios" className="prod">
+            <span className="pic" style={{ background: "linear-gradient(135deg,#10B981,#06B6D4)" }}>📋</span>
+            <div className="pb">
+              <b>Relatório do mês</b>
+              <span className="psb">tarefas e chamados que fizemos por você</span>
+              <span className="st ok">Ativo</span>
+              <span className="pr">Ver o que foi feito →</span>
+            </div>
+          </Link>
           <Link href={marketingCardHref} className="prod">
             <span className="pic" style={{ background: "linear-gradient(135deg,#38BDF8,#6366F1)" }}>📊</span>
             <div className="pb">
