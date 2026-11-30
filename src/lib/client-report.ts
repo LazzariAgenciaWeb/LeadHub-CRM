@@ -11,6 +11,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { readChecklist, sanitizeComments } from "@/lib/checklist";
+import { estimateTaskMinutes, loadWorkEstimates } from "@/lib/work-estimates";
 
 export const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 
@@ -19,7 +20,9 @@ export type ReportStatus = "feito" | "fazendo" | "esperando";
 export type ReportTask = {
   id: string;
   titulo: string;
+  resumo: string | null;    // resumo em linguagem simples (revisado pela equipe)
   descricao: string | null;
+  minutos: number | null;   // tempo estimado (só tarefa concluída)
   feito: string[];      // checklist marcado
   pendente: string[];   // checklist ainda aberto
   atualizacoes: { texto: string; em: string; doCliente: boolean }[];
@@ -37,6 +40,7 @@ export type ReportEtapa = {
   nome: string;
   numero: number;
   situacao: "concluida" | "atual" | "proxima";
+  minutos: number;
   tarefas: ReportTask[];
 };
 
@@ -72,7 +76,11 @@ export type ClientReport = {
   projetos: ReportProjeto[];
   chamados: ReportChamado[];
   esperando: ReportEsperando[];
-  resumo: { feitas: number; fazendo: number; chamadosResolvidos: number; chamadosAbertos: number };
+  resumo: {
+    feitas: number; fazendo: number; chamadosResolvidos: number; chamadosAbertos: number;
+    minutos: number;                                // ≈ tempo estimado do que foi concluído no mês
+    porArea: { nome: string; minutos: number }[];   // mesmo tempo, dividido por área de serviço
+  };
 };
 
 // Mês fechado no fuso de Brasília (o servidor roda em UTC).
@@ -83,7 +91,7 @@ function janela(mes: string) {
   return { de: new Date(`${mes}-01T00:00:00${TZ_OFFSET}`), ate: new Date(`${prox}-01T00:00:00${TZ_OFFSET}`), ano: a, idx: m - 1 };
 }
 
-function mesAtualBR(): string {
+export function mesAtualBR(): string {
   const p = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit" }).formatToParts(new Date());
   return `${p.find((x) => x.type === "year")!.value}-${p.find((x) => x.type === "month")!.value}`;
 }
@@ -116,11 +124,14 @@ export async function buildClientReport(clientCompanyId: string, mesRaw?: string
   const company = await prisma.company.findUnique({
     where: { id: clientCompanyId },
     select: {
-      name: true, tradeName: true,
+      name: true, tradeName: true, parentCompanyId: true,
       parentCompany: { select: { name: true, tradeName: true, logoUrl: true, brandColor: true } },
     },
   });
   if (!company) return null;
+  const est = await loadWorkEstimates(company.parentCompanyId);
+  const porArea = new Map<string, number>();
+  const somaArea = (nome: string, min: number | null) => { if (min) porArea.set(nome, (porArea.get(nome) ?? 0) + min); };
 
   const projetosRaw = await prisma.setorClickupList.findMany({
     where:   { clientCompanyId, status: { not: "CANCELADO" } },
@@ -130,12 +141,13 @@ export async function buildClientReport(clientCompanyId: string, mesRaw?: string
       serviceSteps: {
         where:   { visibleToClient: true },
         orderBy: [{ order: "asc" }, { createdAt: "asc" }],
-        select:  { id: true, name: true, completedAt: true, service: { select: { name: true } } },
+        select:  { id: true, name: true, completedAt: true, serviceId: true, service: { select: { name: true } } },
       },
       internalTasks: {
         where:  { visibleToClient: true, ignoredAt: null },
         select: {
           id: true, title: true, description: true, stage: true, projectServiceId: true,
+          tags: true, estimatedMinutes: true, clientSummary: true,
           checklist: true, comments: true, status: true, done: true,
           startDate: true, dueDate: true, completedAt: true, updatedAt: true,
           approvalToken: true, approvalSentAt: true,
@@ -163,6 +175,7 @@ export async function buildClientReport(clientCompanyId: string, mesRaw?: string
 
   for (const p of projetosRaw) {
     const etapaNome = new Map(p.serviceSteps.map((s) => [s.id, s.name || s.service?.name || "Etapa"]));
+    const etapaStep = new Map(p.serviceSteps.map((s) => [s.id, s]));
 
     const tarefas: (ReportTask & { etapaId: string | null })[] = [];
     for (const t of p.internalTasks) {
@@ -199,10 +212,18 @@ export async function buildClientReport(clientCompanyId: string, mesRaw?: string
 
       const status: ReportStatus = t.done ? "feito" : esperandoCliente ? "esperando" : "fazendo";
       if (status === "feito") feitas++; else fazendo++;
+      // Tempo só conta o que ficou pronto no mês (tarefa aberta ainda não "gastou" o tempo todo).
+      const step = etapaId ? etapaStep.get(etapaId) : null;
+      const minutos = concluidaNoMes
+        ? estimateTaskMinutes({ estimatedMinutes: t.estimatedMinutes, tags: t.tags, serviceId: step?.serviceId ?? null }, est)
+        : null;
+      somaArea(step?.service?.name || etapa || p.name, minutos);
       tarefas.push({
         id: t.id, etapaId,
         titulo: t.title,
+        resumo: t.clientSummary?.trim() || null,
         descricao: limpar(t.description) || null,
+        minutos,
         feito: check.filter((c) => c.done).map((c) => c.text),
         pendente: check.filter((c) => !c.done).map((c) => c.text),
         atualizacoes: coments,
@@ -225,9 +246,11 @@ export async function buildClientReport(clientCompanyId: string, mesRaw?: string
       const concluida = !!s.completedAt || (daEtapa.length > 0 && daEtapa.every((t) => t.done));
       let situacao: ReportEtapa["situacao"] = concluida ? "concluida" : "proxima";
       if (!concluida && !atualMarcada) { situacao = "atual"; atualMarcada = true; }
+      const ts = tarefas.filter((t) => t.etapaId === s.id);
       etapas.push({
         id: s.id, nome: etapaNome.get(s.id)!, numero: i + 1, situacao,
-        tarefas: tarefas.filter((t) => t.etapaId === s.id),
+        minutos: ts.reduce((a, t) => a + (t.minutos ?? 0), 0),
+        tarefas: ts,
       });
     });
 
@@ -239,7 +262,12 @@ export async function buildClientReport(clientCompanyId: string, mesRaw?: string
       porRotulo.set(k, [...(porRotulo.get(k) ?? []), t]);
     }
     for (const [nome, ts] of porRotulo) {
-      etapas.push({ id: `${p.id}:${nome}`, nome, numero: 0, situacao: ts.every((t) => t.status === "feito") ? "concluida" : "atual", tarefas: ts });
+      etapas.push({
+        id: `${p.id}:${nome}`, nome, numero: 0,
+        situacao: ts.every((t) => t.status === "feito") ? "concluida" : "atual",
+        minutos: ts.reduce((a, t) => a + (t.minutos ?? 0), 0),
+        tarefas: ts,
+      });
     }
 
     if (etapas.length || tarefas.length) {
@@ -272,6 +300,10 @@ export async function buildClientReport(clientCompanyId: string, mesRaw?: string
   }
   esperando.sort((a, b) => a.desde.localeCompare(b.desde));
 
+  const chamadosResolvidos = chamados.filter((c) => c.resolvidoEm && dentro(new Date(c.resolvidoEm))).length;
+  if (est.chamado) somaArea("Suporte (seus pedidos)", chamadosResolvidos * est.chamado);
+  const areas = [...porArea].map(([nome, minutos]) => ({ nome, minutos })).sort((a, b) => b.minutos - a.minutos);
+
   const ag = company.parentCompany;
   return {
     cliente: company.tradeName || company.name,
@@ -283,8 +315,10 @@ export async function buildClientReport(clientCompanyId: string, mesRaw?: string
     esperando,
     resumo: {
       feitas, fazendo,
-      chamadosResolvidos: chamados.filter((c) => c.resolvidoEm && dentro(new Date(c.resolvidoEm))).length,
+      chamadosResolvidos,
       chamadosAbertos:    chamados.filter((c) => dentro(new Date(c.abertoEm))).length,
+      minutos: areas.reduce((a, x) => a + x.minutos, 0),
+      porArea: areas,
     },
   };
 }

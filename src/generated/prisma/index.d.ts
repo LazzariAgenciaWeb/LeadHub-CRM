@@ -766,6 +766,11 @@ export type BioDomain = $Result.DefaultSelection<Prisma.$BioDomainPayload>
  * 
  */
 export type LoginHandoff = $Result.DefaultSelection<Prisma.$LoginHandoffPayload>
+/**
+ * Model WorkTimeEstimate
+ * 
+ */
+export type WorkTimeEstimate = $Result.DefaultSelection<Prisma.$WorkTimeEstimatePayload>
 
 /**
  * Enums
@@ -3297,6 +3302,16 @@ export class PrismaClient<
     * ```
     */
   get loginHandoff(): Prisma.LoginHandoffDelegate<ExtArgs>;
+
+  /**
+   * `prisma.workTimeEstimate`: Exposes CRUD operations for the **WorkTimeEstimate** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more WorkTimeEstimates
+    * const workTimeEstimates = await prisma.workTimeEstimate.findMany()
+    * ```
+    */
+  get workTimeEstimate(): Prisma.WorkTimeEstimateDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -3886,7 +3901,8 @@ export namespace Prisma {
     BioProgress: 'BioProgress',
     BioEvent: 'BioEvent',
     BioDomain: 'BioDomain',
-    LoginHandoff: 'LoginHandoff'
+    LoginHandoff: 'LoginHandoff',
+    WorkTimeEstimate: 'WorkTimeEstimate'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -3902,7 +3918,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "user" | "assistantNote" | "assistantDigestItem" | "assistantNoteEvent" | "assistantTurn" | "assistantPendingAction" | "quickReply" | "vaultEmailChallenge" | "vaultTrustedSession" | "userGoogleConnection" | "company" | "campaign" | "trackingLink" | "clickEvent" | "lead" | "tag" | "leadTag" | "customFieldDef" | "leadCustomValue" | "companyCustomFieldDef" | "companyCustomValue" | "task" | "leadComment" | "pipelineStageConfig" | "companyContact" | "whatsappInstance" | "message" | "keywordRule" | "setting" | "whatsappQuota" | "conversation" | "conversationNote" | "activity" | "ticket" | "ticketMessage" | "setor" | "setorEmailAccount" | "setorClickupList" | "projectTask" | "projectTaskAdjustment" | "projectService" | "projectTaskEvent" | "ticketAccessUser" | "projectAccessUser" | "projectTaskState" | "projectActivity" | "projectMember" | "projectMaterial" | "setorUser" | "setorInstance" | "companyAsset" | "companyCredential" | "credentialAccessLog" | "companySecureNote" | "secureNoteAccessLog" | "marketingIntegration" | "blingIntegration" | "cpanelIntegration" | "metaConversionConfig" | "metaConversionLog" | "instagramAccount" | "igAutomation" | "igAutomationRun" | "igAiReply" | "igConversation" | "igMessage" | "facebookPage" | "analyticsSnapshot" | "analyticsTopPage" | "analyticsTrafficSource" | "analyticsGeoData" | "analyticsEventDaily" | "analyticsEventParamDaily" | "marketingEventConfig" | "searchConsoleQuery" | "gbpInsight" | "gbpReview" | "gbpSearchKeyword" | "gbpProfileSnapshot" | "adCampaignDaily" | "adSearchTermDaily" | "adCreative" | "adCreativeDaily" | "subscription" | "businessHoursConfig" | "businessHoursInterval" | "reward" | "rewardRedemption" | "userScore" | "userBadge" | "scoreEvent" | "scoreRuleConfig" | "pushSubscription" | "userNotifPreferences" | "companyEmailConfig" | "emailTemplate" | "emailCampaign" | "emailRecipient" | "emailEvent" | "emailUnsubscribe" | "emailAccount" | "inboxEmail" | "emailDraft" | "inboxSenderRule" | "inboxEmailAttachment" | "inboxEmailTag" | "billingEvent" | "subscriptionAddon" | "coupon" | "couponRedemption" | "adminAuditLog" | "assistant" | "scheduledMessage" | "assistantRoute" | "aiUsageLog" | "service" | "clientService" | "billingSkip" | "financeLog" | "clientInvoice" | "sale" | "bonusClosure" | "bonus" | "monthlyTarget" | "videoCategory" | "videoCategoryRelease" | "video" | "timePunch" | "workScheduleDay" | "timeOffEntry" | "punchAdjustRequest" | "timesheetSignature" | "storageObject" | "clientLibraryItem" | "clientDocument" | "mcpOAuthClient" | "mcpOAuthCode" | "mcpOAuthToken" | "internalIp" | "assistantRule" | "caldavRequestLog" | "bioPage" | "bioBlock" | "bioQuestion" | "bioSubmission" | "bioProgress" | "bioEvent" | "bioDomain" | "loginHandoff"
+      modelProps: "user" | "assistantNote" | "assistantDigestItem" | "assistantNoteEvent" | "assistantTurn" | "assistantPendingAction" | "quickReply" | "vaultEmailChallenge" | "vaultTrustedSession" | "userGoogleConnection" | "company" | "campaign" | "trackingLink" | "clickEvent" | "lead" | "tag" | "leadTag" | "customFieldDef" | "leadCustomValue" | "companyCustomFieldDef" | "companyCustomValue" | "task" | "leadComment" | "pipelineStageConfig" | "companyContact" | "whatsappInstance" | "message" | "keywordRule" | "setting" | "whatsappQuota" | "conversation" | "conversationNote" | "activity" | "ticket" | "ticketMessage" | "setor" | "setorEmailAccount" | "setorClickupList" | "projectTask" | "projectTaskAdjustment" | "projectService" | "projectTaskEvent" | "ticketAccessUser" | "projectAccessUser" | "projectTaskState" | "projectActivity" | "projectMember" | "projectMaterial" | "setorUser" | "setorInstance" | "companyAsset" | "companyCredential" | "credentialAccessLog" | "companySecureNote" | "secureNoteAccessLog" | "marketingIntegration" | "blingIntegration" | "cpanelIntegration" | "metaConversionConfig" | "metaConversionLog" | "instagramAccount" | "igAutomation" | "igAutomationRun" | "igAiReply" | "igConversation" | "igMessage" | "facebookPage" | "analyticsSnapshot" | "analyticsTopPage" | "analyticsTrafficSource" | "analyticsGeoData" | "analyticsEventDaily" | "analyticsEventParamDaily" | "marketingEventConfig" | "searchConsoleQuery" | "gbpInsight" | "gbpReview" | "gbpSearchKeyword" | "gbpProfileSnapshot" | "adCampaignDaily" | "adSearchTermDaily" | "adCreative" | "adCreativeDaily" | "subscription" | "businessHoursConfig" | "businessHoursInterval" | "reward" | "rewardRedemption" | "userScore" | "userBadge" | "scoreEvent" | "scoreRuleConfig" | "pushSubscription" | "userNotifPreferences" | "companyEmailConfig" | "emailTemplate" | "emailCampaign" | "emailRecipient" | "emailEvent" | "emailUnsubscribe" | "emailAccount" | "inboxEmail" | "emailDraft" | "inboxSenderRule" | "inboxEmailAttachment" | "inboxEmailTag" | "billingEvent" | "subscriptionAddon" | "coupon" | "couponRedemption" | "adminAuditLog" | "assistant" | "scheduledMessage" | "assistantRoute" | "aiUsageLog" | "service" | "clientService" | "billingSkip" | "financeLog" | "clientInvoice" | "sale" | "bonusClosure" | "bonus" | "monthlyTarget" | "videoCategory" | "videoCategoryRelease" | "video" | "timePunch" | "workScheduleDay" | "timeOffEntry" | "punchAdjustRequest" | "timesheetSignature" | "storageObject" | "clientLibraryItem" | "clientDocument" | "mcpOAuthClient" | "mcpOAuthCode" | "mcpOAuthToken" | "internalIp" | "assistantRule" | "caldavRequestLog" | "bioPage" | "bioBlock" | "bioQuestion" | "bioSubmission" | "bioProgress" | "bioEvent" | "bioDomain" | "loginHandoff" | "workTimeEstimate"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -14336,6 +14352,76 @@ export namespace Prisma {
           }
         }
       }
+      WorkTimeEstimate: {
+        payload: Prisma.$WorkTimeEstimatePayload<ExtArgs>
+        fields: Prisma.WorkTimeEstimateFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.WorkTimeEstimateFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkTimeEstimatePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.WorkTimeEstimateFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkTimeEstimatePayload>
+          }
+          findFirst: {
+            args: Prisma.WorkTimeEstimateFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkTimeEstimatePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.WorkTimeEstimateFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkTimeEstimatePayload>
+          }
+          findMany: {
+            args: Prisma.WorkTimeEstimateFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkTimeEstimatePayload>[]
+          }
+          create: {
+            args: Prisma.WorkTimeEstimateCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkTimeEstimatePayload>
+          }
+          createMany: {
+            args: Prisma.WorkTimeEstimateCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.WorkTimeEstimateCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkTimeEstimatePayload>[]
+          }
+          delete: {
+            args: Prisma.WorkTimeEstimateDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkTimeEstimatePayload>
+          }
+          update: {
+            args: Prisma.WorkTimeEstimateUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkTimeEstimatePayload>
+          }
+          deleteMany: {
+            args: Prisma.WorkTimeEstimateDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.WorkTimeEstimateUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.WorkTimeEstimateUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkTimeEstimatePayload>
+          }
+          aggregate: {
+            args: Prisma.WorkTimeEstimateAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateWorkTimeEstimate>
+          }
+          groupBy: {
+            args: Prisma.WorkTimeEstimateGroupByArgs<ExtArgs>
+            result: $Utils.Optional<WorkTimeEstimateGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.WorkTimeEstimateCountArgs<ExtArgs>
+            result: $Utils.Optional<WorkTimeEstimateCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -14972,6 +15058,7 @@ export namespace Prisma {
     scheduledMessages: number
     aiUsageLogs: number
     services: number
+    workTimeEstimates: number
     videoCategories: number
     videoReleases: number
     quickReplies: number
@@ -15065,6 +15152,7 @@ export namespace Prisma {
     scheduledMessages?: boolean | CompanyCountOutputTypeCountScheduledMessagesArgs
     aiUsageLogs?: boolean | CompanyCountOutputTypeCountAiUsageLogsArgs
     services?: boolean | CompanyCountOutputTypeCountServicesArgs
+    workTimeEstimates?: boolean | CompanyCountOutputTypeCountWorkTimeEstimatesArgs
     videoCategories?: boolean | CompanyCountOutputTypeCountVideoCategoriesArgs
     videoReleases?: boolean | CompanyCountOutputTypeCountVideoReleasesArgs
     quickReplies?: boolean | CompanyCountOutputTypeCountQuickRepliesArgs
@@ -15646,6 +15734,13 @@ export namespace Prisma {
    */
   export type CompanyCountOutputTypeCountServicesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ServiceWhereInput
+  }
+
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountWorkTimeEstimatesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WorkTimeEstimateWhereInput
   }
 
   /**
@@ -28569,6 +28664,8 @@ export namespace Prisma {
     tradeName: string | null
     slug: string | null
     reportToken: string | null
+    reportSendGroup: boolean | null
+    reportSentMonth: string | null
     segment: string | null
     phone: string | null
     email: string | null
@@ -28622,6 +28719,8 @@ export namespace Prisma {
     tradeName: string | null
     slug: string | null
     reportToken: string | null
+    reportSendGroup: boolean | null
+    reportSentMonth: string | null
     segment: string | null
     phone: string | null
     email: string | null
@@ -28675,6 +28774,8 @@ export namespace Prisma {
     tradeName: number
     slug: number
     reportToken: number
+    reportSendGroup: number
+    reportSentMonth: number
     segment: number
     phone: number
     email: number
@@ -28740,6 +28841,8 @@ export namespace Prisma {
     tradeName?: true
     slug?: true
     reportToken?: true
+    reportSendGroup?: true
+    reportSentMonth?: true
     segment?: true
     phone?: true
     email?: true
@@ -28793,6 +28896,8 @@ export namespace Prisma {
     tradeName?: true
     slug?: true
     reportToken?: true
+    reportSendGroup?: true
+    reportSentMonth?: true
     segment?: true
     phone?: true
     email?: true
@@ -28846,6 +28951,8 @@ export namespace Prisma {
     tradeName?: true
     slug?: true
     reportToken?: true
+    reportSendGroup?: true
+    reportSentMonth?: true
     segment?: true
     phone?: true
     email?: true
@@ -28986,6 +29093,8 @@ export namespace Prisma {
     tradeName: string | null
     slug: string
     reportToken: string | null
+    reportSendGroup: boolean
+    reportSentMonth: string | null
     segment: string | null
     phone: string | null
     email: string | null
@@ -29058,6 +29167,8 @@ export namespace Prisma {
     tradeName?: boolean
     slug?: boolean
     reportToken?: boolean
+    reportSendGroup?: boolean
+    reportSentMonth?: boolean
     segment?: boolean
     phone?: boolean
     email?: boolean
@@ -29188,6 +29299,7 @@ export namespace Prisma {
     scheduledMessages?: boolean | Company$scheduledMessagesArgs<ExtArgs>
     aiUsageLogs?: boolean | Company$aiUsageLogsArgs<ExtArgs>
     services?: boolean | Company$servicesArgs<ExtArgs>
+    workTimeEstimates?: boolean | Company$workTimeEstimatesArgs<ExtArgs>
     videoCategories?: boolean | Company$videoCategoriesArgs<ExtArgs>
     videoReleases?: boolean | Company$videoReleasesArgs<ExtArgs>
     quickReplies?: boolean | Company$quickRepliesArgs<ExtArgs>
@@ -29209,6 +29321,8 @@ export namespace Prisma {
     tradeName?: boolean
     slug?: boolean
     reportToken?: boolean
+    reportSendGroup?: boolean
+    reportSentMonth?: boolean
     segment?: boolean
     phone?: boolean
     email?: boolean
@@ -29263,6 +29377,8 @@ export namespace Prisma {
     tradeName?: boolean
     slug?: boolean
     reportToken?: boolean
+    reportSendGroup?: boolean
+    reportSentMonth?: boolean
     segment?: boolean
     phone?: boolean
     email?: boolean
@@ -29396,6 +29512,7 @@ export namespace Prisma {
     scheduledMessages?: boolean | Company$scheduledMessagesArgs<ExtArgs>
     aiUsageLogs?: boolean | Company$aiUsageLogsArgs<ExtArgs>
     services?: boolean | Company$servicesArgs<ExtArgs>
+    workTimeEstimates?: boolean | Company$workTimeEstimatesArgs<ExtArgs>
     videoCategories?: boolean | Company$videoCategoriesArgs<ExtArgs>
     videoReleases?: boolean | Company$videoReleasesArgs<ExtArgs>
     quickReplies?: boolean | Company$quickRepliesArgs<ExtArgs>
@@ -29502,6 +29619,7 @@ export namespace Prisma {
       scheduledMessages: Prisma.$ScheduledMessagePayload<ExtArgs>[]
       aiUsageLogs: Prisma.$AiUsageLogPayload<ExtArgs>[]
       services: Prisma.$ServicePayload<ExtArgs>[]
+      workTimeEstimates: Prisma.$WorkTimeEstimatePayload<ExtArgs>[]
       videoCategories: Prisma.$VideoCategoryPayload<ExtArgs>[]
       videoReleases: Prisma.$VideoCategoryReleasePayload<ExtArgs>[]
       quickReplies: Prisma.$QuickReplyPayload<ExtArgs>[]
@@ -29521,6 +29639,8 @@ export namespace Prisma {
       tradeName: string | null
       slug: string
       reportToken: string | null
+      reportSendGroup: boolean
+      reportSentMonth: string | null
       segment: string | null
       phone: string | null
       email: string | null
@@ -30015,6 +30135,7 @@ export namespace Prisma {
     scheduledMessages<T extends Company$scheduledMessagesArgs<ExtArgs> = {}>(args?: Subset<T, Company$scheduledMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ScheduledMessagePayload<ExtArgs>, T, "findMany"> | Null>
     aiUsageLogs<T extends Company$aiUsageLogsArgs<ExtArgs> = {}>(args?: Subset<T, Company$aiUsageLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiUsageLogPayload<ExtArgs>, T, "findMany"> | Null>
     services<T extends Company$servicesArgs<ExtArgs> = {}>(args?: Subset<T, Company$servicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServicePayload<ExtArgs>, T, "findMany"> | Null>
+    workTimeEstimates<T extends Company$workTimeEstimatesArgs<ExtArgs> = {}>(args?: Subset<T, Company$workTimeEstimatesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WorkTimeEstimatePayload<ExtArgs>, T, "findMany"> | Null>
     videoCategories<T extends Company$videoCategoriesArgs<ExtArgs> = {}>(args?: Subset<T, Company$videoCategoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VideoCategoryPayload<ExtArgs>, T, "findMany"> | Null>
     videoReleases<T extends Company$videoReleasesArgs<ExtArgs> = {}>(args?: Subset<T, Company$videoReleasesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VideoCategoryReleasePayload<ExtArgs>, T, "findMany"> | Null>
     quickReplies<T extends Company$quickRepliesArgs<ExtArgs> = {}>(args?: Subset<T, Company$quickRepliesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$QuickReplyPayload<ExtArgs>, T, "findMany"> | Null>
@@ -30061,6 +30182,8 @@ export namespace Prisma {
     readonly tradeName: FieldRef<"Company", 'String'>
     readonly slug: FieldRef<"Company", 'String'>
     readonly reportToken: FieldRef<"Company", 'String'>
+    readonly reportSendGroup: FieldRef<"Company", 'Boolean'>
+    readonly reportSentMonth: FieldRef<"Company", 'String'>
     readonly segment: FieldRef<"Company", 'String'>
     readonly phone: FieldRef<"Company", 'String'>
     readonly email: FieldRef<"Company", 'String'>
@@ -32096,6 +32219,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ServiceScalarFieldEnum | ServiceScalarFieldEnum[]
+  }
+
+  /**
+   * Company.workTimeEstimates
+   */
+  export type Company$workTimeEstimatesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkTimeEstimate
+     */
+    select?: WorkTimeEstimateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkTimeEstimateInclude<ExtArgs> | null
+    where?: WorkTimeEstimateWhereInput
+    orderBy?: WorkTimeEstimateOrderByWithRelationInput | WorkTimeEstimateOrderByWithRelationInput[]
+    cursor?: WorkTimeEstimateWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WorkTimeEstimateScalarFieldEnum | WorkTimeEstimateScalarFieldEnum[]
   }
 
   /**
@@ -62747,6 +62890,7 @@ export namespace Prisma {
   }
 
   export type ProjectTaskAvgAggregateOutputType = {
+    estimatedMinutes: number | null
     approvalRound: number | null
     approvalViewCount: number | null
     approvalSlidesSeen: number | null
@@ -62755,6 +62899,7 @@ export namespace Prisma {
   }
 
   export type ProjectTaskSumAggregateOutputType = {
+    estimatedMinutes: number | null
     approvalRound: number | null
     approvalViewCount: number | null
     approvalSlidesSeen: number | null
@@ -62781,6 +62926,8 @@ export namespace Prisma {
     assigneeId: string | null
     aiAssignedAt: Date | null
     createdById: string | null
+    clientSummary: string | null
+    estimatedMinutes: number | null
     approvalToken: string | null
     approvalRound: number | null
     approvalCommentAt: string | null
@@ -62820,6 +62967,8 @@ export namespace Prisma {
     assigneeId: string | null
     aiAssignedAt: Date | null
     createdById: string | null
+    clientSummary: string | null
+    estimatedMinutes: number | null
     approvalToken: string | null
     approvalRound: number | null
     approvalCommentAt: string | null
@@ -62863,6 +63012,8 @@ export namespace Prisma {
     assigneeId: number
     aiAssignedAt: number
     createdById: number
+    clientSummary: number
+    estimatedMinutes: number
     approvalToken: number
     approvalRound: number
     approvalCommentAt: number
@@ -62888,6 +63039,7 @@ export namespace Prisma {
 
 
   export type ProjectTaskAvgAggregateInputType = {
+    estimatedMinutes?: true
     approvalRound?: true
     approvalViewCount?: true
     approvalSlidesSeen?: true
@@ -62896,6 +63048,7 @@ export namespace Prisma {
   }
 
   export type ProjectTaskSumAggregateInputType = {
+    estimatedMinutes?: true
     approvalRound?: true
     approvalViewCount?: true
     approvalSlidesSeen?: true
@@ -62922,6 +63075,8 @@ export namespace Prisma {
     assigneeId?: true
     aiAssignedAt?: true
     createdById?: true
+    clientSummary?: true
+    estimatedMinutes?: true
     approvalToken?: true
     approvalRound?: true
     approvalCommentAt?: true
@@ -62961,6 +63116,8 @@ export namespace Prisma {
     assigneeId?: true
     aiAssignedAt?: true
     createdById?: true
+    clientSummary?: true
+    estimatedMinutes?: true
     approvalToken?: true
     approvalRound?: true
     approvalCommentAt?: true
@@ -63004,6 +63161,8 @@ export namespace Prisma {
     assigneeId?: true
     aiAssignedAt?: true
     createdById?: true
+    clientSummary?: true
+    estimatedMinutes?: true
     approvalToken?: true
     approvalRound?: true
     approvalCommentAt?: true
@@ -63136,6 +63295,8 @@ export namespace Prisma {
     assigneeId: string | null
     aiAssignedAt: Date | null
     createdById: string | null
+    clientSummary: string | null
+    estimatedMinutes: number | null
     approvalToken: string | null
     approvalRound: number
     approvalCommentAt: string | null
@@ -63200,6 +63361,8 @@ export namespace Prisma {
     assigneeId?: boolean
     aiAssignedAt?: boolean
     createdById?: boolean
+    clientSummary?: boolean
+    estimatedMinutes?: boolean
     approvalToken?: boolean
     approvalRound?: boolean
     approvalCommentAt?: boolean
@@ -63254,6 +63417,8 @@ export namespace Prisma {
     assigneeId?: boolean
     aiAssignedAt?: boolean
     createdById?: boolean
+    clientSummary?: boolean
+    estimatedMinutes?: boolean
     approvalToken?: boolean
     approvalRound?: boolean
     approvalCommentAt?: boolean
@@ -63303,6 +63468,8 @@ export namespace Prisma {
     assigneeId?: boolean
     aiAssignedAt?: boolean
     createdById?: boolean
+    clientSummary?: boolean
+    estimatedMinutes?: boolean
     approvalToken?: boolean
     approvalRound?: boolean
     approvalCommentAt?: boolean
@@ -63378,6 +63545,8 @@ export namespace Prisma {
       assigneeId: string | null
       aiAssignedAt: Date | null
       createdById: string | null
+      clientSummary: string | null
+      estimatedMinutes: number | null
       approvalToken: string | null
       approvalRound: number
       approvalCommentAt: string | null
@@ -63821,6 +63990,8 @@ export namespace Prisma {
     readonly assigneeId: FieldRef<"ProjectTask", 'String'>
     readonly aiAssignedAt: FieldRef<"ProjectTask", 'DateTime'>
     readonly createdById: FieldRef<"ProjectTask", 'String'>
+    readonly clientSummary: FieldRef<"ProjectTask", 'String'>
+    readonly estimatedMinutes: FieldRef<"ProjectTask", 'Int'>
     readonly approvalToken: FieldRef<"ProjectTask", 'String'>
     readonly approvalRound: FieldRef<"ProjectTask", 'Int'>
     readonly approvalCommentAt: FieldRef<"ProjectTask", 'String'>
@@ -180824,6 +180995,985 @@ export namespace Prisma {
 
 
   /**
+   * Model WorkTimeEstimate
+   */
+
+  export type AggregateWorkTimeEstimate = {
+    _count: WorkTimeEstimateCountAggregateOutputType | null
+    _avg: WorkTimeEstimateAvgAggregateOutputType | null
+    _sum: WorkTimeEstimateSumAggregateOutputType | null
+    _min: WorkTimeEstimateMinAggregateOutputType | null
+    _max: WorkTimeEstimateMaxAggregateOutputType | null
+  }
+
+  export type WorkTimeEstimateAvgAggregateOutputType = {
+    minutes: number | null
+  }
+
+  export type WorkTimeEstimateSumAggregateOutputType = {
+    minutes: number | null
+  }
+
+  export type WorkTimeEstimateMinAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    kind: string | null
+    key: string | null
+    minutes: number | null
+    updatedAt: Date | null
+  }
+
+  export type WorkTimeEstimateMaxAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    kind: string | null
+    key: string | null
+    minutes: number | null
+    updatedAt: Date | null
+  }
+
+  export type WorkTimeEstimateCountAggregateOutputType = {
+    id: number
+    companyId: number
+    kind: number
+    key: number
+    minutes: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type WorkTimeEstimateAvgAggregateInputType = {
+    minutes?: true
+  }
+
+  export type WorkTimeEstimateSumAggregateInputType = {
+    minutes?: true
+  }
+
+  export type WorkTimeEstimateMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    kind?: true
+    key?: true
+    minutes?: true
+    updatedAt?: true
+  }
+
+  export type WorkTimeEstimateMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    kind?: true
+    key?: true
+    minutes?: true
+    updatedAt?: true
+  }
+
+  export type WorkTimeEstimateCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    kind?: true
+    key?: true
+    minutes?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type WorkTimeEstimateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WorkTimeEstimate to aggregate.
+     */
+    where?: WorkTimeEstimateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WorkTimeEstimates to fetch.
+     */
+    orderBy?: WorkTimeEstimateOrderByWithRelationInput | WorkTimeEstimateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: WorkTimeEstimateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WorkTimeEstimates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WorkTimeEstimates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned WorkTimeEstimates
+    **/
+    _count?: true | WorkTimeEstimateCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: WorkTimeEstimateAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: WorkTimeEstimateSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: WorkTimeEstimateMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: WorkTimeEstimateMaxAggregateInputType
+  }
+
+  export type GetWorkTimeEstimateAggregateType<T extends WorkTimeEstimateAggregateArgs> = {
+        [P in keyof T & keyof AggregateWorkTimeEstimate]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateWorkTimeEstimate[P]>
+      : GetScalarType<T[P], AggregateWorkTimeEstimate[P]>
+  }
+
+
+
+
+  export type WorkTimeEstimateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WorkTimeEstimateWhereInput
+    orderBy?: WorkTimeEstimateOrderByWithAggregationInput | WorkTimeEstimateOrderByWithAggregationInput[]
+    by: WorkTimeEstimateScalarFieldEnum[] | WorkTimeEstimateScalarFieldEnum
+    having?: WorkTimeEstimateScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: WorkTimeEstimateCountAggregateInputType | true
+    _avg?: WorkTimeEstimateAvgAggregateInputType
+    _sum?: WorkTimeEstimateSumAggregateInputType
+    _min?: WorkTimeEstimateMinAggregateInputType
+    _max?: WorkTimeEstimateMaxAggregateInputType
+  }
+
+  export type WorkTimeEstimateGroupByOutputType = {
+    id: string
+    companyId: string
+    kind: string
+    key: string
+    minutes: number
+    updatedAt: Date
+    _count: WorkTimeEstimateCountAggregateOutputType | null
+    _avg: WorkTimeEstimateAvgAggregateOutputType | null
+    _sum: WorkTimeEstimateSumAggregateOutputType | null
+    _min: WorkTimeEstimateMinAggregateOutputType | null
+    _max: WorkTimeEstimateMaxAggregateOutputType | null
+  }
+
+  type GetWorkTimeEstimateGroupByPayload<T extends WorkTimeEstimateGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<WorkTimeEstimateGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof WorkTimeEstimateGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], WorkTimeEstimateGroupByOutputType[P]>
+            : GetScalarType<T[P], WorkTimeEstimateGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type WorkTimeEstimateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    kind?: boolean
+    key?: boolean
+    minutes?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["workTimeEstimate"]>
+
+  export type WorkTimeEstimateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    kind?: boolean
+    key?: boolean
+    minutes?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["workTimeEstimate"]>
+
+  export type WorkTimeEstimateSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    kind?: boolean
+    key?: boolean
+    minutes?: boolean
+    updatedAt?: boolean
+  }
+
+  export type WorkTimeEstimateInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+  export type WorkTimeEstimateIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+
+  export type $WorkTimeEstimatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "WorkTimeEstimate"
+    objects: {
+      company: Prisma.$CompanyPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      companyId: string
+      kind: string
+      key: string
+      minutes: number
+      updatedAt: Date
+    }, ExtArgs["result"]["workTimeEstimate"]>
+    composites: {}
+  }
+
+  type WorkTimeEstimateGetPayload<S extends boolean | null | undefined | WorkTimeEstimateDefaultArgs> = $Result.GetResult<Prisma.$WorkTimeEstimatePayload, S>
+
+  type WorkTimeEstimateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<WorkTimeEstimateFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: WorkTimeEstimateCountAggregateInputType | true
+    }
+
+  export interface WorkTimeEstimateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['WorkTimeEstimate'], meta: { name: 'WorkTimeEstimate' } }
+    /**
+     * Find zero or one WorkTimeEstimate that matches the filter.
+     * @param {WorkTimeEstimateFindUniqueArgs} args - Arguments to find a WorkTimeEstimate
+     * @example
+     * // Get one WorkTimeEstimate
+     * const workTimeEstimate = await prisma.workTimeEstimate.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends WorkTimeEstimateFindUniqueArgs>(args: SelectSubset<T, WorkTimeEstimateFindUniqueArgs<ExtArgs>>): Prisma__WorkTimeEstimateClient<$Result.GetResult<Prisma.$WorkTimeEstimatePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one WorkTimeEstimate that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {WorkTimeEstimateFindUniqueOrThrowArgs} args - Arguments to find a WorkTimeEstimate
+     * @example
+     * // Get one WorkTimeEstimate
+     * const workTimeEstimate = await prisma.workTimeEstimate.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends WorkTimeEstimateFindUniqueOrThrowArgs>(args: SelectSubset<T, WorkTimeEstimateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__WorkTimeEstimateClient<$Result.GetResult<Prisma.$WorkTimeEstimatePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first WorkTimeEstimate that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WorkTimeEstimateFindFirstArgs} args - Arguments to find a WorkTimeEstimate
+     * @example
+     * // Get one WorkTimeEstimate
+     * const workTimeEstimate = await prisma.workTimeEstimate.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends WorkTimeEstimateFindFirstArgs>(args?: SelectSubset<T, WorkTimeEstimateFindFirstArgs<ExtArgs>>): Prisma__WorkTimeEstimateClient<$Result.GetResult<Prisma.$WorkTimeEstimatePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first WorkTimeEstimate that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WorkTimeEstimateFindFirstOrThrowArgs} args - Arguments to find a WorkTimeEstimate
+     * @example
+     * // Get one WorkTimeEstimate
+     * const workTimeEstimate = await prisma.workTimeEstimate.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends WorkTimeEstimateFindFirstOrThrowArgs>(args?: SelectSubset<T, WorkTimeEstimateFindFirstOrThrowArgs<ExtArgs>>): Prisma__WorkTimeEstimateClient<$Result.GetResult<Prisma.$WorkTimeEstimatePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more WorkTimeEstimates that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WorkTimeEstimateFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all WorkTimeEstimates
+     * const workTimeEstimates = await prisma.workTimeEstimate.findMany()
+     * 
+     * // Get first 10 WorkTimeEstimates
+     * const workTimeEstimates = await prisma.workTimeEstimate.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const workTimeEstimateWithIdOnly = await prisma.workTimeEstimate.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends WorkTimeEstimateFindManyArgs>(args?: SelectSubset<T, WorkTimeEstimateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WorkTimeEstimatePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a WorkTimeEstimate.
+     * @param {WorkTimeEstimateCreateArgs} args - Arguments to create a WorkTimeEstimate.
+     * @example
+     * // Create one WorkTimeEstimate
+     * const WorkTimeEstimate = await prisma.workTimeEstimate.create({
+     *   data: {
+     *     // ... data to create a WorkTimeEstimate
+     *   }
+     * })
+     * 
+     */
+    create<T extends WorkTimeEstimateCreateArgs>(args: SelectSubset<T, WorkTimeEstimateCreateArgs<ExtArgs>>): Prisma__WorkTimeEstimateClient<$Result.GetResult<Prisma.$WorkTimeEstimatePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many WorkTimeEstimates.
+     * @param {WorkTimeEstimateCreateManyArgs} args - Arguments to create many WorkTimeEstimates.
+     * @example
+     * // Create many WorkTimeEstimates
+     * const workTimeEstimate = await prisma.workTimeEstimate.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends WorkTimeEstimateCreateManyArgs>(args?: SelectSubset<T, WorkTimeEstimateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many WorkTimeEstimates and returns the data saved in the database.
+     * @param {WorkTimeEstimateCreateManyAndReturnArgs} args - Arguments to create many WorkTimeEstimates.
+     * @example
+     * // Create many WorkTimeEstimates
+     * const workTimeEstimate = await prisma.workTimeEstimate.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many WorkTimeEstimates and only return the `id`
+     * const workTimeEstimateWithIdOnly = await prisma.workTimeEstimate.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends WorkTimeEstimateCreateManyAndReturnArgs>(args?: SelectSubset<T, WorkTimeEstimateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WorkTimeEstimatePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a WorkTimeEstimate.
+     * @param {WorkTimeEstimateDeleteArgs} args - Arguments to delete one WorkTimeEstimate.
+     * @example
+     * // Delete one WorkTimeEstimate
+     * const WorkTimeEstimate = await prisma.workTimeEstimate.delete({
+     *   where: {
+     *     // ... filter to delete one WorkTimeEstimate
+     *   }
+     * })
+     * 
+     */
+    delete<T extends WorkTimeEstimateDeleteArgs>(args: SelectSubset<T, WorkTimeEstimateDeleteArgs<ExtArgs>>): Prisma__WorkTimeEstimateClient<$Result.GetResult<Prisma.$WorkTimeEstimatePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one WorkTimeEstimate.
+     * @param {WorkTimeEstimateUpdateArgs} args - Arguments to update one WorkTimeEstimate.
+     * @example
+     * // Update one WorkTimeEstimate
+     * const workTimeEstimate = await prisma.workTimeEstimate.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends WorkTimeEstimateUpdateArgs>(args: SelectSubset<T, WorkTimeEstimateUpdateArgs<ExtArgs>>): Prisma__WorkTimeEstimateClient<$Result.GetResult<Prisma.$WorkTimeEstimatePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more WorkTimeEstimates.
+     * @param {WorkTimeEstimateDeleteManyArgs} args - Arguments to filter WorkTimeEstimates to delete.
+     * @example
+     * // Delete a few WorkTimeEstimates
+     * const { count } = await prisma.workTimeEstimate.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends WorkTimeEstimateDeleteManyArgs>(args?: SelectSubset<T, WorkTimeEstimateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WorkTimeEstimates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WorkTimeEstimateUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many WorkTimeEstimates
+     * const workTimeEstimate = await prisma.workTimeEstimate.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends WorkTimeEstimateUpdateManyArgs>(args: SelectSubset<T, WorkTimeEstimateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one WorkTimeEstimate.
+     * @param {WorkTimeEstimateUpsertArgs} args - Arguments to update or create a WorkTimeEstimate.
+     * @example
+     * // Update or create a WorkTimeEstimate
+     * const workTimeEstimate = await prisma.workTimeEstimate.upsert({
+     *   create: {
+     *     // ... data to create a WorkTimeEstimate
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the WorkTimeEstimate we want to update
+     *   }
+     * })
+     */
+    upsert<T extends WorkTimeEstimateUpsertArgs>(args: SelectSubset<T, WorkTimeEstimateUpsertArgs<ExtArgs>>): Prisma__WorkTimeEstimateClient<$Result.GetResult<Prisma.$WorkTimeEstimatePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of WorkTimeEstimates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WorkTimeEstimateCountArgs} args - Arguments to filter WorkTimeEstimates to count.
+     * @example
+     * // Count the number of WorkTimeEstimates
+     * const count = await prisma.workTimeEstimate.count({
+     *   where: {
+     *     // ... the filter for the WorkTimeEstimates we want to count
+     *   }
+     * })
+    **/
+    count<T extends WorkTimeEstimateCountArgs>(
+      args?: Subset<T, WorkTimeEstimateCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], WorkTimeEstimateCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a WorkTimeEstimate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WorkTimeEstimateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends WorkTimeEstimateAggregateArgs>(args: Subset<T, WorkTimeEstimateAggregateArgs>): Prisma.PrismaPromise<GetWorkTimeEstimateAggregateType<T>>
+
+    /**
+     * Group by WorkTimeEstimate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WorkTimeEstimateGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends WorkTimeEstimateGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: WorkTimeEstimateGroupByArgs['orderBy'] }
+        : { orderBy?: WorkTimeEstimateGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, WorkTimeEstimateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetWorkTimeEstimateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the WorkTimeEstimate model
+   */
+  readonly fields: WorkTimeEstimateFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for WorkTimeEstimate.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__WorkTimeEstimateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the WorkTimeEstimate model
+   */ 
+  interface WorkTimeEstimateFieldRefs {
+    readonly id: FieldRef<"WorkTimeEstimate", 'String'>
+    readonly companyId: FieldRef<"WorkTimeEstimate", 'String'>
+    readonly kind: FieldRef<"WorkTimeEstimate", 'String'>
+    readonly key: FieldRef<"WorkTimeEstimate", 'String'>
+    readonly minutes: FieldRef<"WorkTimeEstimate", 'Int'>
+    readonly updatedAt: FieldRef<"WorkTimeEstimate", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * WorkTimeEstimate findUnique
+   */
+  export type WorkTimeEstimateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkTimeEstimate
+     */
+    select?: WorkTimeEstimateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkTimeEstimateInclude<ExtArgs> | null
+    /**
+     * Filter, which WorkTimeEstimate to fetch.
+     */
+    where: WorkTimeEstimateWhereUniqueInput
+  }
+
+  /**
+   * WorkTimeEstimate findUniqueOrThrow
+   */
+  export type WorkTimeEstimateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkTimeEstimate
+     */
+    select?: WorkTimeEstimateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkTimeEstimateInclude<ExtArgs> | null
+    /**
+     * Filter, which WorkTimeEstimate to fetch.
+     */
+    where: WorkTimeEstimateWhereUniqueInput
+  }
+
+  /**
+   * WorkTimeEstimate findFirst
+   */
+  export type WorkTimeEstimateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkTimeEstimate
+     */
+    select?: WorkTimeEstimateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkTimeEstimateInclude<ExtArgs> | null
+    /**
+     * Filter, which WorkTimeEstimate to fetch.
+     */
+    where?: WorkTimeEstimateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WorkTimeEstimates to fetch.
+     */
+    orderBy?: WorkTimeEstimateOrderByWithRelationInput | WorkTimeEstimateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WorkTimeEstimates.
+     */
+    cursor?: WorkTimeEstimateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WorkTimeEstimates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WorkTimeEstimates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WorkTimeEstimates.
+     */
+    distinct?: WorkTimeEstimateScalarFieldEnum | WorkTimeEstimateScalarFieldEnum[]
+  }
+
+  /**
+   * WorkTimeEstimate findFirstOrThrow
+   */
+  export type WorkTimeEstimateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkTimeEstimate
+     */
+    select?: WorkTimeEstimateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkTimeEstimateInclude<ExtArgs> | null
+    /**
+     * Filter, which WorkTimeEstimate to fetch.
+     */
+    where?: WorkTimeEstimateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WorkTimeEstimates to fetch.
+     */
+    orderBy?: WorkTimeEstimateOrderByWithRelationInput | WorkTimeEstimateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WorkTimeEstimates.
+     */
+    cursor?: WorkTimeEstimateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WorkTimeEstimates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WorkTimeEstimates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WorkTimeEstimates.
+     */
+    distinct?: WorkTimeEstimateScalarFieldEnum | WorkTimeEstimateScalarFieldEnum[]
+  }
+
+  /**
+   * WorkTimeEstimate findMany
+   */
+  export type WorkTimeEstimateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkTimeEstimate
+     */
+    select?: WorkTimeEstimateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkTimeEstimateInclude<ExtArgs> | null
+    /**
+     * Filter, which WorkTimeEstimates to fetch.
+     */
+    where?: WorkTimeEstimateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WorkTimeEstimates to fetch.
+     */
+    orderBy?: WorkTimeEstimateOrderByWithRelationInput | WorkTimeEstimateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing WorkTimeEstimates.
+     */
+    cursor?: WorkTimeEstimateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WorkTimeEstimates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WorkTimeEstimates.
+     */
+    skip?: number
+    distinct?: WorkTimeEstimateScalarFieldEnum | WorkTimeEstimateScalarFieldEnum[]
+  }
+
+  /**
+   * WorkTimeEstimate create
+   */
+  export type WorkTimeEstimateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkTimeEstimate
+     */
+    select?: WorkTimeEstimateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkTimeEstimateInclude<ExtArgs> | null
+    /**
+     * The data needed to create a WorkTimeEstimate.
+     */
+    data: XOR<WorkTimeEstimateCreateInput, WorkTimeEstimateUncheckedCreateInput>
+  }
+
+  /**
+   * WorkTimeEstimate createMany
+   */
+  export type WorkTimeEstimateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many WorkTimeEstimates.
+     */
+    data: WorkTimeEstimateCreateManyInput | WorkTimeEstimateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * WorkTimeEstimate createManyAndReturn
+   */
+  export type WorkTimeEstimateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkTimeEstimate
+     */
+    select?: WorkTimeEstimateSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many WorkTimeEstimates.
+     */
+    data: WorkTimeEstimateCreateManyInput | WorkTimeEstimateCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkTimeEstimateIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WorkTimeEstimate update
+   */
+  export type WorkTimeEstimateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkTimeEstimate
+     */
+    select?: WorkTimeEstimateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkTimeEstimateInclude<ExtArgs> | null
+    /**
+     * The data needed to update a WorkTimeEstimate.
+     */
+    data: XOR<WorkTimeEstimateUpdateInput, WorkTimeEstimateUncheckedUpdateInput>
+    /**
+     * Choose, which WorkTimeEstimate to update.
+     */
+    where: WorkTimeEstimateWhereUniqueInput
+  }
+
+  /**
+   * WorkTimeEstimate updateMany
+   */
+  export type WorkTimeEstimateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update WorkTimeEstimates.
+     */
+    data: XOR<WorkTimeEstimateUpdateManyMutationInput, WorkTimeEstimateUncheckedUpdateManyInput>
+    /**
+     * Filter which WorkTimeEstimates to update
+     */
+    where?: WorkTimeEstimateWhereInput
+  }
+
+  /**
+   * WorkTimeEstimate upsert
+   */
+  export type WorkTimeEstimateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkTimeEstimate
+     */
+    select?: WorkTimeEstimateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkTimeEstimateInclude<ExtArgs> | null
+    /**
+     * The filter to search for the WorkTimeEstimate to update in case it exists.
+     */
+    where: WorkTimeEstimateWhereUniqueInput
+    /**
+     * In case the WorkTimeEstimate found by the `where` argument doesn't exist, create a new WorkTimeEstimate with this data.
+     */
+    create: XOR<WorkTimeEstimateCreateInput, WorkTimeEstimateUncheckedCreateInput>
+    /**
+     * In case the WorkTimeEstimate was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<WorkTimeEstimateUpdateInput, WorkTimeEstimateUncheckedUpdateInput>
+  }
+
+  /**
+   * WorkTimeEstimate delete
+   */
+  export type WorkTimeEstimateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkTimeEstimate
+     */
+    select?: WorkTimeEstimateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkTimeEstimateInclude<ExtArgs> | null
+    /**
+     * Filter which WorkTimeEstimate to delete.
+     */
+    where: WorkTimeEstimateWhereUniqueInput
+  }
+
+  /**
+   * WorkTimeEstimate deleteMany
+   */
+  export type WorkTimeEstimateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WorkTimeEstimates to delete
+     */
+    where?: WorkTimeEstimateWhereInput
+  }
+
+  /**
+   * WorkTimeEstimate without action
+   */
+  export type WorkTimeEstimateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkTimeEstimate
+     */
+    select?: WorkTimeEstimateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkTimeEstimateInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -181015,6 +182165,8 @@ export namespace Prisma {
     tradeName: 'tradeName',
     slug: 'slug',
     reportToken: 'reportToken',
+    reportSendGroup: 'reportSendGroup',
+    reportSentMonth: 'reportSentMonth',
     segment: 'segment',
     phone: 'phone',
     email: 'email',
@@ -181627,6 +182779,8 @@ export namespace Prisma {
     assigneeId: 'assigneeId',
     aiAssignedAt: 'aiAssignedAt',
     createdById: 'createdById',
+    clientSummary: 'clientSummary',
+    estimatedMinutes: 'estimatedMinutes',
     approvalToken: 'approvalToken',
     approvalRound: 'approvalRound',
     approvalCommentAt: 'approvalCommentAt',
@@ -183671,6 +184825,18 @@ export namespace Prisma {
   export type LoginHandoffScalarFieldEnum = (typeof LoginHandoffScalarFieldEnum)[keyof typeof LoginHandoffScalarFieldEnum]
 
 
+  export const WorkTimeEstimateScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    kind: 'kind',
+    key: 'key',
+    minutes: 'minutes',
+    updatedAt: 'updatedAt'
+  };
+
+  export type WorkTimeEstimateScalarFieldEnum = (typeof WorkTimeEstimateScalarFieldEnum)[keyof typeof WorkTimeEstimateScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -185662,6 +186828,8 @@ export namespace Prisma {
     tradeName?: StringNullableFilter<"Company"> | string | null
     slug?: StringFilter<"Company"> | string
     reportToken?: StringNullableFilter<"Company"> | string | null
+    reportSendGroup?: BoolFilter<"Company"> | boolean
+    reportSentMonth?: StringNullableFilter<"Company"> | string | null
     segment?: StringNullableFilter<"Company"> | string | null
     phone?: StringNullableFilter<"Company"> | string | null
     email?: StringNullableFilter<"Company"> | string | null
@@ -185792,6 +186960,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageListRelationFilter
     aiUsageLogs?: AiUsageLogListRelationFilter
     services?: ServiceListRelationFilter
+    workTimeEstimates?: WorkTimeEstimateListRelationFilter
     videoCategories?: VideoCategoryListRelationFilter
     videoReleases?: VideoCategoryReleaseListRelationFilter
     quickReplies?: QuickReplyListRelationFilter
@@ -185812,6 +186981,8 @@ export namespace Prisma {
     tradeName?: SortOrderInput | SortOrder
     slug?: SortOrder
     reportToken?: SortOrderInput | SortOrder
+    reportSendGroup?: SortOrder
+    reportSentMonth?: SortOrderInput | SortOrder
     segment?: SortOrderInput | SortOrder
     phone?: SortOrderInput | SortOrder
     email?: SortOrderInput | SortOrder
@@ -185942,6 +187113,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageOrderByRelationAggregateInput
     aiUsageLogs?: AiUsageLogOrderByRelationAggregateInput
     services?: ServiceOrderByRelationAggregateInput
+    workTimeEstimates?: WorkTimeEstimateOrderByRelationAggregateInput
     videoCategories?: VideoCategoryOrderByRelationAggregateInput
     videoReleases?: VideoCategoryReleaseOrderByRelationAggregateInput
     quickReplies?: QuickReplyOrderByRelationAggregateInput
@@ -185967,6 +187139,8 @@ export namespace Prisma {
     NOT?: CompanyWhereInput | CompanyWhereInput[]
     name?: StringFilter<"Company"> | string
     tradeName?: StringNullableFilter<"Company"> | string | null
+    reportSendGroup?: BoolFilter<"Company"> | boolean
+    reportSentMonth?: StringNullableFilter<"Company"> | string | null
     segment?: StringNullableFilter<"Company"> | string | null
     phone?: StringNullableFilter<"Company"> | string | null
     email?: StringNullableFilter<"Company"> | string | null
@@ -186095,6 +187269,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageListRelationFilter
     aiUsageLogs?: AiUsageLogListRelationFilter
     services?: ServiceListRelationFilter
+    workTimeEstimates?: WorkTimeEstimateListRelationFilter
     videoCategories?: VideoCategoryListRelationFilter
     videoReleases?: VideoCategoryReleaseListRelationFilter
     quickReplies?: QuickReplyListRelationFilter
@@ -186115,6 +187290,8 @@ export namespace Prisma {
     tradeName?: SortOrderInput | SortOrder
     slug?: SortOrder
     reportToken?: SortOrderInput | SortOrder
+    reportSendGroup?: SortOrder
+    reportSentMonth?: SortOrderInput | SortOrder
     segment?: SortOrderInput | SortOrder
     phone?: SortOrderInput | SortOrder
     email?: SortOrderInput | SortOrder
@@ -186176,6 +187353,8 @@ export namespace Prisma {
     tradeName?: StringNullableWithAggregatesFilter<"Company"> | string | null
     slug?: StringWithAggregatesFilter<"Company"> | string
     reportToken?: StringNullableWithAggregatesFilter<"Company"> | string | null
+    reportSendGroup?: BoolWithAggregatesFilter<"Company"> | boolean
+    reportSentMonth?: StringNullableWithAggregatesFilter<"Company"> | string | null
     segment?: StringNullableWithAggregatesFilter<"Company"> | string | null
     phone?: StringNullableWithAggregatesFilter<"Company"> | string | null
     email?: StringNullableWithAggregatesFilter<"Company"> | string | null
@@ -189237,6 +190416,8 @@ export namespace Prisma {
     assigneeId?: StringNullableFilter<"ProjectTask"> | string | null
     aiAssignedAt?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
     createdById?: StringNullableFilter<"ProjectTask"> | string | null
+    clientSummary?: StringNullableFilter<"ProjectTask"> | string | null
+    estimatedMinutes?: IntNullableFilter<"ProjectTask"> | number | null
     approvalToken?: StringNullableFilter<"ProjectTask"> | string | null
     approvalRound?: IntFilter<"ProjectTask"> | number
     approvalCommentAt?: StringNullableFilter<"ProjectTask"> | string | null
@@ -189290,6 +190471,8 @@ export namespace Prisma {
     assigneeId?: SortOrderInput | SortOrder
     aiAssignedAt?: SortOrderInput | SortOrder
     createdById?: SortOrderInput | SortOrder
+    clientSummary?: SortOrderInput | SortOrder
+    estimatedMinutes?: SortOrderInput | SortOrder
     approvalToken?: SortOrderInput | SortOrder
     approvalRound?: SortOrder
     approvalCommentAt?: SortOrderInput | SortOrder
@@ -189347,6 +190530,8 @@ export namespace Prisma {
     assigneeId?: StringNullableFilter<"ProjectTask"> | string | null
     aiAssignedAt?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
     createdById?: StringNullableFilter<"ProjectTask"> | string | null
+    clientSummary?: StringNullableFilter<"ProjectTask"> | string | null
+    estimatedMinutes?: IntNullableFilter<"ProjectTask"> | number | null
     approvalRound?: IntFilter<"ProjectTask"> | number
     approvalCommentAt?: StringNullableFilter<"ProjectTask"> | string | null
     approvalFileIds?: JsonNullableFilter<"ProjectTask">
@@ -189399,6 +190584,8 @@ export namespace Prisma {
     assigneeId?: SortOrderInput | SortOrder
     aiAssignedAt?: SortOrderInput | SortOrder
     createdById?: SortOrderInput | SortOrder
+    clientSummary?: SortOrderInput | SortOrder
+    estimatedMinutes?: SortOrderInput | SortOrder
     approvalToken?: SortOrderInput | SortOrder
     approvalRound?: SortOrder
     approvalCommentAt?: SortOrderInput | SortOrder
@@ -189452,6 +190639,8 @@ export namespace Prisma {
     assigneeId?: StringNullableWithAggregatesFilter<"ProjectTask"> | string | null
     aiAssignedAt?: DateTimeNullableWithAggregatesFilter<"ProjectTask"> | Date | string | null
     createdById?: StringNullableWithAggregatesFilter<"ProjectTask"> | string | null
+    clientSummary?: StringNullableWithAggregatesFilter<"ProjectTask"> | string | null
+    estimatedMinutes?: IntNullableWithAggregatesFilter<"ProjectTask"> | number | null
     approvalToken?: StringNullableWithAggregatesFilter<"ProjectTask"> | string | null
     approvalRound?: IntWithAggregatesFilter<"ProjectTask"> | number
     approvalCommentAt?: StringNullableWithAggregatesFilter<"ProjectTask"> | string | null
@@ -200060,6 +201249,69 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"LoginHandoff"> | Date | string
   }
 
+  export type WorkTimeEstimateWhereInput = {
+    AND?: WorkTimeEstimateWhereInput | WorkTimeEstimateWhereInput[]
+    OR?: WorkTimeEstimateWhereInput[]
+    NOT?: WorkTimeEstimateWhereInput | WorkTimeEstimateWhereInput[]
+    id?: StringFilter<"WorkTimeEstimate"> | string
+    companyId?: StringFilter<"WorkTimeEstimate"> | string
+    kind?: StringFilter<"WorkTimeEstimate"> | string
+    key?: StringFilter<"WorkTimeEstimate"> | string
+    minutes?: IntFilter<"WorkTimeEstimate"> | number
+    updatedAt?: DateTimeFilter<"WorkTimeEstimate"> | Date | string
+    company?: XOR<CompanyRelationFilter, CompanyWhereInput>
+  }
+
+  export type WorkTimeEstimateOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    kind?: SortOrder
+    key?: SortOrder
+    minutes?: SortOrder
+    updatedAt?: SortOrder
+    company?: CompanyOrderByWithRelationInput
+  }
+
+  export type WorkTimeEstimateWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    companyId_kind_key?: WorkTimeEstimateCompanyIdKindKeyCompoundUniqueInput
+    AND?: WorkTimeEstimateWhereInput | WorkTimeEstimateWhereInput[]
+    OR?: WorkTimeEstimateWhereInput[]
+    NOT?: WorkTimeEstimateWhereInput | WorkTimeEstimateWhereInput[]
+    companyId?: StringFilter<"WorkTimeEstimate"> | string
+    kind?: StringFilter<"WorkTimeEstimate"> | string
+    key?: StringFilter<"WorkTimeEstimate"> | string
+    minutes?: IntFilter<"WorkTimeEstimate"> | number
+    updatedAt?: DateTimeFilter<"WorkTimeEstimate"> | Date | string
+    company?: XOR<CompanyRelationFilter, CompanyWhereInput>
+  }, "id" | "companyId_kind_key">
+
+  export type WorkTimeEstimateOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    kind?: SortOrder
+    key?: SortOrder
+    minutes?: SortOrder
+    updatedAt?: SortOrder
+    _count?: WorkTimeEstimateCountOrderByAggregateInput
+    _avg?: WorkTimeEstimateAvgOrderByAggregateInput
+    _max?: WorkTimeEstimateMaxOrderByAggregateInput
+    _min?: WorkTimeEstimateMinOrderByAggregateInput
+    _sum?: WorkTimeEstimateSumOrderByAggregateInput
+  }
+
+  export type WorkTimeEstimateScalarWhereWithAggregatesInput = {
+    AND?: WorkTimeEstimateScalarWhereWithAggregatesInput | WorkTimeEstimateScalarWhereWithAggregatesInput[]
+    OR?: WorkTimeEstimateScalarWhereWithAggregatesInput[]
+    NOT?: WorkTimeEstimateScalarWhereWithAggregatesInput | WorkTimeEstimateScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"WorkTimeEstimate"> | string
+    companyId?: StringWithAggregatesFilter<"WorkTimeEstimate"> | string
+    kind?: StringWithAggregatesFilter<"WorkTimeEstimate"> | string
+    key?: StringWithAggregatesFilter<"WorkTimeEstimate"> | string
+    minutes?: IntWithAggregatesFilter<"WorkTimeEstimate"> | number
+    updatedAt?: DateTimeWithAggregatesFilter<"WorkTimeEstimate"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     name: string
@@ -201214,6 +202466,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -201343,6 +202597,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -201363,6 +202618,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -201492,6 +202749,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -201512,6 +202770,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -201641,6 +202901,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -201661,6 +202922,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -201790,6 +203053,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -201810,6 +203074,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -201863,6 +203129,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -201915,6 +203183,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -205340,6 +206610,8 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -205393,6 +206665,8 @@ export namespace Prisma {
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -205438,6 +206712,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -205491,6 +206767,8 @@ export namespace Prisma {
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -205540,6 +206818,8 @@ export namespace Prisma {
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -205581,6 +206861,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -205626,6 +206908,8 @@ export namespace Prisma {
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -217510,6 +218794,68 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type WorkTimeEstimateCreateInput = {
+    id?: string
+    kind: string
+    key: string
+    minutes: number
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutWorkTimeEstimatesInput
+  }
+
+  export type WorkTimeEstimateUncheckedCreateInput = {
+    id?: string
+    companyId: string
+    kind: string
+    key: string
+    minutes: number
+    updatedAt?: Date | string
+  }
+
+  export type WorkTimeEstimateUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    minutes?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutWorkTimeEstimatesNestedInput
+  }
+
+  export type WorkTimeEstimateUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    minutes?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WorkTimeEstimateCreateManyInput = {
+    id?: string
+    companyId: string
+    kind: string
+    key: string
+    minutes: number
+    updatedAt?: Date | string
+  }
+
+  export type WorkTimeEstimateUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    minutes?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WorkTimeEstimateUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    minutes?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -219031,6 +220377,12 @@ export namespace Prisma {
     none?: ServiceWhereInput
   }
 
+  export type WorkTimeEstimateListRelationFilter = {
+    every?: WorkTimeEstimateWhereInput
+    some?: WorkTimeEstimateWhereInput
+    none?: WorkTimeEstimateWhereInput
+  }
+
   export type VideoCategoryListRelationFilter = {
     every?: VideoCategoryWhereInput
     some?: VideoCategoryWhereInput
@@ -219319,6 +220671,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type WorkTimeEstimateOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type VideoCategoryOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -219337,6 +220693,8 @@ export namespace Prisma {
     tradeName?: SortOrder
     slug?: SortOrder
     reportToken?: SortOrder
+    reportSendGroup?: SortOrder
+    reportSentMonth?: SortOrder
     segment?: SortOrder
     phone?: SortOrder
     email?: SortOrder
@@ -219395,6 +220753,8 @@ export namespace Prisma {
     tradeName?: SortOrder
     slug?: SortOrder
     reportToken?: SortOrder
+    reportSendGroup?: SortOrder
+    reportSentMonth?: SortOrder
     segment?: SortOrder
     phone?: SortOrder
     email?: SortOrder
@@ -219448,6 +220808,8 @@ export namespace Prisma {
     tradeName?: SortOrder
     slug?: SortOrder
     reportToken?: SortOrder
+    reportSendGroup?: SortOrder
+    reportSentMonth?: SortOrder
     segment?: SortOrder
     phone?: SortOrder
     email?: SortOrder
@@ -221736,6 +223098,8 @@ export namespace Prisma {
     assigneeId?: SortOrder
     aiAssignedAt?: SortOrder
     createdById?: SortOrder
+    clientSummary?: SortOrder
+    estimatedMinutes?: SortOrder
     approvalToken?: SortOrder
     approvalRound?: SortOrder
     approvalCommentAt?: SortOrder
@@ -221759,6 +223123,7 @@ export namespace Prisma {
   }
 
   export type ProjectTaskAvgOrderByAggregateInput = {
+    estimatedMinutes?: SortOrder
     approvalRound?: SortOrder
     approvalViewCount?: SortOrder
     approvalSlidesSeen?: SortOrder
@@ -221785,6 +223150,8 @@ export namespace Prisma {
     assigneeId?: SortOrder
     aiAssignedAt?: SortOrder
     createdById?: SortOrder
+    clientSummary?: SortOrder
+    estimatedMinutes?: SortOrder
     approvalToken?: SortOrder
     approvalRound?: SortOrder
     approvalCommentAt?: SortOrder
@@ -221824,6 +223191,8 @@ export namespace Prisma {
     assigneeId?: SortOrder
     aiAssignedAt?: SortOrder
     createdById?: SortOrder
+    clientSummary?: SortOrder
+    estimatedMinutes?: SortOrder
     approvalToken?: SortOrder
     approvalRound?: SortOrder
     approvalCommentAt?: SortOrder
@@ -221845,6 +223214,7 @@ export namespace Prisma {
   }
 
   export type ProjectTaskSumOrderByAggregateInput = {
+    estimatedMinutes?: SortOrder
     approvalRound?: SortOrder
     approvalViewCount?: SortOrder
     approvalSlidesSeen?: SortOrder
@@ -228853,6 +230223,47 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type WorkTimeEstimateCompanyIdKindKeyCompoundUniqueInput = {
+    companyId: string
+    kind: string
+    key: string
+  }
+
+  export type WorkTimeEstimateCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    kind?: SortOrder
+    key?: SortOrder
+    minutes?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WorkTimeEstimateAvgOrderByAggregateInput = {
+    minutes?: SortOrder
+  }
+
+  export type WorkTimeEstimateMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    kind?: SortOrder
+    key?: SortOrder
+    minutes?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WorkTimeEstimateMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    kind?: SortOrder
+    key?: SortOrder
+    minutes?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WorkTimeEstimateSumOrderByAggregateInput = {
+    minutes?: SortOrder
+  }
+
   export type UserCreatehiddenWaInstanceIdsInput = {
     set: string[]
   }
@@ -231361,6 +232772,13 @@ export namespace Prisma {
     connect?: ServiceWhereUniqueInput | ServiceWhereUniqueInput[]
   }
 
+  export type WorkTimeEstimateCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<WorkTimeEstimateCreateWithoutCompanyInput, WorkTimeEstimateUncheckedCreateWithoutCompanyInput> | WorkTimeEstimateCreateWithoutCompanyInput[] | WorkTimeEstimateUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: WorkTimeEstimateCreateOrConnectWithoutCompanyInput | WorkTimeEstimateCreateOrConnectWithoutCompanyInput[]
+    createMany?: WorkTimeEstimateCreateManyCompanyInputEnvelope
+    connect?: WorkTimeEstimateWhereUniqueInput | WorkTimeEstimateWhereUniqueInput[]
+  }
+
   export type VideoCategoryCreateNestedManyWithoutCompanyInput = {
     create?: XOR<VideoCategoryCreateWithoutCompanyInput, VideoCategoryUncheckedCreateWithoutCompanyInput> | VideoCategoryCreateWithoutCompanyInput[] | VideoCategoryUncheckedCreateWithoutCompanyInput[]
     connectOrCreate?: VideoCategoryCreateOrConnectWithoutCompanyInput | VideoCategoryCreateOrConnectWithoutCompanyInput[]
@@ -232025,6 +233443,13 @@ export namespace Prisma {
     connectOrCreate?: ServiceCreateOrConnectWithoutCompanyInput | ServiceCreateOrConnectWithoutCompanyInput[]
     createMany?: ServiceCreateManyCompanyInputEnvelope
     connect?: ServiceWhereUniqueInput | ServiceWhereUniqueInput[]
+  }
+
+  export type WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<WorkTimeEstimateCreateWithoutCompanyInput, WorkTimeEstimateUncheckedCreateWithoutCompanyInput> | WorkTimeEstimateCreateWithoutCompanyInput[] | WorkTimeEstimateUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: WorkTimeEstimateCreateOrConnectWithoutCompanyInput | WorkTimeEstimateCreateOrConnectWithoutCompanyInput[]
+    createMany?: WorkTimeEstimateCreateManyCompanyInputEnvelope
+    connect?: WorkTimeEstimateWhereUniqueInput | WorkTimeEstimateWhereUniqueInput[]
   }
 
   export type VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput = {
@@ -233285,6 +234710,20 @@ export namespace Prisma {
     update?: ServiceUpdateWithWhereUniqueWithoutCompanyInput | ServiceUpdateWithWhereUniqueWithoutCompanyInput[]
     updateMany?: ServiceUpdateManyWithWhereWithoutCompanyInput | ServiceUpdateManyWithWhereWithoutCompanyInput[]
     deleteMany?: ServiceScalarWhereInput | ServiceScalarWhereInput[]
+  }
+
+  export type WorkTimeEstimateUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<WorkTimeEstimateCreateWithoutCompanyInput, WorkTimeEstimateUncheckedCreateWithoutCompanyInput> | WorkTimeEstimateCreateWithoutCompanyInput[] | WorkTimeEstimateUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: WorkTimeEstimateCreateOrConnectWithoutCompanyInput | WorkTimeEstimateCreateOrConnectWithoutCompanyInput[]
+    upsert?: WorkTimeEstimateUpsertWithWhereUniqueWithoutCompanyInput | WorkTimeEstimateUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: WorkTimeEstimateCreateManyCompanyInputEnvelope
+    set?: WorkTimeEstimateWhereUniqueInput | WorkTimeEstimateWhereUniqueInput[]
+    disconnect?: WorkTimeEstimateWhereUniqueInput | WorkTimeEstimateWhereUniqueInput[]
+    delete?: WorkTimeEstimateWhereUniqueInput | WorkTimeEstimateWhereUniqueInput[]
+    connect?: WorkTimeEstimateWhereUniqueInput | WorkTimeEstimateWhereUniqueInput[]
+    update?: WorkTimeEstimateUpdateWithWhereUniqueWithoutCompanyInput | WorkTimeEstimateUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: WorkTimeEstimateUpdateManyWithWhereWithoutCompanyInput | WorkTimeEstimateUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: WorkTimeEstimateScalarWhereInput | WorkTimeEstimateScalarWhereInput[]
   }
 
   export type VideoCategoryUpdateManyWithoutCompanyNestedInput = {
@@ -234605,6 +236044,20 @@ export namespace Prisma {
     update?: ServiceUpdateWithWhereUniqueWithoutCompanyInput | ServiceUpdateWithWhereUniqueWithoutCompanyInput[]
     updateMany?: ServiceUpdateManyWithWhereWithoutCompanyInput | ServiceUpdateManyWithWhereWithoutCompanyInput[]
     deleteMany?: ServiceScalarWhereInput | ServiceScalarWhereInput[]
+  }
+
+  export type WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<WorkTimeEstimateCreateWithoutCompanyInput, WorkTimeEstimateUncheckedCreateWithoutCompanyInput> | WorkTimeEstimateCreateWithoutCompanyInput[] | WorkTimeEstimateUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: WorkTimeEstimateCreateOrConnectWithoutCompanyInput | WorkTimeEstimateCreateOrConnectWithoutCompanyInput[]
+    upsert?: WorkTimeEstimateUpsertWithWhereUniqueWithoutCompanyInput | WorkTimeEstimateUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: WorkTimeEstimateCreateManyCompanyInputEnvelope
+    set?: WorkTimeEstimateWhereUniqueInput | WorkTimeEstimateWhereUniqueInput[]
+    disconnect?: WorkTimeEstimateWhereUniqueInput | WorkTimeEstimateWhereUniqueInput[]
+    delete?: WorkTimeEstimateWhereUniqueInput | WorkTimeEstimateWhereUniqueInput[]
+    connect?: WorkTimeEstimateWhereUniqueInput | WorkTimeEstimateWhereUniqueInput[]
+    update?: WorkTimeEstimateUpdateWithWhereUniqueWithoutCompanyInput | WorkTimeEstimateUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: WorkTimeEstimateUpdateManyWithWhereWithoutCompanyInput | WorkTimeEstimateUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: WorkTimeEstimateScalarWhereInput | WorkTimeEstimateScalarWhereInput[]
   }
 
   export type VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput = {
@@ -243057,6 +244510,20 @@ export namespace Prisma {
     update?: XOR<XOR<BioPageUpdateToOneWithWhereWithoutDomainInput, BioPageUpdateWithoutDomainInput>, BioPageUncheckedUpdateWithoutDomainInput>
   }
 
+  export type CompanyCreateNestedOneWithoutWorkTimeEstimatesInput = {
+    create?: XOR<CompanyCreateWithoutWorkTimeEstimatesInput, CompanyUncheckedCreateWithoutWorkTimeEstimatesInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutWorkTimeEstimatesInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type CompanyUpdateOneRequiredWithoutWorkTimeEstimatesNestedInput = {
+    create?: XOR<CompanyCreateWithoutWorkTimeEstimatesInput, CompanyUncheckedCreateWithoutWorkTimeEstimatesInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutWorkTimeEstimatesInput
+    upsert?: CompanyUpsertWithoutWorkTimeEstimatesInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutWorkTimeEstimatesInput, CompanyUpdateWithoutWorkTimeEstimatesInput>, CompanyUncheckedUpdateWithoutWorkTimeEstimatesInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -244495,6 +245962,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -244623,6 +246092,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -244643,6 +246113,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -244771,6 +246243,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -245552,6 +247025,8 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -245603,6 +247078,8 @@ export namespace Prisma {
     dueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -245658,6 +247135,8 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -245709,6 +247188,8 @@ export namespace Prisma {
     dueDate?: Date | string | null
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -246641,6 +248122,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -246769,6 +248252,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -246789,6 +248273,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -246917,6 +248403,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -247535,6 +249022,8 @@ export namespace Prisma {
     assigneeId?: StringNullableFilter<"ProjectTask"> | string | null
     aiAssignedAt?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
     createdById?: StringNullableFilter<"ProjectTask"> | string | null
+    clientSummary?: StringNullableFilter<"ProjectTask"> | string | null
+    estimatedMinutes?: IntNullableFilter<"ProjectTask"> | number | null
     approvalToken?: StringNullableFilter<"ProjectTask"> | string | null
     approvalRound?: IntFilter<"ProjectTask"> | number
     approvalCommentAt?: StringNullableFilter<"ProjectTask"> | string | null
@@ -249260,6 +250749,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -249389,6 +250880,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     timePunches?: TimePunchCreateNestedManyWithoutCompanyInput
@@ -249408,6 +250900,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -249537,6 +251031,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     timePunches?: TimePunchUncheckedCreateNestedManyWithoutCompanyInput
@@ -249707,6 +251202,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -249836,6 +251333,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     timePunches?: TimePunchUpdateManyWithoutCompanyNestedInput
@@ -249855,6 +251353,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -249984,6 +251484,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     timePunches?: TimePunchUncheckedUpdateManyWithoutCompanyNestedInput
@@ -251106,6 +252607,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -251234,6 +252737,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -251254,6 +252758,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -251382,6 +252888,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -251407,6 +252914,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -251535,6 +253044,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -251555,6 +253065,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -251683,6 +253195,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -255683,6 +257196,32 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type WorkTimeEstimateCreateWithoutCompanyInput = {
+    id?: string
+    kind: string
+    key: string
+    minutes: number
+    updatedAt?: Date | string
+  }
+
+  export type WorkTimeEstimateUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    kind: string
+    key: string
+    minutes: number
+    updatedAt?: Date | string
+  }
+
+  export type WorkTimeEstimateCreateOrConnectWithoutCompanyInput = {
+    where: WorkTimeEstimateWhereUniqueInput
+    create: XOR<WorkTimeEstimateCreateWithoutCompanyInput, WorkTimeEstimateUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type WorkTimeEstimateCreateManyCompanyInputEnvelope = {
+    data: WorkTimeEstimateCreateManyCompanyInput | WorkTimeEstimateCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
   export type VideoCategoryCreateWithoutCompanyInput = {
     id?: string
     title: string
@@ -256226,6 +257765,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -256354,6 +257895,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -256374,6 +257916,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -256502,6 +258046,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -256541,6 +258086,8 @@ export namespace Prisma {
     tradeName?: StringNullableFilter<"Company"> | string | null
     slug?: StringFilter<"Company"> | string
     reportToken?: StringNullableFilter<"Company"> | string | null
+    reportSendGroup?: BoolFilter<"Company"> | boolean
+    reportSentMonth?: StringNullableFilter<"Company"> | string | null
     segment?: StringNullableFilter<"Company"> | string | null
     phone?: StringNullableFilter<"Company"> | string | null
     email?: StringNullableFilter<"Company"> | string | null
@@ -259293,6 +260840,34 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Service"> | Date | string
   }
 
+  export type WorkTimeEstimateUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: WorkTimeEstimateWhereUniqueInput
+    update: XOR<WorkTimeEstimateUpdateWithoutCompanyInput, WorkTimeEstimateUncheckedUpdateWithoutCompanyInput>
+    create: XOR<WorkTimeEstimateCreateWithoutCompanyInput, WorkTimeEstimateUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type WorkTimeEstimateUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: WorkTimeEstimateWhereUniqueInput
+    data: XOR<WorkTimeEstimateUpdateWithoutCompanyInput, WorkTimeEstimateUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type WorkTimeEstimateUpdateManyWithWhereWithoutCompanyInput = {
+    where: WorkTimeEstimateScalarWhereInput
+    data: XOR<WorkTimeEstimateUpdateManyMutationInput, WorkTimeEstimateUncheckedUpdateManyWithoutCompanyInput>
+  }
+
+  export type WorkTimeEstimateScalarWhereInput = {
+    AND?: WorkTimeEstimateScalarWhereInput | WorkTimeEstimateScalarWhereInput[]
+    OR?: WorkTimeEstimateScalarWhereInput[]
+    NOT?: WorkTimeEstimateScalarWhereInput | WorkTimeEstimateScalarWhereInput[]
+    id?: StringFilter<"WorkTimeEstimate"> | string
+    companyId?: StringFilter<"WorkTimeEstimate"> | string
+    kind?: StringFilter<"WorkTimeEstimate"> | string
+    key?: StringFilter<"WorkTimeEstimate"> | string
+    minutes?: IntFilter<"WorkTimeEstimate"> | number
+    updatedAt?: DateTimeFilter<"WorkTimeEstimate"> | Date | string
+  }
+
   export type VideoCategoryUpsertWithWhereUniqueWithoutCompanyInput = {
     where: VideoCategoryWhereUniqueInput
     update: XOR<VideoCategoryUpdateWithoutCompanyInput, VideoCategoryUncheckedUpdateWithoutCompanyInput>
@@ -259604,6 +261179,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -259732,6 +261309,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -259752,6 +261330,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -259880,6 +261460,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -260216,6 +261797,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -260344,6 +261927,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -260364,6 +261948,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -260492,6 +262078,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -260617,6 +262204,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -260745,6 +262334,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -260765,6 +262355,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -260893,6 +262485,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -261146,6 +262739,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -261274,6 +262869,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -261294,6 +262890,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -261422,6 +263020,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -261590,6 +263189,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -261718,6 +263319,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -261738,6 +263340,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -261866,6 +263470,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -262695,6 +264300,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -262823,6 +264430,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -262843,6 +264451,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -262971,6 +264581,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -263590,6 +265201,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -263718,6 +265331,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -263738,6 +265352,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -263866,6 +265482,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -263922,6 +265539,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -264050,6 +265669,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -264070,6 +265690,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -264198,6 +265820,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -264574,6 +266197,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -264702,6 +266327,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -264722,6 +266348,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -264850,6 +266478,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -264912,6 +266541,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -265040,6 +266671,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -265060,6 +266692,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -265188,6 +266822,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -265576,6 +267211,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -265704,6 +267341,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -265724,6 +267362,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -265852,6 +267492,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -265914,6 +267555,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -266042,6 +267685,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -266062,6 +267706,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -266190,6 +267836,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -266226,6 +267873,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -266354,6 +268003,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -266374,6 +268024,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -266502,6 +268154,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -266567,6 +268220,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -266695,6 +268350,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -266715,6 +268371,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -266843,6 +268501,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -267037,6 +268696,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -267165,6 +268826,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -267185,6 +268847,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -267313,6 +268977,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -267764,6 +269429,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -267892,6 +269559,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -267912,6 +269580,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -268040,6 +269710,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -268626,6 +270297,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -268754,6 +270427,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -268774,6 +270448,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -268902,6 +270578,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -268938,6 +270615,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -269066,6 +270745,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -269086,6 +270766,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -269214,6 +270896,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -269234,6 +270917,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -269362,6 +271047,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -269382,6 +271068,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -269510,6 +271198,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -269681,6 +271370,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -269809,6 +271500,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -269829,6 +271521,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -269957,6 +271651,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -270253,6 +271948,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -270381,6 +272078,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -270401,6 +272099,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -270529,6 +272229,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -271024,6 +272725,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -271152,6 +272855,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -271172,6 +272876,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -271300,6 +273006,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -271408,6 +273115,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -271536,6 +273245,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -271556,6 +273266,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -271684,6 +273396,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -272163,6 +273876,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -272291,6 +274006,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -272311,6 +274027,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -272439,6 +274157,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -272932,6 +274651,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -273060,6 +274781,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -273080,6 +274802,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -273208,6 +274932,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -273285,6 +275010,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -273413,6 +275140,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -273433,6 +275161,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -273561,6 +275291,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -273881,6 +275612,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -274009,6 +275742,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -274029,6 +275763,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -274157,6 +275893,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -274742,6 +276479,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -274870,6 +276609,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -274890,6 +276630,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -275018,6 +276760,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -275590,6 +277333,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -275718,6 +277463,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -275738,6 +277484,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -275866,6 +277614,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -276223,6 +277972,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -276351,6 +278102,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -276371,6 +278123,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -276499,6 +278253,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -276519,6 +278274,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -276647,6 +278404,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -276667,6 +278425,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -276795,6 +278555,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -276955,6 +278716,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -277083,6 +278846,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -277103,6 +278867,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -277231,6 +278997,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -277825,6 +279592,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -277953,6 +279722,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -277973,6 +279743,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -278101,6 +279873,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -278273,6 +280046,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -278401,6 +280176,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -278421,6 +280197,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -278549,6 +280327,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -279250,6 +281029,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -279378,6 +281159,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -279398,6 +281180,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -279526,6 +281310,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -279918,6 +281703,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -280046,6 +281833,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -280066,6 +281854,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -280194,6 +281984,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -280720,6 +282511,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -280848,6 +282641,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -280868,6 +282662,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -280996,6 +282792,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -281255,6 +283052,8 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -281306,6 +283105,8 @@ export namespace Prisma {
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -281744,6 +283545,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -281872,6 +283675,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -281892,6 +283696,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -282020,6 +283826,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -283419,6 +285226,8 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -283471,6 +285280,8 @@ export namespace Prisma {
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -283531,6 +285342,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -283583,6 +285396,8 @@ export namespace Prisma {
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -283755,6 +285570,8 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -283806,6 +285623,8 @@ export namespace Prisma {
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -284119,6 +285938,8 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -284171,6 +285992,8 @@ export namespace Prisma {
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -284318,6 +286141,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -284370,6 +286195,8 @@ export namespace Prisma {
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -286310,6 +288137,8 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -286362,6 +288191,8 @@ export namespace Prisma {
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -286515,6 +288346,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -286567,6 +288400,8 @@ export namespace Prisma {
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -287274,6 +289109,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -287402,6 +289239,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -287422,6 +289260,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -287550,6 +289390,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -287636,6 +289477,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -287764,6 +289607,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -287784,6 +289628,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -287912,6 +289758,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -288154,6 +290001,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -288282,6 +290131,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -288302,6 +290152,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -288430,6 +290282,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -288517,6 +290370,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -288645,6 +290500,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -288665,6 +290521,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -288793,6 +290651,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -288813,6 +290672,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -288941,6 +290802,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -288961,6 +290823,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -289089,6 +290953,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -289159,6 +291024,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -289287,6 +291154,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -289307,6 +291175,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -289435,6 +291305,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -289502,6 +291373,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -289630,6 +291503,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -289650,6 +291524,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -289778,6 +291654,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -289851,6 +291728,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -289979,6 +291858,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -289999,6 +291879,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -290127,6 +292009,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -290147,6 +292030,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -290275,6 +292160,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -290295,6 +292181,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -290423,6 +292311,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -290459,6 +292348,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -290587,6 +292478,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -290607,6 +292499,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -290735,6 +292629,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -290755,6 +292650,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -290884,6 +292781,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -290903,6 +292801,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -291032,6 +292932,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -291067,6 +292968,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -291196,6 +293099,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -291215,6 +293119,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -291344,6 +293250,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -291363,6 +293270,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -291492,6 +293401,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -291511,6 +293421,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -291640,6 +293552,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -291675,6 +293588,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -291804,6 +293719,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -291823,6 +293739,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -291952,6 +293870,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -291971,6 +293890,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -292099,6 +294020,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -292119,6 +294041,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -292247,6 +294171,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -292283,6 +294208,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -292411,6 +294338,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -292431,6 +294359,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -292559,6 +294489,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -292579,6 +294510,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -292707,6 +294640,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -292727,6 +294661,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -292855,6 +294791,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -292891,6 +294828,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -293019,6 +294958,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -293039,6 +294979,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -293167,6 +295109,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -293187,6 +295130,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -293315,6 +295260,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -293335,6 +295281,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -293463,6 +295411,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -293823,6 +295772,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -293951,6 +295902,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -293971,6 +295923,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -294099,6 +296053,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -294199,6 +296154,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -294327,6 +296284,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -294347,6 +296305,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -294475,6 +296435,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -294658,6 +296619,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -294786,6 +296749,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -294806,6 +296770,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -294934,6 +296900,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -295041,6 +297008,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -295169,6 +297138,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -295189,6 +297159,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -295317,6 +297289,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -295467,6 +297440,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -295595,6 +297570,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -295615,6 +297591,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -295743,6 +297721,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -295889,6 +297868,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -296017,6 +297998,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -296037,6 +298019,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -296165,6 +298149,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -296315,6 +298300,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -296443,6 +298430,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -296463,6 +298451,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -296591,6 +298581,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -296737,6 +298728,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -296865,6 +298858,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -296885,6 +298879,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -297013,6 +299009,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -297267,6 +299264,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -297395,6 +299394,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -297415,6 +299415,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -297543,6 +299545,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -297901,6 +299904,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -298029,6 +300034,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -298049,6 +300055,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -298177,6 +300185,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -298213,6 +300222,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -298341,6 +300352,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -298361,6 +300373,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -298489,6 +300503,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -298509,6 +300524,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -298637,6 +300654,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -298657,6 +300675,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -298785,6 +300805,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -298821,6 +300842,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -298949,6 +300972,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -298969,6 +300993,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -299097,6 +301123,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -299117,6 +301144,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -299245,6 +301274,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -299265,6 +301295,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -299393,6 +301425,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -299429,6 +301462,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -299557,6 +301592,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -299577,6 +301613,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -299705,6 +301743,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -299725,6 +301764,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -299853,6 +301894,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -299873,6 +301915,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -300001,6 +302045,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -300037,6 +302082,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -300165,6 +302212,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -300185,6 +302233,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -300313,6 +302363,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -300333,6 +302384,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -300461,6 +302514,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -300481,6 +302535,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -300609,6 +302665,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -300645,6 +302702,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -300773,6 +302832,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -300793,6 +302853,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -300921,6 +302983,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -300941,6 +303004,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -301069,6 +303134,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -301089,6 +303155,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -301217,6 +303285,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -301253,6 +303322,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -301381,6 +303452,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -301401,6 +303473,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -301529,6 +303603,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -301549,6 +303624,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -301677,6 +303754,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -301697,6 +303775,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -301825,6 +303905,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -301861,6 +303942,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -301989,6 +304072,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -302009,6 +304093,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -302137,6 +304223,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -302157,6 +304244,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -302285,6 +304374,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -302305,6 +304395,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -302433,6 +304525,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -302469,6 +304562,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -302597,6 +304692,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -302617,6 +304713,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -302745,6 +304843,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -302765,6 +304864,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -302893,6 +304994,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -302913,6 +305015,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -303041,6 +305145,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -303077,6 +305182,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -303205,6 +305312,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -303225,6 +305333,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -303353,6 +305463,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -303373,6 +305484,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -303501,6 +305614,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -303521,6 +305635,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -303649,6 +305765,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -303685,6 +305802,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -303813,6 +305932,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -303833,6 +305953,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -303961,6 +306083,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -303981,6 +306104,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -304109,6 +306234,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -304129,6 +306255,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -304257,6 +306385,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -304293,6 +306422,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -304421,6 +306552,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -304441,6 +306573,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -304569,6 +306703,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -304589,6 +306724,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -304717,6 +306854,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -304737,6 +306875,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -304865,6 +307005,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -304901,6 +307042,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -305029,6 +307172,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -305049,6 +307193,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -305177,6 +307323,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -305197,6 +307344,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -305325,6 +307474,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -305345,6 +307495,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -305473,6 +307625,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -305509,6 +307662,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -305637,6 +307792,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -305657,6 +307813,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -305785,6 +307943,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -305805,6 +307964,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -305933,6 +308094,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -305953,6 +308115,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -306081,6 +308245,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -306117,6 +308282,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -306245,6 +308412,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -306265,6 +308433,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -306393,6 +308563,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -306413,6 +308584,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -306541,6 +308714,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -306561,6 +308735,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -306689,6 +308865,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -306725,6 +308902,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -306853,6 +309032,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -306873,6 +309053,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -307001,6 +309183,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -307021,6 +309204,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -307149,6 +309334,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -307169,6 +309355,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -307297,6 +309485,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -307333,6 +309522,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -307461,6 +309652,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -307481,6 +309673,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -307609,6 +309803,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -307629,6 +309824,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -307757,6 +309954,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -307777,6 +309975,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -307905,6 +310105,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -307941,6 +310142,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -308069,6 +310272,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -308089,6 +310293,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -308217,6 +310423,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -308237,6 +310444,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -308365,6 +310574,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -308385,6 +310595,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -308513,6 +310725,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -308549,6 +310762,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -308677,6 +310892,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -308697,6 +310913,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -308825,6 +311043,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -308845,6 +311064,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -308973,6 +311194,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -308993,6 +311215,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -309121,6 +311345,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -309181,6 +311406,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -309309,6 +311536,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -309329,6 +311557,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -309457,6 +311687,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -309564,6 +311795,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -309692,6 +311925,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -309712,6 +311946,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -309840,6 +312076,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -309912,6 +312149,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -310040,6 +312279,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -310060,6 +312300,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -310188,6 +312430,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -310359,6 +312602,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -310487,6 +312732,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -310507,6 +312753,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -310635,6 +312883,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -310843,6 +313092,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -310971,6 +313222,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -310991,6 +313243,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -311119,6 +313373,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -311311,6 +313566,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -311439,6 +313696,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -311459,6 +313717,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -311587,6 +313847,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -311764,6 +314025,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -311892,6 +314155,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -311912,6 +314176,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -312040,6 +314306,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -312195,6 +314462,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -312323,6 +314592,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -312343,6 +314613,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -312471,6 +314743,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -312648,6 +314921,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -312776,6 +315051,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -312796,6 +315072,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -312924,6 +315202,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -313079,6 +315358,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -313207,6 +315488,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -313227,6 +315509,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -313355,6 +315639,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -313532,6 +315817,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -313660,6 +315947,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -313680,6 +315968,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -313808,6 +316098,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -313828,6 +316119,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -313956,6 +316249,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -313976,6 +316270,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -314104,6 +316400,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -314140,6 +316437,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -314268,6 +316567,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -314288,6 +316588,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -314416,6 +316718,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -314988,6 +317291,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -315116,6 +317421,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -315136,6 +317442,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -315264,6 +317572,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -315300,6 +317609,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -315428,6 +317739,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -315448,6 +317760,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -315576,6 +317890,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -315596,6 +317911,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -315724,6 +318041,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -315744,6 +318062,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -315872,6 +318192,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -315970,6 +318291,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -316098,6 +318421,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -316118,6 +318442,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -316246,6 +318572,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -316309,6 +318636,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -316437,6 +318766,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -316457,6 +318787,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -316585,6 +318917,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -316979,6 +319312,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -317107,6 +319442,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -317127,6 +319463,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -317255,6 +319593,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -317997,6 +320336,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -318125,6 +320466,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -318145,6 +320487,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -318273,6 +320617,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -318309,6 +320654,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -318437,6 +320784,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -318457,6 +320805,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -318585,6 +320935,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -318605,6 +320956,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -318733,6 +321086,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -318753,6 +321107,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -318881,6 +321237,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -319029,6 +321386,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -319157,6 +321516,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -319177,6 +321537,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -319305,6 +321667,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -319357,6 +321720,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -319485,6 +321850,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -319505,6 +321871,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -319633,6 +322001,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -319947,6 +322316,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -320075,6 +322446,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -320095,6 +322467,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -320223,6 +322597,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -320308,6 +322683,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -320436,6 +322813,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -320456,6 +322834,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -320584,6 +322964,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -320922,6 +323303,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -321050,6 +323433,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -321070,6 +323454,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -321198,6 +323584,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -321263,6 +323650,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -321391,6 +323780,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -321411,6 +323801,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -321539,6 +323931,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -321575,6 +323968,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -321703,6 +324098,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -321723,6 +324119,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -321851,6 +324249,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -321871,6 +324270,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -321999,6 +324400,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -322019,6 +324421,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -322147,6 +324551,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -322183,6 +324588,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -322311,6 +324718,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -322331,6 +324739,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -322459,6 +324869,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -322655,6 +325066,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -322783,6 +325196,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -322803,6 +325217,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -322931,6 +325347,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -323052,6 +325469,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -323180,6 +325599,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -323200,6 +325620,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -323328,6 +325750,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -323364,6 +325787,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -323492,6 +325917,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -323512,6 +325938,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -323640,6 +326068,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -323676,6 +326105,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -323804,6 +326235,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -323824,6 +326256,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -323952,6 +326386,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -323972,6 +326407,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -324100,6 +326537,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -324120,6 +326558,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -324248,6 +326688,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -324284,6 +326725,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -324412,6 +326855,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -324432,6 +326876,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -324560,6 +327006,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -324663,6 +327110,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -324791,6 +327240,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -324811,6 +327261,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -324939,6 +327391,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -325022,6 +327475,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -325150,6 +327605,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -325170,6 +327626,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -325298,6 +327756,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -325318,6 +327777,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -325446,6 +327907,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -325466,6 +327928,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -325594,6 +328058,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -326060,6 +328525,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -326188,6 +328655,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -326208,6 +328676,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -326336,6 +328806,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -326776,6 +329247,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -326904,6 +329377,7 @@ export namespace Prisma {
     assistants?: AssistantCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -326924,6 +329398,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -327052,6 +329528,7 @@ export namespace Prisma {
     assistants?: AssistantUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -327133,6 +329610,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -327261,6 +329740,7 @@ export namespace Prisma {
     assistants?: AssistantUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -327281,6 +329761,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -327409,6 +329891,7 @@ export namespace Prisma {
     assistants?: AssistantUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -327828,6 +330311,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -327956,6 +330441,7 @@ export namespace Prisma {
     assistants?: AssistantCreateNestedManyWithoutCompanyInput
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -327976,6 +330462,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -328104,6 +330592,7 @@ export namespace Prisma {
     assistants?: AssistantUncheckedCreateNestedManyWithoutCompanyInput
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -328235,6 +330724,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -328363,6 +330854,7 @@ export namespace Prisma {
     assistants?: AssistantUpdateManyWithoutCompanyNestedInput
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -328383,6 +330875,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -328511,6 +331005,7 @@ export namespace Prisma {
     assistants?: AssistantUncheckedUpdateManyWithoutCompanyNestedInput
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -328632,6 +331127,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -328760,6 +331257,7 @@ export namespace Prisma {
     assistants?: AssistantCreateNestedManyWithoutCompanyInput
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -328780,6 +331278,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -328908,6 +331408,7 @@ export namespace Prisma {
     assistants?: AssistantUncheckedCreateNestedManyWithoutCompanyInput
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -329138,6 +331639,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -329266,6 +331769,7 @@ export namespace Prisma {
     assistants?: AssistantUpdateManyWithoutCompanyNestedInput
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -329286,6 +331790,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -329414,6 +331920,7 @@ export namespace Prisma {
     assistants?: AssistantUncheckedUpdateManyWithoutCompanyNestedInput
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -329482,6 +331989,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -329610,6 +332119,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -329630,6 +332140,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -329758,6 +332270,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -330054,6 +332567,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -330182,6 +332697,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -330202,6 +332718,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -330330,6 +332848,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -330678,6 +333197,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -330806,6 +333327,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -330826,6 +333348,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -330954,6 +333478,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -331152,6 +333677,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -331280,6 +333807,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -331300,6 +333828,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -331428,6 +333958,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -331622,6 +334153,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -331750,6 +334283,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -331770,6 +334304,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -331898,6 +334434,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -332062,6 +334599,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -332190,6 +334729,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -332210,6 +334750,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -332338,6 +334880,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -332650,6 +335193,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -332778,6 +335323,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -332798,6 +335344,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -332926,6 +335474,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -333102,6 +335651,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -333230,6 +335781,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -333250,6 +335802,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -333378,6 +335932,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -333584,6 +336139,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -333712,6 +336269,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -333732,6 +336290,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -333860,6 +336420,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -333896,6 +336457,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -334024,6 +336587,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -334044,6 +336608,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -334172,6 +336738,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -334192,6 +336759,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -334320,6 +336889,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -334340,6 +336910,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -334468,6 +337040,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -334801,6 +337374,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -334929,6 +337504,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -334949,6 +337525,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -335077,6 +337655,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -335412,6 +337991,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -335540,6 +338121,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -335560,6 +338142,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -335688,6 +338272,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -335724,6 +338309,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -335852,6 +338439,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -335872,6 +338460,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -336000,6 +338590,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -336020,6 +338611,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -336149,6 +338742,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
     timePunches?: TimePunchCreateNestedManyWithoutCompanyInput
@@ -336168,6 +338762,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -336297,6 +338893,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
     timePunches?: TimePunchUncheckedCreateNestedManyWithoutCompanyInput
@@ -336390,6 +338987,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -336519,6 +339118,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
     timePunches?: TimePunchUpdateManyWithoutCompanyNestedInput
@@ -336538,6 +339138,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -336667,6 +339269,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
     timePunches?: TimePunchUncheckedUpdateManyWithoutCompanyNestedInput
@@ -336772,6 +339375,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -336901,6 +339506,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
     timePunches?: TimePunchCreateNestedManyWithoutCompanyInput
@@ -336920,6 +339526,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -337049,6 +339657,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
     timePunches?: TimePunchUncheckedCreateNestedManyWithoutCompanyInput
@@ -337127,6 +339736,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -337256,6 +339867,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
     timePunches?: TimePunchUpdateManyWithoutCompanyNestedInput
@@ -337275,6 +339887,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -337404,6 +340018,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
     timePunches?: TimePunchUncheckedUpdateManyWithoutCompanyNestedInput
@@ -337503,6 +340118,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -337632,6 +340249,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -337651,6 +340269,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -337780,6 +340400,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -337950,6 +340571,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -338079,6 +340702,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -338098,6 +340722,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -338227,6 +340853,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -338387,6 +341014,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -338516,6 +341145,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -338535,6 +341165,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -338664,6 +341296,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -338834,6 +341467,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -338963,6 +341598,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -338982,6 +341618,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -339111,6 +341749,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -339271,6 +341910,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -339400,6 +342041,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -339419,6 +342061,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -339548,6 +342192,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -339853,6 +342498,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -339982,6 +342629,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -340001,6 +342649,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -340130,6 +342780,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -340431,6 +343082,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -340560,6 +343213,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -340579,6 +343233,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -340708,6 +343364,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -341013,6 +343670,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -341142,6 +343801,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -341161,6 +343821,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -341290,6 +343952,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -341591,6 +344254,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -341720,6 +344385,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -341739,6 +344405,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -341868,6 +344536,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -342038,6 +344707,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -342167,6 +344838,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -342186,6 +344858,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -342315,6 +344989,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -342475,6 +345150,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -342604,6 +345281,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -342623,6 +345301,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -342752,6 +345432,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -342903,6 +345584,8 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -342955,6 +345638,8 @@ export namespace Prisma {
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -343211,6 +345896,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -343340,6 +346027,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -343359,6 +346047,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -343488,6 +346178,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -343657,6 +346348,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -343709,6 +346402,8 @@ export namespace Prisma {
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -343967,6 +346662,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -344096,6 +346793,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -344115,6 +346813,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -344244,6 +346944,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -344324,6 +347025,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -344453,6 +347156,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -344472,6 +347176,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -344601,6 +347307,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -344671,6 +347378,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -344799,6 +347508,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -344819,6 +347529,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -344947,6 +347659,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -345235,6 +347948,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -345363,6 +348078,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -345383,6 +348099,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -345511,6 +348229,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -346200,6 +348919,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -346328,6 +349049,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -346348,6 +349070,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -346476,6 +349200,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -346906,6 +349631,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -347034,6 +349761,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -347054,6 +349782,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -347182,6 +349912,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -348937,6 +351668,626 @@ export namespace Prisma {
     progress?: BioProgressUncheckedUpdateManyWithoutPageNestedInput
   }
 
+  export type CompanyCreateWithoutWorkTimeEstimatesInput = {
+    id?: string
+    name: string
+    tradeName?: string | null
+    slug: string
+    reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
+    segment?: string | null
+    phone?: string | null
+    email?: string | null
+    website?: string | null
+    logoUrl?: string | null
+    brandColor?: string | null
+    googleReviewUrl?: string | null
+    status?: $Enums.CompanyStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    document?: string | null
+    blingContactId?: string | null
+    billingNotes?: string | null
+    driveFolderUrl?: string | null
+    clickupListUrl?: string | null
+    hasSystemAccess?: boolean
+    fullSystemAccess?: boolean
+    moduleWhatsapp?: boolean
+    moduleCrm?: boolean
+    moduleTickets?: boolean
+    moduleAI?: boolean
+    moduleGamificacao?: boolean
+    moduleProjetos?: boolean
+    moduleCalendario?: boolean
+    moduleEmailMarketing?: boolean
+    moduleEmailInbox?: boolean
+    moduleProspeccao?: boolean
+    serpapiKey?: string | null
+    moduleClickup?: boolean
+    moduleCampanhas?: boolean
+    moduleBling?: boolean
+    moduleRelatorioMarketing?: boolean
+    moduleLinks?: boolean
+    moduleInstagram?: boolean
+    moduleEspacoCliente?: boolean
+    moduleVideos?: boolean
+    modoAtendimento?: $Enums.ModoAtendimento
+    aiMonthlyQuota?: number
+    aiUsedThisMonth?: number
+    aiQuotaResetAt?: Date | string | null
+    emailAiTriageAuto?: boolean
+    emailAutoSpam?: boolean
+    triggerOnly?: boolean
+    webhookToken?: string | null
+    clientDocuments?: ClientDocumentCreateNestedManyWithoutClientCompanyInput
+    clientEmails?: InboxEmailCreateNestedManyWithoutClientCompanyInput
+    parentCompany?: CompanyCreateNestedOneWithoutSubCompaniesInput
+    subCompanies?: CompanyCreateNestedManyWithoutParentCompanyInput
+    users?: UserCreateNestedManyWithoutCompanyInput
+    userScores?: UserScoreCreateNestedManyWithoutCompanyInput
+    userBadges?: UserBadgeCreateNestedManyWithoutCompanyInput
+    scoreEvents?: ScoreEventCreateNestedManyWithoutCompanyInput
+    scoreRuleConfigs?: ScoreRuleConfigCreateNestedManyWithoutCompanyInput
+    setorClickupListsAsClient?: SetorClickupListCreateNestedManyWithoutClientCompanyInput
+    rewards?: RewardCreateNestedManyWithoutCompanyInput
+    rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutCompanyInput
+    businessHours?: BusinessHoursConfigCreateNestedManyWithoutCompanyInput
+    campaigns?: CampaignCreateNestedManyWithoutCompanyInput
+    leads?: LeadCreateNestedManyWithoutCompanyInput
+    tasks?: TaskCreateNestedManyWithoutCompanyInput
+    tags?: TagCreateNestedManyWithoutCompanyInput
+    customFieldDefs?: CustomFieldDefCreateNestedManyWithoutCompanyInput
+    emailConfig?: CompanyEmailConfigCreateNestedOneWithoutCompanyInput
+    emailTemplates?: EmailTemplateCreateNestedManyWithoutCompanyInput
+    emailCampaigns?: EmailCampaignCreateNestedManyWithoutCompanyInput
+    emailUnsubscribes?: EmailUnsubscribeCreateNestedManyWithoutCompanyInput
+    emailAccounts?: EmailAccountCreateNestedManyWithoutCompanyInput
+    inboxEmails?: InboxEmailCreateNestedManyWithoutCompanyInput
+    inboxSenderRules?: InboxSenderRuleCreateNestedManyWithoutCompanyInput
+    inboxEmailTags?: InboxEmailTagCreateNestedManyWithoutCompanyInput
+    emailDrafts?: EmailDraftCreateNestedManyWithoutCompanyInput
+    companyFieldDefs?: CompanyCustomFieldDefCreateNestedManyWithoutOwnerCompanyInput
+    companyCustomValues?: CompanyCustomValueCreateNestedManyWithoutCompanyInput
+    whatsappInstances?: WhatsappInstanceCreateNestedManyWithoutCompanyInput
+    messages?: MessageCreateNestedManyWithoutCompanyInput
+    keywordRules?: KeywordRuleCreateNestedManyWithoutCompanyInput
+    tickets?: TicketCreateNestedManyWithoutCompanyInput
+    ticketsAsClient?: TicketCreateNestedManyWithoutClientCompanyInput
+    clientServices?: ClientServiceCreateNestedManyWithoutClientCompanyInput
+    clientInvoices?: ClientInvoiceCreateNestedManyWithoutClientCompanyInput
+    monthlyTargets?: MonthlyTargetCreateNestedManyWithoutCompanyInput
+    bonuses?: BonusCreateNestedManyWithoutCompanyInput
+    bonusClosures?: BonusClosureCreateNestedManyWithoutCompanyInput
+    salesAsAgency?: SaleCreateNestedManyWithoutCompanyInput
+    salesAsClient?: SaleCreateNestedManyWithoutClientCompanyInput
+    trackingLinks?: TrackingLinkCreateNestedManyWithoutCompanyInput
+    bioPage?: BioPageCreateNestedOneWithoutCompanyInput
+    pipelineStages?: PipelineStageConfigCreateNestedManyWithoutCompanyInput
+    contacts?: CompanyContactCreateNestedManyWithoutCompanyInput
+    setores?: SetorCreateNestedManyWithoutCompanyInput
+    conversations?: ConversationCreateNestedManyWithoutCompanyInput
+    activities?: ActivityCreateNestedManyWithoutCompanyInput
+    assets?: CompanyAssetCreateNestedManyWithoutCompanyInput
+    credentialAccessLogs?: CredentialAccessLogCreateNestedManyWithoutCompanyInput
+    secureNotes?: CompanySecureNoteCreateNestedManyWithoutCompanyInput
+    secureNoteAccessLogs?: SecureNoteAccessLogCreateNestedManyWithoutCompanyInput
+    marketingIntegrations?: MarketingIntegrationCreateNestedManyWithoutCompanyInput
+    metaConversionConfig?: MetaConversionConfigCreateNestedOneWithoutCompanyInput
+    metaConversionLogs?: MetaConversionLogCreateNestedManyWithoutCompanyInput
+    instagramAccounts?: InstagramAccountCreateNestedManyWithoutCompanyInput
+    igAutomations?: IgAutomationCreateNestedManyWithoutCompanyInput
+    igAutomationRuns?: IgAutomationRunCreateNestedManyWithoutCompanyInput
+    igAiReplies?: IgAiReplyCreateNestedManyWithoutCompanyInput
+    igConversations?: IgConversationCreateNestedManyWithoutCompanyInput
+    facebookPages?: FacebookPageCreateNestedManyWithoutCompanyInput
+    analyticsSnapshots?: AnalyticsSnapshotCreateNestedManyWithoutCompanyInput
+    analyticsTopPages?: AnalyticsTopPageCreateNestedManyWithoutCompanyInput
+    analyticsTrafficSources?: AnalyticsTrafficSourceCreateNestedManyWithoutCompanyInput
+    analyticsGeoData?: AnalyticsGeoDataCreateNestedManyWithoutCompanyInput
+    analyticsEventDaily?: AnalyticsEventDailyCreateNestedManyWithoutCompanyInput
+    analyticsEventParamDaily?: AnalyticsEventParamDailyCreateNestedManyWithoutCompanyInput
+    marketingEventConfig?: MarketingEventConfigCreateNestedManyWithoutCompanyInput
+    searchConsoleQueries?: SearchConsoleQueryCreateNestedManyWithoutCompanyInput
+    gbpInsights?: GbpInsightCreateNestedManyWithoutCompanyInput
+    gbpReviews?: GbpReviewCreateNestedManyWithoutCompanyInput
+    gbpSearchKeywords?: GbpSearchKeywordCreateNestedManyWithoutCompanyInput
+    gbpProfileSnapshots?: GbpProfileSnapshotCreateNestedManyWithoutCompanyInput
+    adCampaignDailies?: AdCampaignDailyCreateNestedManyWithoutCompanyInput
+    adSearchTermDailies?: AdSearchTermDailyCreateNestedManyWithoutCompanyInput
+    adCreatives?: AdCreativeCreateNestedManyWithoutCompanyInput
+    adCreativeDailies?: AdCreativeDailyCreateNestedManyWithoutCompanyInput
+    subscription?: SubscriptionCreateNestedOneWithoutCompanyInput
+    billingEvents?: BillingEventCreateNestedManyWithoutCompanyInput
+    addons?: SubscriptionAddonCreateNestedManyWithoutCompanyInput
+    couponRedemptions?: CouponRedemptionCreateNestedManyWithoutCompanyInput
+    assistants?: AssistantCreateNestedManyWithoutCompanyInput
+    scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
+    aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
+    services?: ServiceCreateNestedManyWithoutCompanyInput
+    videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
+    videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
+    quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
+    timePunches?: TimePunchCreateNestedManyWithoutCompanyInput
+    workScheduleDays?: WorkScheduleDayCreateNestedManyWithoutCompanyInput
+    timeOffEntries?: TimeOffEntryCreateNestedManyWithoutCompanyInput
+    punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
+    timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
+    blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
+    storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
+    libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutWorkTimeEstimatesInput = {
+    id?: string
+    name: string
+    tradeName?: string | null
+    slug: string
+    reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
+    segment?: string | null
+    phone?: string | null
+    email?: string | null
+    website?: string | null
+    logoUrl?: string | null
+    brandColor?: string | null
+    googleReviewUrl?: string | null
+    status?: $Enums.CompanyStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    document?: string | null
+    blingContactId?: string | null
+    billingNotes?: string | null
+    driveFolderUrl?: string | null
+    clickupListUrl?: string | null
+    hasSystemAccess?: boolean
+    fullSystemAccess?: boolean
+    moduleWhatsapp?: boolean
+    moduleCrm?: boolean
+    moduleTickets?: boolean
+    moduleAI?: boolean
+    moduleGamificacao?: boolean
+    moduleProjetos?: boolean
+    moduleCalendario?: boolean
+    moduleEmailMarketing?: boolean
+    moduleEmailInbox?: boolean
+    moduleProspeccao?: boolean
+    serpapiKey?: string | null
+    moduleClickup?: boolean
+    moduleCampanhas?: boolean
+    moduleBling?: boolean
+    moduleRelatorioMarketing?: boolean
+    moduleLinks?: boolean
+    moduleInstagram?: boolean
+    moduleEspacoCliente?: boolean
+    moduleVideos?: boolean
+    modoAtendimento?: $Enums.ModoAtendimento
+    aiMonthlyQuota?: number
+    aiUsedThisMonth?: number
+    aiQuotaResetAt?: Date | string | null
+    parentCompanyId?: string | null
+    emailAiTriageAuto?: boolean
+    emailAutoSpam?: boolean
+    triggerOnly?: boolean
+    webhookToken?: string | null
+    clientDocuments?: ClientDocumentUncheckedCreateNestedManyWithoutClientCompanyInput
+    clientEmails?: InboxEmailUncheckedCreateNestedManyWithoutClientCompanyInput
+    subCompanies?: CompanyUncheckedCreateNestedManyWithoutParentCompanyInput
+    users?: UserUncheckedCreateNestedManyWithoutCompanyInput
+    userScores?: UserScoreUncheckedCreateNestedManyWithoutCompanyInput
+    userBadges?: UserBadgeUncheckedCreateNestedManyWithoutCompanyInput
+    scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutCompanyInput
+    scoreRuleConfigs?: ScoreRuleConfigUncheckedCreateNestedManyWithoutCompanyInput
+    setorClickupListsAsClient?: SetorClickupListUncheckedCreateNestedManyWithoutClientCompanyInput
+    rewards?: RewardUncheckedCreateNestedManyWithoutCompanyInput
+    rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutCompanyInput
+    businessHours?: BusinessHoursConfigUncheckedCreateNestedManyWithoutCompanyInput
+    campaigns?: CampaignUncheckedCreateNestedManyWithoutCompanyInput
+    leads?: LeadUncheckedCreateNestedManyWithoutCompanyInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutCompanyInput
+    tags?: TagUncheckedCreateNestedManyWithoutCompanyInput
+    customFieldDefs?: CustomFieldDefUncheckedCreateNestedManyWithoutCompanyInput
+    emailConfig?: CompanyEmailConfigUncheckedCreateNestedOneWithoutCompanyInput
+    emailTemplates?: EmailTemplateUncheckedCreateNestedManyWithoutCompanyInput
+    emailCampaigns?: EmailCampaignUncheckedCreateNestedManyWithoutCompanyInput
+    emailUnsubscribes?: EmailUnsubscribeUncheckedCreateNestedManyWithoutCompanyInput
+    emailAccounts?: EmailAccountUncheckedCreateNestedManyWithoutCompanyInput
+    inboxEmails?: InboxEmailUncheckedCreateNestedManyWithoutCompanyInput
+    inboxSenderRules?: InboxSenderRuleUncheckedCreateNestedManyWithoutCompanyInput
+    inboxEmailTags?: InboxEmailTagUncheckedCreateNestedManyWithoutCompanyInput
+    emailDrafts?: EmailDraftUncheckedCreateNestedManyWithoutCompanyInput
+    companyFieldDefs?: CompanyCustomFieldDefUncheckedCreateNestedManyWithoutOwnerCompanyInput
+    companyCustomValues?: CompanyCustomValueUncheckedCreateNestedManyWithoutCompanyInput
+    whatsappInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutCompanyInput
+    messages?: MessageUncheckedCreateNestedManyWithoutCompanyInput
+    keywordRules?: KeywordRuleUncheckedCreateNestedManyWithoutCompanyInput
+    tickets?: TicketUncheckedCreateNestedManyWithoutCompanyInput
+    ticketsAsClient?: TicketUncheckedCreateNestedManyWithoutClientCompanyInput
+    clientServices?: ClientServiceUncheckedCreateNestedManyWithoutClientCompanyInput
+    clientInvoices?: ClientInvoiceUncheckedCreateNestedManyWithoutClientCompanyInput
+    monthlyTargets?: MonthlyTargetUncheckedCreateNestedManyWithoutCompanyInput
+    bonuses?: BonusUncheckedCreateNestedManyWithoutCompanyInput
+    bonusClosures?: BonusClosureUncheckedCreateNestedManyWithoutCompanyInput
+    salesAsAgency?: SaleUncheckedCreateNestedManyWithoutCompanyInput
+    salesAsClient?: SaleUncheckedCreateNestedManyWithoutClientCompanyInput
+    trackingLinks?: TrackingLinkUncheckedCreateNestedManyWithoutCompanyInput
+    bioPage?: BioPageUncheckedCreateNestedOneWithoutCompanyInput
+    pipelineStages?: PipelineStageConfigUncheckedCreateNestedManyWithoutCompanyInput
+    contacts?: CompanyContactUncheckedCreateNestedManyWithoutCompanyInput
+    setores?: SetorUncheckedCreateNestedManyWithoutCompanyInput
+    conversations?: ConversationUncheckedCreateNestedManyWithoutCompanyInput
+    activities?: ActivityUncheckedCreateNestedManyWithoutCompanyInput
+    assets?: CompanyAssetUncheckedCreateNestedManyWithoutCompanyInput
+    credentialAccessLogs?: CredentialAccessLogUncheckedCreateNestedManyWithoutCompanyInput
+    secureNotes?: CompanySecureNoteUncheckedCreateNestedManyWithoutCompanyInput
+    secureNoteAccessLogs?: SecureNoteAccessLogUncheckedCreateNestedManyWithoutCompanyInput
+    marketingIntegrations?: MarketingIntegrationUncheckedCreateNestedManyWithoutCompanyInput
+    metaConversionConfig?: MetaConversionConfigUncheckedCreateNestedOneWithoutCompanyInput
+    metaConversionLogs?: MetaConversionLogUncheckedCreateNestedManyWithoutCompanyInput
+    instagramAccounts?: InstagramAccountUncheckedCreateNestedManyWithoutCompanyInput
+    igAutomations?: IgAutomationUncheckedCreateNestedManyWithoutCompanyInput
+    igAutomationRuns?: IgAutomationRunUncheckedCreateNestedManyWithoutCompanyInput
+    igAiReplies?: IgAiReplyUncheckedCreateNestedManyWithoutCompanyInput
+    igConversations?: IgConversationUncheckedCreateNestedManyWithoutCompanyInput
+    facebookPages?: FacebookPageUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsSnapshots?: AnalyticsSnapshotUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsTopPages?: AnalyticsTopPageUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsTrafficSources?: AnalyticsTrafficSourceUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsGeoData?: AnalyticsGeoDataUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsEventDaily?: AnalyticsEventDailyUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsEventParamDaily?: AnalyticsEventParamDailyUncheckedCreateNestedManyWithoutCompanyInput
+    marketingEventConfig?: MarketingEventConfigUncheckedCreateNestedManyWithoutCompanyInput
+    searchConsoleQueries?: SearchConsoleQueryUncheckedCreateNestedManyWithoutCompanyInput
+    gbpInsights?: GbpInsightUncheckedCreateNestedManyWithoutCompanyInput
+    gbpReviews?: GbpReviewUncheckedCreateNestedManyWithoutCompanyInput
+    gbpSearchKeywords?: GbpSearchKeywordUncheckedCreateNestedManyWithoutCompanyInput
+    gbpProfileSnapshots?: GbpProfileSnapshotUncheckedCreateNestedManyWithoutCompanyInput
+    adCampaignDailies?: AdCampaignDailyUncheckedCreateNestedManyWithoutCompanyInput
+    adSearchTermDailies?: AdSearchTermDailyUncheckedCreateNestedManyWithoutCompanyInput
+    adCreatives?: AdCreativeUncheckedCreateNestedManyWithoutCompanyInput
+    adCreativeDailies?: AdCreativeDailyUncheckedCreateNestedManyWithoutCompanyInput
+    subscription?: SubscriptionUncheckedCreateNestedOneWithoutCompanyInput
+    billingEvents?: BillingEventUncheckedCreateNestedManyWithoutCompanyInput
+    addons?: SubscriptionAddonUncheckedCreateNestedManyWithoutCompanyInput
+    couponRedemptions?: CouponRedemptionUncheckedCreateNestedManyWithoutCompanyInput
+    assistants?: AssistantUncheckedCreateNestedManyWithoutCompanyInput
+    scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
+    aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
+    services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
+    videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
+    quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
+    timePunches?: TimePunchUncheckedCreateNestedManyWithoutCompanyInput
+    workScheduleDays?: WorkScheduleDayUncheckedCreateNestedManyWithoutCompanyInput
+    timeOffEntries?: TimeOffEntryUncheckedCreateNestedManyWithoutCompanyInput
+    punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
+    timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
+    blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
+    libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutWorkTimeEstimatesInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutWorkTimeEstimatesInput, CompanyUncheckedCreateWithoutWorkTimeEstimatesInput>
+  }
+
+  export type CompanyUpsertWithoutWorkTimeEstimatesInput = {
+    update: XOR<CompanyUpdateWithoutWorkTimeEstimatesInput, CompanyUncheckedUpdateWithoutWorkTimeEstimatesInput>
+    create: XOR<CompanyCreateWithoutWorkTimeEstimatesInput, CompanyUncheckedCreateWithoutWorkTimeEstimatesInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutWorkTimeEstimatesInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutWorkTimeEstimatesInput, CompanyUncheckedUpdateWithoutWorkTimeEstimatesInput>
+  }
+
+  export type CompanyUpdateWithoutWorkTimeEstimatesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tradeName?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
+    segment?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    brandColor?: NullableStringFieldUpdateOperationsInput | string | null
+    googleReviewUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumCompanyStatusFieldUpdateOperationsInput | $Enums.CompanyStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    document?: NullableStringFieldUpdateOperationsInput | string | null
+    blingContactId?: NullableStringFieldUpdateOperationsInput | string | null
+    billingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    clickupListUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSystemAccess?: BoolFieldUpdateOperationsInput | boolean
+    fullSystemAccess?: BoolFieldUpdateOperationsInput | boolean
+    moduleWhatsapp?: BoolFieldUpdateOperationsInput | boolean
+    moduleCrm?: BoolFieldUpdateOperationsInput | boolean
+    moduleTickets?: BoolFieldUpdateOperationsInput | boolean
+    moduleAI?: BoolFieldUpdateOperationsInput | boolean
+    moduleGamificacao?: BoolFieldUpdateOperationsInput | boolean
+    moduleProjetos?: BoolFieldUpdateOperationsInput | boolean
+    moduleCalendario?: BoolFieldUpdateOperationsInput | boolean
+    moduleEmailMarketing?: BoolFieldUpdateOperationsInput | boolean
+    moduleEmailInbox?: BoolFieldUpdateOperationsInput | boolean
+    moduleProspeccao?: BoolFieldUpdateOperationsInput | boolean
+    serpapiKey?: NullableStringFieldUpdateOperationsInput | string | null
+    moduleClickup?: BoolFieldUpdateOperationsInput | boolean
+    moduleCampanhas?: BoolFieldUpdateOperationsInput | boolean
+    moduleBling?: BoolFieldUpdateOperationsInput | boolean
+    moduleRelatorioMarketing?: BoolFieldUpdateOperationsInput | boolean
+    moduleLinks?: BoolFieldUpdateOperationsInput | boolean
+    moduleInstagram?: BoolFieldUpdateOperationsInput | boolean
+    moduleEspacoCliente?: BoolFieldUpdateOperationsInput | boolean
+    moduleVideos?: BoolFieldUpdateOperationsInput | boolean
+    modoAtendimento?: EnumModoAtendimentoFieldUpdateOperationsInput | $Enums.ModoAtendimento
+    aiMonthlyQuota?: IntFieldUpdateOperationsInput | number
+    aiUsedThisMonth?: IntFieldUpdateOperationsInput | number
+    aiQuotaResetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailAiTriageAuto?: BoolFieldUpdateOperationsInput | boolean
+    emailAutoSpam?: BoolFieldUpdateOperationsInput | boolean
+    triggerOnly?: BoolFieldUpdateOperationsInput | boolean
+    webhookToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientDocuments?: ClientDocumentUpdateManyWithoutClientCompanyNestedInput
+    clientEmails?: InboxEmailUpdateManyWithoutClientCompanyNestedInput
+    parentCompany?: CompanyUpdateOneWithoutSubCompaniesNestedInput
+    subCompanies?: CompanyUpdateManyWithoutParentCompanyNestedInput
+    users?: UserUpdateManyWithoutCompanyNestedInput
+    userScores?: UserScoreUpdateManyWithoutCompanyNestedInput
+    userBadges?: UserBadgeUpdateManyWithoutCompanyNestedInput
+    scoreEvents?: ScoreEventUpdateManyWithoutCompanyNestedInput
+    scoreRuleConfigs?: ScoreRuleConfigUpdateManyWithoutCompanyNestedInput
+    setorClickupListsAsClient?: SetorClickupListUpdateManyWithoutClientCompanyNestedInput
+    rewards?: RewardUpdateManyWithoutCompanyNestedInput
+    rewardRedemptions?: RewardRedemptionUpdateManyWithoutCompanyNestedInput
+    businessHours?: BusinessHoursConfigUpdateManyWithoutCompanyNestedInput
+    campaigns?: CampaignUpdateManyWithoutCompanyNestedInput
+    leads?: LeadUpdateManyWithoutCompanyNestedInput
+    tasks?: TaskUpdateManyWithoutCompanyNestedInput
+    tags?: TagUpdateManyWithoutCompanyNestedInput
+    customFieldDefs?: CustomFieldDefUpdateManyWithoutCompanyNestedInput
+    emailConfig?: CompanyEmailConfigUpdateOneWithoutCompanyNestedInput
+    emailTemplates?: EmailTemplateUpdateManyWithoutCompanyNestedInput
+    emailCampaigns?: EmailCampaignUpdateManyWithoutCompanyNestedInput
+    emailUnsubscribes?: EmailUnsubscribeUpdateManyWithoutCompanyNestedInput
+    emailAccounts?: EmailAccountUpdateManyWithoutCompanyNestedInput
+    inboxEmails?: InboxEmailUpdateManyWithoutCompanyNestedInput
+    inboxSenderRules?: InboxSenderRuleUpdateManyWithoutCompanyNestedInput
+    inboxEmailTags?: InboxEmailTagUpdateManyWithoutCompanyNestedInput
+    emailDrafts?: EmailDraftUpdateManyWithoutCompanyNestedInput
+    companyFieldDefs?: CompanyCustomFieldDefUpdateManyWithoutOwnerCompanyNestedInput
+    companyCustomValues?: CompanyCustomValueUpdateManyWithoutCompanyNestedInput
+    whatsappInstances?: WhatsappInstanceUpdateManyWithoutCompanyNestedInput
+    messages?: MessageUpdateManyWithoutCompanyNestedInput
+    keywordRules?: KeywordRuleUpdateManyWithoutCompanyNestedInput
+    tickets?: TicketUpdateManyWithoutCompanyNestedInput
+    ticketsAsClient?: TicketUpdateManyWithoutClientCompanyNestedInput
+    clientServices?: ClientServiceUpdateManyWithoutClientCompanyNestedInput
+    clientInvoices?: ClientInvoiceUpdateManyWithoutClientCompanyNestedInput
+    monthlyTargets?: MonthlyTargetUpdateManyWithoutCompanyNestedInput
+    bonuses?: BonusUpdateManyWithoutCompanyNestedInput
+    bonusClosures?: BonusClosureUpdateManyWithoutCompanyNestedInput
+    salesAsAgency?: SaleUpdateManyWithoutCompanyNestedInput
+    salesAsClient?: SaleUpdateManyWithoutClientCompanyNestedInput
+    trackingLinks?: TrackingLinkUpdateManyWithoutCompanyNestedInput
+    bioPage?: BioPageUpdateOneWithoutCompanyNestedInput
+    pipelineStages?: PipelineStageConfigUpdateManyWithoutCompanyNestedInput
+    contacts?: CompanyContactUpdateManyWithoutCompanyNestedInput
+    setores?: SetorUpdateManyWithoutCompanyNestedInput
+    conversations?: ConversationUpdateManyWithoutCompanyNestedInput
+    activities?: ActivityUpdateManyWithoutCompanyNestedInput
+    assets?: CompanyAssetUpdateManyWithoutCompanyNestedInput
+    credentialAccessLogs?: CredentialAccessLogUpdateManyWithoutCompanyNestedInput
+    secureNotes?: CompanySecureNoteUpdateManyWithoutCompanyNestedInput
+    secureNoteAccessLogs?: SecureNoteAccessLogUpdateManyWithoutCompanyNestedInput
+    marketingIntegrations?: MarketingIntegrationUpdateManyWithoutCompanyNestedInput
+    metaConversionConfig?: MetaConversionConfigUpdateOneWithoutCompanyNestedInput
+    metaConversionLogs?: MetaConversionLogUpdateManyWithoutCompanyNestedInput
+    instagramAccounts?: InstagramAccountUpdateManyWithoutCompanyNestedInput
+    igAutomations?: IgAutomationUpdateManyWithoutCompanyNestedInput
+    igAutomationRuns?: IgAutomationRunUpdateManyWithoutCompanyNestedInput
+    igAiReplies?: IgAiReplyUpdateManyWithoutCompanyNestedInput
+    igConversations?: IgConversationUpdateManyWithoutCompanyNestedInput
+    facebookPages?: FacebookPageUpdateManyWithoutCompanyNestedInput
+    analyticsSnapshots?: AnalyticsSnapshotUpdateManyWithoutCompanyNestedInput
+    analyticsTopPages?: AnalyticsTopPageUpdateManyWithoutCompanyNestedInput
+    analyticsTrafficSources?: AnalyticsTrafficSourceUpdateManyWithoutCompanyNestedInput
+    analyticsGeoData?: AnalyticsGeoDataUpdateManyWithoutCompanyNestedInput
+    analyticsEventDaily?: AnalyticsEventDailyUpdateManyWithoutCompanyNestedInput
+    analyticsEventParamDaily?: AnalyticsEventParamDailyUpdateManyWithoutCompanyNestedInput
+    marketingEventConfig?: MarketingEventConfigUpdateManyWithoutCompanyNestedInput
+    searchConsoleQueries?: SearchConsoleQueryUpdateManyWithoutCompanyNestedInput
+    gbpInsights?: GbpInsightUpdateManyWithoutCompanyNestedInput
+    gbpReviews?: GbpReviewUpdateManyWithoutCompanyNestedInput
+    gbpSearchKeywords?: GbpSearchKeywordUpdateManyWithoutCompanyNestedInput
+    gbpProfileSnapshots?: GbpProfileSnapshotUpdateManyWithoutCompanyNestedInput
+    adCampaignDailies?: AdCampaignDailyUpdateManyWithoutCompanyNestedInput
+    adSearchTermDailies?: AdSearchTermDailyUpdateManyWithoutCompanyNestedInput
+    adCreatives?: AdCreativeUpdateManyWithoutCompanyNestedInput
+    adCreativeDailies?: AdCreativeDailyUpdateManyWithoutCompanyNestedInput
+    subscription?: SubscriptionUpdateOneWithoutCompanyNestedInput
+    billingEvents?: BillingEventUpdateManyWithoutCompanyNestedInput
+    addons?: SubscriptionAddonUpdateManyWithoutCompanyNestedInput
+    couponRedemptions?: CouponRedemptionUpdateManyWithoutCompanyNestedInput
+    assistants?: AssistantUpdateManyWithoutCompanyNestedInput
+    scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
+    aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
+    services?: ServiceUpdateManyWithoutCompanyNestedInput
+    videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
+    videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
+    quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
+    timePunches?: TimePunchUpdateManyWithoutCompanyNestedInput
+    workScheduleDays?: WorkScheduleDayUpdateManyWithoutCompanyNestedInput
+    timeOffEntries?: TimeOffEntryUpdateManyWithoutCompanyNestedInput
+    punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
+    timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
+    blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
+    storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
+    libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutWorkTimeEstimatesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tradeName?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
+    segment?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    brandColor?: NullableStringFieldUpdateOperationsInput | string | null
+    googleReviewUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumCompanyStatusFieldUpdateOperationsInput | $Enums.CompanyStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    document?: NullableStringFieldUpdateOperationsInput | string | null
+    blingContactId?: NullableStringFieldUpdateOperationsInput | string | null
+    billingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    clickupListUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSystemAccess?: BoolFieldUpdateOperationsInput | boolean
+    fullSystemAccess?: BoolFieldUpdateOperationsInput | boolean
+    moduleWhatsapp?: BoolFieldUpdateOperationsInput | boolean
+    moduleCrm?: BoolFieldUpdateOperationsInput | boolean
+    moduleTickets?: BoolFieldUpdateOperationsInput | boolean
+    moduleAI?: BoolFieldUpdateOperationsInput | boolean
+    moduleGamificacao?: BoolFieldUpdateOperationsInput | boolean
+    moduleProjetos?: BoolFieldUpdateOperationsInput | boolean
+    moduleCalendario?: BoolFieldUpdateOperationsInput | boolean
+    moduleEmailMarketing?: BoolFieldUpdateOperationsInput | boolean
+    moduleEmailInbox?: BoolFieldUpdateOperationsInput | boolean
+    moduleProspeccao?: BoolFieldUpdateOperationsInput | boolean
+    serpapiKey?: NullableStringFieldUpdateOperationsInput | string | null
+    moduleClickup?: BoolFieldUpdateOperationsInput | boolean
+    moduleCampanhas?: BoolFieldUpdateOperationsInput | boolean
+    moduleBling?: BoolFieldUpdateOperationsInput | boolean
+    moduleRelatorioMarketing?: BoolFieldUpdateOperationsInput | boolean
+    moduleLinks?: BoolFieldUpdateOperationsInput | boolean
+    moduleInstagram?: BoolFieldUpdateOperationsInput | boolean
+    moduleEspacoCliente?: BoolFieldUpdateOperationsInput | boolean
+    moduleVideos?: BoolFieldUpdateOperationsInput | boolean
+    modoAtendimento?: EnumModoAtendimentoFieldUpdateOperationsInput | $Enums.ModoAtendimento
+    aiMonthlyQuota?: IntFieldUpdateOperationsInput | number
+    aiUsedThisMonth?: IntFieldUpdateOperationsInput | number
+    aiQuotaResetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parentCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
+    emailAiTriageAuto?: BoolFieldUpdateOperationsInput | boolean
+    emailAutoSpam?: BoolFieldUpdateOperationsInput | boolean
+    triggerOnly?: BoolFieldUpdateOperationsInput | boolean
+    webhookToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientDocuments?: ClientDocumentUncheckedUpdateManyWithoutClientCompanyNestedInput
+    clientEmails?: InboxEmailUncheckedUpdateManyWithoutClientCompanyNestedInput
+    subCompanies?: CompanyUncheckedUpdateManyWithoutParentCompanyNestedInput
+    users?: UserUncheckedUpdateManyWithoutCompanyNestedInput
+    userScores?: UserScoreUncheckedUpdateManyWithoutCompanyNestedInput
+    userBadges?: UserBadgeUncheckedUpdateManyWithoutCompanyNestedInput
+    scoreEvents?: ScoreEventUncheckedUpdateManyWithoutCompanyNestedInput
+    scoreRuleConfigs?: ScoreRuleConfigUncheckedUpdateManyWithoutCompanyNestedInput
+    setorClickupListsAsClient?: SetorClickupListUncheckedUpdateManyWithoutClientCompanyNestedInput
+    rewards?: RewardUncheckedUpdateManyWithoutCompanyNestedInput
+    rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutCompanyNestedInput
+    businessHours?: BusinessHoursConfigUncheckedUpdateManyWithoutCompanyNestedInput
+    campaigns?: CampaignUncheckedUpdateManyWithoutCompanyNestedInput
+    leads?: LeadUncheckedUpdateManyWithoutCompanyNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutCompanyNestedInput
+    tags?: TagUncheckedUpdateManyWithoutCompanyNestedInput
+    customFieldDefs?: CustomFieldDefUncheckedUpdateManyWithoutCompanyNestedInput
+    emailConfig?: CompanyEmailConfigUncheckedUpdateOneWithoutCompanyNestedInput
+    emailTemplates?: EmailTemplateUncheckedUpdateManyWithoutCompanyNestedInput
+    emailCampaigns?: EmailCampaignUncheckedUpdateManyWithoutCompanyNestedInput
+    emailUnsubscribes?: EmailUnsubscribeUncheckedUpdateManyWithoutCompanyNestedInput
+    emailAccounts?: EmailAccountUncheckedUpdateManyWithoutCompanyNestedInput
+    inboxEmails?: InboxEmailUncheckedUpdateManyWithoutCompanyNestedInput
+    inboxSenderRules?: InboxSenderRuleUncheckedUpdateManyWithoutCompanyNestedInput
+    inboxEmailTags?: InboxEmailTagUncheckedUpdateManyWithoutCompanyNestedInput
+    emailDrafts?: EmailDraftUncheckedUpdateManyWithoutCompanyNestedInput
+    companyFieldDefs?: CompanyCustomFieldDefUncheckedUpdateManyWithoutOwnerCompanyNestedInput
+    companyCustomValues?: CompanyCustomValueUncheckedUpdateManyWithoutCompanyNestedInput
+    whatsappInstances?: WhatsappInstanceUncheckedUpdateManyWithoutCompanyNestedInput
+    messages?: MessageUncheckedUpdateManyWithoutCompanyNestedInput
+    keywordRules?: KeywordRuleUncheckedUpdateManyWithoutCompanyNestedInput
+    tickets?: TicketUncheckedUpdateManyWithoutCompanyNestedInput
+    ticketsAsClient?: TicketUncheckedUpdateManyWithoutClientCompanyNestedInput
+    clientServices?: ClientServiceUncheckedUpdateManyWithoutClientCompanyNestedInput
+    clientInvoices?: ClientInvoiceUncheckedUpdateManyWithoutClientCompanyNestedInput
+    monthlyTargets?: MonthlyTargetUncheckedUpdateManyWithoutCompanyNestedInput
+    bonuses?: BonusUncheckedUpdateManyWithoutCompanyNestedInput
+    bonusClosures?: BonusClosureUncheckedUpdateManyWithoutCompanyNestedInput
+    salesAsAgency?: SaleUncheckedUpdateManyWithoutCompanyNestedInput
+    salesAsClient?: SaleUncheckedUpdateManyWithoutClientCompanyNestedInput
+    trackingLinks?: TrackingLinkUncheckedUpdateManyWithoutCompanyNestedInput
+    bioPage?: BioPageUncheckedUpdateOneWithoutCompanyNestedInput
+    pipelineStages?: PipelineStageConfigUncheckedUpdateManyWithoutCompanyNestedInput
+    contacts?: CompanyContactUncheckedUpdateManyWithoutCompanyNestedInput
+    setores?: SetorUncheckedUpdateManyWithoutCompanyNestedInput
+    conversations?: ConversationUncheckedUpdateManyWithoutCompanyNestedInput
+    activities?: ActivityUncheckedUpdateManyWithoutCompanyNestedInput
+    assets?: CompanyAssetUncheckedUpdateManyWithoutCompanyNestedInput
+    credentialAccessLogs?: CredentialAccessLogUncheckedUpdateManyWithoutCompanyNestedInput
+    secureNotes?: CompanySecureNoteUncheckedUpdateManyWithoutCompanyNestedInput
+    secureNoteAccessLogs?: SecureNoteAccessLogUncheckedUpdateManyWithoutCompanyNestedInput
+    marketingIntegrations?: MarketingIntegrationUncheckedUpdateManyWithoutCompanyNestedInput
+    metaConversionConfig?: MetaConversionConfigUncheckedUpdateOneWithoutCompanyNestedInput
+    metaConversionLogs?: MetaConversionLogUncheckedUpdateManyWithoutCompanyNestedInput
+    instagramAccounts?: InstagramAccountUncheckedUpdateManyWithoutCompanyNestedInput
+    igAutomations?: IgAutomationUncheckedUpdateManyWithoutCompanyNestedInput
+    igAutomationRuns?: IgAutomationRunUncheckedUpdateManyWithoutCompanyNestedInput
+    igAiReplies?: IgAiReplyUncheckedUpdateManyWithoutCompanyNestedInput
+    igConversations?: IgConversationUncheckedUpdateManyWithoutCompanyNestedInput
+    facebookPages?: FacebookPageUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsSnapshots?: AnalyticsSnapshotUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsTopPages?: AnalyticsTopPageUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsTrafficSources?: AnalyticsTrafficSourceUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsGeoData?: AnalyticsGeoDataUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsEventDaily?: AnalyticsEventDailyUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsEventParamDaily?: AnalyticsEventParamDailyUncheckedUpdateManyWithoutCompanyNestedInput
+    marketingEventConfig?: MarketingEventConfigUncheckedUpdateManyWithoutCompanyNestedInput
+    searchConsoleQueries?: SearchConsoleQueryUncheckedUpdateManyWithoutCompanyNestedInput
+    gbpInsights?: GbpInsightUncheckedUpdateManyWithoutCompanyNestedInput
+    gbpReviews?: GbpReviewUncheckedUpdateManyWithoutCompanyNestedInput
+    gbpSearchKeywords?: GbpSearchKeywordUncheckedUpdateManyWithoutCompanyNestedInput
+    gbpProfileSnapshots?: GbpProfileSnapshotUncheckedUpdateManyWithoutCompanyNestedInput
+    adCampaignDailies?: AdCampaignDailyUncheckedUpdateManyWithoutCompanyNestedInput
+    adSearchTermDailies?: AdSearchTermDailyUncheckedUpdateManyWithoutCompanyNestedInput
+    adCreatives?: AdCreativeUncheckedUpdateManyWithoutCompanyNestedInput
+    adCreativeDailies?: AdCreativeDailyUncheckedUpdateManyWithoutCompanyNestedInput
+    subscription?: SubscriptionUncheckedUpdateOneWithoutCompanyNestedInput
+    billingEvents?: BillingEventUncheckedUpdateManyWithoutCompanyNestedInput
+    addons?: SubscriptionAddonUncheckedUpdateManyWithoutCompanyNestedInput
+    couponRedemptions?: CouponRedemptionUncheckedUpdateManyWithoutCompanyNestedInput
+    assistants?: AssistantUncheckedUpdateManyWithoutCompanyNestedInput
+    scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
+    aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
+    services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
+    videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
+    quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
+    timePunches?: TimePunchUncheckedUpdateManyWithoutCompanyNestedInput
+    workScheduleDays?: WorkScheduleDayUncheckedUpdateManyWithoutCompanyNestedInput
+    timeOffEntries?: TimeOffEntryUncheckedUpdateManyWithoutCompanyNestedInput
+    punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
+    timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
+    blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
+    libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
+  }
+
   export type TicketCreateManyCreatedByInput = {
     id?: string
     title: string
@@ -349222,6 +352573,8 @@ export namespace Prisma {
     dueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -349266,6 +352619,8 @@ export namespace Prisma {
     dueDate?: Date | string | null
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -350439,6 +353794,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -350490,6 +353847,8 @@ export namespace Prisma {
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -350538,6 +353897,8 @@ export namespace Prisma {
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -350579,6 +353940,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -350630,6 +353993,8 @@ export namespace Prisma {
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -350678,6 +354043,8 @@ export namespace Prisma {
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -351765,6 +355132,8 @@ export namespace Prisma {
     tradeName?: string | null
     slug: string
     reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -353183,6 +356552,14 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type WorkTimeEstimateCreateManyCompanyInput = {
+    id?: string
+    kind: string
+    key: string
+    minutes: number
+    updatedAt?: Date | string
+  }
+
   export type VideoCategoryCreateManyCompanyInput = {
     id?: string
     title: string
@@ -353476,6 +356853,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -353604,6 +356983,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -353624,6 +357004,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -353752,6 +357134,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -353772,6 +357155,8 @@ export namespace Prisma {
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
     reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -358196,6 +361581,30 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type WorkTimeEstimateUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    minutes?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WorkTimeEstimateUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    minutes?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WorkTimeEstimateUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    minutes?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type VideoCategoryUpdateWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
@@ -362158,6 +365567,8 @@ export namespace Prisma {
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -362519,6 +365930,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -362570,6 +365983,8 @@ export namespace Prisma {
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -362618,6 +366033,8 @@ export namespace Prisma {
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -363283,6 +366700,8 @@ export namespace Prisma {
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
+    clientSummary?: string | null
+    estimatedMinutes?: number | null
     approvalToken?: string | null
     approvalRound?: number
     approvalCommentAt?: string | null
@@ -363357,6 +366776,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -363408,6 +366829,8 @@ export namespace Prisma {
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -363456,6 +366879,8 @@ export namespace Prisma {
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     approvalToken?: NullableStringFieldUpdateOperationsInput | string | null
     approvalRound?: IntFieldUpdateOperationsInput | number
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -367779,6 +371204,10 @@ export namespace Prisma {
      * @deprecated Use LoginHandoffDefaultArgs instead
      */
     export type LoginHandoffArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LoginHandoffDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use WorkTimeEstimateDefaultArgs instead
+     */
+    export type WorkTimeEstimateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = WorkTimeEstimateDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { ClientReport, ReportTask, ReportEsperando } from "@/lib/client-report";
+import { formatMinutos } from "@/lib/work-time-format";
 
 // Tela do relatório mensal em linguagem de cliente: o que fizemos, em que
 // etapa do projeto, o que está esperando ele e os pedidos (chamados) do mês.
@@ -78,7 +79,24 @@ export default function ClientReportView({ data, mesHref }: { data: ClientReport
         <div className="crp-kpi"><b>{resumo.feitas}</b><span>{resumo.feitas === 1 ? "entrega feita" : "entregas feitas"}</span></div>
         {data.mesCorrente && <div className="crp-kpi"><b>{resumo.fazendo}</b><span>em andamento agora</span></div>}
         <div className="crp-kpi"><b>{resumo.chamadosResolvidos}</b><span>{resumo.chamadosResolvidos === 1 ? "pedido resolvido" : "pedidos resolvidos"}</span></div>
+        {resumo.minutos > 0 && <div className="crp-kpi"><b>≈ {formatMinutos(resumo.minutos)}</b><span>de trabalho no que ficou pronto</span></div>}
       </div>
+
+      {resumo.minutos > 0 && resumo.porArea.length > 0 && (
+        <section className="crp-tempo">
+          <h2>Onde foi o tempo</h2>
+          <ul>
+            {resumo.porArea.map((a) => (
+              <li key={a.nome}>
+                <span className="nm">{a.nome}</span>
+                <span className="bar"><i style={{ width: `${Math.max(4, Math.round((a.minutos / resumo.porArea[0].minutos) * 100))}%` }} /></span>
+                <span className="v">≈ {formatMinutos(a.minutos)}</span>
+              </li>
+            ))}
+          </ul>
+          <p>Tempo estimado pela média de cada tipo de trabalho, para você ter uma ideia do esforço. Não é um controle de horas.</p>
+        </section>
+      )}
 
       {vazio && <p className="crp-vazio">Nada registrado neste mês. Escolha outro mês acima para ver o histórico.</p>}
 
@@ -110,6 +128,7 @@ export default function ClientReportView({ data, mesHref }: { data: ClientReport
                   <b>{e.nome}</b>
                   {e.situacao === "atual" && e.numero > 0 && <span className="crp-tag atual">etapa atual</span>}
                   {e.situacao === "concluida" && <span className="crp-tag ok">concluída</span>}
+                  {e.minutos > 0 && <span className="crp-etapa-t">≈ {formatMinutos(e.minutos)}</span>}
                 </div>
                 <ul className="crp-lista">
                   {e.tarefas.map((t) => (
@@ -123,6 +142,7 @@ export default function ClientReportView({ data, mesHref }: { data: ClientReport
                               ? `Concluído em ${fmtData(t.concluidaEm)}`
                               : t.prazo ? `Previsto para ${fmtData(t.prazo)}` : "Em andamento"}
                             {t.feito.length > 0 && ` · ${plural(t.feito.length, "passo feito", "passos feitos")}`}
+                            {t.minutos ? ` · ≈ ${formatMinutos(t.minutos)}` : ""}
                           </span>
                         </span>
                         <span className={`crp-st ${t.status}`}>{STATUS_TXT[t.status]}</span>
@@ -185,14 +205,22 @@ function TarefaModal({ t, onClose }: { t: ReportTask; onClose: () => void }) {
               {t.status === "feito" && t.concluidaEm
                 ? <span>Concluído em {fmtData(t.concluidaEm)}</span>
                 : t.prazo && <span>Previsto para {fmtData(t.prazo)}</span>}
+              {t.minutos ? <span>≈ {formatMinutos(t.minutos)} de trabalho</span> : null}
             </div>
           </div>
           <button type="button" className="crp-x" onClick={onClose} aria-label="Fechar">×</button>
         </div>
 
+        {t.resumo && (
+          <div className="crp-md-sec crp-resumo">
+            <h4>Em poucas palavras</h4>
+            <p className="crp-pre">{t.resumo}</p>
+          </div>
+        )}
+
         {t.descricao && (
           <div className="crp-md-sec">
-            <h4>Sobre esta entrega</h4>
+            <h4>{t.resumo ? "Detalhes" : "Sobre esta entrega"}</h4>
             <p className="crp-pre">{t.descricao}</p>
           </div>
         )}
@@ -225,7 +253,7 @@ function TarefaModal({ t, onClose }: { t: ReportTask; onClose: () => void }) {
           </div>
         )}
 
-        {!t.descricao && t.feito.length === 0 && t.atualizacoes.length === 0 && (
+        {!t.resumo && !t.descricao && t.feito.length === 0 && t.atualizacoes.length === 0 && (
           <p className="crp-vazio">Esta entrega ainda não tem um descritivo detalhado.</p>
         )}
 
@@ -256,6 +284,17 @@ const CSS = `
 .crp-kpi{background:var(--c-card);border:1px solid var(--c-line);border-radius:14px;padding:14px 16px}
 .crp-kpi b{display:block;font-size:26px;font-weight:600;line-height:1.1}
 .crp-kpi span{font-size:12px;color:var(--c-ink3)}
+.crp-tempo{background:var(--c-card);border:1px solid var(--c-line);border-radius:14px;padding:16px 18px;margin:-8px 0 22px}
+.crp-tempo h2{font-size:14px;font-weight:600;margin:0 0 10px}
+.crp-tempo ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.crp-tempo li{display:grid;grid-template-columns:minmax(110px,190px) 1fr auto;gap:12px;align-items:center;font-size:13px}
+.crp-tempo .nm{color:var(--c-ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crp-tempo .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.crp-tempo .bar i{display:block;height:100%;border-radius:99px;background:var(--c-acc)}
+.crp-tempo .v{font-variant-numeric:tabular-nums;color:var(--c-ink)}
+.crp-tempo p{margin:10px 0 0;font-size:11.5px;color:var(--c-ink3)}
+.crp-etapa-t{margin-left:auto;font-size:12px;color:var(--c-ink3);font-variant-numeric:tabular-nums}
+.crp-resumo{background:rgba(122,140,255,.07);border:1px solid rgba(122,140,255,.18);border-radius:12px;padding:12px 14px}
 .crp-proj{margin-bottom:26px}
 .crp-h2{font-size:17px;font-weight:600;margin:0 0 10px}
 .crp-sub{font-size:12px;color:var(--c-ink3);margin:-6px 0 10px}

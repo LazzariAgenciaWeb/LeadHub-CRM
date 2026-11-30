@@ -164,6 +164,23 @@ echo "✅ Cron Aprovações habilitado — rodará a cada ${APPROVAL_INTERVAL_SE
   done
 ) &
 
+# Cron: Relatório mensal do cliente no grupo de WhatsApp
+# A rota só envia no 1º dia útil do mês (até o dia 7), 9h–18h, uma vez por
+# cliente. Frequência: a cada hora (config: CLIENT_REPORT_INTERVAL_SECONDS).
+CLIENT_REPORT_INTERVAL_SECONDS="${CLIENT_REPORT_INTERVAL_SECONDS:-3600}"
+echo "✅ Cron Relatório mensal habilitado — rodará a cada ${CLIENT_REPORT_INTERVAL_SECONDS}s"
+(
+  sleep 95
+  while true; do
+    RES=$(cron_curl -X GET "http://localhost:3000/api/cron/relatorio-mensal" --max-time 300 -w "\n%{http_code}" 2>&1)
+    HTTP_CODE=$(echo "$RES" | tail -n 1)
+    if [ "$HTTP_CODE" != "200" ]; then
+      echo "[Cron Relatório mensal] $(date) — falha HTTP $HTTP_CODE"
+    fi
+    sleep "$CLIENT_REPORT_INTERVAL_SECONDS"
+  done
+) &
+
 # Cron: Chamados resolvidos sem confirmação do cliente → fecha sozinho
 # Prazo: 3 dias úteis (lib/ticket-confirm). Frequência: a cada 15 minutos
 # (config: TICKET_CONFIRM_INTERVAL_SECONDS).

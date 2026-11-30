@@ -9,6 +9,7 @@ import { getClickupSettings, updateClickupTask, markClickupTaskDone, reopenClick
 import { ensureEtapaClickupTask, pushTaskToClickup } from "@/lib/project-etapas";
 import { CLAUDE_ASSIGNEE } from "@/lib/project-ai";
 import { normalizeTags } from "@/lib/task-tags";
+import { parseMinutos } from "@/lib/work-time-format";
 import { cleanDependencies } from "@/lib/task-deps";
 import { reopenEtapaIfCompleted } from "@/lib/etapa-status";
 
@@ -153,6 +154,9 @@ export async function PATCH(
   if (stage !== undefined) data.stage = stage && String(stage).trim() ? String(stage).trim().slice(0, 80) : null;
   if (checklist !== undefined) data.checklist = sanitizeChecklist(checklist) ?? Prisma.DbNull;
   if (tags !== undefined) data.tags = normalizeTags(tags);
+  // Relatório do cliente: resumo em linguagem simples e tempo estimado (minutos).
+  if (body.clientSummary !== undefined) data.clientSummary = String(body.clientSummary ?? "").trim().slice(0, 2000) || null;
+  if (body.estimatedMinutes !== undefined) data.estimatedMinutes = parseMinutos(body.estimatedMinutes);
   if (dependsOnIds !== undefined) {
     const deps = await cleanDependencies(id, taskId, dependsOnIds);
     if (!deps.ok) return NextResponse.json({ error: deps.error }, { status: 400 });

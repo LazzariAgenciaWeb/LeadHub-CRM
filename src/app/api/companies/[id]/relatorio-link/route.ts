@@ -37,3 +37,14 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
   await prisma.company.update({ where: { id }, data: { reportToken: null } });
   return NextResponse.json({ ok: true });
 }
+
+// PATCH { sendGroup: boolean } — liga/desliga o envio automático no grupo (1º dia útil do mês).
+export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const r = await autorizar(id);
+  if (r.erro) return r.erro;
+  const body = await req.json().catch(() => ({}));
+  if (typeof body.sendGroup !== "boolean") return NextResponse.json({ error: "Dados inválidos" }, { status: 400 });
+  await prisma.company.update({ where: { id }, data: { reportSendGroup: body.sendGroup } });
+  return NextResponse.json({ ok: true, sendGroup: body.sendGroup });
+}

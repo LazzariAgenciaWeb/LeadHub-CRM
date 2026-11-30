@@ -106,6 +106,9 @@ export default async function ProjetosPage({
           </p>
         </div>
         <div className="flex items-center gap-3">
+          <Link href="/projetos/tempo-estimado" className="text-slate-400 hover:text-white text-sm" title="Tempo médio por tipo de trabalho, usado no relatório do cliente">
+            ⏱ Tempo estimado
+          </Link>
           <SyncAllButton />
           <Link
             href="/projetos/novo"

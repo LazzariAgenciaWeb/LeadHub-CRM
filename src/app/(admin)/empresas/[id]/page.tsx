@@ -4,6 +4,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { can, clientRecordAccess } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
+import { gruposDoCliente } from "@/lib/client-report-send";
 import Link from "next/link";
 import DeleteCompanyButton from "./DeleteCompanyButton";
 import EditCompanyButton from "./EditCompanyButton";
@@ -78,6 +79,9 @@ export default async function EmpresaDetailPage({
 
   // ADMIN can only see sub-companies of their own company
   if (!isSuperAdmin && company.parentCompanyId !== userCompanyId) redirect("/empresas");
+
+  // Grupos de WhatsApp do cliente (os das aprovações) — pro envio mensal do relatório.
+  const reportGroups = company.parentCompanyId ? (await gruposDoCliente(company.id)).length : 0;
 
   // ADMIN pode deletar/mesclar suas próprias sub-empresas; SUPER_ADMIN qualquer uma.
   const canDeleteOrMerge =
@@ -364,7 +368,7 @@ export default async function EmpresaDetailPage({
             />
           )}
           {company.parentCompanyId && role !== "CLIENT" && (
-            <ReportLinkButton companyId={company.id} initialToken={company.reportToken} />
+            <ReportLinkButton companyId={company.id} initialToken={company.reportToken} initialSendGroup={company.reportSendGroup} groupCount={reportGroups} />
           )}
           <EditCompanyButton company={company as any} isSuperAdmin={isSuperAdmin} canOfferPanel={canOfferPanel} modules={moduleSummary} />
           {isSuperAdmin && (

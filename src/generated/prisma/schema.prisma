@@ -345,6 +345,10 @@ model Company {
   // Link público do relatório mensal do cliente (/relatorio/[reportToken]),
   // sem login. null = sem link; revogar é zerar. Gerado no admin da empresa.
   reportToken     String?       @unique
+  // Envio automático do link no grupo do cliente no 1º dia útil do mês.
+  // reportSentMonth = "YYYY-MM" do mês em que já foi enviado (não repete).
+  reportSendGroup Boolean       @default(false)
+  reportSentMonth String?
   segment         String?
   phone           String?
   email           String?
@@ -550,6 +554,7 @@ model Company {
   scheduledMessages        ScheduledMessage[]
   aiUsageLogs              AiUsageLog[]
   services                 Service[]
+  workTimeEstimates        WorkTimeEstimate[]
   videoCategories          VideoCategory[]            @relation("CompanyVideoCategories")
   videoReleases            VideoCategoryRelease[]     @relation("CompanyVideoReleases")
   quickReplies             QuickReply[]
@@ -1834,6 +1839,11 @@ model ProjectTask {
   // Aprovação por link (/aprovar/[approvalToken]) — sem login, escopo só desta
   // tarefa. Cada "Enviar pra aprovação" abre uma rodada nova; a versão em
   // aprovação é o andamento com anexos cujo `at` está em approvalCommentAt.
+  // Relatório do cliente: resumo em linguagem simples (a IA rascunha, a equipe
+  // revisa) e tempo estimado desta tarefa em minutos (null = usa o padrão do
+  // tipo de trabalho, ver WorkTimeEstimate).
+  clientSummary       String?   @db.Text
+  estimatedMinutes    Int?
   approvalToken       String?   @unique
   approvalRound       Int       @default(0)
   approvalCommentAt   String?
@@ -5624,4 +5634,20 @@ model LoginHandoff {
   createdAt DateTime  @default(now())
 
   @@index([expiresAt])
+}
+
+// Tempo médio ESTIMADO por tipo de trabalho (não é apontamento de horas).
+// Alimenta o "≈ Xh de trabalho" do relatório do cliente. Ordem de uso numa
+// tarefa: estimatedMinutes da tarefa > maior tempo entre as etiquetas (TAG) >
+// serviço da etapa (SERVICE). Chamado usa kind CHAMADO, key "*".
+model WorkTimeEstimate {
+  id        String   @id @default(cuid())
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  companyId String // agência
+  kind      String // "TAG" | "SERVICE" | "CHAMADO"
+  key       String // etiqueta (minúscula) | serviceId | "*"
+  minutes   Int
+  updatedAt DateTime @updatedAt
+
+  @@unique([companyId, kind, key])
 }

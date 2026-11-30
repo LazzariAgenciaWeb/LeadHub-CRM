@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import ProjectDetail from "./ProjectDetail";
 import ProjectMateriais from "./ProjectMateriais";
 import { CLAUDE_ASSIGNEE, CLAUDE_LABEL } from "@/lib/project-ai";
+import { estimateTaskMinutes, loadWorkEstimates } from "@/lib/work-estimates";
 
 export const dynamic = "force-dynamic";
 
@@ -137,6 +138,13 @@ export default async function ProjectDetailPage({
     nFilhasDe.set(pai, (nFilhasDe.get(pai) ?? 0) + 1);
   }
 
+  // Tempo padrão de cada tarefa pelo tipo de trabalho (relatório do cliente).
+  const [estimativas, stepServico] = await Promise.all([
+    loadWorkEstimates(project.setor.companyId),
+    prisma.projectService.findMany({ where: { projectId: project.id }, select: { id: true, serviceId: true } }),
+  ]);
+  const servicoDaEtapa = new Map(stepServico.map((s) => [s.id, s.serviceId]));
+
   const internalTasks = internalTasksRaw.map((t) => ({
     id:           t.id,
     title:        t.title,
@@ -182,6 +190,12 @@ export default async function ProjectDetailPage({
     materials: materials
       .filter((m) => m.taskId === t.id && m.kind !== "INLINE") // INLINE = print no descritivo
       .map((m) => ({ id: m.id, kind: m.kind, title: m.title, url: m.url })),
+    clientSummary:    t.clientSummary ?? null,
+    estimatedMinutes: t.estimatedMinutes ?? null,
+    defaultMinutes:   estimateTaskMinutes({
+      estimatedMinutes: null, tags: t.tags ?? [],
+      serviceId: t.projectServiceId ? (servicoDaEtapa.get(t.projectServiceId) ?? null) : null,
+    }, estimativas),
   }));
 
   // Tarefas abertas (snapshot do último sync). Atrasadas primeiro, depois por

@@ -270,6 +270,8 @@ exports.Prisma.CompanyScalarFieldEnum = {
   tradeName: 'tradeName',
   slug: 'slug',
   reportToken: 'reportToken',
+  reportSendGroup: 'reportSendGroup',
+  reportSentMonth: 'reportSentMonth',
   segment: 'segment',
   phone: 'phone',
   email: 'email',
@@ -798,6 +800,8 @@ exports.Prisma.ProjectTaskScalarFieldEnum = {
   assigneeId: 'assigneeId',
   aiAssignedAt: 'aiAssignedAt',
   createdById: 'createdById',
+  clientSummary: 'clientSummary',
+  estimatedMinutes: 'estimatedMinutes',
   approvalToken: 'approvalToken',
   approvalRound: 'approvalRound',
   approvalCommentAt: 'approvalCommentAt',
@@ -2509,6 +2513,15 @@ exports.Prisma.LoginHandoffScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.WorkTimeEstimateScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  kind: 'kind',
+  key: 'key',
+  minutes: 'minutes',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -3180,7 +3193,8 @@ exports.Prisma.ModelName = {
   BioProgress: 'BioProgress',
   BioEvent: 'BioEvent',
   BioDomain: 'BioDomain',
-  LoginHandoff: 'LoginHandoff'
+  LoginHandoff: 'LoginHandoff',
+  WorkTimeEstimate: 'WorkTimeEstimate'
 };
 
 /**

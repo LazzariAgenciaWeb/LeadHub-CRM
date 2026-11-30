@@ -20,6 +20,7 @@ import { ApprovalCard, TaskApprovalBar, TaskAdjustments, type TaskApproval } fro
 import ClickupAttachments from "./ClickupAttachments";
 import AttachmentsPanel from "@/components/attachments/AttachmentsPanel";
 import TaskImageGen from "./TaskImageGen";
+import TaskClientReportFields from "./TaskClientReportFields";
 import { uploadFile, type StoredFile } from "@/components/attachments/upload";
 import SaveToLibraryButton from "@/components/attachments/SaveToLibraryButton";
 import { ATTACH_STATUSES, type AttachStatus } from "@/lib/checklist";
@@ -128,6 +129,9 @@ type InternalTask = {
   assigneeName: string | null;
   approval:     TaskApproval | null; // rodada de aprovação por link (null = nunca enviada)
   materials: { id: string; kind: string; title: string; url: string | null }[]; // links/anexos da tarefa
+  clientSummary: string | null;     // resumo em linguagem simples (relatório do cliente)
+  estimatedMinutes: number | null;  // tempo estimado desta tarefa (null = padrão)
+  defaultMinutes: number | null;    // padrão pelo tipo de trabalho (etiqueta/serviço)
 };
 
 // Tarefa que pode ser escolhida como dependência (mesmo projeto).
@@ -1999,6 +2003,15 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
             <label className="text-slate-400 text-xs font-semibold uppercase tracking-wide block mb-1">Checklist / sub-passos</label>
             <ChecklistEditor projectId={projectId} taskId={task.id} initial={task.checklist} />
           </div>
+
+          <TaskClientReportFields
+            projectId={projectId}
+            taskId={task.id}
+            initialSummary={task.clientSummary}
+            initialMinutes={task.estimatedMinutes}
+            defaultMinutes={task.defaultMinutes}
+            inCls={inCls}
+          />
 
           <div className="pt-3 border-t border-[#1e2d45] space-y-3">
             <div>
