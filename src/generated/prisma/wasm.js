@@ -269,6 +269,7 @@ exports.Prisma.CompanyScalarFieldEnum = {
   name: 'name',
   tradeName: 'tradeName',
   slug: 'slug',
+  reportToken: 'reportToken',
   segment: 'segment',
   phone: 'phone',
   email: 'email',

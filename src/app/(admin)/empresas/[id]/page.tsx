@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import DeleteCompanyButton from "./DeleteCompanyButton";
 import EditCompanyButton from "./EditCompanyButton";
+import ReportLinkButton from "./ReportLinkButton";
 import CompanyDetailTabs from "./CompanyDetailTabs";
 import CompanyCustomFields from "./CompanyCustomFields";
 import { getCompanyPlan } from "@/lib/limits";
@@ -361,6 +362,9 @@ export default async function EmpresaDetailPage({
               }}
               eligibleTargets={eligibleTargets}
             />
+          )}
+          {company.parentCompanyId && role !== "CLIENT" && (
+            <ReportLinkButton companyId={company.id} initialToken={company.reportToken} />
           )}
           <EditCompanyButton company={company as any} isSuperAdmin={isSuperAdmin} canOfferPanel={canOfferPanel} modules={moduleSummary} />
           {isSuperAdmin && (

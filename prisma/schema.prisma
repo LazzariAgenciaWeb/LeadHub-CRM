@@ -342,6 +342,9 @@ model Company {
   // sendo o que casa com documento fiscal.
   tradeName       String?
   slug            String        @unique
+  // Link público do relatório mensal do cliente (/relatorio/[reportToken]),
+  // sem login. null = sem link; revogar é zerar. Gerado no admin da empresa.
+  reportToken     String?       @unique
   segment         String?
   phone           String?
   email           String?

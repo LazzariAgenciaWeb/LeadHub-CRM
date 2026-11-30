@@ -28568,6 +28568,7 @@ export namespace Prisma {
     name: string | null
     tradeName: string | null
     slug: string | null
+    reportToken: string | null
     segment: string | null
     phone: string | null
     email: string | null
@@ -28620,6 +28621,7 @@ export namespace Prisma {
     name: string | null
     tradeName: string | null
     slug: string | null
+    reportToken: string | null
     segment: string | null
     phone: string | null
     email: string | null
@@ -28672,6 +28674,7 @@ export namespace Prisma {
     name: number
     tradeName: number
     slug: number
+    reportToken: number
     segment: number
     phone: number
     email: number
@@ -28736,6 +28739,7 @@ export namespace Prisma {
     name?: true
     tradeName?: true
     slug?: true
+    reportToken?: true
     segment?: true
     phone?: true
     email?: true
@@ -28788,6 +28792,7 @@ export namespace Prisma {
     name?: true
     tradeName?: true
     slug?: true
+    reportToken?: true
     segment?: true
     phone?: true
     email?: true
@@ -28840,6 +28845,7 @@ export namespace Prisma {
     name?: true
     tradeName?: true
     slug?: true
+    reportToken?: true
     segment?: true
     phone?: true
     email?: true
@@ -28979,6 +28985,7 @@ export namespace Prisma {
     name: string
     tradeName: string | null
     slug: string
+    reportToken: string | null
     segment: string | null
     phone: string | null
     email: string | null
@@ -29050,6 +29057,7 @@ export namespace Prisma {
     name?: boolean
     tradeName?: boolean
     slug?: boolean
+    reportToken?: boolean
     segment?: boolean
     phone?: boolean
     email?: boolean
@@ -29200,6 +29208,7 @@ export namespace Prisma {
     name?: boolean
     tradeName?: boolean
     slug?: boolean
+    reportToken?: boolean
     segment?: boolean
     phone?: boolean
     email?: boolean
@@ -29253,6 +29262,7 @@ export namespace Prisma {
     name?: boolean
     tradeName?: boolean
     slug?: boolean
+    reportToken?: boolean
     segment?: boolean
     phone?: boolean
     email?: boolean
@@ -29510,6 +29520,7 @@ export namespace Prisma {
       name: string
       tradeName: string | null
       slug: string
+      reportToken: string | null
       segment: string | null
       phone: string | null
       email: string | null
@@ -30049,6 +30060,7 @@ export namespace Prisma {
     readonly name: FieldRef<"Company", 'String'>
     readonly tradeName: FieldRef<"Company", 'String'>
     readonly slug: FieldRef<"Company", 'String'>
+    readonly reportToken: FieldRef<"Company", 'String'>
     readonly segment: FieldRef<"Company", 'String'>
     readonly phone: FieldRef<"Company", 'String'>
     readonly email: FieldRef<"Company", 'String'>
@@ -181002,6 +181014,7 @@ export namespace Prisma {
     name: 'name',
     tradeName: 'tradeName',
     slug: 'slug',
+    reportToken: 'reportToken',
     segment: 'segment',
     phone: 'phone',
     email: 'email',
@@ -185648,6 +185661,7 @@ export namespace Prisma {
     name?: StringFilter<"Company"> | string
     tradeName?: StringNullableFilter<"Company"> | string | null
     slug?: StringFilter<"Company"> | string
+    reportToken?: StringNullableFilter<"Company"> | string | null
     segment?: StringNullableFilter<"Company"> | string | null
     phone?: StringNullableFilter<"Company"> | string | null
     email?: StringNullableFilter<"Company"> | string | null
@@ -185797,6 +185811,7 @@ export namespace Prisma {
     name?: SortOrder
     tradeName?: SortOrderInput | SortOrder
     slug?: SortOrder
+    reportToken?: SortOrderInput | SortOrder
     segment?: SortOrderInput | SortOrder
     phone?: SortOrderInput | SortOrder
     email?: SortOrderInput | SortOrder
@@ -185944,6 +185959,7 @@ export namespace Prisma {
   export type CompanyWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     slug?: string
+    reportToken?: string
     blingContactId?: string
     webhookToken?: string
     AND?: CompanyWhereInput | CompanyWhereInput[]
@@ -186091,13 +186107,14 @@ export namespace Prisma {
     cpanelIntegration?: XOR<CpanelIntegrationNullableRelationFilter, CpanelIntegrationWhereInput> | null
     storageObjects?: StorageObjectListRelationFilter
     libraryItems?: ClientLibraryItemListRelationFilter
-  }, "id" | "slug" | "webhookToken" | "blingContactId">
+  }, "id" | "slug" | "reportToken" | "webhookToken" | "blingContactId">
 
   export type CompanyOrderByWithAggregationInput = {
     id?: SortOrder
     name?: SortOrder
     tradeName?: SortOrderInput | SortOrder
     slug?: SortOrder
+    reportToken?: SortOrderInput | SortOrder
     segment?: SortOrderInput | SortOrder
     phone?: SortOrderInput | SortOrder
     email?: SortOrderInput | SortOrder
@@ -186158,6 +186175,7 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"Company"> | string
     tradeName?: StringNullableWithAggregatesFilter<"Company"> | string | null
     slug?: StringWithAggregatesFilter<"Company"> | string
+    reportToken?: StringNullableWithAggregatesFilter<"Company"> | string | null
     segment?: StringNullableWithAggregatesFilter<"Company"> | string | null
     phone?: StringNullableWithAggregatesFilter<"Company"> | string | null
     email?: StringNullableWithAggregatesFilter<"Company"> | string | null
@@ -201195,6 +201213,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -201343,6 +201362,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -201491,6 +201511,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -201639,6 +201660,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -201787,6 +201809,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -201839,6 +201862,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -201890,6 +201914,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -219311,6 +219336,7 @@ export namespace Prisma {
     name?: SortOrder
     tradeName?: SortOrder
     slug?: SortOrder
+    reportToken?: SortOrder
     segment?: SortOrder
     phone?: SortOrder
     email?: SortOrder
@@ -219368,6 +219394,7 @@ export namespace Prisma {
     name?: SortOrder
     tradeName?: SortOrder
     slug?: SortOrder
+    reportToken?: SortOrder
     segment?: SortOrder
     phone?: SortOrder
     email?: SortOrder
@@ -219420,6 +219447,7 @@ export namespace Prisma {
     name?: SortOrder
     tradeName?: SortOrder
     slug?: SortOrder
+    reportToken?: SortOrder
     segment?: SortOrder
     phone?: SortOrder
     email?: SortOrder
@@ -244466,6 +244494,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -244613,6 +244642,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -246610,6 +246640,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -246757,6 +246788,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -249227,6 +249259,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -249374,6 +249407,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -249672,6 +249706,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -249819,6 +249854,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -251069,6 +251105,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -251216,6 +251253,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -251368,6 +251406,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -251515,6 +251554,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -256185,6 +256225,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -256332,6 +256373,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -256498,6 +256540,7 @@ export namespace Prisma {
     name?: StringFilter<"Company"> | string
     tradeName?: StringNullableFilter<"Company"> | string | null
     slug?: StringFilter<"Company"> | string
+    reportToken?: StringNullableFilter<"Company"> | string | null
     segment?: StringNullableFilter<"Company"> | string | null
     phone?: StringNullableFilter<"Company"> | string | null
     email?: StringNullableFilter<"Company"> | string | null
@@ -259560,6 +259603,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -259707,6 +259751,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -260170,6 +260215,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -260317,6 +260363,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -260569,6 +260616,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -260716,6 +260764,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -261096,6 +261145,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -261243,6 +261293,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -261538,6 +261589,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -261685,6 +261737,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -262641,6 +262694,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -262788,6 +262842,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -263534,6 +263589,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -263681,6 +263737,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -263864,6 +263921,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -264011,6 +264069,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -264514,6 +264573,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -264661,6 +264721,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -264850,6 +264911,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -264997,6 +265059,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -265512,6 +265575,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -265659,6 +265723,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -265848,6 +265913,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -265995,6 +266061,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -266158,6 +266225,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -266305,6 +266373,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -266497,6 +266566,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -266644,6 +266714,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -266965,6 +267036,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -267112,6 +267184,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -267690,6 +267763,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -267837,6 +267911,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -268550,6 +268625,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -268697,6 +268773,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -268860,6 +268937,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -269007,6 +269085,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -269154,6 +269233,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -269301,6 +269381,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -269599,6 +269680,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -269746,6 +269828,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -270169,6 +270252,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -270316,6 +270400,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -270938,6 +271023,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -271085,6 +271171,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -271320,6 +271407,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -271467,6 +271555,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -272073,6 +272162,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -272220,6 +272310,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -272840,6 +272931,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -272987,6 +273079,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -273191,6 +273284,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -273338,6 +273432,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -273785,6 +273880,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -273932,6 +274028,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -274644,6 +274741,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -274791,6 +274889,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -275490,6 +275589,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -275637,6 +275737,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -276121,6 +276222,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -276268,6 +276370,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -276415,6 +276518,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -276562,6 +276666,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -276849,6 +276954,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -276996,6 +277102,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -277717,6 +277824,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -277864,6 +277972,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -278163,6 +278272,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -278310,6 +278420,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -279138,6 +279249,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -279285,6 +279397,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -279804,6 +279917,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -279951,6 +280065,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -280604,6 +280719,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -280751,6 +280867,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -281626,6 +281743,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -281773,6 +281891,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -287154,6 +287273,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -287301,6 +287421,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -287514,6 +287635,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -287661,6 +287783,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -288030,6 +288153,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -288177,6 +288301,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -288391,6 +288516,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -288538,6 +288664,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -288685,6 +288812,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -288832,6 +288960,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -289029,6 +289158,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -289176,6 +289306,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -289370,6 +289501,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -289517,6 +289649,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -289717,6 +289850,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -289864,6 +289998,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -290011,6 +290146,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -290158,6 +290294,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -290321,6 +290458,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -290468,6 +290606,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -290615,6 +290754,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -290762,6 +290902,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -290925,6 +291066,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -291072,6 +291214,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -291219,6 +291362,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -291366,6 +291510,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -291529,6 +291674,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -291676,6 +291822,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -291823,6 +291970,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -291970,6 +292118,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -292133,6 +292282,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -292280,6 +292430,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -292427,6 +292578,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -292574,6 +292726,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -292737,6 +292890,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -292884,6 +293038,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -293031,6 +293186,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -293178,6 +293334,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -293665,6 +293822,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -293812,6 +293970,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -294039,6 +294198,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -294186,6 +294346,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -294496,6 +294657,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -294643,6 +294805,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -294877,6 +295040,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -295024,6 +295188,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -295301,6 +295466,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -295448,6 +295614,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -295721,6 +295888,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -295868,6 +296036,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -296145,6 +296314,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -296292,6 +296462,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -296565,6 +296736,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -296712,6 +296884,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -297093,6 +297266,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -297240,6 +297414,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -297725,6 +297900,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -297872,6 +298048,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -298035,6 +298212,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -298182,6 +298360,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -298329,6 +298508,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -298476,6 +298656,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -298639,6 +298820,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -298786,6 +298968,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -298933,6 +299116,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -299080,6 +299264,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -299243,6 +299428,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -299390,6 +299576,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -299537,6 +299724,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -299684,6 +299872,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -299847,6 +300036,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -299994,6 +300184,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -300141,6 +300332,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -300288,6 +300480,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -300451,6 +300644,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -300598,6 +300792,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -300745,6 +300940,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -300892,6 +301088,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -301055,6 +301252,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -301202,6 +301400,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -301349,6 +301548,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -301496,6 +301696,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -301659,6 +301860,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -301806,6 +302008,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -301953,6 +302156,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -302100,6 +302304,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -302263,6 +302468,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -302410,6 +302616,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -302557,6 +302764,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -302704,6 +302912,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -302867,6 +303076,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -303014,6 +303224,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -303161,6 +303372,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -303308,6 +303520,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -303471,6 +303684,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -303618,6 +303832,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -303765,6 +303980,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -303912,6 +304128,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -304075,6 +304292,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -304222,6 +304440,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -304369,6 +304588,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -304516,6 +304736,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -304679,6 +304900,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -304826,6 +305048,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -304973,6 +305196,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -305120,6 +305344,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -305283,6 +305508,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -305430,6 +305656,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -305577,6 +305804,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -305724,6 +305952,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -305887,6 +306116,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -306034,6 +306264,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -306181,6 +306412,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -306328,6 +306560,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -306491,6 +306724,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -306638,6 +306872,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -306785,6 +307020,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -306932,6 +307168,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -307095,6 +307332,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -307242,6 +307480,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -307389,6 +307628,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -307536,6 +307776,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -307699,6 +307940,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -307846,6 +308088,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -307993,6 +308236,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -308140,6 +308384,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -308303,6 +308548,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -308450,6 +308696,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -308597,6 +308844,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -308744,6 +308992,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -308931,6 +309180,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -309078,6 +309328,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -309312,6 +309563,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -309459,6 +309711,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -309658,6 +309911,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -309805,6 +310059,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -310103,6 +310358,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -310250,6 +310506,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -310585,6 +310842,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -310732,6 +310990,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -311051,6 +311310,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -311198,6 +311458,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -311502,6 +311763,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -311649,6 +311911,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -311931,6 +312194,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -312078,6 +312342,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -312382,6 +312647,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -312529,6 +312795,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -312811,6 +313078,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -312958,6 +313226,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -313262,6 +313531,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -313409,6 +313679,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -313556,6 +313827,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -313703,6 +313975,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -313866,6 +314139,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -314013,6 +314287,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -314712,6 +314987,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -314859,6 +315135,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -315022,6 +315299,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -315169,6 +315447,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -315316,6 +315595,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -315463,6 +315743,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -315688,6 +315969,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -315835,6 +316117,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -316025,6 +316308,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -316172,6 +316456,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -316693,6 +316978,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -316840,6 +317126,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -317709,6 +317996,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -317856,6 +318144,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -318019,6 +318308,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -318166,6 +318456,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -318313,6 +318604,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -318460,6 +318752,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -318735,6 +319028,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -318882,6 +319176,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -319061,6 +319356,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -319208,6 +319504,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -319649,6 +319946,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -319796,6 +320094,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -320008,6 +320307,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -320155,6 +320455,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -320620,6 +320921,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -320767,6 +321069,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -320959,6 +321262,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -321106,6 +321410,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -321269,6 +321574,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -321416,6 +321722,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -321563,6 +321870,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -321710,6 +322018,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -321873,6 +322182,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -322020,6 +322330,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -322343,6 +322654,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -322490,6 +322802,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -322738,6 +323051,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -322885,6 +323199,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -323048,6 +323363,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -323195,6 +323511,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -323358,6 +323675,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -323505,6 +323823,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -323652,6 +323971,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -323799,6 +324119,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -323962,6 +324283,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -324109,6 +324431,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -324339,6 +324662,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -324486,6 +324810,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -324696,6 +325021,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -324843,6 +325169,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -324990,6 +325317,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -325137,6 +325465,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -325730,6 +326059,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -325877,6 +326207,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -326444,6 +326775,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -326591,6 +326923,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -326799,6 +327132,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -326946,6 +327280,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -327492,6 +327827,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -327639,6 +327975,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -327897,6 +328234,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -328044,6 +328382,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -328292,6 +328631,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -328439,6 +328779,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -328796,6 +329137,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -328943,6 +329285,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -329138,6 +329481,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -329285,6 +329629,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -329708,6 +330053,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -329855,6 +330201,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -330330,6 +330677,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -330477,6 +330825,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -330802,6 +331151,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -330949,6 +331299,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -331270,6 +331621,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -331417,6 +331769,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -331708,6 +332061,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -331855,6 +332209,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -332294,6 +332649,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -332441,6 +332797,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -332744,6 +333101,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -332891,6 +333249,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -333224,6 +333583,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -333371,6 +333731,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -333534,6 +333895,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -333681,6 +334043,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -333828,6 +334191,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -333975,6 +334339,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -334435,6 +334800,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -334582,6 +334948,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -335044,6 +335411,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -335191,6 +335559,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -335354,6 +335723,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -335501,6 +335871,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -335648,6 +336019,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -335795,6 +336167,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -336016,6 +336389,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -336163,6 +336537,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -336396,6 +336771,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -336543,6 +336919,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -336749,6 +337126,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -336896,6 +337274,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -337123,6 +337502,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -337270,6 +337650,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -337568,6 +337949,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -337715,6 +338097,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -338003,6 +338386,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -338150,6 +338534,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -338448,6 +338833,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -338595,6 +338981,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -338883,6 +339270,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -339030,6 +339418,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -339463,6 +339852,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -339610,6 +340000,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -340039,6 +340430,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -340186,6 +340578,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -340619,6 +341012,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -340766,6 +341160,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -341195,6 +341590,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -341342,6 +341738,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -341640,6 +342037,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -341787,6 +342185,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -342075,6 +342474,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -342222,6 +342622,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -342809,6 +343210,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -342956,6 +343358,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -343563,6 +343966,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -343710,6 +344114,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -343918,6 +344323,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -344065,6 +344471,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -344263,6 +344670,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -344410,6 +344818,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -344825,6 +345234,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -344972,6 +345382,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -345788,6 +346199,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -345935,6 +346347,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -346492,6 +346905,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -346639,6 +347053,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -351349,6 +351764,7 @@ export namespace Prisma {
     name: string
     tradeName?: string | null
     slug: string
+    reportToken?: string | null
     segment?: string | null
     phone?: string | null
     email?: string | null
@@ -353059,6 +353475,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -353206,6 +353623,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -353353,6 +353771,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     tradeName?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
     segment?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
