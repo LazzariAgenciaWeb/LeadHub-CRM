@@ -6,7 +6,7 @@ import { notasTools } from "./notas";
 import { financeiroTools, cobrancasTools } from "./financeiro";
 import { filaDoDia } from "./fila";
 import { avisarNoWhatsapp } from "./avisos";
-import { leadsTools } from "./leads";
+import { leadsTools, concluirTarefaLead } from "./leads";
 import { gruposTools } from "./grupos";
 import { projetosTools } from "./projetos";
 import { emailsTools } from "./emails";
@@ -32,6 +32,7 @@ export const ALL_TOOLS: ToolDef[] = [
   // No fim de propósito: entrar no meio mudaria a ordem das anteriores.
   ...clientesTools,
   ...cobrancasTools,
+  concluirTarefaLead,
 ];
 
 /** Só pelo MCP: no chat/WhatsApp a resposta já vai pro canal. */

@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { applyLeadUpdate, type LeadUpdateBody } from "@/lib/leads/update-lead";
 import { createConversationEvent } from "@/lib/conversation-events";
+import { addScore } from "@/lib/gamification";
 import { type ToolDef, ok, fail, appUrl, parseDate, fmtDateTime } from "./types";
 
 /**
@@ -241,6 +242,32 @@ export const criarTarefaLead: ToolDef<{ leadId: string; title: string; dueAt: st
       select: { id: true },
     });
     return ok(`☑️ Tarefa "${input.title.trim()}" criada no lead ${lead.name ?? lead.phone} · ${fmtDateTime(due)}`, { data: { id: t.id }, link: leadHref(lead) });
+  },
+};
+
+export const concluirTarefaLead: ToolDef<{ id: string; resultado?: string; reabrir?: boolean }> = {
+  name: "concluir_tarefa_lead",
+  description: "Conclui (ou reabre, com reabrir=true) uma tarefa de lead/oportunidade pelo id — as que aparecem na fila do dia com sub 'Lead …', inclusive '🔥 Cliente abriu o link'. NÃO é pro bloquinho (esse é concluir_item). Se o usuário disser o que aconteceu ('liguei, não atendeu'), passe em `resultado`: fica nas notas da tarefa.",
+  input_schema: { type: "object", properties: { id: { type: "string" }, resultado: { type: "string", description: "O que foi feito (opcional)" }, reabrir: { type: "boolean" } }, required: ["id"] },
+  mutating: true,
+  run: async (input, ctx) => {
+    const t = await prisma.task.findFirst({
+      where: { id: input.id, companyId: ctx.companyId },
+      select: { id: true, title: true, done: true, notes: true, source: true, assigneeId: true, lead: { select: { id: true, name: true, phone: true, pipeline: true } } },
+    });
+    if (!t) return fail("Tarefa de lead não encontrada (pro bloquinho use concluir_item).");
+    const done = !input.reabrir;
+    if (t.done === done) return ok(`A tarefa "${t.title}" já estava ${done ? "concluída" : "aberta"}.`, { link: leadHref(t.lead) });
+    const resultado = input.resultado?.trim();
+    await prisma.task.update({
+      where: { id: t.id },
+      data: { done, doneAt: done ? new Date() : null, ...(resultado ? { notes: [t.notes, `${done ? "Concluída" : "Reaberta"} pelo assistente: ${resultado}`].filter(Boolean).join("\n\n") } : {}) },
+    });
+    // Mesma regra de pontos da tela (PATCH /api/tasks/[id]): só quem é o responsável.
+    if (done && (!t.assigneeId || t.assigneeId === ctx.userId)) {
+      addScore(ctx.userId, ctx.companyId, (t.source === "AUTO_LINK_OPEN" ? "SINAL_QUENTE_RESPONDIDO" : "TAREFA_LEADHUB_FEITA") as any, t.id).catch(() => {});
+    }
+    return ok(`${done ? "✅ Concluída" : "↩️ Reaberta"}: "${t.title}" (lead ${t.lead.name ?? t.lead.phone})${resultado ? ` — ${resultado}` : ""}`, { link: leadHref(t.lead) });
   },
 };
 

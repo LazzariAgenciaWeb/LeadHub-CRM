@@ -25,12 +25,21 @@ function tokens(s: string): Set<string> {
 // Machine — vence 22/10" ≠ "Pagar amoreira.com.br — vence 13/10").
 const GENERIC = new Set(["pagar", "pago", "paga", "pagamento", "vence", "vencimento", "venceu", "vencida", "fatura", "boleto", "cobranca", "renovar", "renovacao", "renovado", "dominio", "dominios", "confirmar", "confirmado", "resolver", "checar", "conferir", "aberto", "aberta", "pendente", "pendencia", "congelado", "dias", "valor", "aviso", "alerta", "recebida", "recebido", "status", "registro", "cliente", "acesso", "conta", "atualizar", "corrigir", "enviar"]);
 
-/** Identificadores fortes: domínios e números de 4+ dígitos (fatura, chamado, conta). */
+/**
+ * Identificadores fortes: domínios e números de 4+ dígitos (fatura, chamado, conta).
+ * Datas e anos NÃO contam: "fatura 2026-10", "CVE-2026-118383", "remoção 26/12/2026"
+ * e "DAS 11/2026" tinham todos o "2026" em comum e viravam o mesmo item.
+ */
 function identifiers(s: string): Set<string> {
-  const n = normalizeText(s);
+  // Tira as datas antes de normalizar (normalizeText troca a "/" por espaço).
+  const semDatas = s
+    .replace(/\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b/g, " ") // 26/12, 26/12/2026
+    .replace(/\b\d{1,2}\/\d{4}\b/g, " ")                 // 11/2026
+    .replace(/\b(?:19|20)\d{2}-\d{1,2}(?:-\d{1,2})?\b/g, " "); // 2026-10, 2026-10-01
+  const n = normalizeText(semDatas);
   const out = new Set<string>();
   for (const m of n.matchAll(/\b[a-z0-9-]{2,}(?:\.[a-z0-9-]{2,})*\.(?:com|net|org|br|io|app|dev|tech|site|online|store)(?:\.br)?\b/g)) out.add(m[0].replace(/^www\./, ""));
-  for (const m of n.matchAll(/\b\d{4,}\b/g)) out.add(m[0]);
+  for (const m of n.matchAll(/\b\d{4,}\b/g)) if (!/^(?:19|20)\d{2}$/.test(m[0])) out.add(m[0]);
   return out;
 }
 

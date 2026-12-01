@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { dispatchDueReminders, sendDailySummaries, sendEveningDigests } from "@/lib/personal-assistant/reminders";
+import { expireStaleHotTasks } from "@/lib/leads/expire-hot-tasks";
 
 /**
  * GET/POST /api/cron/assistente
@@ -9,6 +10,7 @@ import { dispatchDueReminders, sendDailySummaries, sendEveningDigests } from "@/
  *   - (?mode=daily) resumo do dia por usuário, 1x/dia a partir das 8h (fuso do
  *     sistema); idempotente via Setting `assistant_daily_sent:<userId>`.
  *   - (?mode=daily) a partir das 17h, os avisos de rotina que sobraram na fila.
+ *   - (?mode=daily) fecha "🔥 cliente abriu o link" com mais de 48h (expire-hot-tasks).
  *   - (?mode=daily&force=1) reenvia mesmo se já foi hoje (teste).
  *
  * Agendamento: start.sh chama a cada 60s sem mode (lembretes) e a cada 300s
@@ -26,7 +28,8 @@ async function handle(req: NextRequest) {
     const reminders = await dispatchDueReminders();
     const daily = mode === "daily" ? await sendDailySummaries(force) : null;
     const evening = mode === "daily" ? await sendEveningDigests() : null;
-    return NextResponse.json({ ok: true, reminders, daily, evening });
+    const hotTasks = mode === "daily" ? await expireStaleHotTasks() : null;
+    return NextResponse.json({ ok: true, reminders, daily, evening, hotTasks });
   } catch (e: any) {
     console.error("[cron/assistente]", e);
     return NextResponse.json({ ok: false, error: e?.message }, { status: 500 });
