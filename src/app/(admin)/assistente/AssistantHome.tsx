@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { capFila, FILA_MAX } from "@/lib/assistant-tools/fila-cap";
+import { LinkedText, LinkActions, extractLinks } from "@/components/LinkedText";
 import type { LucideIcon } from "lucide-react";
 import { AlarmClock, Archive, ArchiveRestore, Banknote, Bot, CalendarDays, Check, CircleCheck, CircleDashed, CircleX, Ellipsis, ExternalLink, Filter, Flame, Forward, Hourglass, Lightbulb, MessageSquare, Mic, NotebookPen, Pencil, Plug, Plus, RefreshCw, Repeat, RotateCcw, Send, Smartphone, Square, SquareCheck, StickyNote, Trash2, TriangleAlert, Wallet, X } from "lucide-react";
 
@@ -965,6 +966,9 @@ function NoteItem({ note, users, open, onToggleOpen, onToggleDone, onDelete, onS
           <div className={`text-xs ${note.done ? "line-through text-slate-500" : overdue ? "text-red-300" : "text-slate-200"} ${open ? "" : "truncate"}`}>{note.archivedAt && <Archive className="inline w-3 h-3 -mt-0.5 mr-1 text-slate-500" />}{note.title}</div>
           {!open && <div className="text-[10px] text-slate-500 truncate flex items-center gap-1"><SlotIcon s={slot} className="w-3 h-3" /><span className="truncate">{note.dueAt ? <>{" · "}{overdue && <Late />}{fmtWhen(note.dueAt)}</> : ""}{note.tags?.length ? ` · ${note.tags.map((t) => `#${t}`).join(" ")}` : ""}{note.body ? ` · ${note.body}` : ""}</span></div>}
         </button>
+        {/* Links de referência (site, post do Instagram…): copiar e abrir sem entrar no item.
+            Aberto, os do corpo já aparecem no texto; fechado, mostra os do título e do corpo. */}
+        {extractLinks(open ? note.title : `${note.title}\n${note.body ?? ""}`).slice(0, 2).map((h) => <span key={h} className="mt-0.5"><LinkActions href={h} /></span>)}
         {!open && <DelegatedChip d={note.delegated} compact />}
         {!open && <OpenTaskButton tasks={note.projectTasks} compact />}
         {!note.done && !note.archivedAt && (
@@ -1016,10 +1020,10 @@ function NoteItem({ note, users, open, onToggleOpen, onToggleDone, onDelete, onS
               {!note.done && <div className="text-[10px] text-slate-500">Some sozinho quando {note.projectTasks.length > 1 ? "as tarefas forem concluídas" : "a tarefa for concluída"}.</div>}
             </div>
           ) : null}
-          {note.body && <div className="text-xs text-slate-300 whitespace-pre-wrap break-words bg-[#0f1623] border border-[#1e2d45] rounded-lg px-3 py-2">{note.body}</div>}
+          {note.body && <LinkedText text={note.body} className="text-xs text-slate-300 whitespace-pre-wrap break-words bg-[#0f1623] border border-[#1e2d45] rounded-lg px-3 py-2" linkClass="text-indigo-300 hover:text-indigo-200" />}
           {note.done && note.doneNote && (
             <div className="text-xs text-emerald-200 whitespace-pre-wrap break-words bg-emerald-500/10 border border-emerald-500/25 rounded-lg px-3 py-2">
-              <span className="text-[10px] uppercase tracking-wide text-emerald-400/80 block mb-0.5">O que foi feito</span>{note.doneNote}
+              <span className="text-[10px] uppercase tracking-wide text-emerald-400/80 block mb-0.5">O que foi feito</span><LinkedText text={note.doneNote} linkClass="text-emerald-100" />
             </div>
           )}
 
