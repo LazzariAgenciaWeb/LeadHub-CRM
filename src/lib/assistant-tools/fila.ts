@@ -233,7 +233,8 @@ export function formatFila(f: FilaDoDia, opts?: { max?: number }): string {
  */
 export function formatResumo(f: FilaDoDia, opts: { agenda?: { time: string | null; title: string; meet: boolean }[] | null } = {}): string {
   const { visible, laterCount } = capFila({ esperandoPorMim: f.esperandoPorMim, hoje: f.hoje, followUps: f.followUps });
-  const line = (i: FilaItem) => `• ${i.overdue ? "⚠️ " : ""}${i.tag ? `[${i.tag}] ` : ""}${i.title}${i.sub ? ` — ${i.sub}` : ""}`;
+  // Conversa (WhatsApp) leva o link: no celular, um toque abre direto pra responder.
+  const line = (i: FilaItem) => `• ${i.overdue ? "⚠️ " : ""}${i.tag ? `[${i.tag}] ` : ""}${i.title}${i.sub ? ` — ${i.sub}` : ""}${i.kind === "whatsapp" && i.link ? `\n  ${i.link}` : ""}`;
   const sec = (title: string, items: FilaItem[]) => (items.length ? `*${title}*\n${items.map(line).join("\n")}` : null);
   const pessoas = visible.esperandoPorMim.filter((i) => i.kind === "whatsapp");
   const chamados = visible.esperandoPorMim.filter((i) => i.kind !== "whatsapp");
@@ -246,7 +247,7 @@ export function formatResumo(f: FilaDoDia, opts: { agenda?: { time: string | nul
     sec("🎫 Chamados", chamados),
     sec("✅ Pra fazer hoje", visible.hoje),
     sec("🤝 Negociações", visible.followUps),
-    sec("💰 Financeiro", f.financeiro.map((i) => ({ ...i, sub: undefined }))),
+    sec("💰 Financeiro", f.financeiro.map((i) => (i.kind === "whatsapp" ? i : { ...i, sub: undefined }))),
     laterCount ? `_…e mais ${laterCount} pra depois, na tela._` : null,
     f.atrasadosAntigos.length ? `⚠️ ${f.atrasadosAntigos.length} atrasado(s) há mais de 7 dias esperando triagem.` : null,
     f.entradaCount ? `📥 ${f.entradaCount} na Entrada pra triar (rotinas — não cobram).` : null,

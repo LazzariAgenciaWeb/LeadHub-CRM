@@ -33,6 +33,9 @@ ok("resumo tem agenda", r.includes("📅 Agenda de hoje") && r.includes("10:00 �
 ok("resumo separa assuntos", ["💬 Esperando resposta", "✅ Pra fazer hoje", "🤝 Negociações", "💰 Financeiro"].every((t) => r.includes(t)));
 ok("negociação com etiqueta", r.includes("[Oportunidade]"));
 ok("conta o depois e a entrada", r.includes("mais 3 pra depois") && r.includes("12 na Entrada"), r);
+const rl = formatResumo({ ...fila, financeiro: [{ id: "fin-1", kind: "whatsapp", title: "Edson aguardando boleto", sub: "manda o boleto", link: "https://app/whatsapp?abrir=55" }] });
+ok("pedido do financeiro leva o link e o trecho", rl.includes("Edson aguardando boleto — manda o boleto\n  https://app/whatsapp?abrir=55"), rl);
+ok("conversa esperando leva o link", formatResumo({ ...fila, esperandoPorMim: [{ id: "c", kind: "whatsapp", title: "Ana está esperando", link: "https://app/whatsapp?abrir=1" }] }).includes("https://app/whatsapp?abrir=1"));
 ok("sem agenda conectada não mostra bloco", !formatResumo(fila, { agenda: null }).includes("Agenda"));
 
 const ev = (x: object) => ({ id: "e", summary: "x", start: {}, end: {}, ...x }) as any;
