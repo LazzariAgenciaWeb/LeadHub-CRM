@@ -202,7 +202,7 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
   /** Fila: fecha a conversa (falso positivo: "ok", emoji…) sem abrir o WhatsApp. */
   async function finalizarConversa(it: FilaItem) {
     const r = await fetch(`/api/conversations/${it.conversationId ?? it.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "close" }) });
-    if (r.ok) setFila((f) => f && { ...f, esperandoPorMim: f.esperandoPorMim.filter((x) => x.id !== it.id) });
+    if (r.ok) setFila((f) => f && { ...f, esperandoPorMim: f.esperandoPorMim.filter((x) => x.id !== it.id), financeiro: f.financeiro.filter((x) => x.id !== it.id) });
     else { const j = await r.json().catch(() => ({})); alert(j.error ?? "Não consegui finalizar"); }
   }
   /** Fila: exclui de vez o lead que nasceu de conversa e não é negócio. */

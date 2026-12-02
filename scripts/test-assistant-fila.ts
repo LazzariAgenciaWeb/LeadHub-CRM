@@ -6,6 +6,7 @@
 import { capFila } from "@/lib/assistant-tools/fila-cap";
 import { formatResumo, type FilaDoDia, type FilaItem } from "@/lib/assistant-tools/fila";
 import { isMeetingWorthShowing } from "@/lib/personal-assistant/agenda";
+import { classifyPedido } from "@/lib/assistant-tools/financeiro-whatsapp";
 
 let falhas = 0;
 const ok = (nome: string, cond: boolean, extra = "") => { if (!cond) falhas++; console.log(`${cond ? "✓" : "✗"} ${nome}${!cond && extra ? ` — ${extra}` : ""}`); };
@@ -40,6 +41,15 @@ ok("recorrente sem convidados sai", !isMeetingWorthShowing(ev({ recurringEventId
 ok("recorrente com cliente fica", isMeetingWorthShowing(ev({ recurringEventId: "r", attendees: [{ email: "eu", self: true }, { email: "cliente@x.com" }] })));
 ok("evento avulso fica", isMeetingWorthShowing(ev({})));
 ok("recusado sai", !isMeetingWorthShowing(ev({ attendees: [{ email: "eu", self: true, responseStatus: "declined" }, { email: "c" }] })));
+
+// WhatsApp do financeiro: pedido de boleto/nota
+ok("pede boleto", classifyPedido("Bom dia, pode me mandar o boleto desse mês?") === "boleto");
+ok("pede 2ª via", classifyPedido("preciso da 2ª via") === "boleto");
+ok("pede nota", classifyPedido("vocês emitiram a nota fiscal?") === "nota");
+ok("pede NF", classifyPedido("manda a NF por favor") === "nota");
+ok("pede os dois", classifyPedido("boleto e nota de novembro") === "boleto e nota");
+ok("agradecimento não conta", classifyPedido("obrigado, recebi") === null);
+ok("'anotado' não é nota", classifyPedido("anotado, valeu") === null);
 
 console.log(falhas ? `\n✗ ${falhas} falha(s)` : "\n✓ tudo certo");
 process.exit(falhas ? 1 : 0);

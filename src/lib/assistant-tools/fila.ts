@@ -3,6 +3,7 @@ import { getCalendarData, resolveContactNames } from "@/lib/calendar-data";
 import { endOfTodayInSystemTZ } from "@/lib/datetime";
 import { type ToolDef, ok, appUrl, fmtDateTime, fmtDate } from "./types";
 import { capFila } from "./fila-cap";
+import { pedidosFinanceiroWhatsapp } from "./financeiro-whatsapp";
 export { capFila, FILA_MAX, FILA_BLOCKS, type FilaBlock } from "./fila-cap";
 
 /**
@@ -121,10 +122,14 @@ export async function buildFilaDoDia(params: { userId: string; companyId: string
   ]);
 
   // Nome do contato: lead → contato da empresa → telefone formatado.
+  // WhatsApp do financeiro: quem pediu boleto/nota e está sem resposta vai pro
+  // bloco Financeiro (não pro "Esperando por você"). Só pra gestor.
+  const pedidosFin = isManager ? await pedidosFinanceiroWhatsapp(companyId, now).catch(() => []) : [];
+  const finConvIds = new Set(pedidosFin.map((p) => p.conversationId));
   const contactNames = await resolveContactNames(cal.unansweredConvs.map((c) => ({ companyId: c.companyId, phone: c.phone })));
   const esperandoPorMim: FilaItem[] = [];
   // Grupos ficam de fora: raramente é "alguém esperando VOCÊ", só barulho.
-  for (const c of cal.unansweredConvs.filter((c) => !c.isGroup).slice(0, 10)) {
+  for (const c of cal.unansweredConvs.filter((c) => !c.isGroup && !finConvIds.has(c.id)).slice(0, 10)) {
     const name = (c as any).leads?.[0]?.name ?? contactNames[`${c.companyId}|${c.phone}`] ?? fmtPhone(c.phone);
     esperandoPorMim.push({ id: c.id, conversationId: c.id, kind: "whatsapp", title: `${name} está esperando resposta`, sub: (c as any).lastMessageBody?.slice(0, 60), when: (c as any).lastMessageAt, link: convHref(c.phone) });
   }
@@ -168,6 +173,11 @@ export async function buildFilaDoDia(params: { userId: string; companyId: string
   }));
 
   const financeiro: FilaItem[] = [];
+  const PEDIDOS_MAX = 5;
+  for (const p of pedidosFin.slice(0, PEDIDOS_MAX)) {
+    financeiro.push({ id: `fin-${p.conversationId}`, conversationId: p.conversationId, kind: "whatsapp", title: `${p.name} aguardando ${p.what}`, sub: p.snippet, when: p.at, overdue: !!p.at && now.getTime() - p.at.getTime() > 24 * 3600_000, link: convHref(p.phone) });
+  }
+  if (pedidosFin.length > PEDIDOS_MAX) financeiro.push({ id: "fin-mais", kind: "financeiro", title: `…e mais ${pedidosFin.length - PEDIDOS_MAX} aguardando boleto/nota no WhatsApp do financeiro`, link: appUrl("/whatsapp") });
   const brlFmt = (c: number) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   if (overdueInv.length > 3) {
     // Muitas atrasadas = uma linha só, senão a fila vira o relatório financeiro.
