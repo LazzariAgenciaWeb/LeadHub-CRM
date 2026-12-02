@@ -1,0 +1,45 @@
+/**
+ * Fila do dia (decisões de 02/12/2026): limite de 7 com cotas, resumo das 8h
+ * por assunto e agenda sem rotina recorrente só sua. Não toca no banco.
+ * Rodar: npm run test:assistant-fila
+ */
+import { capFila } from "@/lib/assistant-tools/fila-cap";
+import { formatResumo, type FilaDoDia, type FilaItem } from "@/lib/assistant-tools/fila";
+import { isMeetingWorthShowing } from "@/lib/personal-assistant/agenda";
+
+let falhas = 0;
+const ok = (nome: string, cond: boolean, extra = "") => { if (!cond) falhas++; console.log(`${cond ? "✓" : "✗"} ${nome}${!cond && extra ? ` — ${extra}` : ""}`); };
+const items = (n: number, kind: FilaItem["kind"], extra: Partial<FilaItem> = {}): FilaItem[] => Array.from({ length: n }, (_, i) => ({ id: `${kind}${i}`, kind, title: `${kind} ${i}`, ...extra }));
+
+// 10 conversas não escondem as tarefas de hoje
+let c = capFila({ esperandoPorMim: items(10, "whatsapp"), hoje: items(5, "tarefa"), followUps: items(4, "followup") });
+ok("limite 7", Object.values(c.visible).flat().length === 7);
+ok("cotas 3/3/1", c.visible.esperandoPorMim.length === 3 && c.visible.hoje.length === 3 && c.visible.followUps.length === 1);
+ok("resto vai pra depois", c.laterCount === 12);
+// sobra de um bloco vazio é preenchida pelos outros
+c = capFila({ esperandoPorMim: items(1, "whatsapp"), hoje: items(10, "tarefa"), followUps: [] });
+ok("preenche a sobra", c.visible.esperandoPorMim.length === 1 && c.visible.hoje.length === 6);
+c = capFila({ esperandoPorMim: items(2, "whatsapp"), hoje: [], followUps: [] });
+ok("menos que 7: mostra tudo", c.laterCount === 0 && c.visible.esperandoPorMim.length === 2);
+
+const fila: FilaDoDia = {
+  esperandoPorMim: [...items(4, "whatsapp"), ...items(1, "chamado")], hoje: items(2, "tarefa"),
+  followUps: [...items(1, "followup", { tag: "Oportunidade" }), ...items(2, "followup", { tag: "Lead" })],
+  atrasadosAntigos: [], semProximaAcao: [], financeiro: items(1, "financeiro"), bloquinho: [], entradaCount: 12, generatedAt: "",
+};
+const r = formatResumo(fila, { agenda: [{ time: "10:00", title: "Reunião DEMAC", meet: true }] });
+ok("resumo tem agenda", r.includes("📅 Agenda de hoje") && r.includes("10:00 — Reunião DEMAC (Meet)"));
+ok("resumo separa assuntos", ["💬 Esperando resposta", "✅ Pra fazer hoje", "🤝 Negociações", "💰 Financeiro"].every((t) => r.includes(t)));
+ok("negociação com etiqueta", r.includes("[Oportunidade]"));
+ok("conta o depois e a entrada", r.includes("mais 3 pra depois") && r.includes("12 na Entrada"), r);
+ok("sem agenda conectada não mostra bloco", !formatResumo(fila, { agenda: null }).includes("Agenda"));
+
+const ev = (x: object) => ({ id: "e", summary: "x", start: {}, end: {}, ...x }) as any;
+ok("recorrente só sua sai", !isMeetingWorthShowing(ev({ recurringEventId: "r", attendees: [{ email: "eu", self: true }] })));
+ok("recorrente sem convidados sai", !isMeetingWorthShowing(ev({ recurringEventId: "r" })));
+ok("recorrente com cliente fica", isMeetingWorthShowing(ev({ recurringEventId: "r", attendees: [{ email: "eu", self: true }, { email: "cliente@x.com" }] })));
+ok("evento avulso fica", isMeetingWorthShowing(ev({})));
+ok("recusado sai", !isMeetingWorthShowing(ev({ attendees: [{ email: "eu", self: true, responseStatus: "declined" }, { email: "c" }] })));
+
+console.log(falhas ? `\n✗ ${falhas} falha(s)` : "\n✓ tudo certo");
+process.exit(falhas ? 1 : 0);

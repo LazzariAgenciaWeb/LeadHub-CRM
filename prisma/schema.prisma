@@ -129,7 +129,7 @@ model AssistantNote {
   done              Boolean              @default(false)
   doneAt            DateTime?
   remindedAt        DateTime? // lembrete já disparado (WhatsApp/push)
-  source            String               @default("APP") // APP | WHATSAPP | MCP | WEBHOOK | IPHONE
+  source            String               @default("APP") // APP | WHATSAPP | CLAUDE (usuário pelo MCP) | MCP (rotina) | WEBHOOK | IPHONE
   // Nome do recurso no CalDAV (Lembretes do iPhone) quando o item nasceu lá.
   caldavUid         String?
   // Lembrete exatamente como o iPhone gravou (com os campos internos dele) e quando.

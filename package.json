@@ -37,7 +37,8 @@
     "test:conversation-client": "tsx scripts/test-conversation-client.ts",
     "test:assistant-clientes": "tsx scripts/test-assistant-clientes.ts",
     "fix:conversation-clients": "tsx scripts/fix-conversation-clients.ts",
-    "test:assistant-dedupe": "tsx scripts/test-assistant-dedupe.ts"
+    "test:assistant-dedupe": "tsx scripts/test-assistant-dedupe.ts",
+    "test:assistant-fila": "tsx scripts/test-assistant-fila.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

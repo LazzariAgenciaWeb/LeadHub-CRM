@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { capFila, FILA_MAX } from "@/lib/assistant-tools/fila-cap";
 import type { LucideIcon } from "lucide-react";
 import { AlarmClock, Archive, ArchiveRestore, Banknote, Bot, CalendarDays, Check, CircleCheck, CircleDashed, CircleX, Ellipsis, ExternalLink, Filter, Flame, Forward, Hourglass, Lightbulb, MessageSquare, Mic, NotebookPen, Pencil, Plug, Plus, RefreshCw, Repeat, RotateCcw, Send, Smartphone, Square, SquareCheck, StickyNote, Trash2, TriangleAlert, Wallet, X } from "lucide-react";
 
@@ -11,8 +12,8 @@ interface ExecutedAction { tool: string; ok: boolean; message: string; link?: st
 interface ChatMsg { role: "user" | "assistant"; content: string; actions?: ExecutedAction[]; transcribed?: boolean }
 interface Pending { id: string; summary: string }
 type Quadrant = "fazer" | "agendar" | "delegar" | "eliminar";
-interface FilaItem { id: string; kind: string; title: string; sub?: string; when?: string | null; overdue?: boolean; link?: string; quadrant?: Quadrant; noteId?: string; fromRoutine?: boolean }
-interface Fila { esperandoPorMim: FilaItem[]; hoje: FilaItem[]; atrasadosAntigos: FilaItem[]; followUps: FilaItem[]; semProximaAcao: FilaItem[]; financeiro: FilaItem[]; bloquinho: FilaItem[]; generatedAt: string }
+interface FilaItem { id: string; kind: string; title: string; sub?: string; when?: string | null; overdue?: boolean; link?: string; quadrant?: Quadrant; noteId?: string; fromRoutine?: boolean; tag?: "Oportunidade" | "Lead"; conversationId?: string; leadId?: string }
+interface Fila { esperandoPorMim: FilaItem[]; hoje: FilaItem[]; atrasadosAntigos: FilaItem[]; followUps: FilaItem[]; semProximaAcao: FilaItem[]; financeiro: FilaItem[]; bloquinho: FilaItem[]; entradaCount?: number; generatedAt: string }
 interface CompanyUser { id: string; name: string }
 const QUAD: Record<Quadrant, { Icon: LucideIcon; color: string; label: string; hint: string; cls: string }> = {
   fazer:    { Icon: Flame,        color: "text-red-400",    label: "Fazer",    hint: "importante e urgente",     cls: "bg-red-500/15 text-red-300 border-red-500/30" },
@@ -170,6 +171,7 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
   const [users, setUsers] = useState<CompanyUser[]>([]);
   const [triage, setTriage] = useState(false);
   const [noteMore, setNoteMore] = useState(false);
+  const [showLater, setShowLater] = useState(false);
 
   const loadFila = useCallback(async () => {
     setFilaLoading(true);
@@ -195,6 +197,20 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
     }
     if (r.ok) { loadNotes(); loadFila(); }
     else { const j = await r.json().catch(() => ({})); alert(j.error ?? "Falhou"); }
+  }
+
+  /** Fila: fecha a conversa (falso positivo: "ok", emoji…) sem abrir o WhatsApp. */
+  async function finalizarConversa(it: FilaItem) {
+    const r = await fetch(`/api/conversations/${it.conversationId ?? it.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "close" }) });
+    if (r.ok) setFila((f) => f && { ...f, esperandoPorMim: f.esperandoPorMim.filter((x) => x.id !== it.id) });
+    else { const j = await r.json().catch(() => ({})); alert(j.error ?? "Não consegui finalizar"); }
+  }
+  /** Fila: exclui de vez o lead que nasceu de conversa e não é negócio. */
+  async function excluirLead(it: FilaItem) {
+    if (!confirm(`Excluir de vez "${it.title.replace(/^Retornar para /, "").replace(/ esfriando.*$/, "")}"? Não dá pra desfazer.`)) return;
+    const r = await fetch(`/api/leads/${it.leadId ?? it.id}`, { method: "DELETE" });
+    if (r.ok) setFila((f) => f && { ...f, followUps: f.followUps.filter((x) => x.id !== it.id) });
+    else { const j = await r.json().catch(() => ({})); alert(j.error ?? "Não consegui excluir"); }
   }
 
   async function saveNote(id: string, patch: Partial<Pick<Note, "title" | "body" | "dueAt" | "kind" | "tags">>) {
@@ -316,6 +332,9 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
     .filter((n) => !quadFilter || slotOf(n) === quadFilter)
     .filter((n) => !kindFilter || n.kind === kindFilter);
   const totalFila = fila ? fila.esperandoPorMim.length + fila.hoje.length + fila.followUps.length + fila.semProximaAcao.length + fila.financeiro.length : 0;
+  // Fila do dia: no máximo FILA_MAX itens; o resto fica em "depois" (ver fila-cap.ts).
+  const capped = fila ? capFila({ esperandoPorMim: fila.esperandoPorMim, hoje: fila.hoje, followUps: fila.followUps }) : null;
+  const filaCount = capped ? Math.min(FILA_MAX, fila!.esperandoPorMim.length + fila!.hoje.length + fila!.followUps.length) : null;
   const openCount = (arr: Note[]) => arr.filter((n) => !n.done && !n.archivedAt).length;
 
   return (
@@ -374,7 +393,7 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
         <div className="lg:col-span-5 space-y-3">
           <div className="flex items-center gap-1 bg-[#0f1623] border border-[#1e2d45] rounded-xl p-1">
             {([
-              ["fila", "Fila do dia", fila ? totalFila : null],
+              ["fila", "Fila do dia", filaCount],
               ["bloquinho", "Bloquinho", openCount(myNotes)],
               ["entrada", "Entrada", openCount(inboxNotes)],
             ] as [typeof tab, string, number | null][]).map(([key, label, count]) => (
@@ -394,27 +413,30 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
                   <button onClick={() => setTriage(true)} className="text-xs px-3 py-1.5 rounded-lg bg-amber-500 text-black font-semibold hover:bg-amber-400 whitespace-nowrap">Triagem →</button>
                 </div>
               )}
-              {fila && ([
-                ["Esperando por você", Hourglass, fila.esperandoPorMim],
-                ["Hoje", CalendarDays, fila.hoje],
-                ["Follow-ups", Repeat, fila.followUps],
-                ["Sem próxima ação", CircleDashed, fila.semProximaAcao],
-                ["Financeiro", Banknote, fila.financeiro],
-              ] as [string, LucideIcon, FilaItem[]][]).map(([title, TitleIcon, items]) => items.length > 0 && (
+              {fila && capped && ([
+                ["Esperando por você", Hourglass, showLater ? fila.esperandoPorMim : capped.visible.esperandoPorMim, fila.esperandoPorMim.length],
+                ["Hoje", CalendarDays, showLater ? fila.hoje : capped.visible.hoje, fila.hoje.length],
+                ["Negociações", Repeat, showLater ? fila.followUps : capped.visible.followUps, fila.followUps.length],
+                ["Sem próxima ação", CircleDashed, fila.semProximaAcao, fila.semProximaAcao.length],
+                ["Financeiro", Banknote, fila.financeiro, fila.financeiro.length],
+              ] as [string, LucideIcon, FilaItem[], number][]).map(([title, TitleIcon, items, total]) => items.length > 0 && (
                 <div key={title} className="bg-[#0f1623] border border-[#1e2d45] rounded-xl p-4">
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="text-sm font-semibold text-white flex items-center gap-2"><TitleIcon className="w-4 h-4 text-fuchsia-300" />{title}</h3>
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/25">{items.length}</span>
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/25">{items.length < total ? `${items.length} de ${total}` : total}</span>
                   </div>
                   <div className="space-y-1.5 max-h-[260px] overflow-y-auto pr-0.5">
                     {items.map((it) => (
                       <div key={it.id} draggable={!!it.noteId} onDragStart={(e) => it.noteId && dragNote(e, it.noteId)} title={it.noteId ? "Arraste pra um quadrante da matriz" : undefined} className={`group flex items-start gap-2 px-2.5 py-2 rounded-lg bg-[#131c2c] hover:bg-[#182234] border border-transparent hover:border-[#253449] transition-colors ${it.noteId ? "cursor-grab active:cursor-grabbing" : ""}`}>
                         {it.quadrant && <span className="mt-0.5"><QuadIcon q={it.quadrant} /></span>}
+                        {it.tag && <span className={`mt-0.5 text-[9px] font-semibold px-1.5 py-0.5 rounded border flex-shrink-0 ${it.tag === "Oportunidade" ? "text-amber-300 bg-amber-500/15 border-amber-500/30" : "text-indigo-300 bg-indigo-500/15 border-indigo-500/30"}`}>{it.tag}</span>}
                         <a {...linkProps(it.link)} onClick={(e) => { const n = it.noteId && notes.find((x) => x.id === it.noteId); if (n) { e.preventDefault(); openFromMatrix(n); } }} className="flex-1 min-w-0">
                           <div className={`text-xs truncate ${it.overdue ? "text-red-300" : "text-slate-200"}`}>{it.overdue && <Late />}{it.title}</div>
                           {(it.sub || it.when) && <div className="text-[10px] text-slate-500 truncate">{it.sub}{it.sub && it.when ? " · " : ""}{fmtWhen(it.when)}{it.fromRoutine ? " · rotina" : ""}</div>}
                         </a>
                         {it.noteId && <OpenTaskButton tasks={notes.find((x) => x.id === it.noteId)?.projectTasks} compact />}
+                        {it.kind === "whatsapp" && <button onClick={() => finalizarConversa(it)} title="Finalizar a conversa (não precisa responder)" className="flex-shrink-0 text-[11px] px-2 py-0.5 rounded bg-[#1a2535] text-slate-300 hover:bg-emerald-600/40 hover:text-white inline-flex items-center gap-1"><Check className="w-3 h-3" /> Finalizar</button>}
+                        {it.kind === "followup" && <button onClick={() => excluirLead(it)} title="Excluir o lead de vez (não é negócio)" className="flex-shrink-0 text-[11px] px-2 py-0.5 rounded bg-[#1a2535] text-slate-400 hover:bg-red-600/40 hover:text-white inline-flex items-center gap-1"><Trash2 className="w-3 h-3" /> Excluir</button>}
                         {it.noteId && (
                           <div className="hidden group-hover:flex items-center gap-1 flex-shrink-0">
                             <button onClick={() => quick(it.noteId!, "done")} title="Feito" className="text-[11px] px-1.5 py-0.5 rounded bg-emerald-600/30 text-emerald-200 hover:bg-emerald-600/50"><Check className="w-3 h-3" /></button>
@@ -427,6 +449,16 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
                   </div>
                 </div>
               ))}
+              {capped && capped.laterCount > 0 && (
+                <button onClick={() => setShowLater((v) => !v)} className="w-full text-xs px-3 py-2 rounded-xl border border-dashed border-[#253449] text-slate-400 hover:text-white">
+                  {showLater ? "Mostrar só as 7 de agora" : `Depois: mais ${capped.laterCount} item(ns) →`}
+                </button>
+              )}
+              {!!fila?.entradaCount && (
+                <button onClick={() => setTab("entrada")} className="w-full text-left text-xs px-3 py-2 rounded-xl bg-sky-500/10 border border-sky-500/25 text-sky-200 hover:bg-sky-500/15">
+                  📥 <b>{fila.entradaCount}</b> na Entrada pra triar (rotinas — não cobram na fila) →
+                </button>
+              )}
               <button onClick={loadFila} className="text-[11px] text-slate-500 hover:text-slate-300 px-1 inline-flex items-center gap-1"><RefreshCw className="w-3 h-3" /> atualizar</button>
             </div>
           )}

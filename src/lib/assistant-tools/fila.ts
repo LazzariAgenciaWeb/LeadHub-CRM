@@ -2,6 +2,8 @@ import { prisma } from "@/lib/prisma";
 import { getCalendarData, resolveContactNames } from "@/lib/calendar-data";
 import { endOfTodayInSystemTZ } from "@/lib/datetime";
 import { type ToolDef, ok, appUrl, fmtDateTime, fmtDate } from "./types";
+import { capFila } from "./fila-cap";
+export { capFila, FILA_MAX, FILA_BLOCKS, type FilaBlock } from "./fila-cap";
 
 /**
  * Fila do dia — a "próxima ação" de tudo que está vivo. Fonte única usada
@@ -22,16 +24,23 @@ export interface FilaItem {
   /** id da AssistantNote, quando o item é do bloquinho (ações rápidas na UI). */
   noteId?: string;
   fromRoutine?: boolean;
+  /** Negociações: Oportunidade vem antes de Lead (etiqueta na UI). */
+  tag?: "Oportunidade" | "Lead";
+  /** Ações rápidas na fila: finalizar conversa (whatsapp) / excluir lead (followup). */
+  conversationId?: string;
+  leadId?: string;
 }
 
 export interface FilaDoDia {
   esperandoPorMim: FilaItem[];   // WhatsApp sem resposta + chamados meus
   hoje: FilaItem[];              // tarefas (lead/projeto/pessoal) e lembretes com prazo até hoje (atraso ≤ 7 dias)
   atrasadosAntigos: FilaItem[];  // prazo vencido há mais de 7 dias — pra triagem, não pra "hoje"
-  followUps: FilaItem[];         // retornos vencidos + leads esfriando
+  followUps: FilaItem[];         // "Negociações": oportunidades primeiro, depois leads (retorno vencido ou esfriando)
   semProximaAcao: FilaItem[];    // projetos ativos sem tarefa aberta
   financeiro: FilaItem[];        // atrasadas + a faturar
   bloquinho: FilaItem[];         // tarefas pessoais sem data + ideias recentes
+  /** Itens de rotina abertos na Entrada: não entram na fila, só "N pra triar". */
+  entradaCount: number;
   generatedAt: string;
 }
 
@@ -117,7 +126,7 @@ export async function buildFilaDoDia(params: { userId: string; companyId: string
   // Grupos ficam de fora: raramente é "alguém esperando VOCÊ", só barulho.
   for (const c of cal.unansweredConvs.filter((c) => !c.isGroup).slice(0, 10)) {
     const name = (c as any).leads?.[0]?.name ?? contactNames[`${c.companyId}|${c.phone}`] ?? fmtPhone(c.phone);
-    esperandoPorMim.push({ id: c.id, kind: "whatsapp", title: `${name} está esperando resposta`, sub: (c as any).lastMessageBody?.slice(0, 60), when: (c as any).lastMessageAt, link: convHref(c.phone) });
+    esperandoPorMim.push({ id: c.id, conversationId: c.id, kind: "whatsapp", title: `${name} está esperando resposta`, sub: (c as any).lastMessageBody?.slice(0, 60), when: (c as any).lastMessageAt, link: convHref(c.phone) });
   }
   for (const t of cal.myTickets) {
     esperandoPorMim.push({ id: t.id, kind: "chamado", title: t.title, sub: t.clientCompany?.name ?? (t.type === "INTERNAL" ? "interno" : undefined), when: t.dueDate, overdue: !!t.dueDate && t.dueDate < now, link: appUrl(`/chamados/${t.id}`) });
@@ -133,7 +142,11 @@ export async function buildFilaDoDia(params: { userId: string; companyId: string
   const pushDue = (it: FilaItem) => ((it.when && it.when < oldCut) ? atrasadosAntigos : hoje).push(it);
   for (const t of leadTasks) pushDue({ id: t.id, kind: "tarefa", title: t.title, sub: `Lead ${t.lead.name ?? fmtPhone(t.lead.phone)}`, when: t.dueAt, overdue: t.dueAt < now, link: leadHref(t.lead), quadrant: "fazer" });
   for (const t of projTasks) pushDue({ id: t.id, kind: "tarefa", title: t.title, sub: `Projeto ${t.project.name}`, when: t.dueDate, overdue: !!t.dueDate && t.dueDate < now, link: appUrl(`/projetos/${t.project.id}`), quadrant: "fazer" });
+  // Entrada (rotinas) não cobra: só o que o usuário anotou entra na fila.
+  const isRoutineNote = (n: { source: string }) => n.source === "MCP" || n.source === "WEBHOOK";
+  const entradaCount = notes.filter(isRoutineNote).length;
   for (const n of notes) {
+    if (isRoutineNote(n)) continue;
     if (!n.dueAt || n.dueAt > todayEnd) continue;
     pushDue({ id: n.id, kind: n.kind === "REMINDER" ? "lembrete" : "pessoal", title: n.title, when: n.dueAt, overdue: n.dueAt < now, link: appUrl("/assistente?aba=bloquinho"), quadrant: quadrantOf(n.important, n.urgent), noteId: n.id, fromRoutine: n.source === "MCP" || n.source === "WEBHOOK" });
   }
@@ -142,9 +155,13 @@ export async function buildFilaDoDia(params: { userId: string; companyId: string
   hoje.sort(byQuadThenWhen);
   atrasadosAntigos.sort(byQuadThenWhen);
 
-  const followUps: FilaItem[] = [];
-  for (const l of cal.leadsFollowUp.slice(0, 10)) followUps.push({ id: l.id, kind: "followup", title: `Retornar para ${l.name ?? fmtPhone(l.phone)}`, when: (l as any).expectedReturnAt, overdue: true, link: leadHref(l) });
-  for (const l of cal.staleLeads.slice(0, 5)) followUps.push({ id: l.id, kind: "followup", title: `${l.name ?? fmtPhone(l.phone)} esfriando (sem contato há dias)`, link: leadHref(l) });
+  // Negociações: Oportunidade (mais perto de fechar) antes de Lead; dentro de
+  // cada uma, retorno vencido antes de "esfriando".
+  const tagOf = (p: string | null): "Oportunidade" | "Lead" => (p === "OPORTUNIDADES" ? "Oportunidade" : "Lead");
+  const followUps: FilaItem[] = [
+    ...cal.leadsFollowUp.slice(0, 10).map((l): FilaItem => ({ id: l.id, leadId: l.id, kind: "followup", tag: tagOf(l.pipeline), title: `Retornar para ${l.name ?? fmtPhone(l.phone)}`, when: (l as any).expectedReturnAt, overdue: true, link: leadHref(l) })),
+    ...cal.staleLeads.slice(0, 5).map((l): FilaItem => ({ id: l.id, leadId: l.id, kind: "followup", tag: tagOf(l.pipeline), title: `${l.name ?? fmtPhone(l.phone)} esfriando (sem contato há dias)`, link: leadHref(l) })),
+  ].sort((a, b) => (a.tag === b.tag ? 0 : a.tag === "Oportunidade" ? -1 : 1));
 
   const semProximaAcao: FilaItem[] = staleProjects.map((p) => ({
     id: p.id, kind: "projeto_parado", title: p.name, sub: `${p.clientCompany?.name ?? "sem cliente"} · sem tarefa aberta desde ${fmtDate(p.updatedAt)}`, when: p.updatedAt, link: appUrl(`/projetos/${p.id}`),
@@ -168,11 +185,11 @@ export async function buildFilaDoDia(params: { userId: string; companyId: string
   }
 
   const bloquinho: FilaItem[] = notes
-    .filter((n) => !n.dueAt || n.dueAt > todayEnd)
+    .filter((n) => !isRoutineNote(n) && (!n.dueAt || n.dueAt > todayEnd))
     .slice(0, 12)
     .map((n) => ({ id: n.id, kind: n.kind === "REMINDER" ? "lembrete" : "pessoal", title: `${n.kind === "IDEA" ? "💡 " : n.kind === "NOTE" ? "📝 " : n.kind === "REMINDER" ? "⏰ " : "☑️ "}${n.title}`, when: n.dueAt, link: appUrl("/assistente?aba=bloquinho"), quadrant: quadrantOf(n.important, n.urgent), noteId: n.id }));
 
-  return { esperandoPorMim, hoje, atrasadosAntigos, followUps, semProximaAcao, financeiro, bloquinho, generatedAt: now.toISOString() };
+  return { esperandoPorMim, hoje, atrasadosAntigos, followUps, semProximaAcao, financeiro, bloquinho, entradaCount, generatedAt: now.toISOString() };
 }
 
 export function quadrantOf(important: boolean, urgent: boolean): "fazer" | "agendar" | "delegar" | "eliminar" {
@@ -184,7 +201,7 @@ export function formatFila(f: FilaDoDia, opts?: { max?: number }): string {
   const max = opts?.max ?? 6;
   const sec = (title: string, items: FilaItem[]) => {
     if (!items.length) return null;
-    const lines = items.slice(0, max).map((i) => `• ${i.overdue ? "⚠️ " : ""}${i.title}${i.sub ? ` — ${i.sub}` : ""}${i.when ? ` (${fmtDateTime(i.when)})` : ""}`);
+    const lines = items.slice(0, max).map((i) => `• ${i.overdue ? "⚠️ " : ""}${i.tag ? `[${i.tag}] ` : ""}${i.title}${i.sub ? ` — ${i.sub}` : ""}${i.when ? ` (${fmtDateTime(i.when)})` : ""}`);
     if (items.length > max) lines.push(`  …e mais ${items.length - max}`);
     return `*${title}* (${items.length})\n${lines.join("\n")}`;
   };
@@ -192,9 +209,37 @@ export function formatFila(f: FilaDoDia, opts?: { max?: number }): string {
     f.atrasadosAntigos.length ? `*⚠️ ${f.atrasadosAntigos.length} atrasado(s) há mais de 7 dias* — vale uma triagem: feito, adiar, delegar ou arquivar.` : null,
     sec("⏳ Esperando por você", f.esperandoPorMim),
     sec("📅 Hoje", f.hoje),
-    sec("🔁 Follow-ups", f.followUps),
+    sec("🤝 Negociações", f.followUps),
     sec("🕳️ Sem próxima ação", f.semProximaAcao),
     sec("💰 Financeiro", f.financeiro),
+  ].filter(Boolean);
+  return blocks.length ? blocks.join("\n\n") : "Nada pendente. Dia limpo. ✅";
+}
+
+/**
+ * Resumo das 8h no WhatsApp: a MESMA fila da tela (limite de 7, ver fila-cap.ts),
+ * separada por assunto, com a agenda do dia em cima (pra ver se tem reunião)
+ * e a contagem da Entrada embaixo. Financeiro é 1 linha por assunto.
+ */
+export function formatResumo(f: FilaDoDia, opts: { agenda?: { time: string | null; title: string; meet: boolean }[] | null } = {}): string {
+  const { visible, laterCount } = capFila({ esperandoPorMim: f.esperandoPorMim, hoje: f.hoje, followUps: f.followUps });
+  const line = (i: FilaItem) => `• ${i.overdue ? "⚠️ " : ""}${i.tag ? `[${i.tag}] ` : ""}${i.title}${i.sub ? ` — ${i.sub}` : ""}`;
+  const sec = (title: string, items: FilaItem[]) => (items.length ? `*${title}*\n${items.map(line).join("\n")}` : null);
+  const pessoas = visible.esperandoPorMim.filter((i) => i.kind === "whatsapp");
+  const chamados = visible.esperandoPorMim.filter((i) => i.kind !== "whatsapp");
+  const agenda = opts.agenda == null ? null
+    : opts.agenda.length ? `*📅 Agenda de hoje*\n${opts.agenda.map((e) => `• ${e.time ?? "dia todo"} — ${e.title}${e.meet ? " (Meet)" : ""}`).join("\n")}`
+    : "*📅 Agenda de hoje*\nSem reunião marcada.";
+  const blocks = [
+    agenda,
+    sec("💬 Esperando resposta", pessoas),
+    sec("🎫 Chamados", chamados),
+    sec("✅ Pra fazer hoje", visible.hoje),
+    sec("🤝 Negociações", visible.followUps),
+    sec("💰 Financeiro", f.financeiro.map((i) => ({ ...i, sub: undefined }))),
+    laterCount ? `_…e mais ${laterCount} pra depois, na tela._` : null,
+    f.atrasadosAntigos.length ? `⚠️ ${f.atrasadosAntigos.length} atrasado(s) há mais de 7 dias esperando triagem.` : null,
+    f.entradaCount ? `📥 ${f.entradaCount} na Entrada pra triar (rotinas — não cobram).` : null,
   ].filter(Boolean);
   return blocks.length ? blocks.join("\n\n") : "Nada pendente. Dia limpo. ✅";
 }

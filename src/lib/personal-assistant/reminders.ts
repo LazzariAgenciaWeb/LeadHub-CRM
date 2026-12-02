@@ -1,7 +1,9 @@
 import { prisma } from "@/lib/prisma";
 import { reconcileTaskNotes } from "./task-links";
 import { sendPushToUser } from "@/lib/push";
-import { buildFilaDoDia, formatFila } from "@/lib/assistant-tools/registry";
+import { buildFilaDoDia } from "@/lib/assistant-tools/registry";
+import { formatResumo, FILA_MAX } from "@/lib/assistant-tools/fila";
+import { getTodayAgenda } from "./agenda";
 import { fmtDateTime, appUrl } from "@/lib/assistant-tools/types";
 import { sendAssistantMessage } from "./whatsapp";
 import { userCanUseAssistant } from "./access";
@@ -69,10 +71,11 @@ export async function sendDailySummaries(force = false): Promise<{ sent: number;
     const last = await prisma.setting.findUnique({ where: { key } });
     if (!force && last?.value === today) { skipped++; continue; }
     const fila = await buildFilaDoDia({ userId: u.id, companyId: u.companyId!, isManager: u.role !== "CLIENT" });
-    const total = fila.esperandoPorMim.length + fila.hoje.length + fila.followUps.length + fila.semProximaAcao.length + fila.financeiro.length;
-    const head = `Bom dia, ${u.name.split(" ")[0]}! ${total === 0 ? "Nada pendente hoje. ✅" : `Você tem *${total}* coisa(s) pedindo ação:`}`;
+    const total = Math.min(FILA_MAX, fila.esperandoPorMim.length + fila.hoje.length + fila.followUps.length);
+    const agenda = await getTodayAgenda(u.id);
+    const head = `Bom dia, ${u.name.split(" ")[0]}! ${total === 0 ? "Nada pendente hoje. ✅" : `Suas *${total}* de hoje:`}`;
     const digest = await takeDigest(u.id);
-    const body = [total === 0 ? head : `${head}\n\n${formatFila(fila, { max: 5 })}`, digest?.text, appUrl("/assistente")].filter(Boolean).join("\n\n");
+    const body = [`${head}\n\n${formatResumo(fila, { agenda })}`, digest?.text, appUrl("/assistente")].filter(Boolean).join("\n\n");
     const ok = await sendAssistantMessage(u.id, body);
     if (ok && digest) await markDigestSent(digest.ids);
     await prisma.setting.upsert({ where: { key }, update: { value: today }, create: { key, value: today } });

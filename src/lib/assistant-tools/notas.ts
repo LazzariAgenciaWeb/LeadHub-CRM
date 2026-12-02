@@ -21,6 +21,10 @@ function cleanTags(t: unknown): string[] {
 }
 
 const TAREFAS_PROP = { type: "array", items: { type: "string" }, description: "Ids de tarefas de projeto (ProjectTask) que este item acompanha. O bloquinho mostra o botão 'Abrir tarefa' e o item se CONCLUI SOZINHO quando a(s) tarefa(s) forem concluídas — use pra avisos do tipo 'resolva na tarefa X'. Não precisa repetir o link do GoHub no body. (Sem este campo, o link /projetos/…?tarefa=… no texto é reconhecido.)" } as const;
+// Bloquinho × Entrada: pelo MCP chegam tanto o usuário conversando com o Claude
+// quanto rotinas agendadas. Sem "usuario", conta como rotina (Entrada).
+const ORIGEM_PROP = { type: "string", enum: ["usuario", "rotina"], description: "Só pelo Claude/MCP. 'usuario' = a pessoa está conversando com você agora e pediu pra anotar (vai pro Bloquinho dela e pode cobrar na fila). 'rotina' = tarefa agendada/automação trazendo aviso (vai pra Entrada, não cobra; ela tria 1x por dia). Na dúvida numa conversa ao vivo, use 'usuario'." } as const;
+type Origem = "usuario" | "rotina";
 const FORCAR_PROP = { type: "boolean", description: "true = criar um item novo mesmo que já exista um do mesmo assunto (default: acrescenta ao existente)." } as const;
 // Matriz de Eisenhower
 const IMPORTANT_PROP = { type: "boolean", description: "Importante = contribui pro objetivo/cliente/dinheiro (default true). Não importante = pode ser delegado ou eliminado." } as const;
@@ -37,16 +41,17 @@ function isSoon(d: Date | null | undefined, now: Date): boolean {
 
 /** Entrada única (regras → auto-resolução → mesmo assunto → cria). Ver intake.ts. */
 async function createOrAppend(ctx: { userId: string; companyId: string; channel: string; userName: string }, input: {
-  kind: Kind; title: string; body?: string | null; dueAt?: Date | null; clientCompanyId?: string | null; tags?: string[]; forcarNovo?: boolean; important?: boolean; urgent?: boolean; projectTaskIds?: string[];
+  origem?: Origem; kind: Kind; title: string; body?: string | null; dueAt?: Date | null; clientCompanyId?: string | null; tags?: string[]; forcarNovo?: boolean; important?: boolean; urgent?: boolean; projectTaskIds?: string[];
 }): Promise<{ created: boolean; id: string; title: string; message: string }> {
   const r = await intakeNote(
-    { userId: ctx.userId, companyId: ctx.companyId, userName: ctx.userName, channel: ctx.channel },
+    // "CLAUDE" = o próprio usuário pelo Claude: conta como Bloquinho (MCP/WEBHOOK = Entrada).
+    { userId: ctx.userId, companyId: ctx.companyId, userName: ctx.userName, channel: ctx.channel === "MCP" && input.origem === "usuario" ? "CLAUDE" : ctx.channel },
     { kind: input.kind, title: input.title, body: input.body, dueAt: input.dueAt, tags: cleanTags(input.tags), clientCompanyId: input.clientCompanyId, important: input.important, urgent: input.urgent, forceNew: input.forcarNovo, projectTaskIds: input.projectTaskIds?.filter((x) => typeof x === "string") },
   );
   return { created: r.action === "created", id: r.id, title: r.title, message: r.message };
 }
 
-export const anotar: ToolDef<{ kind?: "IDEA" | "NOTE"; title: string; body?: string; clientCompanyId?: string; tags?: string[]; forcarNovo?: boolean; importante?: boolean; urgente?: boolean }> = {
+export const anotar: ToolDef<{ origem?: Origem; kind?: "IDEA" | "NOTE"; title: string; body?: string; clientCompanyId?: string; tags?: string[]; forcarNovo?: boolean; importante?: boolean; urgente?: boolean }> = {
   name: "anotar",
   description:
     "Guarda uma ideia (kind=IDEA) ou nota livre (kind=NOTE) no bloquinho do usuário. Use quando ele disser 'anota aí', 'tive uma ideia', 'lembrar que...' sem data. title = frase curta; body = o resto do conteúdo, se houver. Se já existir item aberto do mesmo assunto, o conteúdo é ACRESCENTADO nele (não duplica).",
@@ -61,49 +66,50 @@ export const anotar: ToolDef<{ kind?: "IDEA" | "NOTE"; title: string; body?: str
       forcarNovo: FORCAR_PROP,
       importante: IMPORTANT_PROP,
       urgente: URGENT_PROP,
+      origem: ORIGEM_PROP,
     },
     required: ["title"],
   },
   mutating: true,
   run: async (input, ctx) => {
     const kind: Kind = input.kind === "IDEA" ? "IDEA" : "NOTE";
-    const r = await createOrAppend(ctx, { kind, title: input.title, body: input.body, clientCompanyId: input.clientCompanyId, tags: input.tags, forcarNovo: input.forcarNovo, important: input.importante, urgent: input.urgente ?? false });
+    const r = await createOrAppend(ctx, { origem: input.origem, kind, title: input.title, body: input.body, clientCompanyId: input.clientCompanyId, tags: input.tags, forcarNovo: input.forcarNovo, important: input.importante, urgent: input.urgente ?? false });
     return ok(r.message, { data: { id: r.id, appended: !r.created }, link: appUrl("/assistente?aba=bloquinho") });
   },
 };
 
-export const criarLembrete: ToolDef<{ title: string; dueAt: string; body?: string; tags?: string[]; forcarNovo?: boolean; importante?: boolean; urgente?: boolean; tarefasProjeto?: string[] }> = {
+export const criarLembrete: ToolDef<{ origem?: Origem; title: string; dueAt: string; body?: string; tags?: string[]; forcarNovo?: boolean; importante?: boolean; urgente?: boolean; tarefasProjeto?: string[] }> = {
   name: "criar_lembrete",
   description:
     "Cria um lembrete com data e hora (ISO 8601 com offset -03:00). Na hora marcada o usuário recebe a mensagem no WhatsApp e no app. Use pra 'me lembra de X às Y'. Se o usuário disser só o dia, assuma 09:00. Se já existir item aberto do mesmo assunto, acrescenta nele e antecipa o prazo se o novo for antes.",
   input_schema: {
     type: "object",
-    properties: { title: { type: "string" }, dueAt: { type: "string" }, body: { type: "string" }, tags: TAGS_PROP, forcarNovo: FORCAR_PROP, importante: IMPORTANT_PROP, urgente: URGENT_PROP, tarefasProjeto: TAREFAS_PROP },
+    properties: { title: { type: "string" }, dueAt: { type: "string" }, body: { type: "string" }, tags: TAGS_PROP, forcarNovo: FORCAR_PROP, importante: IMPORTANT_PROP, urgente: URGENT_PROP, tarefasProjeto: TAREFAS_PROP, origem: ORIGEM_PROP },
     required: ["title", "dueAt"],
   },
   mutating: true,
   run: async (input, ctx) => {
     const due = parseDate(input.dueAt);
     if (!due) return fail("dueAt inválido.");
-    const r = await createOrAppend(ctx, { kind: "REMINDER", title: input.title, body: input.body, dueAt: due, tags: input.tags, forcarNovo: input.forcarNovo, important: input.importante, urgent: input.urgente, projectTaskIds: input.tarefasProjeto });
+    const r = await createOrAppend(ctx, { origem: input.origem, kind: "REMINDER", title: input.title, body: input.body, dueAt: due, tags: input.tags, forcarNovo: input.forcarNovo, important: input.importante, urgent: input.urgente, projectTaskIds: input.tarefasProjeto });
     return ok(r.message, { data: { id: r.id, appended: !r.created } });
   },
 };
 
-export const criarTarefaPessoal: ToolDef<{ title: string; dueAt?: string; body?: string; clientCompanyId?: string; tags?: string[]; forcarNovo?: boolean; importante?: boolean; urgente?: boolean; tarefasProjeto?: string[] }> = {
+export const criarTarefaPessoal: ToolDef<{ origem?: Origem; title: string; dueAt?: string; body?: string; clientCompanyId?: string; tags?: string[]; forcarNovo?: boolean; importante?: boolean; urgente?: boolean; tarefasProjeto?: string[] }> = {
   name: "criar_tarefa_pessoal",
   description:
     "Cria uma tarefa pessoal rápida (to-do do próprio usuário, fora de projetos e chamados). dueAt SÓ quando houver prazo real (não invente data); sem prazo ela fica no bloquinho sem entrar em 'Hoje'. Conteúdo pra gravar (reels) = importante, não urgente, sem dueAt (quadrante Agendar). Aparece na fila do dia quando tem prazo. Prefira criar_chamado quando for demanda de cliente ou da equipe, e criar_tarefa_projeto quando pertencer a um projeto. Se já existir item aberto do mesmo assunto, o conteúdo é ACRESCENTADO nele (não duplica).",
   input_schema: {
     type: "object",
-    properties: { title: { type: "string" }, dueAt: { type: "string" }, body: { type: "string" }, clientCompanyId: { type: "string" }, tags: TAGS_PROP, forcarNovo: FORCAR_PROP, importante: IMPORTANT_PROP, urgente: URGENT_PROP, tarefasProjeto: TAREFAS_PROP },
+    properties: { title: { type: "string" }, dueAt: { type: "string" }, body: { type: "string" }, clientCompanyId: { type: "string" }, tags: TAGS_PROP, forcarNovo: FORCAR_PROP, importante: IMPORTANT_PROP, urgente: URGENT_PROP, tarefasProjeto: TAREFAS_PROP, origem: ORIGEM_PROP },
     required: ["title"],
   },
   mutating: true,
   run: async (input, ctx) => {
     const due = input.dueAt ? parseDate(input.dueAt) : null;
     if (input.dueAt && !due) return fail("dueAt inválido.");
-    const r = await createOrAppend(ctx, { kind: "TASK", title: input.title, body: input.body, dueAt: due, clientCompanyId: input.clientCompanyId, tags: input.tags, forcarNovo: input.forcarNovo, important: input.importante, urgent: input.urgente, projectTaskIds: input.tarefasProjeto });
+    const r = await createOrAppend(ctx, { origem: input.origem, kind: "TASK", title: input.title, body: input.body, dueAt: due, clientCompanyId: input.clientCompanyId, tags: input.tags, forcarNovo: input.forcarNovo, important: input.importante, urgent: input.urgente, projectTaskIds: input.tarefasProjeto });
     return ok(r.message, { data: { id: r.id, appended: !r.created } });
   },
 };
@@ -149,7 +155,7 @@ export const listarAnotacoes: ToolDef<{ kind?: Kind; incluirConcluidas?: boolean
         ...(input.query ? { OR: [{ title: { contains: input.query, mode: "insensitive" } }, { body: { contains: input.query, mode: "insensitive" } }] } : {}),
         ...(input.tag ? { tags: { has: input.tag.trim().toLowerCase() } } : {}),
         ...(input.quadrante ? { important: input.quadrante === "fazer" || input.quadrante === "agendar", urgent: input.quadrante === "fazer" || input.quadrante === "delegar" } : {}),
-        ...(input.origem === "meu" ? { source: { in: ["APP", "WHATSAPP", "IPHONE"] } } : input.origem === "rotinas" ? { source: { in: ["MCP", "WEBHOOK"] } } : {}),
+        ...(input.origem === "meu" ? { source: { in: ["APP", "WHATSAPP", "IPHONE", "CLAUDE"] } } : input.origem === "rotinas" ? { source: { in: ["MCP", "WEBHOOK"] } } : {}),
         ...(input.atrasadas ? { dueAt: { lt: ctx.now } } : {}),
       },
       orderBy: [{ done: "asc" }, { dueAt: { sort: "asc", nulls: "last" } }, { createdAt: "desc" }],

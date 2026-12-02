@@ -22,8 +22,10 @@ export interface GoogleCalendarEvent {
   status?: string;
   htmlLink?: string;
   hangoutLink?: string;
-  attendees?: { email: string; displayName?: string; responseStatus?: string }[];
+  attendees?: { email: string; displayName?: string; responseStatus?: string; self?: boolean }[];
   organizer?: { email?: string; displayName?: string; self?: boolean };
+  /** Presente quando o evento é uma ocorrência de uma série recorrente. */
+  recurringEventId?: string;
 }
 
 /**
