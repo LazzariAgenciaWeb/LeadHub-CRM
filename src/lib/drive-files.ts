@@ -1,0 +1,131 @@
+import { randomUUID } from "crypto";
+import { prisma } from "./prisma";
+import { Prisma } from "@/generated/prisma";
+import { readComments, sanitizeComments, DRIVE_IMPORT_PREFIX, type TaskCommentAttachment } from "./checklist";
+import { putObject, storageEnabled, S3_BUCKET, MAX_FILE_BYTES } from "./storage/s3";
+import { safeKeyName } from "./storage/access";
+import { driveDownload, driveVersionOf, type DriveFile } from "./google-drive";
+
+/**
+ * Artes do Drive → anexos da tarefa (cópia no MinIO, igual ao "Trazer do
+ * ClickUp"). A partir daí é tudo o mesmo caminho: carrossel, link de
+ * aprovação, Antes/Agora.
+ *
+ * Arquivo que já veio e mudou no Drive entra como NOVA VERSÃO ligada à cópia
+ * anterior (rep) — o ajuste pedido nele fica feito e a linha do tempo registra.
+ */
+
+export type DriveImportState = "new" | "imported" | "changed";
+
+/** Cópias já trazidas dos arquivos, por arquivo do Drive (a mais recente). */
+export async function importedCopies(projectId: string, driveFileIds: string[]) {
+  if (!driveFileIds.length) return new Map<string, { id: string; taskId: string; version: string | null }>();
+  const rows = await prisma.storageObject.findMany({
+    where:   { driveFileId: { in: driveFileIds }, projectTask: { projectId } },
+    orderBy: { createdAt: "asc" },
+    select:  { id: true, driveFileId: true, driveVersion: true, projectTaskId: true },
+  });
+  const out = new Map<string, { id: string; taskId: string; version: string | null }>();
+  for (const r of rows) out.set(r.driveFileId!, { id: r.id, taskId: r.projectTaskId!, version: r.driveVersion });
+  return out;
+}
+
+export function importState(f: DriveFile, copy: { version: string | null } | undefined): DriveImportState {
+  if (!copy) return "new";
+  return copy.version === driveVersionOf(f) ? "imported" : "changed";
+}
+
+/**
+ * Traz os arquivos pra tarefa. Pula o que já está igual; o que mudou entra
+ * como versão nova da cópia anterior DESTA tarefa.
+ */
+export async function importDriveFiles(
+  taskId: string,
+  files: DriveFile[],
+  author: { id?: string | null; name?: string | null },
+): Promise<{ imported: number; versions: number; skipped: number; errors: string[] }> {
+  if (!storageEnabled()) throw new Error("Storage (MinIO) não configurado");
+  const task = await prisma.projectTask.findUnique({
+    where:  { id: taskId },
+    select: { id: true, projectId: true, project: { select: { setor: { select: { companyId: true } } } } },
+  });
+  if (!task) throw new Error("Tarefa não encontrada");
+  const agencyId = task.project.setor.companyId;
+  // Sessão de usuário que já não existe (apagado, ambiente de teste) não pode
+  // derrubar a cópia por causa da referência de quem subiu.
+  const uploaderId = author.id && (await prisma.user.findUnique({ where: { id: author.id }, select: { id: true } })) ? author.id : null;
+
+  const prev = await prisma.storageObject.findMany({
+    where:   { projectTaskId: taskId, driveFileId: { in: files.map((f) => f.id) } },
+    orderBy: { createdAt: "asc" },
+    select:  { id: true, driveFileId: true, driveVersion: true, fileName: true },
+  });
+  const last = new Map(prev.map((p) => [p.driveFileId!, p]));
+
+  const snaps: TaskCommentAttachment[] = [];
+  const errors: string[] = [];
+  let skipped = 0;
+  for (const f of files) {
+    const before = last.get(f.id);
+    const version = driveVersionOf(f);
+    if (before && before.driveVersion === version) { skipped++; continue; }
+    try {
+      if (f.size && f.size > MAX_FILE_BYTES) throw new Error(`acima de ${Math.round(MAX_FILE_BYTES / 1024 / 1024)} MB`);
+      const buf = await driveDownload(f.id, MAX_FILE_BYTES);
+      const key = `companies/${agencyId}/project-tasks/${taskId}/${randomUUID()}/${safeKeyName(f.name)}`;
+      await putObject(key, buf, f.mimeType || "application/octet-stream");
+      const obj = await prisma.storageObject.create({
+        data: {
+          companyId: agencyId, bucket: S3_BUCKET, key, fileName: f.name, mimeType: f.mimeType || "application/octet-stream",
+          size: buf.length, status: "READY", projectTaskId: taskId, driveFileId: f.id, driveVersion: version,
+          uploadedById: uploaderId,
+        },
+      });
+      snaps.push({ id: obj.id, fileName: f.name, mimeType: obj.mimeType, size: buf.length, ...(before ? { rep: before.id } : {}) });
+    } catch (e) {
+      errors.push(`${f.name}: ${(e as Error)?.message ?? e}`);
+    }
+  }
+
+  if (snaps.length) {
+    const fresh = await prisma.projectTask.findUnique({ where: { id: taskId }, select: { comments: true } });
+    const versions = snaps.filter((s) => s.rep).length;
+    const novos = snaps.length - versions;
+    const partes = [
+      novos ? `${novos} arquivo${novos > 1 ? "s" : ""}` : "",
+      versions ? `${versions} versão${versions > 1 ? "ões" : ""} nova${versions > 1 ? "s" : ""}` : "",
+    ].filter(Boolean).join(" + ");
+    const next = [...readComments(fresh?.comments), {
+      text: `${DRIVE_IMPORT_PREFIX} (${partes})`,
+      at: new Date().toISOString(),
+      ...(author.name ? { au: author.name } : {}),
+      attachments: snaps,
+    }];
+    await prisma.projectTask.update({ where: { id: taskId }, data: { comments: sanitizeComments(next) ?? Prisma.DbNull } });
+
+    // Versão nova de arte que voltou com ajuste: o ajuste fica feito (mesma
+    // regra do "Subir nova versão").
+    const reps = snaps.filter((s) => s.rep);
+    const prevName = new Map(prev.map((p) => [p.id, p.fileName]));
+    if (reps.length) {
+      await prisma.projectTaskAdjustment.updateMany({
+        where: { taskId, fileId: { in: reps.map((a) => a.rep!) }, sentAt: { not: null }, doneAt: null },
+        data:  { doneAt: new Date(), doneByName: author.name ?? "Equipe" },
+      }).catch(() => {});
+    }
+    await prisma.projectTaskEvent.createMany({
+      data: [
+        ...(novos ? [{
+          taskId, projectId: task.projectId, type: "DRIVE_IMPORT",
+          toText: snaps.filter((s) => !s.rep).map((s) => s.fileName).join(", ").slice(0, 500),
+          authorId: author.id ?? null, authorName: author.name ?? null,
+        }] : []),
+        ...reps.map((a) => ({
+          taskId, projectId: task.projectId, type: "VERSION", fromText: prevName.get(a.rep!) ?? null, toText: a.fileName,
+          authorId: author.id ?? null, authorName: author.name ?? null,
+        })),
+      ],
+    }).catch(() => {});
+  }
+  return { imported: snaps.length - snaps.filter((s) => s.rep).length, versions: snaps.filter((s) => s.rep).length, skipped, errors };
+}

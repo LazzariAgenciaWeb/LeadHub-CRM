@@ -65765,6 +65765,8 @@ export namespace Prisma {
     visibleToClient: boolean | null
     completedAt: Date | null
     taskFlowId: string | null
+    driveFolderId: string | null
+    driveFolderName: string | null
     createdAt: Date | null
   }
 
@@ -65778,6 +65780,8 @@ export namespace Prisma {
     visibleToClient: boolean | null
     completedAt: Date | null
     taskFlowId: string | null
+    driveFolderId: string | null
+    driveFolderName: string | null
     createdAt: Date | null
   }
 
@@ -65791,6 +65795,8 @@ export namespace Prisma {
     visibleToClient: number
     completedAt: number
     taskFlowId: number
+    driveFolderId: number
+    driveFolderName: number
     createdAt: number
     _all: number
   }
@@ -65814,6 +65820,8 @@ export namespace Prisma {
     visibleToClient?: true
     completedAt?: true
     taskFlowId?: true
+    driveFolderId?: true
+    driveFolderName?: true
     createdAt?: true
   }
 
@@ -65827,6 +65835,8 @@ export namespace Prisma {
     visibleToClient?: true
     completedAt?: true
     taskFlowId?: true
+    driveFolderId?: true
+    driveFolderName?: true
     createdAt?: true
   }
 
@@ -65840,6 +65850,8 @@ export namespace Prisma {
     visibleToClient?: true
     completedAt?: true
     taskFlowId?: true
+    driveFolderId?: true
+    driveFolderName?: true
     createdAt?: true
     _all?: true
   }
@@ -65940,6 +65952,8 @@ export namespace Prisma {
     visibleToClient: boolean
     completedAt: Date | null
     taskFlowId: string | null
+    driveFolderId: string | null
+    driveFolderName: string | null
     createdAt: Date
     _count: ProjectServiceCountAggregateOutputType | null
     _avg: ProjectServiceAvgAggregateOutputType | null
@@ -65972,6 +65986,8 @@ export namespace Prisma {
     visibleToClient?: boolean
     completedAt?: boolean
     taskFlowId?: boolean
+    driveFolderId?: boolean
+    driveFolderName?: boolean
     createdAt?: boolean
     project?: boolean | SetorClickupListDefaultArgs<ExtArgs>
     service?: boolean | ProjectService$serviceArgs<ExtArgs>
@@ -65991,6 +66007,8 @@ export namespace Prisma {
     visibleToClient?: boolean
     completedAt?: boolean
     taskFlowId?: boolean
+    driveFolderId?: boolean
+    driveFolderName?: boolean
     createdAt?: boolean
     project?: boolean | SetorClickupListDefaultArgs<ExtArgs>
     service?: boolean | ProjectService$serviceArgs<ExtArgs>
@@ -66007,6 +66025,8 @@ export namespace Prisma {
     visibleToClient?: boolean
     completedAt?: boolean
     taskFlowId?: boolean
+    driveFolderId?: boolean
+    driveFolderName?: boolean
     createdAt?: boolean
   }
 
@@ -66043,6 +66063,8 @@ export namespace Prisma {
       visibleToClient: boolean
       completedAt: Date | null
       taskFlowId: string | null
+      driveFolderId: string | null
+      driveFolderName: string | null
       createdAt: Date
     }, ExtArgs["result"]["projectService"]>
     composites: {}
@@ -66451,6 +66473,8 @@ export namespace Prisma {
     readonly visibleToClient: FieldRef<"ProjectService", 'Boolean'>
     readonly completedAt: FieldRef<"ProjectService", 'DateTime'>
     readonly taskFlowId: FieldRef<"ProjectService", 'String'>
+    readonly driveFolderId: FieldRef<"ProjectService", 'String'>
+    readonly driveFolderName: FieldRef<"ProjectService", 'String'>
     readonly createdAt: FieldRef<"ProjectService", 'DateTime'>
   }
     
@@ -163566,6 +163590,8 @@ export namespace Prisma {
     projectTaskId: string | null
     libraryCompanyId: string | null
     clickupAttachmentId: string | null
+    driveFileId: string | null
+    driveVersion: string | null
     uploadedById: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -163585,6 +163611,8 @@ export namespace Prisma {
     projectTaskId: string | null
     libraryCompanyId: string | null
     clickupAttachmentId: string | null
+    driveFileId: string | null
+    driveVersion: string | null
     uploadedById: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -163604,6 +163632,8 @@ export namespace Prisma {
     projectTaskId: number
     libraryCompanyId: number
     clickupAttachmentId: number
+    driveFileId: number
+    driveVersion: number
     uploadedById: number
     createdAt: number
     updatedAt: number
@@ -163633,6 +163663,8 @@ export namespace Prisma {
     projectTaskId?: true
     libraryCompanyId?: true
     clickupAttachmentId?: true
+    driveFileId?: true
+    driveVersion?: true
     uploadedById?: true
     createdAt?: true
     updatedAt?: true
@@ -163652,6 +163684,8 @@ export namespace Prisma {
     projectTaskId?: true
     libraryCompanyId?: true
     clickupAttachmentId?: true
+    driveFileId?: true
+    driveVersion?: true
     uploadedById?: true
     createdAt?: true
     updatedAt?: true
@@ -163671,6 +163705,8 @@ export namespace Prisma {
     projectTaskId?: true
     libraryCompanyId?: true
     clickupAttachmentId?: true
+    driveFileId?: true
+    driveVersion?: true
     uploadedById?: true
     createdAt?: true
     updatedAt?: true
@@ -163777,6 +163813,8 @@ export namespace Prisma {
     projectTaskId: string | null
     libraryCompanyId: string | null
     clickupAttachmentId: string | null
+    driveFileId: string | null
+    driveVersion: string | null
     uploadedById: string | null
     createdAt: Date
     updatedAt: Date
@@ -163815,6 +163853,8 @@ export namespace Prisma {
     projectTaskId?: boolean
     libraryCompanyId?: boolean
     clickupAttachmentId?: boolean
+    driveFileId?: boolean
+    driveVersion?: boolean
     uploadedById?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -163841,6 +163881,8 @@ export namespace Prisma {
     projectTaskId?: boolean
     libraryCompanyId?: boolean
     clickupAttachmentId?: boolean
+    driveFileId?: boolean
+    driveVersion?: boolean
     uploadedById?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -163865,6 +163907,8 @@ export namespace Prisma {
     projectTaskId?: boolean
     libraryCompanyId?: boolean
     clickupAttachmentId?: boolean
+    driveFileId?: boolean
+    driveVersion?: boolean
     uploadedById?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -163912,6 +163956,8 @@ export namespace Prisma {
       projectTaskId: string | null
       libraryCompanyId: string | null
       clickupAttachmentId: string | null
+      driveFileId: string | null
+      driveVersion: string | null
       uploadedById: string | null
       createdAt: Date
       updatedAt: Date
@@ -164328,6 +164374,8 @@ export namespace Prisma {
     readonly projectTaskId: FieldRef<"StorageObject", 'String'>
     readonly libraryCompanyId: FieldRef<"StorageObject", 'String'>
     readonly clickupAttachmentId: FieldRef<"StorageObject", 'String'>
+    readonly driveFileId: FieldRef<"StorageObject", 'String'>
+    readonly driveVersion: FieldRef<"StorageObject", 'String'>
     readonly uploadedById: FieldRef<"StorageObject", 'String'>
     readonly createdAt: FieldRef<"StorageObject", 'DateTime'>
     readonly updatedAt: FieldRef<"StorageObject", 'DateTime'>
@@ -184139,6 +184187,8 @@ export namespace Prisma {
     visibleToClient: 'visibleToClient',
     completedAt: 'completedAt',
     taskFlowId: 'taskFlowId',
+    driveFolderId: 'driveFolderId',
+    driveFolderName: 'driveFolderName',
     createdAt: 'createdAt'
   };
 
@@ -185842,6 +185892,8 @@ export namespace Prisma {
     projectTaskId: 'projectTaskId',
     libraryCompanyId: 'libraryCompanyId',
     clickupAttachmentId: 'clickupAttachmentId',
+    driveFileId: 'driveFileId',
+    driveVersion: 'driveVersion',
     uploadedById: 'uploadedById',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -192117,6 +192169,8 @@ export namespace Prisma {
     visibleToClient?: BoolFilter<"ProjectService"> | boolean
     completedAt?: DateTimeNullableFilter<"ProjectService"> | Date | string | null
     taskFlowId?: StringNullableFilter<"ProjectService"> | string | null
+    driveFolderId?: StringNullableFilter<"ProjectService"> | string | null
+    driveFolderName?: StringNullableFilter<"ProjectService"> | string | null
     createdAt?: DateTimeFilter<"ProjectService"> | Date | string
     project?: XOR<SetorClickupListRelationFilter, SetorClickupListWhereInput>
     service?: XOR<ServiceNullableRelationFilter, ServiceWhereInput> | null
@@ -192135,6 +192189,8 @@ export namespace Prisma {
     visibleToClient?: SortOrder
     completedAt?: SortOrderInput | SortOrder
     taskFlowId?: SortOrderInput | SortOrder
+    driveFolderId?: SortOrderInput | SortOrder
+    driveFolderName?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     project?: SetorClickupListOrderByWithRelationInput
     service?: ServiceOrderByWithRelationInput
@@ -192156,6 +192212,8 @@ export namespace Prisma {
     visibleToClient?: BoolFilter<"ProjectService"> | boolean
     completedAt?: DateTimeNullableFilter<"ProjectService"> | Date | string | null
     taskFlowId?: StringNullableFilter<"ProjectService"> | string | null
+    driveFolderId?: StringNullableFilter<"ProjectService"> | string | null
+    driveFolderName?: StringNullableFilter<"ProjectService"> | string | null
     createdAt?: DateTimeFilter<"ProjectService"> | Date | string
     project?: XOR<SetorClickupListRelationFilter, SetorClickupListWhereInput>
     service?: XOR<ServiceNullableRelationFilter, ServiceWhereInput> | null
@@ -192174,6 +192232,8 @@ export namespace Prisma {
     visibleToClient?: SortOrder
     completedAt?: SortOrderInput | SortOrder
     taskFlowId?: SortOrderInput | SortOrder
+    driveFolderId?: SortOrderInput | SortOrder
+    driveFolderName?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: ProjectServiceCountOrderByAggregateInput
     _avg?: ProjectServiceAvgOrderByAggregateInput
@@ -192195,6 +192255,8 @@ export namespace Prisma {
     visibleToClient?: BoolWithAggregatesFilter<"ProjectService"> | boolean
     completedAt?: DateTimeNullableWithAggregatesFilter<"ProjectService"> | Date | string | null
     taskFlowId?: StringNullableWithAggregatesFilter<"ProjectService"> | string | null
+    driveFolderId?: StringNullableWithAggregatesFilter<"ProjectService"> | string | null
+    driveFolderName?: StringNullableWithAggregatesFilter<"ProjectService"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"ProjectService"> | Date | string
   }
 
@@ -201042,6 +201104,8 @@ export namespace Prisma {
     projectTaskId?: StringNullableFilter<"StorageObject"> | string | null
     libraryCompanyId?: StringNullableFilter<"StorageObject"> | string | null
     clickupAttachmentId?: StringNullableFilter<"StorageObject"> | string | null
+    driveFileId?: StringNullableFilter<"StorageObject"> | string | null
+    driveVersion?: StringNullableFilter<"StorageObject"> | string | null
     uploadedById?: StringNullableFilter<"StorageObject"> | string | null
     createdAt?: DateTimeFilter<"StorageObject"> | Date | string
     updatedAt?: DateTimeFilter<"StorageObject"> | Date | string
@@ -201068,6 +201132,8 @@ export namespace Prisma {
     projectTaskId?: SortOrderInput | SortOrder
     libraryCompanyId?: SortOrderInput | SortOrder
     clickupAttachmentId?: SortOrderInput | SortOrder
+    driveFileId?: SortOrderInput | SortOrder
+    driveVersion?: SortOrderInput | SortOrder
     uploadedById?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -201097,6 +201163,8 @@ export namespace Prisma {
     projectTaskId?: StringNullableFilter<"StorageObject"> | string | null
     libraryCompanyId?: StringNullableFilter<"StorageObject"> | string | null
     clickupAttachmentId?: StringNullableFilter<"StorageObject"> | string | null
+    driveFileId?: StringNullableFilter<"StorageObject"> | string | null
+    driveVersion?: StringNullableFilter<"StorageObject"> | string | null
     uploadedById?: StringNullableFilter<"StorageObject"> | string | null
     createdAt?: DateTimeFilter<"StorageObject"> | Date | string
     updatedAt?: DateTimeFilter<"StorageObject"> | Date | string
@@ -201123,6 +201191,8 @@ export namespace Prisma {
     projectTaskId?: SortOrderInput | SortOrder
     libraryCompanyId?: SortOrderInput | SortOrder
     clickupAttachmentId?: SortOrderInput | SortOrder
+    driveFileId?: SortOrderInput | SortOrder
+    driveVersion?: SortOrderInput | SortOrder
     uploadedById?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -201150,6 +201220,8 @@ export namespace Prisma {
     projectTaskId?: StringNullableWithAggregatesFilter<"StorageObject"> | string | null
     libraryCompanyId?: StringNullableWithAggregatesFilter<"StorageObject"> | string | null
     clickupAttachmentId?: StringNullableWithAggregatesFilter<"StorageObject"> | string | null
+    driveFileId?: StringNullableWithAggregatesFilter<"StorageObject"> | string | null
+    driveVersion?: StringNullableWithAggregatesFilter<"StorageObject"> | string | null
     uploadedById?: StringNullableWithAggregatesFilter<"StorageObject"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"StorageObject"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"StorageObject"> | Date | string
@@ -208523,6 +208595,8 @@ export namespace Prisma {
     order?: number
     visibleToClient?: boolean
     completedAt?: Date | string | null
+    driveFolderId?: string | null
+    driveFolderName?: string | null
     createdAt?: Date | string
     project: SetorClickupListCreateNestedOneWithoutServiceStepsInput
     service?: ServiceCreateNestedOneWithoutProjectStepsInput
@@ -208541,6 +208615,8 @@ export namespace Prisma {
     visibleToClient?: boolean
     completedAt?: Date | string | null
     taskFlowId?: string | null
+    driveFolderId?: string | null
+    driveFolderName?: string | null
     createdAt?: Date | string
     tasks?: ProjectTaskUncheckedCreateNestedManyWithoutProjectServiceInput
     tickets?: TicketUncheckedCreateNestedManyWithoutEtapaInput
@@ -208553,6 +208629,8 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    driveFolderId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: SetorClickupListUpdateOneRequiredWithoutServiceStepsNestedInput
     service?: ServiceUpdateOneWithoutProjectStepsNestedInput
@@ -208571,6 +208649,8 @@ export namespace Prisma {
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: ProjectTaskUncheckedUpdateManyWithoutProjectServiceNestedInput
     tickets?: TicketUncheckedUpdateManyWithoutEtapaNestedInput
@@ -208586,6 +208666,8 @@ export namespace Prisma {
     visibleToClient?: boolean
     completedAt?: Date | string | null
     taskFlowId?: string | null
+    driveFolderId?: string | null
+    driveFolderName?: string | null
     createdAt?: Date | string
   }
 
@@ -208596,6 +208678,8 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    driveFolderId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -208609,6 +208693,8 @@ export namespace Prisma {
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -218496,6 +218582,8 @@ export namespace Prisma {
     status?: string
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutStorageObjectsInput
@@ -218521,6 +218609,8 @@ export namespace Prisma {
     projectTaskId?: string | null
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     uploadedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -218538,6 +218628,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutStorageObjectsNestedInput
@@ -218563,6 +218655,8 @@ export namespace Prisma {
     projectTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -218584,6 +218678,8 @@ export namespace Prisma {
     projectTaskId?: string | null
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     uploadedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -218599,6 +218695,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -218617,6 +218715,8 @@ export namespace Prisma {
     projectTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -224894,6 +224994,8 @@ export namespace Prisma {
     visibleToClient?: SortOrder
     completedAt?: SortOrder
     taskFlowId?: SortOrder
+    driveFolderId?: SortOrder
+    driveFolderName?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -224911,6 +225013,8 @@ export namespace Prisma {
     visibleToClient?: SortOrder
     completedAt?: SortOrder
     taskFlowId?: SortOrder
+    driveFolderId?: SortOrder
+    driveFolderName?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -224924,6 +225028,8 @@ export namespace Prisma {
     visibleToClient?: SortOrder
     completedAt?: SortOrder
     taskFlowId?: SortOrder
+    driveFolderId?: SortOrder
+    driveFolderName?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -230882,6 +230988,8 @@ export namespace Prisma {
     projectTaskId?: SortOrder
     libraryCompanyId?: SortOrder
     clickupAttachmentId?: SortOrder
+    driveFileId?: SortOrder
+    driveVersion?: SortOrder
     uploadedById?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -230905,6 +231013,8 @@ export namespace Prisma {
     projectTaskId?: SortOrder
     libraryCompanyId?: SortOrder
     clickupAttachmentId?: SortOrder
+    driveFileId?: SortOrder
+    driveVersion?: SortOrder
     uploadedById?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -230924,6 +231034,8 @@ export namespace Prisma {
     projectTaskId?: SortOrder
     libraryCompanyId?: SortOrder
     clickupAttachmentId?: SortOrder
+    driveFileId?: SortOrder
+    driveVersion?: SortOrder
     uploadedById?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -249726,6 +249838,8 @@ export namespace Prisma {
     status?: string
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutStorageObjectsInput
@@ -249750,6 +249864,8 @@ export namespace Prisma {
     projectTaskId?: string | null
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     libraryItem?: ClientLibraryItemUncheckedCreateNestedOneWithoutStorageObjectInput
@@ -251411,6 +251527,8 @@ export namespace Prisma {
     projectTaskId?: StringNullableFilter<"StorageObject"> | string | null
     libraryCompanyId?: StringNullableFilter<"StorageObject"> | string | null
     clickupAttachmentId?: StringNullableFilter<"StorageObject"> | string | null
+    driveFileId?: StringNullableFilter<"StorageObject"> | string | null
+    driveVersion?: StringNullableFilter<"StorageObject"> | string | null
     uploadedById?: StringNullableFilter<"StorageObject"> | string | null
     createdAt?: DateTimeFilter<"StorageObject"> | Date | string
     updatedAt?: DateTimeFilter<"StorageObject"> | Date | string
@@ -259456,6 +259574,8 @@ export namespace Prisma {
     status?: string
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ticket?: TicketCreateNestedOneWithoutAttachmentsInput
@@ -259479,6 +259599,8 @@ export namespace Prisma {
     projectTaskId?: string | null
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     uploadedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -281300,6 +281422,8 @@ export namespace Prisma {
     order?: number
     visibleToClient?: boolean
     completedAt?: Date | string | null
+    driveFolderId?: string | null
+    driveFolderName?: string | null
     createdAt?: Date | string
     project: SetorClickupListCreateNestedOneWithoutServiceStepsInput
     service?: ServiceCreateNestedOneWithoutProjectStepsInput
@@ -281317,6 +281441,8 @@ export namespace Prisma {
     visibleToClient?: boolean
     completedAt?: Date | string | null
     taskFlowId?: string | null
+    driveFolderId?: string | null
+    driveFolderName?: string | null
     createdAt?: Date | string
     tasks?: ProjectTaskUncheckedCreateNestedManyWithoutProjectServiceInput
   }
@@ -281518,6 +281644,8 @@ export namespace Prisma {
     status?: string
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutStorageObjectsInput
@@ -281541,6 +281669,8 @@ export namespace Prisma {
     projectTaskId?: string | null
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     uploadedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -282660,6 +282790,8 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    driveFolderId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: SetorClickupListUpdateOneRequiredWithoutServiceStepsNestedInput
     service?: ServiceUpdateOneWithoutProjectStepsNestedInput
@@ -282677,6 +282809,8 @@ export namespace Prisma {
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: ProjectTaskUncheckedUpdateManyWithoutProjectServiceNestedInput
   }
@@ -282869,6 +283003,8 @@ export namespace Prisma {
     status?: string
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutStorageObjectsInput
@@ -282892,6 +283028,8 @@ export namespace Prisma {
     projectTaskId?: string | null
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     uploadedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -285253,6 +285391,8 @@ export namespace Prisma {
     order?: number
     visibleToClient?: boolean
     completedAt?: Date | string | null
+    driveFolderId?: string | null
+    driveFolderName?: string | null
     createdAt?: Date | string
     service?: ServiceCreateNestedOneWithoutProjectStepsInput
     taskFlow?: TaskFlowCreateNestedOneWithoutStepsInput
@@ -285269,6 +285409,8 @@ export namespace Prisma {
     visibleToClient?: boolean
     completedAt?: Date | string | null
     taskFlowId?: string | null
+    driveFolderId?: string | null
+    driveFolderName?: string | null
     createdAt?: Date | string
     tasks?: ProjectTaskUncheckedCreateNestedManyWithoutProjectServiceInput
     tickets?: TicketUncheckedCreateNestedManyWithoutEtapaInput
@@ -286130,6 +286272,8 @@ export namespace Prisma {
     visibleToClient?: BoolFilter<"ProjectService"> | boolean
     completedAt?: DateTimeNullableFilter<"ProjectService"> | Date | string | null
     taskFlowId?: StringNullableFilter<"ProjectService"> | string | null
+    driveFolderId?: StringNullableFilter<"ProjectService"> | string | null
+    driveFolderName?: StringNullableFilter<"ProjectService"> | string | null
     createdAt?: DateTimeFilter<"ProjectService"> | Date | string
   }
 
@@ -286259,6 +286403,8 @@ export namespace Prisma {
     order?: number
     visibleToClient?: boolean
     completedAt?: Date | string | null
+    driveFolderId?: string | null
+    driveFolderName?: string | null
     createdAt?: Date | string
     project: SetorClickupListCreateNestedOneWithoutServiceStepsInput
     service?: ServiceCreateNestedOneWithoutProjectStepsInput
@@ -286276,6 +286422,8 @@ export namespace Prisma {
     visibleToClient?: boolean
     completedAt?: Date | string | null
     taskFlowId?: string | null
+    driveFolderId?: string | null
+    driveFolderName?: string | null
     createdAt?: Date | string
     tickets?: TicketUncheckedCreateNestedManyWithoutEtapaInput
   }
@@ -286611,6 +286759,8 @@ export namespace Prisma {
     status?: string
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutStorageObjectsInput
@@ -286634,6 +286784,8 @@ export namespace Prisma {
     ticketMessageId?: string | null
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     uploadedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -286838,6 +286990,8 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    driveFolderId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: SetorClickupListUpdateOneRequiredWithoutServiceStepsNestedInput
     service?: ServiceUpdateOneWithoutProjectStepsNestedInput
@@ -286855,6 +287009,8 @@ export namespace Prisma {
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tickets?: TicketUncheckedUpdateManyWithoutEtapaNestedInput
   }
@@ -333982,6 +334138,8 @@ export namespace Prisma {
     order?: number
     visibleToClient?: boolean
     completedAt?: Date | string | null
+    driveFolderId?: string | null
+    driveFolderName?: string | null
     createdAt?: Date | string
     project: SetorClickupListCreateNestedOneWithoutServiceStepsInput
     taskFlow?: TaskFlowCreateNestedOneWithoutStepsInput
@@ -333998,6 +334156,8 @@ export namespace Prisma {
     visibleToClient?: boolean
     completedAt?: Date | string | null
     taskFlowId?: string | null
+    driveFolderId?: string | null
+    driveFolderName?: string | null
     createdAt?: Date | string
     tasks?: ProjectTaskUncheckedCreateNestedManyWithoutProjectServiceInput
     tickets?: TicketUncheckedCreateNestedManyWithoutEtapaInput
@@ -349485,6 +349645,8 @@ export namespace Prisma {
     status?: string
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutStorageObjectsInput
@@ -349509,6 +349671,8 @@ export namespace Prisma {
     projectTaskId?: string | null
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     uploadedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -349856,6 +350020,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutStorageObjectsNestedInput
@@ -349880,6 +350046,8 @@ export namespace Prisma {
     projectTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -350205,6 +350373,8 @@ export namespace Prisma {
     status?: string
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutStorageObjectsInput
@@ -350229,6 +350399,8 @@ export namespace Prisma {
     projectTaskId?: string | null
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     uploadedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -350783,6 +350955,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutStorageObjectsNestedInput
@@ -350807,6 +350981,8 @@ export namespace Prisma {
     projectTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -355180,6 +355356,8 @@ export namespace Prisma {
     order?: number
     visibleToClient?: boolean
     completedAt?: Date | string | null
+    driveFolderId?: string | null
+    driveFolderName?: string | null
     createdAt?: Date | string
     project: SetorClickupListCreateNestedOneWithoutServiceStepsInput
     service?: ServiceCreateNestedOneWithoutProjectStepsInput
@@ -355196,6 +355374,8 @@ export namespace Prisma {
     order?: number
     visibleToClient?: boolean
     completedAt?: Date | string | null
+    driveFolderId?: string | null
+    driveFolderName?: string | null
     createdAt?: Date | string
     tasks?: ProjectTaskUncheckedCreateNestedManyWithoutProjectServiceInput
     tickets?: TicketUncheckedCreateNestedManyWithoutEtapaInput
@@ -356167,6 +356347,8 @@ export namespace Prisma {
     projectTaskId?: string | null
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -358095,6 +358277,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutStorageObjectsNestedInput
@@ -358119,6 +358303,8 @@ export namespace Prisma {
     projectTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     libraryItem?: ClientLibraryItemUncheckedUpdateOneWithoutStorageObjectNestedInput
@@ -358139,6 +358325,8 @@ export namespace Prisma {
     projectTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -359966,6 +360154,8 @@ export namespace Prisma {
     projectTaskId?: string | null
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     uploadedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -365229,6 +365419,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ticket?: TicketUpdateOneWithoutAttachmentsNestedInput
@@ -365252,6 +365444,8 @@ export namespace Prisma {
     projectTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -365272,6 +365466,8 @@ export namespace Prisma {
     projectTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -367951,6 +368147,8 @@ export namespace Prisma {
     projectTaskId?: string | null
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     uploadedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -368176,6 +368374,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutStorageObjectsNestedInput
@@ -368199,6 +368399,8 @@ export namespace Prisma {
     projectTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -368219,6 +368421,8 @@ export namespace Prisma {
     projectTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -368237,6 +368441,8 @@ export namespace Prisma {
     projectTaskId?: string | null
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     uploadedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -368252,6 +368458,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutStorageObjectsNestedInput
@@ -368275,6 +368483,8 @@ export namespace Prisma {
     projectTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -368295,6 +368505,8 @@ export namespace Prisma {
     projectTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -368989,6 +369201,8 @@ export namespace Prisma {
     visibleToClient?: boolean
     completedAt?: Date | string | null
     taskFlowId?: string | null
+    driveFolderId?: string | null
+    driveFolderName?: string | null
     createdAt?: Date | string
   }
 
@@ -369531,6 +369745,8 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    driveFolderId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     service?: ServiceUpdateOneWithoutProjectStepsNestedInput
     taskFlow?: TaskFlowUpdateOneWithoutStepsNestedInput
@@ -369547,6 +369763,8 @@ export namespace Prisma {
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: ProjectTaskUncheckedUpdateManyWithoutProjectServiceNestedInput
     tickets?: TicketUncheckedUpdateManyWithoutEtapaNestedInput
@@ -369561,6 +369779,8 @@ export namespace Prisma {
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -369817,6 +370037,8 @@ export namespace Prisma {
     ticketMessageId?: string | null
     libraryCompanyId?: string | null
     clickupAttachmentId?: string | null
+    driveFileId?: string | null
+    driveVersion?: string | null
     uploadedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -369914,6 +370136,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutStorageObjectsNestedInput
@@ -369937,6 +370161,8 @@ export namespace Prisma {
     ticketMessageId?: NullableStringFieldUpdateOperationsInput | string | null
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -369957,6 +370183,8 @@ export namespace Prisma {
     ticketMessageId?: NullableStringFieldUpdateOperationsInput | string | null
     libraryCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     clickupAttachmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFileId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveVersion?: NullableStringFieldUpdateOperationsInput | string | null
     uploadedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -372379,6 +372607,8 @@ export namespace Prisma {
     visibleToClient?: boolean
     completedAt?: Date | string | null
     taskFlowId?: string | null
+    driveFolderId?: string | null
+    driveFolderName?: string | null
     createdAt?: Date | string
   }
 
@@ -372582,6 +372812,8 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    driveFolderId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: SetorClickupListUpdateOneRequiredWithoutServiceStepsNestedInput
     taskFlow?: TaskFlowUpdateOneWithoutStepsNestedInput
@@ -372598,6 +372830,8 @@ export namespace Prisma {
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: ProjectTaskUncheckedUpdateManyWithoutProjectServiceNestedInput
     tickets?: TicketUncheckedUpdateManyWithoutEtapaNestedInput
@@ -372612,6 +372846,8 @@ export namespace Prisma {
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -373853,6 +374089,8 @@ export namespace Prisma {
     order?: number
     visibleToClient?: boolean
     completedAt?: Date | string | null
+    driveFolderId?: string | null
+    driveFolderName?: string | null
     createdAt?: Date | string
   }
 
@@ -373920,6 +374158,8 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    driveFolderId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: SetorClickupListUpdateOneRequiredWithoutServiceStepsNestedInput
     service?: ServiceUpdateOneWithoutProjectStepsNestedInput
@@ -373936,6 +374176,8 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    driveFolderId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: ProjectTaskUncheckedUpdateManyWithoutProjectServiceNestedInput
     tickets?: TicketUncheckedUpdateManyWithoutEtapaNestedInput
@@ -373950,6 +374192,8 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    driveFolderId?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

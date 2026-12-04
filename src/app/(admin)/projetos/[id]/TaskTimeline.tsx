@@ -116,6 +116,9 @@ export function buildTimeline(events: TimelineEvent[], adjustments: TimelineAdju
       case "VERSION":
         items.push({ ...base, color: C.emerald, hollow: true, title: "Nova versão", detail: e.fromText ? `${e.toText} (substitui ${e.fromText})` : e.toText });
         break;
+      case "DRIVE_IMPORT":
+        items.push({ ...base, color: C.blue, hollow: true, title: "Artes trazidas do Drive", detail: e.toText });
+        break;
       case "ATTACH_STATUS": {
         const [st, ...nome] = (e.toText ?? "").split("|");
         if (st === "aprovada") items.push({ ...base, color: C.emerald, hollow: true, title: "Arte aprovada", detail: nome.join("|") });

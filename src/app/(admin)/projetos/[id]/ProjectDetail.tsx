@@ -30,6 +30,8 @@ import { RichMessageBody } from "@/components/RichMessageBody";
 import { CLAUDE_ASSIGNEE, CLAUDE_LABEL } from "@/lib/project-ai";
 import { normalizeTags, sameTag, tagTone, TAG_MAX } from "@/lib/task-tags";
 import { effectiveFlowStatus, colorCls, type Flow } from "@/lib/task-flow-shared";
+import { taskCode } from "@/lib/drive-match";
+import DriveArtes from "./DriveArtes";
 
 type Project = {
   id:                  string;
@@ -254,6 +256,8 @@ function describeEvent(e: TaskEvent): { icon: string; text: string; dot?: string
       return { icon: "👀", text: `o cliente abriu o link de aprovação (${e.toText ?? ""})` };
     case "CLICKUP_IMPORT":
       return { icon: "📥", text: `trouxe do ClickUp: ${e.toText ?? ""}` };
+    case "DRIVE_IMPORT":
+      return { icon: "📁", text: `trouxe do Drive: ${e.toText ?? ""}` };
     case "APPROVAL_REVISIT":
       return { icon: "👀", text: `o cliente voltou ao link de aprovação (${e.toText ?? ""})` };
     case "APPROVAL_NUDGE":
@@ -298,7 +302,7 @@ export default function ProjectDetail({
   internalTasks: InternalTask[];
   chamados: Chamado[];
   catalogServices: { id: string; name: string }[];
-  serviceSteps: { id: string; name: string; order: number; taskCount: number; doneCount: number; visibleToClient: boolean; clickupTaskId?: string | null; completedAt?: string | null; flow?: Flow | null; taskFlowId?: string | null }[];
+  serviceSteps: { id: string; name: string; order: number; taskCount: number; doneCount: number; visibleToClient: boolean; clickupTaskId?: string | null; completedAt?: string | null; flow?: Flow | null; taskFlowId?: string | null; driveFolderName?: string | null }[];
   currentServiceId: string | null;
   materials: { id: string; kind: string; taskId: string | null; stage: string | null; title: string; docHtml: string | null; url: string | null; ata: string | null; featured: boolean; visibleToClient: boolean }[];
   publicToken: string | null;
@@ -2681,7 +2685,7 @@ function ProjectTasksCard({
   availableUsers: { id: string; name: string }[];
   internalTasks: InternalTask[];
   hasClickup: boolean;
-  serviceSteps: { id: string; name: string; order: number; taskCount: number; doneCount: number; completedAt?: string | null; flow?: Flow | null; taskFlowId?: string | null }[];
+  serviceSteps: { id: string; name: string; order: number; taskCount: number; doneCount: number; completedAt?: string | null; flow?: Flow | null; taskFlowId?: string | null; driveFolderName?: string | null }[];
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -2856,6 +2860,8 @@ function ProjectTasksCard({
   // aba "Concluído". "Agora não" na sugestão só esconde nesta visita.
   const [etapaSemSugestao, setEtapaSemSugestao] = useState<Set<string>>(new Set());
   const [etapaBusy, setEtapaBusy] = useState<string | null>(null);
+  // Etapa com a janela "Artes do Google Drive" aberta.
+  const [driveStepId, setDriveStepId] = useState<string | null>(null);
   async function setEtapaConcluida(stepId: string, completed: boolean, abertas = 0) {
     if (completed && abertas > 0 && !confirm(`Esta etapa ainda tem ${abertas} tarefa(s) aberta(s). Concluir mesmo assim? Elas vão junto pra aba Concluído.`)) return;
     setEtapaBusy(stepId);
@@ -3598,6 +3604,18 @@ function ProjectTasksCard({
                   <span className={`text-[13px] font-semibold tracking-tight ${muted ? "text-slate-400" : "text-white"}`}>{label}</span>
                 )}
                 <div className="flex items-center gap-2 flex-none">
+                  {stepId && (() => {
+                    const pasta = serviceSteps.find((x) => x.id === stepId)?.driveFolderName;
+                    return (
+                      <button
+                        onClick={() => setDriveStepId(stepId)}
+                        title={pasta ? `Artes do Drive: ${pasta}` : "Trazer as artes de uma pasta do Google Drive"}
+                        className={`text-[10px] rounded-full px-1.5 py-0.5 border max-w-36 truncate ${pasta ? "text-sky-300 border-sky-500/30 hover:border-sky-400/60" : "text-slate-500 border-transparent hover:text-slate-200 hover:border-[#1e2d45]"}`}
+                      >
+                        📁 {pasta ? pasta : "Drive"}
+                      </button>
+                    );
+                  })()}
                   {stepId && companyFlows.length > 0 && (() => {
                     const st = serviceSteps.find((x) => x.id === stepId);
                     return (
@@ -3814,6 +3832,7 @@ function ProjectTasksCard({
                 <span className="text-indigo-300 font-medium truncate max-w-[30%]" title={etapaNome}>{etapaNome}</span>
                 <ChevronRight className="w-3.5 h-3.5 text-slate-600 flex-none" />
                 <span className="text-white font-semibold truncate min-w-0" title={t.title}>{t.title}</span>
+                <CodeChip code={taskCode(t.id)} title={t.title} />
               </nav>
               <div className="flex-1 min-h-0 px-6 py-5">
                 {/* key = id: troca de tarefa REMONTA o editor. Sem isso os campos
@@ -3824,7 +3843,36 @@ function ProjectTasksCard({
           </div>
         );
       })()}
+      {driveStepId && (
+        <DriveArtes
+          projectId={projectId}
+          stepId={driveStepId}
+          stepName={serviceSteps.find((s) => s.id === driveStepId)?.name ?? ""}
+          onClose={() => { setDriveStepId(null); router.refresh(); }}
+          onDone={() => router.refresh()}
+        />
+      )}
     </div>
+  );
+}
+
+/**
+ * ID curto da tarefa — vai no nome do arquivo no Drive ("K7Q2X - Título - 1.png")
+ * quando o nome da arte não bate com o da tarefa. Clicar copia o nome sugerido.
+ */
+function CodeChip({ code, title }: { code: string; title: string }) {
+  const [ok, setOk] = useState(false);
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        void navigator.clipboard?.writeText(`${code} - ${title}`).then(() => { setOk(true); setTimeout(() => setOk(false), 1500); }).catch(() => {});
+      }}
+      title={`ID da tarefa. Põe no nome do arquivo no Drive pra ligar a arte a esta tarefa.\nClique pra copiar: ${code} - ${title}`}
+      className="flex-none text-[10px] font-mono text-slate-500 hover:text-sky-300 border border-[#1e2d45] hover:border-sky-500/40 rounded px-1.5 py-0.5"
+    >
+      {ok ? "copiado ✓" : `ID ${code}`}
+    </button>
   );
 }
 

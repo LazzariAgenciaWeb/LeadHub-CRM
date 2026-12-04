@@ -251,7 +251,7 @@ export default async function ProjectDetailPage({
   const serviceStepsRaw = await prisma.projectService.findMany({
     where:   { projectId: project.id },
     orderBy: [{ order: "asc" }, { createdAt: "asc" }],
-    select:  { id: true, name: true, order: true, visibleToClient: true, clickupTaskId: true, serviceId: true, completedAt: true, taskFlowId: true, service: { select: { name: true } } },
+    select:  { id: true, name: true, order: true, visibleToClient: true, clickupTaskId: true, serviceId: true, completedAt: true, taskFlowId: true, driveFolderName: true, service: { select: { name: true } } },
   });
   // Fluxo de status de cada etapa (o da etapa, senão o do serviço) + os fluxos
   // da empresa, pra trocar o de uma etapa específica.
@@ -265,6 +265,7 @@ export default async function ProjectDetailPage({
     completedAt: s.completedAt?.toISOString() ?? null, // etapa concluída → aba Concluído
     flow: fluxosDasEtapas.get(s.id) ?? null, // passos personalizados das tarefas desta etapa
     taskFlowId: s.taskFlowId ?? null,         // trocado na etapa (null = o do serviço)
+    driveFolderName: s.driveFolderName ?? null, // pasta das artes no Drive
     // Tarefa principal da etapa no ClickUp — a caixa usa pra reagrupar embaixo
     // da etapa as subtarefas que ainda não entraram nela.
     clickupTaskId: s.clickupTaskId ?? null,

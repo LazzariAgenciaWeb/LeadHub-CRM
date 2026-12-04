@@ -854,6 +854,8 @@ exports.Prisma.ProjectServiceScalarFieldEnum = {
   visibleToClient: 'visibleToClient',
   completedAt: 'completedAt',
   taskFlowId: 'taskFlowId',
+  driveFolderId: 'driveFolderId',
+  driveFolderName: 'driveFolderName',
   createdAt: 'createdAt'
 };
 
@@ -2281,6 +2283,8 @@ exports.Prisma.StorageObjectScalarFieldEnum = {
   projectTaskId: 'projectTaskId',
   libraryCompanyId: 'libraryCompanyId',
   clickupAttachmentId: 'clickupAttachmentId',
+  driveFileId: 'driveFileId',
+  driveVersion: 'driveVersion',
   uploadedById: 'uploadedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

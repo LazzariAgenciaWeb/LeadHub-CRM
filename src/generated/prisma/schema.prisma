@@ -1940,6 +1940,10 @@ model ProjectService {
   // Fluxo de status desta etapa. null = herda o do serviço (Service.taskFlow).
   taskFlowId      String?
   taskFlow        TaskFlow?        @relation("TaskFlowSteps", fields: [taskFlowId], references: [id], onDelete: SetNull)
+  // Pasta do Google Drive com as artes desta etapa (ex.: "03 - Novembro").
+  // Lida pela conta de serviço do GoHub; as artes viram anexos das tarefas.
+  driveFolderId   String?
+  driveFolderName String?
   createdAt       DateTime         @default(now())
 
   tasks   ProjectTask[]
@@ -5210,6 +5214,12 @@ model StorageObject {
   // Evita duplicar nos dois sentidos.
   clickupAttachmentId String?
 
+  // Arquivo do Google Drive de onde a cópia veio ("Trazer do Drive") e a
+  // versão dele naquele momento (md5 ou data de alteração). Versão diferente
+  // no Drive = arte nova → entra ligada à anterior (Antes/Agora).
+  driveFileId  String?
+  driveVersion String?
+
   uploadedById String?
   uploadedBy   User?   @relation("StorageObjectUploader", fields: [uploadedById], references: [id], onDelete: SetNull)
 
@@ -5221,6 +5231,7 @@ model StorageObject {
   @@index([ticketMessageId])
   @@index([projectTaskId])
   @@index([libraryCompanyId])
+  @@index([driveFileId])
 }
 
 // Biblioteca de arquivos do cliente — o que a agência produziu/enviou pra ele

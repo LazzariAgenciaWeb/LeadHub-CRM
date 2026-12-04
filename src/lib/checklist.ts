@@ -181,8 +181,10 @@ export function clientComments(raw: unknown): TaskComment[] {
     // Aviso operacional ("📥 Trazido do ClickUp") é da equipe: pro cliente o
     // andamento aparece só com os arquivos. Não dá pra marcar como interno —
     // aí os arquivos sumiriam do cliente junto.
-    .map((c) => (c.by !== "client" && c.text.startsWith(CLICKUP_IMPORT_PREFIX) ? { ...c, text: "" } : c));
+    .map((c) => (c.by !== "client" && (c.text.startsWith(CLICKUP_IMPORT_PREFIX) || c.text.startsWith(DRIVE_IMPORT_PREFIX)) ? { ...c, text: "" } : c));
 }
 
 /** Início do texto do andamento criado ao trazer anexos do ClickUp. */
 export const CLICKUP_IMPORT_PREFIX = "📥 Trazido do ClickUp";
+/** Início do texto do andamento criado ao trazer artes do Google Drive. */
+export const DRIVE_IMPORT_PREFIX = "📁 Trazido do Drive";
