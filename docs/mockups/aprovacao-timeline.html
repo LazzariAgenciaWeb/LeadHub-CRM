@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprovação com timeline</title>
+<style>
+  :root{
+    --bg:#0b1120; --panel:#111827; --panel2:#0f172a; --line:#1f2937; --line2:#334155;
+    --tx:#e5e7eb; --mut:#94a3b8; --dim:#64748b;
+    --slate:#94a3b8; --blue:#60a5fa; --amber:#fbbf24; --rose:#fb7185; --emerald:#34d399; --violet:#a78bfa; --sky:#38bdf8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:18px;margin:0 0 4px}
+  .sub{color:var(--mut);margin:0 0 16px}
+  .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line2);background:var(--panel);color:var(--mut);padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600}
+  .tab.on{background:#1e293b;color:var(--tx);border-color:#475569}
+  .grid{display:grid;grid-template-columns:1fr 360px;gap:16px}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid}
+  .b-blue{color:#93c5fd;background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.3)}
+  .b-amber{color:#fcd34d;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.3)}
+  .b-rose{color:#fda4af;background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.3)}
+  .b-emerald{color:#6ee7b7;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.3)}
+  .b-violet{color:#c4b5fd;background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.3)}
+  .b-slate{color:#cbd5e1;background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.3)}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .title{font-size:17px;font-weight:700;margin:6px 0 2px}
+  .meta{color:var(--mut);font-size:13px}
+  .sec{margin-top:18px}
+  .sec h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+  .btn{border:1px solid var(--line2);background:#1e293b;color:var(--tx);padding:6px 10px;border-radius:8px;font-size:12px;cursor:pointer}
+  .btn.pri{background:#2563eb;border-color:#2563eb}
+  /* prazo */
+  .prazo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media (max-width:600px){.prazo{grid-template-columns:1fr}}
+  .pbox{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .pbox .k{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+  .pbox .v{font-size:16px;font-weight:700;margin-top:2px}
+  .pbox .n{font-size:12px;color:var(--mut)}
+  .strike{text-decoration:line-through;color:var(--dim);font-weight:500;font-size:13px;margin-right:6px}
+  /* peças */
+  .pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:600px){.pieces{grid-template-columns:1fr 1fr}}
+  .piece{background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}
+  .piece.adj{border-color:rgba(251,113,133,.55);box-shadow:0 0 0 1px rgba(251,113,133,.25)}
+  .piece.ok{border-color:rgba(52,211,153,.45)}
+  .thumb{aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:flex-start;padding:8px;position:relative}
+  .thumb .lbl{font-weight:800;font-size:15px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);max-width:80%}
+  .drive{position:absolute;top:8px;left:8px;background:rgba(15,23,42,.8);color:#e2e8f0;font-size:10px;padding:2px 6px;border-radius:6px;display:flex;gap:4px;align-items:center}
+  .pstat{position:absolute;top:8px;right:8px}
+  .pbody{padding:8px 10px;font-size:12px}
+  .pbody .name{font-weight:600;font-size:12.5px}
+  .note{margin-top:6px;background:rgba(251,113,133,.1);border-left:3px solid var(--rose);padding:6px 8px;border-radius:6px;color:#fecdd3}
+  .note small{display:block;color:var(--mut);margin-top:2px}
+  .addp{border:1px dashed var(--line2);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--mut);font-size:12px;padding:12px;text-align:center;min-height:180px}
+  /* textos */
+  .tblock{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+  .tblock.adj{border-color:rgba(251,113,133,.55)}
+  .tblock.ok{border-color:rgba(52,211,153,.45)}
+  .tblock pre{white-space:pre-wrap;font:inherit;margin:8px 0 0;color:#cbd5e1}
+  del{color:#fda4af;background:rgba(251,113,133,.12)}
+  ins{color:#6ee7b7;background:rgba(52,211,153,.12);text-decoration:none}
+  /* timeline */
+  .tl{position:relative;margin:0;padding:0;list-style:none}
+  .tl:before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line2)}
+  .ev{position:relative;padding:0 0 16px 34px}
+  .ev .c{position:absolute;left:3px;top:2px;width:18px;height:18px;border-radius:50%;border:3px solid var(--panel);box-shadow:0 0 0 2px currentColor;background:currentColor}
+  .ev .c.hollow{background:var(--panel)}
+  .ev .when{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .ev .what{font-weight:600;margin:1px 0}
+  .ev .det{font-size:12.5px;color:var(--mut)}
+  .ev .q{margin-top:5px;font-size:12.5px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 8px;color:#e2e8f0}
+  .ev .chip{font-size:11px;margin-top:5px}
+  .c-slate{color:var(--slate)} .c-blue{color:var(--blue)} .c-amber{color:var(--amber)} .c-rose{color:var(--rose)} .c-emerald{color:var(--emerald)} .c-violet{color:var(--violet)}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:12px;color:var(--mut);margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .clock{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .clock .pbox .v{font-size:14px}
+  .bar{height:8px;border-radius:999px;overflow:hidden;display:flex;margin:4px 0 14px;background:var(--line)}
+  .bar i{display:block;height:100%}
+  .notes{margin-top:20px}
+  .notes li{margin-bottom:6px;color:#cbd5e1}
+  .notes b{color:var(--tx)}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Tarefa com aprovação — rascunho</h1>
+  <p class="sub">Duas situações lado a lado. A esquerda é o corpo da tarefa; a direita é a timeline com os marcadores.</p>
+
+  <div class="tabs">
+    <button class="tab on" data-s="arte">Situação 1 · Artes (carrossel do Drive)</button>
+    <button class="tab" data-s="texto">Situação 2 · Textos (legenda / roteiro)</button>
+  </div>
+
+  <!-- ===================== SITUAÇÃO 1: ARTES ===================== -->
+  <section id="s-arte" class="grid">
+    <div class="card">
+      <div class="row">
+        <span class="badge b-blue"><span class="dot" style="background:var(--blue)"></span>Em ajuste · rodada 2</span>
+        <span class="badge b-slate">Gestão de Mídias · Dezembro</span>
+      </div>
+      <div class="title">Carrossel "5 erros na hora de contratar" — Clínica Exemplo</div>
+      <div class="meta">Responsável: Ana (design) · Aprovador: cliente pelo link</div>
+
+      <div class="sec">
+        <h3>Prazo</h3>
+        <div class="prazo">
+          <div class="pbox"><div class="k">Prazo original</div><div class="v">05/12 · sex</div><div class="n">combinado no planejamento</div></div>
+          <div class="pbox" style="border-color:rgba(167,139,250,.45)"><div class="k">Prazo previsto agora <button class="btn" style="padding:1px 7px;margin-left:4px">✎ editar</button></div><div class="v"><span class="strike">05/12</span>11/12 · qui</div><div class="n">sugerido: 2 artes × 2 dias úteis</div></div>
+          <div class="pbox"><div class="k">Publicação</div><div class="v">12/12 · sex</div><div class="n">folga de 1 dia mantida</div></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h3>Peças para aprovação <span class="row"><button class="btn">+ Do Google Drive</button><button class="btn">+ Enviar arquivo</button></span></h3>
+        <div class="pieces">
+          <div class="piece ok">
+            <div class="thumb" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)">
+              <span class="drive">▲ Drive</span>
+              <span class="pstat badge b-emerald">✓ Aprovada</span>
+              <span class="lbl">5 erros ao contratar</span>
+            </div>
+            <div class="pbody"><div class="name">Arte 1 · capa</div><div class="meta">aprovada na rodada 1 · travada</div></div>
+          </div>
+          <div class="piece adj">
+            <div class="thumb" style="background:linear-gradient(135deg,#f43f5e,#f59e0b)">
+              <span class="drive">▲ Drive</span>
+              <span class="pstat badge b-rose">✎ Ajuste</span>
+              <span class="lbl">Erro #1: não ler o contrato</span>
+            </div>
+            <div class="pbody">
+              <div class="name">Arte 2</div>
+              <div class="note">“Trocar a foto, essa não é da clínica. Usar a da recepção.”<small>Cliente · 02/12 16:42 · rodada 1</small></div>
+              <div class="row" style="margin-top:6px"><button class="btn">Marcar ajuste feito</button><button class="btn">Trocar arquivo</button></div>
+            </div>
+          </div>
+          <div class="piece ok">
+            <div class="thumb" style="background:linear-gradient(135deg,#10b981,#14b8a6)">
+              <span class="drive">▲ Drive</span>
+              <span class="pstat badge b-emerald">✓ Aprovada</span>
+              <span class="lbl">Erro #2: preço baixo</span>
+            </div>
+            <div class="pbody"><div class="name">Arte 3</div><div class="meta">aprovada na rodada 1 · travada</div></div>
+          </div>
+          <div class="piece adj">
+            <div class="thumb" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">
+              <span class="drive">▲ Drive</span>
+              <span class="pstat badge b-rose">✎ Ajuste</span>
+              <span class="lbl">Erro #3: sem referência</span>
+            </div>
+            <div class="pbody">
+              <div class="name">Arte 4</div>
+              <div class="note">“O telefone está errado, é (11) 9…-1234.”<small>Cliente · 02/12 16:45 · rodada 1</small></div>
+              <div class="row" style="margin-top:6px"><span class="badge b-emerald">✓ ajuste feito · Ana 03/12</span></div>
+            </div>
+          </div>
+          <div class="piece ok">
+            <div class="thumb" style="background:linear-gradient(135deg,#0f766e,#1e3a8a)">
+              <span class="drive">▲ Drive</span>
+              <span class="pstat badge b-emerald">✓ Aprovada</span>
+              <span class="lbl">Agende sua avaliação</span>
+            </div>
+            <div class="pbody"><div class="name">Arte 5 · CTA</div><div class="meta">aprovada na rodada 1 · travada</div></div>
+          </div>
+          <div class="addp">
+            <div style="font-size:22px">▲</div>
+            Colar link da <b>pasta</b> do Drive<br>→ puxa as miniaturas de todas as artes, na ordem do nome
+          </div>
+        </div>
+        <div class="row" style="margin-top:12px;justify-content:space-between">
+          <span class="meta">2 de 5 com ajuste · 1 feito · 1 pendente</span>
+          <button class="btn pri" disabled style="opacity:.5">Reenviar só as 2 alteradas (rodada 2)</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="card">
+      <div class="clock">
+        <div class="pbox"><div class="k">Tempo com a equipe</div><div class="v">3d 4h</div></div>
+        <div class="pbox"><div class="k">Tempo com o cliente</div><div class="v">1d 2h</div></div>
+      </div>
+      <div class="bar"><i style="width:20%;background:var(--blue)"></i><i style="width:14%;background:var(--amber)"></i><i style="width:10%;background:var(--rose)"></i><i style="width:20%;background:var(--blue)"></i><i style="width:36%;background:#1f2937"></i></div>
+
+      <ul class="tl">
+        <li class="ev c-slate"><span class="c"></span>
+          <div class="when">28/11 · 09:10</div><div class="what">Tarefa criada</div><div class="det">Planejamento de Dezembro · prazo 05/12</div></li>
+        <li class="ev c-blue"><span class="c"></span>
+          <div class="when">29/11 · 10:02</div><div class="what">Entrou em produção</div><div class="det">Ana assumiu</div></li>
+        <li class="ev c-amber"><span class="c"></span>
+          <div class="when">01/12 · 17:30</div><div class="what">Enviado para aprovação · rodada 1</div><div class="det">5 artes · link enviado no grupo</div>
+          <div class="chip meta">👁 cliente abriu 02/12 16:31 · viu 5/5</div></li>
+        <li class="ev c-emerald"><span class="c"></span>
+          <div class="when">02/12 · 16:40</div><div class="what">3 artes aprovadas</div><div class="det">Arte 1, Arte 3, Arte 5 · por Mariana (cliente)</div></li>
+        <li class="ev c-rose"><span class="c"></span>
+          <div class="when">02/12 · 16:45</div><div class="what">Ajuste pedido em 2 artes</div>
+          <div class="q"><b>Arte 2:</b> trocar a foto, usar a da recepção.</div>
+          <div class="q"><b>Arte 4:</b> telefone errado.</div></li>
+        <li class="ev c-blue"><span class="c"></span>
+          <div class="when">02/12 · 16:45</div><div class="what">Voltou para produção</div><div class="det">automático · só as artes 2 e 4</div></li>
+        <li class="ev c-violet"><span class="c"></span>
+          <div class="when">02/12 · 16:45</div><div class="what">Prazo recalculado</div><div class="det">05/12 → <b>11/12</b> · +4 dias úteis (2 artes × 2 dias, sugerido)</div>
+          <div class="chip"><span class="badge b-violet">motivo: alteração do cliente</span></div></li>
+        <li class="ev c-emerald"><span class="c hollow"></span>
+          <div class="when">03/12 · 11:20</div><div class="what">Ajuste feito · Arte 4</div><div class="det">Ana · arquivo novo no Drive</div></li>
+        <li class="ev c-amber"><span class="c hollow"></span>
+          <div class="when">previsto 10/12</div><div class="what" style="color:var(--mut)">Reenvio · rodada 2</div><div class="det">só Arte 2 e Arte 4</div></li>
+      </ul>
+
+      <div class="legend">
+        <span><i class="dot" style="background:var(--slate)"></i>Criada</span>
+        <span><i class="dot" style="background:var(--blue)"></i>Produção</span>
+        <span><i class="dot" style="background:var(--amber)"></i>Com o cliente</span>
+        <span><i class="dot" style="background:var(--rose)"></i>Ajuste pedido</span>
+        <span><i class="dot" style="background:var(--emerald)"></i>Aprovado / feito</span>
+        <span><i class="dot" style="background:var(--violet)"></i>Prazo mudou</span>
+        <span><i class="dot" style="background:var(--panel);box-shadow:0 0 0 2px var(--mut)"></i>Parcial / previsto</span>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ===================== SITUAÇÃO 2: TEXTOS ===================== -->
+  <section id="s-texto" class="grid hide">
+    <div class="card">
+      <div class="row">
+        <span class="badge b-amber"><span class="dot" style="background:var(--amber)"></span>Com o cliente · rodada 2</span>
+        <span class="badge b-slate">Gestão de Mídias · Dezembro</span>
+      </div>
+      <div class="title">Legendas da semana 2 — Clínica Exemplo</div>
+      <div class="meta">Responsável: Bruno (redação) · Aprovador: cliente pelo link</div>
+
+      <div class="sec">
+        <h3>Prazo</h3>
+        <div class="prazo">
+          <div class="pbox"><div class="k">Prazo original</div><div class="v">04/12 · qui</div><div class="n">combinado no planejamento</div></div>
+          <div class="pbox" style="border-color:rgba(167,139,250,.45)"><div class="k">Prazo previsto agora</div><div class="v"><span class="strike">04/12</span>05/12 · sex</div><div class="n">sugerido +2 dias úteis · ajustado à mão p/ +1</div></div>
+          <div class="pbox"><div class="k">Aguardando cliente há</div><div class="v">5h</div><div class="n">lembrete no grupo amanhã 9h</div></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h3>Blocos de texto para aprovação <button class="btn">+ Bloco de texto</button></h3>
+
+        <div class="tblock ok">
+          <div class="row" style="justify-content:space-between"><b>Texto 1 · Legenda do carrossel</b><span class="badge b-emerald">✓ Aprovado 03/12 10:14</span></div>
+          <pre>Contratar sem ler o contrato é o erro nº 1 que a gente vê toda semana. Salva esse post e manda pra quem vai fechar negócio este mês. 👇</pre>
+        </div>
+
+        <div class="tblock adj">
+          <div class="row" style="justify-content:space-between"><b>Texto 2 · Legenda do Reels</b><span class="badge b-amber">Reenviado · rodada 2</span></div>
+          <div class="note">“Não usar a palavra ‘barato’, nosso público não gosta.”<small>Cliente · 03/12 10:16 · rodada 1</small></div>
+          <pre>Qualidade não precisa ser <del>barato</del> <ins>caro</ins> — precisa ser <ins>bem planejada</ins>. Comenta “QUERO” que te mandamos a tabela.</pre>
+          <div class="meta" style="margin-top:6px">mostra o que mudou entre as rodadas</div>
+        </div>
+
+        <div class="tblock ok">
+          <div class="row" style="justify-content:space-between"><b>Texto 3 · Roteiro dos stories</b><span class="badge b-emerald">✓ Aprovado 03/12 10:15</span></div>
+          <pre>1) Enquete: “Você lê o contrato inteiro?”  2) Resposta + dica  3) Link da agenda</pre>
+        </div>
+      </div>
+    </div>
+
+    <aside class="card">
+      <div class="clock">
+        <div class="pbox"><div class="k">Tempo com a equipe</div><div class="v">1d 3h</div></div>
+        <div class="pbox"><div class="k">Tempo com o cliente</div><div class="v">22h</div></div>
+      </div>
+      <div class="bar"><i style="width:22%;background:var(--blue)"></i><i style="width:24%;background:var(--amber)"></i><i style="width:8%;background:var(--rose)"></i><i style="width:10%;background:var(--blue)"></i><i style="width:12%;background:var(--amber)"></i><i style="width:24%;background:#1f2937"></i></div>
+
+      <ul class="tl">
+        <li class="ev c-slate"><span class="c"></span>
+          <div class="when">01/12 · 08:30</div><div class="what">Tarefa criada</div><div class="det">prazo 04/12</div></li>
+        <li class="ev c-blue"><span class="c"></span>
+          <div class="when">01/12 · 14:00</div><div class="what">Entrou em produção</div><div class="det">Bruno assumiu</div></li>
+        <li class="ev c-amber"><span class="c"></span>
+          <div class="when">02/12 · 11:05</div><div class="what">Textos enviados para aprovação · rodada 1</div><div class="det">3 blocos de texto</div></li>
+        <li class="ev c-emerald"><span class="c"></span>
+          <div class="when">03/12 · 10:14</div><div class="what">Texto aprovado · Legenda do carrossel</div><div class="det">por Mariana (cliente)</div></li>
+        <li class="ev c-emerald"><span class="c"></span>
+          <div class="when">03/12 · 10:15</div><div class="what">Texto aprovado · Roteiro dos stories</div><div class="det">por Mariana (cliente)</div></li>
+        <li class="ev c-rose"><span class="c"></span>
+          <div class="when">03/12 · 10:16</div><div class="what">Ajuste pedido · Legenda do Reels</div>
+          <div class="q">“Não usar a palavra ‘barato’, nosso público não gosta.”</div></li>
+        <li class="ev c-violet"><span class="c"></span>
+          <div class="when">03/12 · 10:16</div><div class="what">Prazo recalculado</div><div class="det">04/12 → <b>05/12</b> · +1 dia útil (sugestão era +2; Diego ajustou)</div>
+          <div class="chip"><span class="badge b-violet">motivo: alteração do cliente</span></div></li>
+        <li class="ev c-blue"><span class="c"></span>
+          <div class="when">03/12 · 10:40</div><div class="what">Voltou para produção</div><div class="det">só o Texto 2</div></li>
+        <li class="ev c-amber"><span class="c"></span>
+          <div class="when">03/12 · 13:20</div><div class="what">Reenviado · rodada 2</div><div class="det">só o Texto 2 · com o que mudou</div></li>
+        <li class="ev c-emerald"><span class="c hollow"></span>
+          <div class="when">aguardando</div><div class="what" style="color:var(--mut)">Aprovação final</div><div class="det">quando o Texto 2 for aprovado a tarefa conclui sozinha</div></li>
+      </ul>
+
+      <div class="legend">
+        <span><i class="dot" style="background:var(--slate)"></i>Criada</span>
+        <span><i class="dot" style="background:var(--blue)"></i>Produção</span>
+        <span><i class="dot" style="background:var(--amber)"></i>Com o cliente</span>
+        <span><i class="dot" style="background:var(--rose)"></i>Ajuste pedido</span>
+        <span><i class="dot" style="background:var(--emerald)"></i>Aprovado / feito</span>
+        <span><i class="dot" style="background:var(--violet)"></i>Prazo mudou</span>
+        <span><i class="dot" style="background:var(--panel);box-shadow:0 0 0 2px var(--mut)"></i>Parcial / previsto</span>
+      </div>
+    </aside>
+  </section>
+
+  <div class="card notes">
+    <h3 style="margin:0 0 8px;font-size:14px">Regras que este desenho assume</h3>
+    <ul style="margin:0;padding-left:18px">
+      <li><b>Aprovação por peça, não por tarefa.</b> Cada arte e cada bloco de texto tem seu próprio ✓ ou ✎. O que foi aprovado trava; só o que pediu ajuste volta pra produção.</li>
+      <li><b>“Reprovar” = “pedir ajuste” com o motivo.</b> Um botão só pro cliente, o texto dele fica preso na peça e aparece na timeline.</li>
+      <li><b>Rodada 2 manda só as peças alteradas</b> (com opção de reenviar tudo). No texto, a rodada mostra o que mudou.</li>
+      <li><b>Prazo previsto anda sozinho</b> quando o cliente pede ajuste: padrão +2 dias úteis por arte/texto alterado (o padrão muda por serviço) e dá pra editar o prazo na hora, em qualquer tarefa. Fica marcado na timeline em violeta com o motivo e quem mudou. O prazo original continua guardado.</li>
+      <li><b>Relógio separado:</b> tempo com a equipe × tempo com o cliente — mostra quando o atraso foi do cliente.</li>
+      <li><b>Miniaturas do Drive:</b> colar o link de um arquivo ou de uma pasta; o sistema puxa as miniaturas pela API do Drive e guarda o id do arquivo (a arte continua no Drive, não duplica).</li>
+      <li>Tarefa conclui sozinha quando todas as peças estão aprovadas.</li>
+    </ul>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===b)});
+      document.getElementById('s-arte').classList.toggle('hide',b.dataset.s!=='arte');
+      document.getElementById('s-texto').classList.toggle('hide',b.dataset.s!=='texto');
+    });
+  });
+</script>
+</body>
+</html>

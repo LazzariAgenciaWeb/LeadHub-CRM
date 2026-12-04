@@ -28,7 +28,12 @@ export type ApprovalFile = {
   /** Vídeo/arquivo por link (Drive, YouTube): URL do player e o link original. */
   embed?: string;
   href?: string;
+  /** Versão anterior que esta substitui (voltou com ajuste) — mostra Antes/Agora. */
+  prev?: { id: string; fileName: string; mimeType: string; note: string | null };
 };
+
+/** Texto em destaque (📌): item da peça que o cliente aprova ou pede ajuste. */
+export type ApprovalText = { id: string; text: string; at: string; status: string | null; note: string | null; label: string | null };
 
 type Props = {
   token: string;
@@ -53,7 +58,7 @@ type Props = {
     text: string; who: string | null; kind: "sent" | "approve" | "adjust" | "note" | "team"; at: string; round: number | null;
     files: { id: string; fileName: string; mimeType: string }[];
   }[];
-  highlights: { text: string; at: string }[];
+  highlights: ApprovalText[];
   /** Outras peças/chamados esperando o cliente + porta do portal. */
   pendencias: {
     aprovacoes: ItemPendente[];
@@ -140,7 +145,20 @@ const STYLE = `
 .thumbs span{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;color:var(--ink2);text-transform:uppercase}
 .hlbox{border-color:color-mix(in srgb,var(--accent) 50%,transparent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .hlbox h3{color:var(--accent)}
-.hlbox .hlitem+.hlitem{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.hlbox .hlitem+.hlitem,.texto .hlitem+.hlitem{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.hlitem .hlh{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px;font-size:12px}
+.hlitem .hlh b{color:var(--ink2,var(--ink))}
+.hlitem .hs{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line2)}
+.hlitem .hs.ok{color:#34D399;border-color:rgba(52,211,153,.45)}
+.hlitem .hs.alt{color:var(--warn);border-color:rgba(245,181,100,.5)}
+.hlitem.ok .pre{opacity:.7}
+.hlitem .hln{font-size:13px;color:var(--warn);margin-bottom:6px}
+.hlitem .hlbtn{margin-top:8px;font-size:12px;font-weight:700;color:var(--warn);background:transparent;border:1px solid rgba(245,181,100,.45);border-radius:999px;padding:5px 12px;cursor:pointer}
+.slide .tag.nv{color:#34D399;border-color:rgba(52,211,153,.45)}
+.slide .vt{position:absolute;top:44px;right:10px;z-index:3;display:flex;background:rgba(6,7,12,.8);border:1px solid var(--line2);border-radius:999px;padding:2px}
+.slide .vt button{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;border:0;background:transparent;color:var(--ink3);cursor:pointer}
+.slide .vt button.on{background:#2A3150;color:#fff}
+.vnote{font-size:13px;margin-top:10px}
 .msg .mh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;font-size:12px;font-weight:700}
 .msg.adjust .mh{color:var(--warn)}
 .msg.approve .mh{color:var(--ok)}
@@ -232,6 +250,10 @@ export default function AprovarClient(p: Props) {
   const [text, setText] = useState("");
   const [target, setTarget] = useState<"file" | "all">("file");
   const [editing, setEditing] = useState<string | null>(null);
+  // Ajuste num texto 📌 (id "txt:…") em vez do arquivo do carrossel.
+  const [noteFor, setNoteFor] = useState<string | null>(null);
+  // Arte com versão nova mostrando a ANTERIOR (id do arquivo atual).
+  const [before, setBefore] = useState<Record<string, boolean>>({});
   const [adjs, setAdjs] = useState<AdjustmentView[]>(p.adjustments);
   const [mine, setMine] = useState<string[]>([]);
   const deviceKey = useRef("");
@@ -363,9 +385,10 @@ export default function AprovarClient(p: Props) {
   }
 
   // Abre a caixa pra anotar um ajuste novo (ou corrigir um já anotado).
-  function startNote(id?: string) {
+  function startNote(id?: string, textId?: string) {
     const a = id ? adjs.find((x) => x.id === id) : null;
     setErr(null); setOkMsg(null);
+    setNoteFor(textId ?? null);
     setEditing(a?.id ?? null);
     setText(a?.text ?? "");
     setTarget(p.files.length > 1 ? "file" : "all");
@@ -383,7 +406,7 @@ export default function AprovarClient(p: Props) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         name: name.trim(), text: text.trim(), deviceKey: deviceKey.current,
-        fileId: target === "file" ? p.files[idx]?.id ?? null : null,
+        fileId: noteFor ?? (target === "file" ? p.files[idx]?.id ?? null : null),
       }),
     }).catch(() => null);
     setBusy(false);
@@ -396,7 +419,7 @@ export default function AprovarClient(p: Props) {
       setMine(next);
       try { localStorage.setItem(MINE_KEY, JSON.stringify(next)); } catch { /* sem storage */ }
     }
-    setText(""); setEditing(null); setMode("idle");
+    setText(""); setEditing(null); setNoteFor(null); setMode("idle");
     setOkMsg(a.late ? "Recebido! Foi pra equipe junto com os outros ajustes." : "Anotado. Pode anotar mais ou enviar pra equipe.");
   }
 
@@ -468,6 +491,28 @@ export default function AprovarClient(p: Props) {
             <button type="button" onClick={() => startNote(a.id)}>corrigir</button>
             <button type="button" onClick={() => void removeNote(a.id)}>tirar</button>
           </div>
+        )}
+      </div>
+    );
+  }
+
+  // Um texto 📌: aprovado fica marcado; pendente ganha "ajuste neste texto".
+  function textBlock(h: ApprovalText) {
+    const n = adjs.filter((a) => a.fileId === h.id).length;
+    const ok = h.status === "aprovada";
+    return (
+      <div key={h.id} className={`hlitem${ok ? " ok" : ""}`}>
+        <div className="hlh">
+          {h.label && <b>{h.label}</b>}
+          {ok ? <span className="hs ok">✓ Aprovado</span>
+            : h.status === "alteracao" ? <span className="hs alt">✎ Voltou com ajuste</span>
+            : null}
+          {n > 0 && <span className="hs alt">✎ {n}</span>}
+        </div>
+        {h.status === "alteracao" && h.note && <div className="hln">Você pediu: {h.note}</div>}
+        <div className="pre" style={{ color: "var(--ink)" }}>{h.text}</div>
+        {pending && !ok && h.label && (
+          <button type="button" className="hlbtn" onClick={() => startNote(undefined, h.id)}>✎ Pedir ajuste neste texto</button>
         )}
       </div>
     );
@@ -545,7 +590,14 @@ export default function AprovarClient(p: Props) {
                     {p.files.length > 1 && <span className="tag">{i + 1}/{p.files.length}</span>}
                     {fmtOf[f.id] && <span className={`tag ${fmtOf[f.id]}`}>{fmtOf[f.id] === "story" ? "Stories" : "Feed"}</span>}
                     {countFor(f.id) > 0 && <span className="tag adjn">✎ {countFor(f.id)}</span>}
+                    {f.prev && <span className="tag nv">{before[f.id] ? "Versão anterior" : "Versão nova"}</span>}
                   </div>
+                  {f.prev && /^image\//i.test(f.prev.mimeType) && f.mimeType.startsWith("image/") && (
+                    <div className="vt" role="group" aria-label="Comparar versões">
+                      <button type="button" className={before[f.id] ? "on" : ""} onClick={() => setBefore((m) => ({ ...m, [f.id]: true }))}>Antes</button>
+                      <button type="button" className={before[f.id] ? "" : "on"} onClick={() => setBefore((m) => ({ ...m, [f.id]: false }))}>Agora</button>
+                    </div>
+                  )}
                   {f.embed
                     ? <a className="dl" href={f.href} target="_blank" rel="noopener noreferrer">Abrir ↗</a>
                     : <a className="dl" href={`${fileUrl(f.id)}?download=1`} download={f.fileName} aria-label={`Baixar ${f.fileName}`}>⬇ Baixar</a>}
@@ -574,7 +626,7 @@ export default function AprovarClient(p: Props) {
                     // Versão leve (até 1600 px) pra ver e aprovar; "Baixar" entrega o original.
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={`${fileUrl(f.id)}?v=view`}
+                      src={`${fileUrl(before[f.id] && f.prev ? f.prev.id : f.id)}?v=view`}
                       alt={`${p.title}: ${f.fileName}`}
                       loading={i < 2 ? "eager" : "lazy"}
                       onLoad={(e) => {
@@ -620,15 +672,19 @@ export default function AprovarClient(p: Props) {
                 <div className="count">{idx + 1} de {p.files.length} · {p.files[idx]?.fileName.replace(/\.[a-z0-9]{2,5}$/i, "")}</div>
               </>
             )}
+            {p.files[idx]?.prev && (
+              <div className="card vnote">
+                <b>Versão nova</b> — refeita a partir do seu pedido{p.files[idx].prev!.note ? <>: <i>“{p.files[idx].prev!.note}”</i></> : "."}
+                {/^image\//i.test(p.files[idx].prev!.mimeType) && " Toque em “Antes” pra comparar."}
+              </div>
+            )}
           </>
         ) : p.highlights.length > 0 ? (
           // Rodada só de texto (ex.: legenda depois das fotos aprovadas): o
           // texto destacado É a peça.
           <div className="card texto">
             <h3>📌 Texto para aprovação</h3>
-            {p.highlights.map((h, i) => (
-              <div key={i} className="hlitem pre" style={{ color: "var(--ink)" }}>{h.text}</div>
-            ))}
+            {p.highlights.map(textBlock)}
           </div>
         ) : p.description?.trim() ? (
           <div className="card texto">
@@ -644,9 +700,7 @@ export default function AprovarClient(p: Props) {
         {p.highlights.length > 0 && p.files.length > 0 && (
           <div className="card hlbox">
             <h3>📌 Para aprovar</h3>
-            {p.highlights.map((h, i) => (
-              <div key={i} className="hlitem pre" style={{ color: "var(--ink)" }}>{h.text}</div>
-            ))}
+            {p.highlights.map(textBlock)}
           </div>
         )}
         {adjs.length > 0 && (
@@ -777,7 +831,10 @@ export default function AprovarClient(p: Props) {
                   onChange={(e) => setText(e.target.value)}
                   autoFocus
                 />
-                {!editing && p.files.length > 1 && (
+                {!editing && noteFor && (
+                  <div className="hint">Ajuste no {p.highlights.find((h) => h.id === noteFor)?.label ?? "texto"}.</div>
+                )}
+                {!editing && !noteFor && p.files.length > 1 && (
                   <>
                     <div className="tgt">
                       <button type="button" className={target === "file" ? "on" : ""} onClick={() => setTarget("file")}>Só no arquivo {idx + 1}</button>
@@ -807,7 +864,7 @@ export default function AprovarClient(p: Props) {
             {okMsg && mode === "idle" && <div className="hint">{okMsg}</div>}
             {mode === "note" ? (
               <div className="row">
-                <button className="btn ghost" onClick={() => { setMode("idle"); setEditing(null); setText(""); setErr(null); }} disabled={busy}>Voltar</button>
+                <button className="btn ghost" onClick={() => { setMode("idle"); setEditing(null); setNoteFor(null); setText(""); setErr(null); }} disabled={busy}>Voltar</button>
                 <button className="btn warn" onClick={() => void saveNote()} disabled={busy}>
                   {busy ? "Salvando…" : editing ? "Salvar" : afterSend ? "Mandar pra equipe" : "Anotar ajuste"}
                 </button>

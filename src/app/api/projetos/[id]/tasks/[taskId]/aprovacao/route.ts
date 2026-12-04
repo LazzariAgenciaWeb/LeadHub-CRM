@@ -6,7 +6,7 @@ import { getViewer, canSeeProject } from "@/lib/visibility";
 import { readComments, sanitizeComments } from "@/lib/checklist";
 import { Prisma } from "@/generated/prisma";
 import {
-  newApprovalToken, approvalUrl, latestVersionComment, resolveGroupInstanceId, sendMessageText, collectApprovalFiles, readFileIds, collectApprovalLinks, readLinks,
+  newApprovalToken, approvalUrl, latestVersionComment, resolveGroupInstanceId, sendMessageText, collectApprovalFiles, readFileIds, collectApprovalLinks, readLinks, pendingTexts, markTexts,
 } from "@/lib/approval";
 import { deliverScheduledMessage } from "@/lib/scheduled-send";
 import { flowMove, flowEventRow, pushFlowStatusToClickup } from "@/lib/task-flow";
@@ -89,7 +89,8 @@ export async function POST(
   // Textos que a equipe destacou (📌) no andamento — legenda, roteiro… Sem
   // arquivo novo, eles sozinhos formam a rodada: é como se aprova a legenda
   // depois que as fotos já foram aprovadas.
-  const textos = readComments(task.comments).filter((c) => c.by !== "client" && c.hl && c.text?.trim());
+  // Texto já aprovado numa rodada anterior não volta.
+  const textos = pendingTexts(task.comments);
   const temPeca = fileIds.length > 0 || links.length > 0;
   const onlyText = !temPeca && textos.length > 0;
   if (!temPeca && !onlyText) {
@@ -125,7 +126,8 @@ export async function POST(
   // Anexos da versão passam a "aguardando" — o mesmo status que a equipe já
   // usava à mão, então o feed da tarefa mostra a peça em aprovação.
   const inPiece = new Set(fileIds);
-  const comments = readComments(task.comments).map((c) =>
+  // Textos 📌 pendentes também (o pedido anterior fica até o cliente responder).
+  const comments = markTexts(readComments(task.comments), () => ({ status: "aguardando" })).map((c) =>
     c.by !== "client" && c.attachments?.some((a) => inPiece.has(a.id))
       ? { ...c, attachments: c.attachments.map((a) => (inPiece.has(a.id) ? { ...a, status: "aguardando" as const } : a)) }
       : c,

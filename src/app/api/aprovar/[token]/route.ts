@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { readComments, sanitizeComments, type TaskComment } from "@/lib/checklist";
 import { Prisma } from "@/generated/prisma";
 import { getClickupSettings, addCommentToClickupTask, markClickupTaskDone } from "@/lib/clickup";
-import { resolveGroupInstanceId, pieceFileIds } from "@/lib/approval";
+import { resolveGroupInstanceId, pieceFileIds, markTexts } from "@/lib/approval";
 import { deliverScheduledMessage } from "@/lib/scheduled-send";
 import { sendAdjustments, adjustmentLine, authorsOf, ADJ_SELECT } from "@/lib/approval-adjustments";
 import { flowMove, flowEventRow, setClickupStatusByName } from "@/lib/task-flow";
@@ -77,7 +77,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
 
   // Aprovada: todos os arquivos da peça viram "aprovada".
   const inPiece = new Set(await pieceFileIds(task));
-  const updated = readComments(task.comments).map((c) =>
+  // Textos 📌 pendentes também ficam aprovados (não voltam na próxima rodada).
+  const updated = markTexts(readComments(task.comments), () => ({ status: "aprovada" })).map((c) =>
     c.by !== "client" && c.attachments?.some((a) => inPiece.has(a.id))
       ? { ...c, attachments: c.attachments.map((a) => (inPiece.has(a.id) ? { ...a, status: "aprovada" as const } : a)) }
       : c,

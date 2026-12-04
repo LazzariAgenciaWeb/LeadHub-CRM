@@ -2,7 +2,7 @@ import { prisma } from "./prisma";
 import { readComments, sanitizeComments, type TaskComment } from "./checklist";
 import { Prisma } from "@/generated/prisma";
 import { getClickupSettings, addCommentToClickupTask } from "./clickup";
-import { resolveGroupInstanceId, pieceFileIds, pieceLinks, linkItemId } from "./approval";
+import { resolveGroupInstanceId, pieceFileIds, pieceLinks, linkItemId, pendingTexts, textItemId, isTextItemId, markTexts } from "./approval";
 import { deliverScheduledMessage } from "./scheduled-send";
 import { sendPushToUser } from "./push";
 import { flowMove, flowEventRow, pushFlowStatusToClickup } from "./task-flow";
@@ -44,16 +44,21 @@ export function adjustmentView(a: Row): AdjustmentView {
 export const MAX_ADJ_TEXT = 1000;
 export const MAX_OPEN_PER_ROUND = 50;
 
-/** Itens do carrossel na ordem da página: arquivos e depois vídeos por link. */
+/** Itens da peça na ordem da página: arquivos, vídeos por link e textos 📌 pendentes. */
 export async function pieceOrder(task: Parameters<typeof pieceFileIds>[0] & { approvalLinks: unknown }): Promise<string[]> {
   const files = await pieceFileIds(task);
   const links = (await pieceLinks(task)).map((l) => linkItemId(l.url));
-  return [...files, ...links];
+  const texts = pendingTexts(task.comments).map((c) => textItemId(c.at));
+  return [...files, ...links, ...texts];
 }
 
+/** "Arquivo 2" / "Texto 1" — posição do item entre os do mesmo tipo. */
 export function fileLabelOf(order: string[], fileId: string | null | undefined): string | null {
-  const i = fileId ? order.indexOf(fileId) : -1;
-  return i >= 0 ? `Arquivo ${i + 1}` : null;
+  if (!fileId) return null;
+  const txt = isTextItemId(fileId);
+  const same = order.filter((x) => isTextItemId(x) === txt);
+  const i = same.indexOf(fileId);
+  return i >= 0 ? `${txt ? "Texto" : "Arquivo"} ${i + 1}` : null;
 }
 
 /** "• Arquivo 2: trocar a cor (Ana)" — uma linha por ajuste. */
@@ -129,7 +134,13 @@ export async function sendAdjustments(args: {
   const notes = new Map<string, string[]>();
   for (const a of open) if (a.fileId && inPieceAll.has(a.fileId)) notes.set(a.fileId, [...(notes.get(a.fileId) ?? []), a.text]);
   const porArquivo = notes.size > 0;
-  const updated = readComments(task.comments).map((c) =>
+  // Textos 📌 desta rodada: mesma regra dos arquivos.
+  const withTexts = markTexts(readComments(task.comments), (id) =>
+    inPieceAll.has(id)
+      ? { status: !porArquivo || notes.has(id) ? "alteracao" : "aprovada", ...(notes.has(id) ? { note: notes.get(id)!.join(" · ") } : {}) }
+      : null,
+  );
+  const updated = withTexts.map((c) =>
     c.by !== "client" && c.attachments?.some((x) => inPiece.has(x.id))
       ? {
           ...c,

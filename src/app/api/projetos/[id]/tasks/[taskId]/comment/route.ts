@@ -87,5 +87,26 @@ export async function POST(
     data:  { comments: sanitizeComments(next) ?? Prisma.DbNull },
   });
 
-  return NextResponse.json({ ok: true, pushedToClickup: !!cid, comments: next });
+  // Nova versão de um arquivo que voltou com ajuste: o ajuste pedido nele fica
+  // feito e a linha do tempo registra "nova versão de X".
+  const saved = readComments(sanitizeComments(next));
+  const reps = (saved[saved.length - 1]?.attachments ?? []).filter((a) => a.rep);
+  if (reps.length) {
+    const prevNames = new Map(readComments(task.comments).flatMap((x) => x.attachments ?? []).map((a) => [a.id, a.fileName]));
+    const su = session.user as { id?: string; name?: string | null };
+    const userName = su.name ?? null;
+    const userId   = su.id ?? null;
+    await prisma.projectTaskAdjustment.updateMany({
+      where: { taskId, fileId: { in: reps.map((a) => a.rep!) }, sentAt: { not: null }, doneAt: null },
+      data:  { doneAt: new Date(), doneByName: userName ?? "Equipe" },
+    }).catch(() => {});
+    await prisma.projectTaskEvent.createMany({
+      data: reps.map((a) => ({
+        taskId, projectId: id, type: "VERSION", fromText: prevNames.get(a.rep!) ?? null, toText: a.fileName,
+        authorId: userId, authorName: userName,
+      })),
+    }).catch(() => {});
+  }
+
+  return NextResponse.json({ ok: true, pushedToClickup: !!cid, comments: saved });
 }

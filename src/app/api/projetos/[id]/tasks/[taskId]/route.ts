@@ -74,7 +74,15 @@ export async function GET(
     take:    300,
     select:  { id: true, type: true, fromText: true, toText: true, authorName: true, byClient: true, createdAt: true },
   });
-  return NextResponse.json({ events });
+  // Ajustes que o cliente mandou pra equipe — a linha do tempo mostra o pedido
+  // de cada arte/texto e quando foi feito.
+  const adjustments = await prisma.projectTaskAdjustment.findMany({
+    where:   { taskId, sentAt: { not: null } },
+    orderBy: { createdAt: "asc" },
+    take:    200,
+    select:  { id: true, round: true, authorName: true, text: true, fileId: true, fileLabel: true, sentAt: true, late: true, doneAt: true, doneByName: true },
+  });
+  return NextResponse.json({ events, adjustments });
 }
 
 // PATCH /api/projetos/[id]/tasks/[taskId]

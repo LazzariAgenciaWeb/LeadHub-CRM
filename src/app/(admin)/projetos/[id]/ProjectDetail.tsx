@@ -21,6 +21,7 @@ import ClickupAttachments from "./ClickupAttachments";
 import AttachmentsPanel from "@/components/attachments/AttachmentsPanel";
 import TaskImageGen from "./TaskImageGen";
 import TaskClientReportFields from "./TaskClientReportFields";
+import TaskTimeline, { type TimelineAdjustment } from "./TaskTimeline";
 import { uploadFile, type StoredFile } from "@/components/attachments/upload";
 import SaveToLibraryButton from "@/components/attachments/SaveToLibraryButton";
 import { ATTACH_STATUSES, type AttachStatus } from "@/lib/checklist";
@@ -1188,12 +1189,18 @@ function CommentAttachmentCard({
   onRemove,
   editable = true,
   libraryClientId = null,
+  onNewVersion,
+  replacesName = null,
 }: {
-  a: { id: string; fileName: string; mimeType: string; size?: number; status?: AttachStatus; note?: string };
+  a: { id: string; fileName: string; mimeType: string; size?: number; status?: AttachStatus; note?: string; rep?: string };
   onUpdate: (patch: { status?: AttachStatus; note?: string }) => void;
   onRemove?: () => void;
   editable?: boolean;
   libraryClientId?: string | null;
+  /** Sobe o arquivo que SUBSTITUI este (voltou com ajuste) — liga as versões. */
+  onNewVersion?: (file: File) => Promise<void>;
+  /** Nome do arquivo que este substitui (versão nova). */
+  replacesName?: string | null;
 }) {
   const isImage = /^image\//i.test(a.mimeType);
   const status = (a.status && ATTACH_STATUSES.includes(a.status) ? a.status : "nova") as AttachStatus;
@@ -1206,6 +1213,8 @@ function CommentAttachmentCard({
   const [noteOpen, setNoteOpen] = useState(false);
   const [noteDraft, setNoteDraft] = useState(a.note ?? "");
   const menuRef = useRef<HTMLDivElement>(null);
+  const versionInputRef = useRef<HTMLInputElement>(null);
+  const [versionBusy, setVersionBusy] = useState<string | null>(null);
 
   useEffect(() => { setNoteDraft(a.note ?? ""); }, [a.note]);
   useEffect(() => {
@@ -1321,6 +1330,36 @@ function CommentAttachmentCard({
                 </div>
               )}
             </div>
+            {editable && rejected && onNewVersion && (
+              <>
+                <input
+                  ref={versionInputRef}
+                  type="file"
+                  className="hidden"
+                  aria-label="Arquivo da nova versão"
+                  onChange={async (e) => {
+                    const f = e.target.files?.[0];
+                    e.target.value = "";
+                    if (!f) return;
+                    setVersionBusy("Subindo…");
+                    try { await onNewVersion(f); setVersionBusy(null); }
+                    catch (err) { setVersionBusy(err instanceof Error ? err.message : "Falhou"); }
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => versionInputRef.current?.click()}
+                  disabled={versionBusy === "Subindo…"}
+                  className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-600/80 hover:bg-emerald-500 text-white disabled:opacity-60"
+                  title="Sobe o arquivo corrigido no lugar deste — o cliente vê Antes/Agora e o ajuste fica feito"
+                >
+                  {versionBusy ?? "⇪ Subir nova versão"}
+                </button>
+              </>
+            )}
+            {replacesName && (
+              <span className="text-[10px] text-emerald-300/80" title={`Substitui ${replacesName}`}>↻ nova versão de {replacesName}</span>
+            )}
             {editable && !noteOpen && (
               <button
                 type="button"
@@ -1466,10 +1505,14 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
   // Feed de ações (ProjectTaskEvent): status, responsável, prazo, arquivos,
   // aprovação de arte. Intercalado com os comentários na coluna da direita.
   const [events, setEvents] = useState<TaskEvent[]>([]);
+  const [adjustments, setAdjustments] = useState<TimelineAdjustment[]>([]);
+  // Coluna da direita: conversa (andamento) ou linha do tempo com os marcos.
+  const [rightTab, setRightTab] = useState<"feed" | "tl">(task.status === "AGUARDANDO_CLIENTE" ? "tl" : "feed");
   async function loadEvents() {
     const res = await fetch(`/api/projetos/${projectId}/tasks/${task.id}`).catch(() => null);
     if (!res?.ok) return;
     const data = await res.json().catch(() => null);
+    if (Array.isArray(data?.adjustments)) setAdjustments(data.adjustments);
     if (Array.isArray(data?.events)) {
       // Troca de passo do fluxo já conta a história: esconde a troca de fase
       // gravada no mesmo instante (senão aparece "mudou o status" duas vezes).
@@ -1657,6 +1700,30 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
       : comments.filter((_, i) => i !== commentIdx);
     void persistComments(next);
   }
+  // Nova versão de um arquivo que voltou com ajuste: sobe e publica num
+  // andamento próprio, ligado ao anterior (rep). O servidor marca o ajuste
+  // daquele arquivo como feito.
+  type AttRef = { id: string; fileName: string; rep?: string };
+  const allAtts = (): AttRef[] => (comments as { attachments?: AttRef[] }[]).flatMap((c) => c.attachments ?? []);
+  const attNameOf = (id: string) => allAtts().find((x) => x.id === id)?.fileName ?? null;
+  const hasNewVersion = (id: string) => allAtts().some((x) => x.rep === id);
+
+  async function uploadNewVersion(oldId: string, file: File) {
+    const saved = await uploadFile(file, { projectTaskId: task.id });
+    const snap = { id: saved.id, fileName: saved.fileName, mimeType: saved.mimeType, size: saved.size, rep: oldId };
+    const res = await fetch(`/api/projetos/${projectId}/tasks/${task.id}/comment`, {
+      method:  "POST",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify({ text: "", attachments: [snap] }),
+    }).catch(() => null);
+    if (!res?.ok) throw new Error("Não salvou");
+    const data = await res.json().catch(() => null);
+    if (data?.comments) setComments(data.comments);
+    setAttachRefreshKey((k) => k + 1);
+    void loadEvents();
+    router.refresh();
+  }
+
   async function addComment() {
     const text = newComment.trim();
     const attaches = draftAttachments;
@@ -2157,13 +2224,26 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
         {/* ─── DIREITA: andamento — log + comentários + composer ─── */}
         <div className="min-h-0 flex flex-col lg:border-l lg:border-[#1e2d45] lg:pl-5">
           <div className="flex items-center gap-2 mb-2 shrink-0">
-            <MessageSquare className="w-3.5 h-3.5 text-slate-500" />
-            <span className="text-slate-400 text-xs font-semibold uppercase tracking-wide">
-              Andamento <span className="text-slate-600 normal-case">(o cliente vê, exceto 🔒)</span>
-            </span>
+            <div className="inline-flex rounded-lg border border-[#1e2d45] bg-[#0a0f1a] p-0.5">
+              {([["feed", "Andamento"], ["tl", "Linha do tempo"]] as const).map(([k, l]) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setRightTab(k)}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold ${rightTab === k ? "bg-[#1e2d45] text-white" : "text-slate-400 hover:text-slate-200"}`}
+                >
+                  {k === "feed" ? <MessageSquare className="w-3 h-3" /> : <History className="w-3 h-3" />}
+                  {l}
+                </button>
+              ))}
+            </div>
+            {rightTab === "feed" && <span className="text-slate-600 text-[10px]">o cliente vê, exceto 🔒</span>}
           </div>
 
           <div className="flex-1 min-h-0 overflow-y-auto pr-1 space-y-3">
+            {rightTab === "tl" ? (
+              <TaskTimeline events={events} adjustments={adjustments} status={taskStatus} />
+            ) : (<>
             {/* Para aprovar: a peça que está valendo, sempre no topo. Reprovada /
                 com alteração sai daqui e fica no andamento com o pedido em cima. */}
             {(() => {
@@ -2195,7 +2275,15 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
                   {destaques.map(({ c, i }) => (
                     <div key={`hl-${i}`} className="rounded-md border border-indigo-400/30 bg-[#0f1729] px-2.5 py-2">
                       <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wide text-indigo-300">Texto em destaque{c.vis === false ? " · 🔒 interno" : ""}</span>
+                        <span className="text-[10px] font-bold uppercase tracking-wide text-indigo-300 flex items-center gap-1.5 flex-wrap">
+                          Texto em destaque{c.vis === false ? " · 🔒 interno" : ""}
+                          {c.hs && c.hs !== "nova" && (
+                            <span className={`normal-case tracking-normal inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full border text-[10px] font-semibold ${ATTACH_STATUS_META[c.hs as AttachStatus]?.cls ?? ""}`}>
+                              <span className={`w-1.5 h-1.5 rounded-full ${ATTACH_STATUS_META[c.hs as AttachStatus]?.dot ?? ""}`} />
+                              {ATTACH_STATUS_META[c.hs as AttachStatus]?.label}
+                            </span>
+                          )}
+                        </span>
                         <button
                           onClick={() => persistComments(comments.map((x, idx) => (idx === i ? { ...x, hl: false } : x)))}
                           className="text-[10px] font-semibold text-slate-500 hover:text-white"
@@ -2204,6 +2292,11 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
                           tirar destaque
                         </button>
                       </div>
+                      {c.hs === "alteracao" && c.hn && (
+                        <div className="mb-1.5 rounded-md border border-orange-500/40 bg-orange-500/15 px-2 py-1 text-[12px] text-orange-100">
+                          <span className="text-[10px] font-bold uppercase tracking-wide opacity-80">✎ Cliente pediu: </span>{c.hn}
+                        </div>
+                      )}
                       <RichMessageBody text={c.text} className="text-[13px] text-slate-200 leading-relaxed" linkClassName="text-indigo-300 underline break-all" />
                     </div>
                   ))}
@@ -2212,6 +2305,7 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
                       key={a.id}
                       a={a}
                       libraryClientId={clientId}
+                      replacesName={a.rep ? attNameOf(a.rep) : null}
                       onUpdate={(patch) => updateAttachment(i, a.id, patch)}
                       onRemove={() => removeAttachmentFromComment(i, a.id)}
                     />
@@ -2356,6 +2450,9 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
                                   a={a}
                                   editable={!fromClient}
                                   libraryClientId={clientId}
+                                  replacesName={a.rep ? attNameOf(a.rep) : null}
+                                  // Já tem versão nova? Não oferece de novo.
+                                  onNewVersion={hasNewVersion(a.id) ? undefined : (f) => uploadNewVersion(a.id, f)}
                                   onUpdate={(patch) => updateAttachment(i, a.id, patch)}
                                   onRemove={() => removeAttachmentFromComment(i, a.id)}
                                 />
@@ -2394,6 +2491,7 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
                 </div>
               );
             })()}
+            </>)}
           </div>
 
           {/* Composer fixo no rodapé da coluna */}

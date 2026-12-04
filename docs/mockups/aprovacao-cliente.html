@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprovação do cliente</title>
+<style>
+  :root{
+    --bg:#0b1120; --ph:#06070C; --card:#0E1019; --line:#1c2030; --line2:#2a3045;
+    --tx:#eef0f6; --mut:#9aa3b8; --dim:#6b7390; --accent:#7c9cff;
+    --blue:#60a5fa; --amber:#fbbf24; --rose:#fb7185; --emerald:#34d399; --violet:#a78bfa; --slate:#94a3b8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1200px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:18px;margin:0 0 4px}
+  .sub{color:var(--mut);margin:0 0 18px}
+  .phones{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+  .col{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .cap{font-size:12.5px;color:var(--mut);max-width:330px;text-align:center}
+  .cap b{color:var(--tx)}
+  .phone{width:340px;max-width:100%;height:700px;background:var(--ph);border:1px solid var(--line2);border-radius:34px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  .top{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+  .brand{font-size:11px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+  .tt{font-weight:700;font-size:15px;margin-top:2px}
+  .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;margin-top:10px}
+  .seg span{flex:1;text-align:center;font-size:12px;padding:6px 0;border-radius:8px;color:var(--mut)}
+  .seg span.on{background:#1b2134;color:var(--tx);font-weight:600}
+  .body{flex:1;overflow:auto;padding:12px 14px 90px}
+  .foot{position:absolute;left:0;right:0;bottom:0;padding:10px 12px 16px;background:linear-gradient(transparent,var(--ph) 30%);display:flex;gap:8px}
+  .b{flex:1;border-radius:12px;padding:11px 0;text-align:center;font-weight:700;font-size:13px;border:1px solid var(--line2);background:#161a28;color:var(--tx)}
+  .b.ok{background:#10b981;border-color:#10b981;color:#04140d}
+  .b.adj{color:#fecdd3;border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.1)}
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid;font-weight:600}
+  .b-amber{color:#fcd34d;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.35)}
+  .b-rose{color:#fda4af;background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.35)}
+  .b-emerald{color:#6ee7b7;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.35)}
+  .b-violet{color:#c4b5fd;background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.35)}
+  .b-blue{color:#93c5fd;background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.35)}
+  .slide{aspect-ratio:4/5;border-radius:16px;position:relative;display:flex;align-items:flex-end;padding:12px;overflow:hidden}
+  .slide .lbl{font-weight:800;font-size:20px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.45);max-width:85%}
+  .slide .tg{position:absolute;top:10px;left:10px;display:flex;gap:6px}
+  .slide .tg span{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(6,7,12,.75);border:1px solid var(--line2)}
+  .vtoggle{position:absolute;top:10px;right:10px;display:flex;background:rgba(6,7,12,.8);border:1px solid var(--line2);border-radius:999px;padding:2px}
+  .vtoggle span{font-size:11px;padding:3px 9px;border-radius:999px;color:var(--mut);font-weight:700}
+  .vtoggle span.on{background:#2a3150;color:#fff}
+  .dots{display:flex;gap:6px;justify-content:center;margin:10px 0}
+  .dots i{width:7px;height:7px;border-radius:50%;background:#2a3045;display:block}
+  .dots i.g{background:var(--emerald)} .dots i.r{background:var(--rose)} .dots i.cur{outline:2px solid #fff;outline-offset:2px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:12.5px}
+  .box .k{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+  .req{border-left:3px solid var(--rose);padding-left:8px;color:#fecdd3}
+  .fix{border-left:3px solid var(--emerald);padding-left:8px;color:#bbf7d0;margin-top:8px}
+  .muted{color:var(--mut)}
+  .small{font-size:11.5px;color:var(--dim)}
+  .prazo{display:flex;justify-content:space-between;align-items:center;background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.35);border-radius:12px;padding:10px 12px;font-size:12.5px}
+  .prazo s{color:var(--dim)}
+  .prazo b{font-size:15px}
+  /* timeline */
+  .tl{list-style:none;margin:6px 0 0;padding:0;position:relative}
+  .tl:before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:var(--line2)}
+  .ev{position:relative;padding:0 0 14px 32px}
+  .ev .c{position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;border:3px solid var(--ph);box-shadow:0 0 0 2px currentColor;background:currentColor}
+  .ev .c.h{background:var(--ph)}
+  .ev .w{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .ev .t{font-weight:600;font-size:13px;color:var(--tx)}
+  .ev .d{font-size:12px;color:var(--mut)}
+  .ev .q{margin-top:5px;font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;color:#e2e8f0}
+  .mini{display:flex;gap:6px;margin-top:6px}
+  .mini .m{width:52px;aspect-ratio:4/5;border-radius:6px;position:relative;overflow:hidden;border:1px solid var(--line2)}
+  .mini .m span{position:absolute;bottom:2px;left:3px;font-size:9px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000}
+  .mini .arrow{align-self:center;color:var(--dim)}
+  .c-slate{color:var(--slate)} .c-blue{color:var(--blue)} .c-amber{color:var(--amber)} .c-rose{color:var(--rose)} .c-emerald{color:var(--emerald)} .c-violet{color:var(--violet)}
+  .item{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px}
+  .item .th{width:44px;aspect-ratio:4/5;border-radius:6px;flex:none}
+  .item .nm{font-weight:600;font-size:12.5px}
+  .notes{margin-top:22px;background:#111827;border:1px solid #1f2937;border-radius:14px;padding:14px 16px}
+  .notes li{margin-bottom:6px;color:#cbd5e1}
+  .notes b{color:var(--tx)}
+  .g1{background:linear-gradient(135deg,#0ea5e9,#6366f1)} .g2{background:linear-gradient(135deg,#f43f5e,#f59e0b)} .g2b{background:linear-gradient(135deg,#f97316,#eab308)}
+  .g3{background:linear-gradient(135deg,#10b981,#14b8a6)} .g4{background:linear-gradient(135deg,#8b5cf6,#ec4899)} .g5{background:linear-gradient(135deg,#0f766e,#1e3a8a)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Como o cliente vê — link de aprovação</h1>
+  <p class="sub">Mesmo link de hoje, com 3 abas: <b>Peças</b> (o carrossel), <b>O que mudou</b> e <b>Histórico</b> (a timeline). Exemplo: rodada 2 do carrossel, depois de ele pedir ajuste em 2 artes.</p>
+
+  <div class="phones">
+
+    <!-- ========== 1. CARROSSEL ========== -->
+    <div class="col">
+      <div class="phone">
+        <div class="top">
+          <div class="brand">AZZ · Aprovação</div>
+          <div class="tt">Carrossel "5 erros ao contratar"</div>
+          <div class="seg"><span class="on">Peças</span><span>O que mudou</span><span>Histórico</span></div>
+        </div>
+        <div class="body">
+          <div class="prazo"><span>Previsão de entrega<br><span class="small">mudou por ajuste pedido em 02/12</span></span><span><s>05/12</s> <b>11/12</b></span></div>
+
+          <div class="slide g2b" style="margin-top:10px">
+            <div class="tg"><span>Arte 2 de 5</span><span style="color:#fcd34d">Versão 2</span></div>
+            <div class="vtoggle"><span>Antes</span><span class="on">Agora</span></div>
+            <span class="lbl">Erro #1: não ler o contrato</span>
+          </div>
+          <div class="dots"><i class="g"></i><i class="r cur"></i><i class="g"></i><i class="r"></i><i class="g"></i></div>
+
+          <div class="box">
+            <div class="k">Você pediu · 02/12 16:42</div>
+            <div class="req">“Trocar a foto, essa não é da clínica. Usar a da recepção.”</div>
+            <div class="fix">Feito: foto trocada pela da recepção. <span class="small">· Ana, 04/12</span></div>
+          </div>
+          <div class="small" style="margin-top:8px;text-align:center">● verde = já aprovada · ● vermelho = voltou com ajuste</div>
+        </div>
+        <div class="foot"><div class="b adj">✎ Pedir ajuste</div><div class="b ok">✓ Aprovar esta</div></div>
+      </div>
+      <div class="cap"><b>Peças.</b> Abre direto nas que voltaram do ajuste. Em cada uma: <b>Antes / Agora</b> pra comparar, o que ele pediu e o que a equipe fez. As 3 já aprovadas ficam marcadas em verde e não pedem nada de novo.</div>
+    </div>
+
+    <!-- ========== 2. O QUE MUDOU ========== -->
+    <div class="col">
+      <div class="phone">
+        <div class="top">
+          <div class="brand">AZZ · Aprovação</div>
+          <div class="tt">Carrossel "5 erros ao contratar"</div>
+          <div class="seg"><span>Peças</span><span class="on">O que mudou</span><span>Histórico</span></div>
+        </div>
+        <div class="body">
+          <div class="small" style="margin-bottom:8px">Rodada 2 · enviada 04/12 às 15:10</div>
+
+          <div class="item"><div class="th g2b"></div><div style="flex:1"><div class="nm">Arte 2 · foto trocada</div><div class="small">pedido: usar a foto da recepção</div></div><span class="badge b-amber">revisar</span></div>
+          <div class="item"><div class="th g4"></div><div style="flex:1"><div class="nm">Arte 4 · telefone corrigido</div><div class="small">pedido: telefone errado</div></div><span class="badge b-amber">revisar</span></div>
+          <div class="item"><div class="th g1"></div><div style="flex:1"><div class="nm">Arte 1 · capa</div><div class="small">sem mudança</div></div><span class="badge b-emerald">✓ 02/12</span></div>
+          <div class="item"><div class="th g3"></div><div style="flex:1"><div class="nm">Arte 3</div><div class="small">sem mudança</div></div><span class="badge b-emerald">✓ 02/12</span></div>
+          <div class="item"><div class="th g5"></div><div style="flex:1"><div class="nm">Arte 5 · CTA</div><div class="small">sem mudança</div></div><span class="badge b-emerald">✓ 02/12</span></div>
+
+          <div class="box">
+            <div class="k">Legenda</div>
+            <div>Qualidade não precisa ser <del style="color:#fda4af">barata</del> <ins style="color:#6ee7b7;text-decoration:none;background:rgba(52,211,153,.12)">cara</ins> — precisa ser bem planejada.</div>
+            <div class="small" style="margin-top:4px">pedido: não usar a palavra “barato”</div>
+          </div>
+
+          <div class="box">
+            <div class="k">Prazo</div>
+            <div>Entrega prevista passou de <b>05/12</b> para <b>11/12</b> pra fazer os 2 ajustes.</div>
+          </div>
+        </div>
+        <div class="foot"><div class="b ok">✓ Aprovar as 2 revisadas</div></div>
+      </div>
+      <div class="cap"><b>O que mudou.</b> Resumo da rodada: o que voltou, o que ele pediu em cada peça, o que já estava aprovado e o prazo novo. No texto, mostra riscado o antigo e em verde o novo.</div>
+    </div>
+
+    <!-- ========== 3. HISTÓRICO ========== -->
+    <div class="col">
+      <div class="phone">
+        <div class="top">
+          <div class="brand">AZZ · Aprovação</div>
+          <div class="tt">Carrossel "5 erros ao contratar"</div>
+          <div class="seg"><span>Peças</span><span>O que mudou</span><span class="on">Histórico</span></div>
+        </div>
+        <div class="body">
+          <ul class="tl">
+            <li class="ev c-amber"><span class="c h"></span>
+              <div class="w">agora</div><div class="t">Aguardando sua aprovação</div><div class="d">2 artes revisadas</div></li>
+            <li class="ev c-amber"><span class="c"></span>
+              <div class="w">04/12 · 15:10</div><div class="t">Enviado de novo · rodada 2</div><div class="d">Arte 2 e Arte 4</div></li>
+            <li class="ev c-emerald"><span class="c"></span>
+              <div class="w">04/12 · 14:50</div><div class="t">Ajuste feito · Arte 2</div>
+              <div class="mini"><div class="m g2"><span>antes</span></div><span class="arrow">→</span><div class="m g2b"><span>agora</span></div></div></li>
+            <li class="ev c-emerald"><span class="c"></span>
+              <div class="w">03/12 · 11:20</div><div class="t">Ajuste feito · Arte 4</div><div class="d">telefone corrigido</div></li>
+            <li class="ev c-violet"><span class="c"></span>
+              <div class="w">02/12 · 16:45</div><div class="t">Previsão de entrega mudou</div><div class="d">05/12 → <b style="color:var(--tx)">11/12</b> · por causa dos 2 ajustes</div></li>
+            <li class="ev c-rose"><span class="c"></span>
+              <div class="w">02/12 · 16:45</div><div class="t">Você pediu ajuste em 2 artes</div>
+              <div class="q"><b>Arte 2:</b> trocar a foto, usar a da recepção.</div>
+              <div class="q"><b>Arte 4:</b> telefone errado.</div></li>
+            <li class="ev c-emerald"><span class="c"></span>
+              <div class="w">02/12 · 16:40</div><div class="t">Você aprovou 3 artes</div><div class="d">Arte 1, Arte 3 e Arte 5</div></li>
+            <li class="ev c-amber"><span class="c"></span>
+              <div class="w">01/12 · 17:30</div><div class="t">Enviado para sua aprovação</div><div class="d">5 artes + legenda</div></li>
+            <li class="ev c-blue"><span class="c"></span>
+              <div class="w">29/11 · 10:02</div><div class="t">Em produção</div><div class="d">previsão de entrega 05/12</div></li>
+          </ul>
+        </div>
+        <div class="foot"><div class="b">Voltar às peças</div></div>
+      </div>
+      <div class="cap"><b>Histórico.</b> A mesma timeline da equipe, com as mesmas cores, escrita pro cliente (“Você pediu…”, “Você aprovou…”). Cada ajuste mostra a miniatura de antes e depois. A mudança de prazo aparece com o motivo.</div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h3 style="margin:0 0 8px;font-size:14px">O que o cliente vê e o que fica só com a equipe</h3>
+    <ul style="margin:0;padding-left:18px">
+      <li><b>Vê:</b> quando foi enviado, o que ele aprovou, o que ele pediu, quando cada ajuste foi feito (com antes/depois), a previsão de entrega e por que ela mudou.</li>
+      <li><b>Só a equipe vê:</b> responsável interno, “tempo com a equipe × tempo com o cliente”, quantas vezes ele abriu o link, lembretes no grupo, comentários internos.</li>
+      <li><b>Versões guardadas:</b> cada vez que uma arte volta com ajuste, a versão anterior fica guardada junto com o pedido. É isso que monta o “Antes / Agora” e o histórico.</li>
+      <li>Mesmas cores dos dois lados: azul produção · âmbar com você · vermelho ajuste pedido · verde aprovado/feito · violeta prazo mudou.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

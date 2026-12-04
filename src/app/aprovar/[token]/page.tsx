@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { clientComments } from "@/lib/checklist";
-import { appBaseUrl, pieceFileIds, pieceLinks, embedOf, linkItemId } from "@/lib/approval";
+import { appBaseUrl, pieceFileIds, pieceLinks, embedOf, linkItemId, pendingTexts, textItemId } from "@/lib/approval";
 import { fileVisibleToClient } from "@/lib/client-task-files";
 import { getObjectBuffer, presignDownload, MEDIA_TTL_SEC } from "@/lib/storage/s3";
 import { clientePendencias } from "@/lib/client-pendencias";
@@ -53,11 +53,20 @@ async function load(token: string) {
     : [];
   const byId = new Map(objs.map((o) => [o.id, o]));
   const meta = new Map((version?.attachments ?? []).map((a) => [a.id, a]));
+  // Anexos da equipe por id — "rep" liga a versão nova à que voltou com ajuste.
+  const teamAtt = new Map(comments.filter((c) => c.by !== "client").flatMap((c) => c.attachments ?? []).map((a) => [a.id, a]));
+  const prevOf = (id: string): ApprovalFile["prev"] => {
+    const rep = teamAtt.get(id)?.rep;
+    const old = rep ? teamAtt.get(rep) : undefined;
+    return old && fileVisibleToClient(task.comments, old.id)
+      ? { id: old.id, fileName: old.fileName, mimeType: old.mimeType, note: old.note ?? null }
+      : undefined;
+  };
   const files: ApprovalFile[] = await Promise.all(ids
     .filter((id) => byId.has(id) && fileVisibleToClient(task.comments, id))
     .map(async (id) => {
       const o = byId.get(id)!;
-      const f: ApprovalFile = { id, fileName: o.fileName, mimeType: o.mimeType, status: meta.get(id)?.status ?? null, note: meta.get(id)?.note ?? null };
+      const f: ApprovalFile = { id, fileName: o.fileName, mimeType: o.mimeType, status: meta.get(id)?.status ?? null, note: meta.get(id)?.note ?? null, prev: prevOf(id) };
       // Vídeo: o player recebe o endereço FINAL e fixo. Pela rota com redirect,
       // cada pedaço buscado (ao arrastar a barra de tempo) ganhava um link novo
       // e o Chrome parava de tocar. 3 h de validade cobrem a sessão.
@@ -187,14 +196,25 @@ async function load(token: string) {
   const history = items.slice(-30);
 
   // Bloco "Para aprovar": textos que a equipe destacou (legenda, roteiro…).
+  // Cada texto é um item: o pendente ganha "Texto N" (mesmo rótulo do ajuste),
+  // o já aprovado aparece marcado e não pede nada de novo.
+  const pendTxt = pendingTexts(task.comments).map((c) => c.at);
   const highlights = comments
     .filter((c) => c.by !== "client" && c.hl && c.text?.trim())
-    .map((c) => ({ text: c.text, at: c.at }));
+    .map((c) => {
+      const n = pendTxt.indexOf(c.at);
+      return {
+        id: textItemId(c.at), text: c.text, at: c.at,
+        status: c.hs ?? null, note: c.hn ?? null,
+        label: n >= 0 ? `Texto ${n + 1}` : null,
+      };
+    });
 
   // Da 2ª rodada em diante: o que o cliente (ou a equipe por ele) marcou como
   // alteração/reprovada nas versões anteriores, com o pedido — pra ele conferir
   // se o ajuste atendeu antes de aprovar a versão nova.
-  const current = new Set(files.map((f) => f.id));
+  // Arte que já tem versão nova no carrossel aparece lá (Antes/Agora), não aqui.
+  const current = new Set([...files.map((f) => f.id), ...files.flatMap((f) => (f.prev ? [f.prev.id] : []))]);
   const seenPrev = new Set<string>();
   // Rodada só de texto (legenda depois das fotos) não traz fotos velhas de volta.
   const previous: ApprovalFile[] = task.approvalRound > 1 && files.length > 0

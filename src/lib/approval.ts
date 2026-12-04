@@ -94,6 +94,36 @@ export async function pieceFileIds(task: {
   return (await collectApprovalFiles(task)).ids;
 }
 
+// ─── Textos em destaque (📌) como itens da peça ──────────────────────────────
+// Legenda, roteiro… cada texto destacado é um item que o cliente aprova ou
+// pede ajuste, como um arquivo do carrossel. Id = "txt:<data do andamento>"
+// (a data não muda quando o texto é editado).
+
+export const TEXT_ITEM_PREFIX = "txt:";
+export const textItemId = (at: string) => `${TEXT_ITEM_PREFIX}${at}`;
+export const isTextItemId = (id: string | null | undefined) => !!id && id.startsWith(TEXT_ITEM_PREFIX);
+
+/** Textos 📌 visíveis ao cliente que ainda pedem aprovação (aprovado não volta). */
+export function pendingTexts(raw: unknown): TaskComment[] {
+  return readComments(raw).filter((c) => c.by !== "client" && c.hl && c.vis !== false && !!c.text?.trim() && c.hs !== "aprovada");
+}
+
+/** Marca os textos pendentes: status e pedido por texto (id → pedido). */
+export function markTexts(
+  comments: TaskComment[],
+  pick: (id: string) => { status: TaskComment["hs"]; note?: string } | null,
+): TaskComment[] {
+  const pend = new Set(pendingTexts(comments).map((c) => c.at));
+  return comments.map((c) => {
+    if (!pend.has(c.at) || c.by === "client" || !c.hl) return c;
+    const r = pick(textItemId(c.at));
+    if (!r) return c;
+    const next: TaskComment = { ...c, hs: r.status };
+    if (r.note !== undefined) next.hn = r.note.slice(0, 500) || undefined;
+    return next;
+  });
+}
+
 const collator = new Intl.Collator("pt-BR", { numeric: true, sensitivity: "base" });
 export const byFileName = (a: string, b: string) => collator.compare(a, b);
 

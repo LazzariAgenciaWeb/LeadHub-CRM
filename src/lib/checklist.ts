@@ -60,6 +60,9 @@ export type TaskCommentAttachment = {
   // Comentário curto amarrado ao próprio anexo (ex.: "cliente pediu pra
   // mudar a cor do botão"). Fica visível junto da miniatura.
   note?: string;
+  // Nova versão de outro anexo (id do anexo que ela substitui) — é o que liga
+  // "Arte 2 v2" à "Arte 2 v1" pra mostrar Antes/Agora e marcar o ajuste feito.
+  rep?: string;
 };
 export type TaskCommentLink = { url: string; title?: string };
 export type TaskComment = {
@@ -70,6 +73,10 @@ export type TaskComment = {
   // Destaque (📌): legenda/texto que o cliente precisa aprovar. Sobe pro bloco
   // "Para aprovar" no topo — no andamento da equipe e no link do cliente.
   hl?: boolean;
+  // Status do texto em destaque na aprovação (mesmos valores do anexo) e o
+  // pedido do cliente nele. Ausente = ainda não passou pelo cliente.
+  hs?: AttachStatus;
+  hn?: string;
   cid?: string;
   // Quem escreveu (nome). Comentários antigos não têm.
   au?: string;
@@ -104,7 +111,14 @@ export function sanitizeComments(raw: unknown): TaskComment[] | null {
     const c: TaskComment = { text, at };
     if ((it as any).by === "client") c.by = "client"; // resposta do cliente
     if ((it as any).vis === false) c.vis = false; // marcado como interno
-    if ((it as any).hl === true) c.hl = true; // em destaque ("Para aprovar")
+    if ((it as any).hl === true) {
+      c.hl = true; // em destaque ("Para aprovar")
+      const o = it as { hs?: unknown; hn?: unknown };
+      const hs = String(o.hs ?? "").trim();
+      if ((ATTACH_STATUSES as readonly string[]).includes(hs)) c.hs = hs as AttachStatus;
+      const hn = String(o.hn ?? "").trim().slice(0, 500);
+      if (hn) c.hn = hn;
+    }
     if (typeof (it as any).cid === "string" && (it as any).cid) c.cid = (it as any).cid; // id no ClickUp
     if (typeof (it as any).au === "string" && (it as any).au.trim()) c.au = (it as any).au.trim().slice(0, 80); // autor
     const ed = (it as { ed?: unknown }).ed; // editado em
@@ -125,6 +139,8 @@ export function sanitizeComments(raw: unknown): TaskComment[] | null {
         }
         const rawNote = String((a as any).note ?? "").trim().slice(0, 500);
         if (rawNote) item.note = rawNote;
+        const rep = String((a as { rep?: unknown }).rep ?? "").trim();
+        if (rep && rep !== id && rep.length <= 64) item.rep = rep;
         atts.push(item);
         if (atts.length >= MAX_ATTACHMENTS) break;
       }
