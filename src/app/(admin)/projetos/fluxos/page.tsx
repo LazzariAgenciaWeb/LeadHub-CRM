@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getEffectiveSession } from "@/lib/effective-session";
 import { prisma } from "@/lib/prisma";
 import SuperAdminCompanyGate from "@/components/SuperAdminCompanyGate";
+import { isClientPortalUser } from "@/lib/client-portal";
 import { readFlow } from "@/lib/task-flow-shared";
 import { FLOW_SELECT } from "@/lib/task-flow";
 import FluxosEditor from "./FluxosEditor";
@@ -15,8 +16,9 @@ export default async function FluxosPage() {
   if (!session) return null;
   const user = session.user as { role?: string; companyId?: string };
   if (user.role === "SUPER_ADMIN") return <SuperAdminCompanyGate title="Fluxos de status" />;
-  if (!user.companyId || (user.role !== "ADMIN" && user.role !== "SUPER_ADMIN")) {
-    return <div className="p-6 text-slate-400 text-sm">Só o administrador da empresa configura os fluxos de status.</div>;
+  // Toda a equipe da agência configura; cliente do portal não.
+  if (!user.companyId || (await isClientPortalUser(session))) {
+    return <div className="p-6 text-slate-400 text-sm">Sem acesso aos fluxos de status.</div>;
   }
   const companyId = user.companyId;
 
