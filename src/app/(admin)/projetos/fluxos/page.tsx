@@ -26,7 +26,7 @@ export default async function FluxosPage() {
     prisma.taskFlow.findMany({ where: { companyId }, orderBy: { createdAt: "asc" }, select: FLOW_SELECT }),
     prisma.service.findMany({
       where: { companyId }, orderBy: [{ order: "asc" }, { name: "asc" }],
-      select: { id: true, name: true, isActive: true, taskFlowId: true, _count: { select: { projectSteps: true } } },
+      select: { id: true, name: true, isActive: true, taskFlowId: true, adjustDaysPerPiece: true, _count: { select: { projectSteps: true } } },
     }),
     prisma.setorClickupList.findMany({
       where:   { setor: { companyId }, clickupListId: { not: null } },
@@ -48,7 +48,7 @@ export default async function FluxosPage() {
       </p>
       <FluxosEditor
         initialFlows={flows.map(readFlow)}
-        servicos={servicos.map((s) => ({ id: s.id, name: s.name, isActive: s.isActive, flowId: s.taskFlowId, etapas: s._count.projectSteps }))}
+        servicos={servicos.map((s) => ({ id: s.id, name: s.name, isActive: s.isActive, flowId: s.taskFlowId, etapas: s._count.projectSteps, adjustDays: s.adjustDaysPerPiece }))}
         projetos={projetos.map((p) => ({ id: p.id, name: p.clientCompany?.name ? `${p.clientCompany.name} · ${p.name}` : p.name }))}
       />
     </div>

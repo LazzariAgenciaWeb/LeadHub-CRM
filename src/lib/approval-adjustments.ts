@@ -7,6 +7,8 @@ import { deliverScheduledMessage } from "./scheduled-send";
 import { sendPushToUser } from "./push";
 import { flowMove, flowEventRow, pushFlowStatusToClickup } from "./task-flow";
 import { phaseFields } from "./task-flow-shared";
+import { extendDueForAdjustments, countAdjustedItems } from "./task-deadline";
+import { SYSTEM_TIMEZONE } from "./business-hours";
 
 // Ajustes pedidos pelo cliente no link de aprovação (ProjectTaskAdjustment).
 //
@@ -208,6 +210,12 @@ export async function sendAdjustments(args: {
     await pushFlowStatusToClickup(task.project.setor.companyId, task.clickupTaskId, mov.target.name);
   }
 
+  // Prazo: + N dias úteis por peça alterada (padrão do serviço).
+  const prazo = await extendDueForAdjustments(taskId, countAdjustedItems(open));
+  const prazoTxt = prazo
+    ? `\nNova previsão de entrega: *${prazo.to.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: SYSTEM_TIMEZONE })}*.`
+    : "";
+
   // Devolutiva no grupo: o cliente vê que chegou e a equipe recebe na caixa.
   const groupJid = task.project.approvalGroupJid;
   if (groupJid) {
@@ -220,7 +228,7 @@ export async function sendAdjustments(args: {
         const msg = await prisma.scheduledMessage.create({
           data: {
             companyId: agencyId, instanceId, phone: groupJid, sendAt: now, kind: "approval_result",
-            body: `✏️ Recebemos ${open.length} ${plural(open.length, "ajuste", "ajustes")} em *${task.title}*:\n${lista}${resto}\n\nA equipe já vai cuidar e manda a nova versão por aqui. Se lembrar de mais alguma coisa, é só abrir o mesmo link.`,
+            body: `✏️ Recebemos ${open.length} ${plural(open.length, "ajuste", "ajustes")} em *${task.title}*:\n${lista}${resto}${prazoTxt}\n\nA equipe já vai cuidar e manda a nova versão por aqui. Se lembrar de mais alguma coisa, é só abrir o mesmo link.`,
             meta: { taskId, projectId: task.projectId, action: "adjust", count: open.length },
           },
         });
@@ -244,10 +252,15 @@ export async function addLateAdjustment(task: {
   approvalRound: number; assigneeId: string | null; companyId: string;
 }, adj: { authorName: string; text: string; fileId: string | null; fileLabel: string | null; deviceKey: string | null }) {
   const now = new Date();
+  // Peça que ainda não tinha ajuste nesta rodada empurra o prazo dela também.
+  const jaTinha = await prisma.projectTaskAdjustment.count({
+    where: { taskId: task.id, round: task.approvalRound, fileId: adj.fileId, sentAt: { not: null } },
+  });
   const row = await prisma.projectTaskAdjustment.create({
     data: { taskId: task.id, round: task.approvalRound, ...adj, sentAt: now, late: true },
     select: ADJ_SELECT,
   });
+  if (!jaTinha) await extendDueForAdjustments(task.id, 1);
 
   const clientText = `✎ Ajuste pedido por ${adj.authorName} (depois do envio)\n${adjustmentLine(row, false)}`.slice(0, 2000);
   const comment: TaskComment = { text: clientText, at: now.toISOString(), by: "client" };

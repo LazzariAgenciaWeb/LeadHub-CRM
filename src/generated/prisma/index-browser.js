@@ -798,6 +798,7 @@ exports.Prisma.ProjectTaskScalarFieldEnum = {
   priority: 'priority',
   startDate: 'startDate',
   dueDate: 'dueDate',
+  originalDueDate: 'originalDueDate',
   assigneeId: 'assigneeId',
   aiAssignedAt: 'aiAssignedAt',
   createdById: 'createdById',
@@ -2002,6 +2003,7 @@ exports.Prisma.ServiceScalarFieldEnum = {
   showInClientArea: 'showInClientArea',
   order: 'order',
   taskFlowId: 'taskFlowId',
+  adjustDaysPerPiece: 'adjustDaysPerPiece',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

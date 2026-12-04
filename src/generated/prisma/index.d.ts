@@ -63083,6 +63083,7 @@ export namespace Prisma {
     priority: $Enums.TicketPriority | null
     startDate: Date | null
     dueDate: Date | null
+    originalDueDate: Date | null
     assigneeId: string | null
     aiAssignedAt: Date | null
     createdById: string | null
@@ -63125,6 +63126,7 @@ export namespace Prisma {
     priority: $Enums.TicketPriority | null
     startDate: Date | null
     dueDate: Date | null
+    originalDueDate: Date | null
     assigneeId: string | null
     aiAssignedAt: Date | null
     createdById: string | null
@@ -63171,6 +63173,7 @@ export namespace Prisma {
     priority: number
     startDate: number
     dueDate: number
+    originalDueDate: number
     assigneeId: number
     aiAssignedAt: number
     createdById: number
@@ -63235,6 +63238,7 @@ export namespace Prisma {
     priority?: true
     startDate?: true
     dueDate?: true
+    originalDueDate?: true
     assigneeId?: true
     aiAssignedAt?: true
     createdById?: true
@@ -63277,6 +63281,7 @@ export namespace Prisma {
     priority?: true
     startDate?: true
     dueDate?: true
+    originalDueDate?: true
     assigneeId?: true
     aiAssignedAt?: true
     createdById?: true
@@ -63323,6 +63328,7 @@ export namespace Prisma {
     priority?: true
     startDate?: true
     dueDate?: true
+    originalDueDate?: true
     assigneeId?: true
     aiAssignedAt?: true
     createdById?: true
@@ -63458,6 +63464,7 @@ export namespace Prisma {
     priority: $Enums.TicketPriority
     startDate: Date | null
     dueDate: Date | null
+    originalDueDate: Date | null
     assigneeId: string | null
     aiAssignedAt: Date | null
     createdById: string | null
@@ -63525,6 +63532,7 @@ export namespace Prisma {
     priority?: boolean
     startDate?: boolean
     dueDate?: boolean
+    originalDueDate?: boolean
     assigneeId?: boolean
     aiAssignedAt?: boolean
     createdById?: boolean
@@ -63582,6 +63590,7 @@ export namespace Prisma {
     priority?: boolean
     startDate?: boolean
     dueDate?: boolean
+    originalDueDate?: boolean
     assigneeId?: boolean
     aiAssignedAt?: boolean
     createdById?: boolean
@@ -63634,6 +63643,7 @@ export namespace Prisma {
     priority?: boolean
     startDate?: boolean
     dueDate?: boolean
+    originalDueDate?: boolean
     assigneeId?: boolean
     aiAssignedAt?: boolean
     createdById?: boolean
@@ -63712,6 +63722,7 @@ export namespace Prisma {
       priority: $Enums.TicketPriority
       startDate: Date | null
       dueDate: Date | null
+      originalDueDate: Date | null
       assigneeId: string | null
       aiAssignedAt: Date | null
       createdById: string | null
@@ -64158,6 +64169,7 @@ export namespace Prisma {
     readonly priority: FieldRef<"ProjectTask", 'TicketPriority'>
     readonly startDate: FieldRef<"ProjectTask", 'DateTime'>
     readonly dueDate: FieldRef<"ProjectTask", 'DateTime'>
+    readonly originalDueDate: FieldRef<"ProjectTask", 'DateTime'>
     readonly assigneeId: FieldRef<"ProjectTask", 'String'>
     readonly aiAssignedAt: FieldRef<"ProjectTask", 'DateTime'>
     readonly createdById: FieldRef<"ProjectTask", 'String'>
@@ -145010,10 +145022,12 @@ export namespace Prisma {
 
   export type ServiceAvgAggregateOutputType = {
     order: number | null
+    adjustDaysPerPiece: number | null
   }
 
   export type ServiceSumAggregateOutputType = {
     order: number | null
+    adjustDaysPerPiece: number | null
   }
 
   export type ServiceMinAggregateOutputType = {
@@ -145029,6 +145043,7 @@ export namespace Prisma {
     showInClientArea: boolean | null
     order: number | null
     taskFlowId: string | null
+    adjustDaysPerPiece: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -145046,6 +145061,7 @@ export namespace Prisma {
     showInClientArea: boolean | null
     order: number | null
     taskFlowId: string | null
+    adjustDaysPerPiece: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -145063,6 +145079,7 @@ export namespace Prisma {
     showInClientArea: number
     order: number
     taskFlowId: number
+    adjustDaysPerPiece: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -145071,10 +145088,12 @@ export namespace Prisma {
 
   export type ServiceAvgAggregateInputType = {
     order?: true
+    adjustDaysPerPiece?: true
   }
 
   export type ServiceSumAggregateInputType = {
     order?: true
+    adjustDaysPerPiece?: true
   }
 
   export type ServiceMinAggregateInputType = {
@@ -145090,6 +145109,7 @@ export namespace Prisma {
     showInClientArea?: true
     order?: true
     taskFlowId?: true
+    adjustDaysPerPiece?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -145107,6 +145127,7 @@ export namespace Prisma {
     showInClientArea?: true
     order?: true
     taskFlowId?: true
+    adjustDaysPerPiece?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -145124,6 +145145,7 @@ export namespace Prisma {
     showInClientArea?: true
     order?: true
     taskFlowId?: true
+    adjustDaysPerPiece?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -145228,6 +145250,7 @@ export namespace Prisma {
     showInClientArea: boolean
     order: number
     taskFlowId: string | null
+    adjustDaysPerPiece: number | null
     createdAt: Date
     updatedAt: Date
     _count: ServiceCountAggregateOutputType | null
@@ -145264,6 +145287,7 @@ export namespace Prisma {
     showInClientArea?: boolean
     order?: boolean
     taskFlowId?: boolean
+    adjustDaysPerPiece?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     company?: boolean | CompanyDefaultArgs<ExtArgs>
@@ -145287,6 +145311,7 @@ export namespace Prisma {
     showInClientArea?: boolean
     order?: boolean
     taskFlowId?: boolean
+    adjustDaysPerPiece?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     company?: boolean | CompanyDefaultArgs<ExtArgs>
@@ -145306,6 +145331,7 @@ export namespace Prisma {
     showInClientArea?: boolean
     order?: boolean
     taskFlowId?: boolean
+    adjustDaysPerPiece?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -145345,6 +145371,7 @@ export namespace Prisma {
       showInClientArea: boolean
       order: number
       taskFlowId: string | null
+      adjustDaysPerPiece: number | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["service"]>
@@ -145757,6 +145784,7 @@ export namespace Prisma {
     readonly showInClientArea: FieldRef<"Service", 'Boolean'>
     readonly order: FieldRef<"Service", 'Int'>
     readonly taskFlowId: FieldRef<"Service", 'String'>
+    readonly adjustDaysPerPiece: FieldRef<"Service", 'Int'>
     readonly createdAt: FieldRef<"Service", 'DateTime'>
     readonly updatedAt: FieldRef<"Service", 'DateTime'>
   }
@@ -184041,6 +184069,7 @@ export namespace Prisma {
     priority: 'priority',
     startDate: 'startDate',
     dueDate: 'dueDate',
+    originalDueDate: 'originalDueDate',
     assigneeId: 'assigneeId',
     aiAssignedAt: 'aiAssignedAt',
     createdById: 'createdById',
@@ -185476,6 +185505,7 @@ export namespace Prisma {
     showInClientArea: 'showInClientArea',
     order: 'order',
     taskFlowId: 'taskFlowId',
+    adjustDaysPerPiece: 'adjustDaysPerPiece',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -191699,6 +191729,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFilter<"ProjectTask"> | $Enums.TicketPriority
     startDate?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
     dueDate?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
+    originalDueDate?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
     assigneeId?: StringNullableFilter<"ProjectTask"> | string | null
     aiAssignedAt?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
     createdById?: StringNullableFilter<"ProjectTask"> | string | null
@@ -191755,6 +191786,7 @@ export namespace Prisma {
     priority?: SortOrder
     startDate?: SortOrderInput | SortOrder
     dueDate?: SortOrderInput | SortOrder
+    originalDueDate?: SortOrderInput | SortOrder
     assigneeId?: SortOrderInput | SortOrder
     aiAssignedAt?: SortOrderInput | SortOrder
     createdById?: SortOrderInput | SortOrder
@@ -191815,6 +191847,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFilter<"ProjectTask"> | $Enums.TicketPriority
     startDate?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
     dueDate?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
+    originalDueDate?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
     assigneeId?: StringNullableFilter<"ProjectTask"> | string | null
     aiAssignedAt?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
     createdById?: StringNullableFilter<"ProjectTask"> | string | null
@@ -191870,6 +191903,7 @@ export namespace Prisma {
     priority?: SortOrder
     startDate?: SortOrderInput | SortOrder
     dueDate?: SortOrderInput | SortOrder
+    originalDueDate?: SortOrderInput | SortOrder
     assigneeId?: SortOrderInput | SortOrder
     aiAssignedAt?: SortOrderInput | SortOrder
     createdById?: SortOrderInput | SortOrder
@@ -191926,6 +191960,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityWithAggregatesFilter<"ProjectTask"> | $Enums.TicketPriority
     startDate?: DateTimeNullableWithAggregatesFilter<"ProjectTask"> | Date | string | null
     dueDate?: DateTimeNullableWithAggregatesFilter<"ProjectTask"> | Date | string | null
+    originalDueDate?: DateTimeNullableWithAggregatesFilter<"ProjectTask"> | Date | string | null
     assigneeId?: StringNullableWithAggregatesFilter<"ProjectTask"> | string | null
     aiAssignedAt?: DateTimeNullableWithAggregatesFilter<"ProjectTask"> | Date | string | null
     createdById?: StringNullableWithAggregatesFilter<"ProjectTask"> | string | null
@@ -199239,6 +199274,7 @@ export namespace Prisma {
     showInClientArea?: BoolFilter<"Service"> | boolean
     order?: IntFilter<"Service"> | number
     taskFlowId?: StringNullableFilter<"Service"> | string | null
+    adjustDaysPerPiece?: IntNullableFilter<"Service"> | number | null
     createdAt?: DateTimeFilter<"Service"> | Date | string
     updatedAt?: DateTimeFilter<"Service"> | Date | string
     company?: XOR<CompanyRelationFilter, CompanyWhereInput>
@@ -199261,6 +199297,7 @@ export namespace Prisma {
     showInClientArea?: SortOrder
     order?: SortOrder
     taskFlowId?: SortOrderInput | SortOrder
+    adjustDaysPerPiece?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     company?: CompanyOrderByWithRelationInput
@@ -199286,6 +199323,7 @@ export namespace Prisma {
     showInClientArea?: BoolFilter<"Service"> | boolean
     order?: IntFilter<"Service"> | number
     taskFlowId?: StringNullableFilter<"Service"> | string | null
+    adjustDaysPerPiece?: IntNullableFilter<"Service"> | number | null
     createdAt?: DateTimeFilter<"Service"> | Date | string
     updatedAt?: DateTimeFilter<"Service"> | Date | string
     company?: XOR<CompanyRelationFilter, CompanyWhereInput>
@@ -199308,6 +199346,7 @@ export namespace Prisma {
     showInClientArea?: SortOrder
     order?: SortOrder
     taskFlowId?: SortOrderInput | SortOrder
+    adjustDaysPerPiece?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ServiceCountOrderByAggregateInput
@@ -199333,6 +199372,7 @@ export namespace Prisma {
     showInClientArea?: BoolWithAggregatesFilter<"Service"> | boolean
     order?: IntWithAggregatesFilter<"Service"> | number
     taskFlowId?: StringNullableWithAggregatesFilter<"Service"> | string | null
+    adjustDaysPerPiece?: IntNullableWithAggregatesFilter<"Service"> | number | null
     createdAt?: DateTimeWithAggregatesFilter<"Service"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Service"> | Date | string
   }
@@ -208001,6 +208041,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
     clientSummary?: string | null
     estimatedMinutes?: number | null
@@ -208055,6 +208096,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
@@ -208105,6 +208147,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
@@ -208159,6 +208202,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -208211,6 +208255,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
@@ -208257,6 +208302,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
@@ -208303,6 +208349,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -216489,6 +216536,7 @@ export namespace Prisma {
     isActive?: boolean
     showInClientArea?: boolean
     order?: number
+    adjustDaysPerPiece?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutServicesInput
@@ -216511,6 +216559,7 @@ export namespace Prisma {
     showInClientArea?: boolean
     order?: number
     taskFlowId?: string | null
+    adjustDaysPerPiece?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientInstances?: ClientServiceUncheckedCreateNestedManyWithoutServiceInput
@@ -216529,6 +216578,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
+    adjustDaysPerPiece?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutServicesNestedInput
@@ -216551,6 +216601,7 @@ export namespace Prisma {
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
     taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
+    adjustDaysPerPiece?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientInstances?: ClientServiceUncheckedUpdateManyWithoutServiceNestedInput
@@ -216571,6 +216622,7 @@ export namespace Prisma {
     showInClientArea?: boolean
     order?: number
     taskFlowId?: string | null
+    adjustDaysPerPiece?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -216586,6 +216638,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
+    adjustDaysPerPiece?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -216603,6 +216656,7 @@ export namespace Prisma {
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
     taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
+    adjustDaysPerPiece?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -224607,6 +224661,7 @@ export namespace Prisma {
     priority?: SortOrder
     startDate?: SortOrder
     dueDate?: SortOrder
+    originalDueDate?: SortOrder
     assigneeId?: SortOrder
     aiAssignedAt?: SortOrder
     createdById?: SortOrder
@@ -224660,6 +224715,7 @@ export namespace Prisma {
     priority?: SortOrder
     startDate?: SortOrder
     dueDate?: SortOrder
+    originalDueDate?: SortOrder
     assigneeId?: SortOrder
     aiAssignedAt?: SortOrder
     createdById?: SortOrder
@@ -224702,6 +224758,7 @@ export namespace Prisma {
     priority?: SortOrder
     startDate?: SortOrder
     dueDate?: SortOrder
+    originalDueDate?: SortOrder
     assigneeId?: SortOrder
     aiAssignedAt?: SortOrder
     createdById?: SortOrder
@@ -229691,12 +229748,14 @@ export namespace Prisma {
     showInClientArea?: SortOrder
     order?: SortOrder
     taskFlowId?: SortOrder
+    adjustDaysPerPiece?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type ServiceAvgOrderByAggregateInput = {
     order?: SortOrder
+    adjustDaysPerPiece?: SortOrder
   }
 
   export type ServiceMaxOrderByAggregateInput = {
@@ -229712,6 +229771,7 @@ export namespace Prisma {
     showInClientArea?: SortOrder
     order?: SortOrder
     taskFlowId?: SortOrder
+    adjustDaysPerPiece?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -229729,12 +229789,14 @@ export namespace Prisma {
     showInClientArea?: SortOrder
     order?: SortOrder
     taskFlowId?: SortOrder
+    adjustDaysPerPiece?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type ServiceSumOrderByAggregateInput = {
     order?: SortOrder
+    adjustDaysPerPiece?: SortOrder
   }
 
   export type BillingSkipListRelationFilter = {
@@ -248758,6 +248820,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
     clientSummary?: string | null
     estimatedMinutes?: number | null
@@ -248811,6 +248874,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
     clientSummary?: string | null
@@ -248870,6 +248934,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
     clientSummary?: string | null
     estimatedMinutes?: number | null
@@ -248923,6 +248988,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     clientSummary?: string | null
@@ -250759,6 +250825,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFilter<"ProjectTask"> | $Enums.TicketPriority
     startDate?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
     dueDate?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
+    originalDueDate?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
     assigneeId?: StringNullableFilter<"ProjectTask"> | string | null
     aiAssignedAt?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
     createdById?: StringNullableFilter<"ProjectTask"> | string | null
@@ -258909,6 +258976,7 @@ export namespace Prisma {
     isActive?: boolean
     showInClientArea?: boolean
     order?: number
+    adjustDaysPerPiece?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     taskFlow?: TaskFlowCreateNestedOneWithoutServicesInput
@@ -258929,6 +258997,7 @@ export namespace Prisma {
     showInClientArea?: boolean
     order?: number
     taskFlowId?: string | null
+    adjustDaysPerPiece?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientInstances?: ClientServiceUncheckedCreateNestedManyWithoutServiceInput
@@ -262625,6 +262694,7 @@ export namespace Prisma {
     showInClientArea?: BoolFilter<"Service"> | boolean
     order?: IntFilter<"Service"> | number
     taskFlowId?: StringNullableFilter<"Service"> | string | null
+    adjustDaysPerPiece?: IntNullableFilter<"Service"> | number | null
     createdAt?: DateTimeFilter<"Service"> | Date | string
     updatedAt?: DateTimeFilter<"Service"> | Date | string
   }
@@ -284721,6 +284791,7 @@ export namespace Prisma {
     isActive?: boolean
     showInClientArea?: boolean
     order?: number
+    adjustDaysPerPiece?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutServicesInput
@@ -284742,6 +284813,7 @@ export namespace Prisma {
     showInClientArea?: boolean
     order?: number
     taskFlowId?: string | null
+    adjustDaysPerPiece?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientInstances?: ClientServiceUncheckedCreateNestedManyWithoutServiceInput
@@ -284952,6 +285024,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
     clientSummary?: string | null
     estimatedMinutes?: number | null
@@ -285004,6 +285077,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
@@ -285769,6 +285843,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
+    adjustDaysPerPiece?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutServicesNestedInput
@@ -285790,6 +285865,7 @@ export namespace Prisma {
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
     taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
+    adjustDaysPerPiece?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientInstances?: ClientServiceUncheckedUpdateManyWithoutServiceNestedInput
@@ -287139,6 +287215,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
     clientSummary?: string | null
     estimatedMinutes?: number | null
@@ -287192,6 +287269,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
@@ -287257,6 +287335,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
@@ -287310,6 +287389,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -287438,6 +287518,7 @@ export namespace Prisma {
     isActive?: boolean
     showInClientArea?: boolean
     order?: number
+    adjustDaysPerPiece?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutServicesInput
@@ -287459,6 +287540,7 @@ export namespace Prisma {
     showInClientArea?: boolean
     order?: number
     taskFlowId?: string | null
+    adjustDaysPerPiece?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientInstances?: ClientServiceUncheckedCreateNestedManyWithoutServiceInput
@@ -287520,6 +287602,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
     clientSummary?: string | null
     estimatedMinutes?: number | null
@@ -287572,6 +287655,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
@@ -287814,6 +287898,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
+    adjustDaysPerPiece?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutServicesNestedInput
@@ -287835,6 +287920,7 @@ export namespace Prisma {
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
     taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
+    adjustDaysPerPiece?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientInstances?: ClientServiceUncheckedUpdateManyWithoutServiceNestedInput
@@ -287929,6 +288015,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
     clientSummary?: string | null
     estimatedMinutes?: number | null
@@ -287982,6 +288069,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
@@ -288134,6 +288222,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
@@ -288187,6 +288276,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -290132,6 +290222,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
     clientSummary?: string | null
     estimatedMinutes?: number | null
@@ -290185,6 +290276,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
@@ -290343,6 +290435,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
@@ -290396,6 +290489,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -334596,6 +334690,7 @@ export namespace Prisma {
     isActive?: boolean
     showInClientArea?: boolean
     order?: number
+    adjustDaysPerPiece?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutServicesInput
@@ -334617,6 +334712,7 @@ export namespace Prisma {
     showInClientArea?: boolean
     order?: number
     taskFlowId?: string | null
+    adjustDaysPerPiece?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     projects?: SetorClickupListUncheckedCreateNestedManyWithoutServiceInput
@@ -335184,6 +335280,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
+    adjustDaysPerPiece?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutServicesNestedInput
@@ -335205,6 +335302,7 @@ export namespace Prisma {
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
     taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
+    adjustDaysPerPiece?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     projects?: SetorClickupListUncheckedUpdateManyWithoutServiceNestedInput
@@ -347939,6 +348037,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
     clientSummary?: string | null
     estimatedMinutes?: number | null
@@ -347992,6 +348091,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
@@ -348707,6 +348807,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
@@ -348760,6 +348861,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -354985,6 +355087,7 @@ export namespace Prisma {
     isActive?: boolean
     showInClientArea?: boolean
     order?: number
+    adjustDaysPerPiece?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutServicesInput
@@ -355005,6 +355108,7 @@ export namespace Prisma {
     isActive?: boolean
     showInClientArea?: boolean
     order?: number
+    adjustDaysPerPiece?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientInstances?: ClientServiceUncheckedCreateNestedManyWithoutServiceInput
@@ -355691,6 +355795,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
     clientSummary?: string | null
@@ -355738,6 +355843,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     clientSummary?: string | null
@@ -356915,6 +357021,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
@@ -356968,6 +357075,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
     clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
@@ -357019,6 +357127,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
     clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
@@ -357064,6 +357173,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
@@ -357117,6 +357227,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
@@ -357168,6 +357279,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
@@ -359676,6 +359788,7 @@ export namespace Prisma {
     showInClientArea?: boolean
     order?: number
     taskFlowId?: string | null
+    adjustDaysPerPiece?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -364682,6 +364795,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
+    adjustDaysPerPiece?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     taskFlow?: TaskFlowUpdateOneWithoutServicesNestedInput
@@ -364702,6 +364816,7 @@ export namespace Prisma {
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
     taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
+    adjustDaysPerPiece?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientInstances?: ClientServiceUncheckedUpdateManyWithoutServiceNestedInput
@@ -364721,6 +364836,7 @@ export namespace Prisma {
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
     taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
+    adjustDaysPerPiece?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -368746,6 +368862,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
@@ -369113,6 +369230,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
@@ -369165,6 +369283,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -369216,6 +369335,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -369887,6 +370007,7 @@ export namespace Prisma {
     priority?: $Enums.TicketPriority
     startDate?: Date | string | null
     dueDate?: Date | string | null
+    originalDueDate?: Date | string | null
     assigneeId?: string | null
     aiAssignedAt?: Date | string | null
     createdById?: string | null
@@ -369966,6 +370087,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientSummary?: NullableStringFieldUpdateOperationsInput | string | null
     estimatedMinutes?: NullableIntFieldUpdateOperationsInput | number | null
@@ -370018,6 +370140,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -370069,6 +370192,7 @@ export namespace Prisma {
     priority?: EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    originalDueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
     aiAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -373652,6 +373776,7 @@ export namespace Prisma {
     isActive?: boolean
     showInClientArea?: boolean
     order?: number
+    adjustDaysPerPiece?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -373679,6 +373804,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
+    adjustDaysPerPiece?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutServicesNestedInput
@@ -373699,6 +373825,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
+    adjustDaysPerPiece?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientInstances?: ClientServiceUncheckedUpdateManyWithoutServiceNestedInput
@@ -373718,6 +373845,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
+    adjustDaysPerPiece?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

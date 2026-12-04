@@ -8,7 +8,7 @@ import {
   type Flow, type FlowStatus, type FlowEvent, type Phase,
 } from "@/lib/task-flow-shared";
 
-type Servico = { id: string; name: string; isActive: boolean; flowId: string | null; etapas: number };
+type Servico = { id: string; name: string; isActive: boolean; flowId: string | null; etapas: number; adjustDays: number | null };
 type Projeto = { id: string; name: string };
 type Draft = Flow & { key: string; dirty: boolean; saving: boolean; err: string | null };
 
@@ -190,6 +190,20 @@ export default function FluxosEditor({ initialFlows, servicos, projetos }: {
   const [drafts, setDrafts] = useState<Draft[]>(initialFlows.map(toDraft));
   const [svcFlow, setSvcFlow] = useState<Record<string, string | null>>(Object.fromEntries(servicos.map((s) => [s.id, s.flowId])));
   const [svcMsg, setSvcMsg] = useState<Record<string, string>>({});
+  const [svcDays, setSvcDays] = useState<Record<string, string>>(
+    Object.fromEntries(servicos.map((s) => [s.id, s.adjustDays === null ? "" : String(s.adjustDays)])),
+  );
+  async function setDias(serviceId: string, raw: string) {
+    const v = raw.trim() === "" ? null : Number(raw);
+    setSvcMsg((m) => ({ ...m, [serviceId]: "salvando…" }));
+    const res = await fetch("/api/projetos/fluxos/servico", {
+      method: "PUT", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ serviceId, adjustDays: v }),
+    }).catch(() => null);
+    const d = await res?.json().catch(() => null);
+    setSvcMsg((m) => ({ ...m, [serviceId]: res?.ok ? "salvo" : d?.error ?? "não salvou" }));
+    if (res?.ok) setTimeout(() => setSvcMsg((m) => ({ ...m, [serviceId]: "" })), 1500);
+  }
   const [cuProject, setCuProject] = useState("");
   const [cuBusy, setCuBusy] = useState(false);
   const [cuErr, setCuErr] = useState<string | null>(null);
@@ -280,7 +294,8 @@ export default function FluxosEditor({ initialFlows, servicos, projetos }: {
       <section>
         <h2 className="text-slate-200 font-semibold text-sm">Fluxo de cada serviço</h2>
         <p className="text-slate-500 text-xs mb-2">
-          Toda etapa do serviço usa este fluxo, inclusive as que já existem. As tarefas antigas entram no 1º passo da fase em que estão
+          Toda etapa do serviço usa este fluxo, inclusive as que já existem. Os dias úteis por peça alterada empurram o prazo da tarefa
+          quando o cliente pede ajuste (vazio = 2; dá pra mudar o prazo à mão na tarefa a qualquer momento). As tarefas antigas entram no 1º passo da fase em que estão
           (e, ligadas ao ClickUp, pegam o status de lá na próxima sincronização).
         </p>
         {servicos.length === 0 ? (
@@ -294,6 +309,23 @@ export default function FluxosEditor({ initialFlows, servicos, projetos }: {
                   <span className="text-slate-600 text-xs ml-2">{s.etapas} etapa{s.etapas === 1 ? "" : "s"}</span>
                 </span>
                 <span className="text-[11px] w-16 text-right text-slate-500">{svcMsg[s.id]}</span>
+                <label
+                  className="flex items-center gap-1 text-[11px] text-slate-500"
+                  title="Quantos dias úteis o prazo da tarefa anda por arte/texto que o cliente pede pra alterar. Vazio = 2. Zero = não mexe no prazo."
+                >
+                  +
+                  <input
+                    type="number" min={0} max={30} inputMode="numeric" placeholder="2"
+                    value={svcDays[s.id] ?? ""}
+                    onChange={(e) => setSvcDays((m) => ({ ...m, [s.id]: e.target.value }))}
+                    onBlur={(e) => {
+                      const atual = s.adjustDays === null ? "" : String(s.adjustDays);
+                      if (e.target.value !== atual) void setDias(s.id, e.target.value);
+                    }}
+                    className={`${selCls} w-12 text-center`}
+                  />
+                  dias úteis/peça alterada
+                </label>
                 <select
                   value={svcFlow[s.id] ?? ""}
                   onChange={(e) => setServico(s.id, e.target.value || null)}

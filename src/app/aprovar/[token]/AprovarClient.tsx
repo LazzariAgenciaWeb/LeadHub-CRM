@@ -46,6 +46,8 @@ type Props = {
   round: number;
   sentAt: string | null;
   dueDate: string | null;
+  /** Prazo antes de mudar por ajuste — mostra "05/12 → 11/12". */
+  originalDueDate?: string | null;
   approvedAt: string | null;
   approvedByName: string | null;
   versionText: string;
@@ -555,7 +557,11 @@ export default function AprovarClient(p: Props) {
         <h1>{p.title}</h1>
         <div className="sub">
           {p.sentAt && <>Enviada em {fmt(p.sentAt)}</>}
-          {p.dueDate && <> · publicação prevista {fmtDate(p.dueDate)}</>}
+          {p.dueDate && (
+            p.originalDueDate && fmtDate(p.originalDueDate) !== fmtDate(p.dueDate)
+              ? <> · previsão de entrega <s>{fmtDate(p.originalDueDate)}</s> <b>{fmtDate(p.dueDate)}</b> (mudou pelos ajustes pedidos)</>
+              : <> · publicação prevista {fmtDate(p.dueDate)}</>
+          )}
         </div>
 
         {done === "approve" && (

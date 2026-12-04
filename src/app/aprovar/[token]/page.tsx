@@ -25,7 +25,7 @@ async function load(token: string) {
   const task = await prisma.projectTask.findUnique({
     where: { approvalToken: token },
     select: {
-      id: true, projectId: true, title: true, description: true, status: true, comments: true, dueDate: true,
+      id: true, projectId: true, title: true, description: true, status: true, comments: true, dueDate: true, originalDueDate: true,
       approvalText: true, approvalRound: true, approvalCommentAt: true, approvalFileIds: true, approvalLinks: true, approvalSentAt: true, approvedAt: true, approvedByName: true,
       project: {
         select: {
@@ -300,6 +300,7 @@ export default async function AprovarPage({ params }: { params: Promise<{ token:
       round={task.approvalRound}
       sentAt={task.approvalSentAt?.toISOString() ?? null}
       dueDate={task.dueDate?.toISOString() ?? null}
+      originalDueDate={task.originalDueDate?.toISOString() ?? null}
       approvedAt={task.approvedAt?.toISOString() ?? null}
       approvedByName={task.approvedByName}
       versionText={versionText}

@@ -150,7 +150,15 @@ export async function PATCH(
   if (title !== undefined && String(title).trim()) data.title = String(title).trim();
   if (description !== undefined) data.description = description ? String(description) : null;
   if (priority !== undefined && ["LOW", "MEDIUM", "HIGH", "URGENT"].includes(priority)) data.priority = priority;
-  if (dueDate !== undefined) data.dueDate = dueDate ? new Date(dueDate) : null;
+  if (dueDate !== undefined) {
+    data.dueDate = dueDate ? new Date(dueDate) : null;
+    // Prazo mudado à mão depois de ir pro cliente: guarda o de antes (só a 1ª vez).
+    const t = res.task;
+    if (t.dueDate && !t.originalDueDate && t.approvalRound > 0
+        && (!(data.dueDate instanceof Date) || data.dueDate.toISOString().slice(0, 10) !== t.dueDate.toISOString().slice(0, 10))) {
+      data.originalDueDate = t.dueDate;
+    }
+  }
   if (startDate !== undefined) data.startDate = startDate ? new Date(startDate) : null;
   if (assigneeId === CLAUDE_ASSIGNEE) {
     // Despachar pro Claude: marca a tarefa e mantém um humano como dono (quem

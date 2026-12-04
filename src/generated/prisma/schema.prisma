@@ -1829,6 +1829,9 @@ model ProjectTask {
   priority         TicketPriority   @default(MEDIUM)
   startDate        DateTime? // início — pro cliente acompanhar o cronograma
   dueDate          DateTime? // fim / prazo
+  // Prazo como estava antes da 1ª mudança depois de ir pro cliente (ajuste
+  // pedido ou edição à mão). null = nunca mudou. Mostra "05/12 → 11/12".
+  originalDueDate  DateTime?
 
   assignee     User?     @relation("ProjectTaskAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
   assigneeId   String?
@@ -4514,15 +4517,18 @@ model Service {
   // Faixa de preço — uso interno do gestor. NÃO entra no prompt do SDR.
   priceRange          String?
 
-  isActive         Boolean   @default(true)
+  isActive           Boolean   @default(true)
   // Aparece na área do cliente ("Disponível para você"). Independente de isActive
   // (que controla o uso pela IA). Um serviço pode servir só à IA, só ao cliente, ambos.
-  showInClientArea Boolean   @default(false)
-  order            Int       @default(0)
+  showInClientArea   Boolean   @default(false)
+  order              Int       @default(0)
   // Fluxo de status padrão das etapas deste serviço (ex.: Gestão de Mídias →
   // "Fluxo de Mídias"). A etapa pode trocar. null = 4 status padrão.
-  taskFlowId       String?
-  taskFlow         TaskFlow? @relation("TaskFlowServices", fields: [taskFlowId], references: [id], onDelete: SetNull)
+  taskFlowId         String?
+  taskFlow           TaskFlow? @relation("TaskFlowServices", fields: [taskFlowId], references: [id], onDelete: SetNull)
+  // Dias úteis somados ao prazo da tarefa por arte/texto que o cliente pede
+  // pra alterar. null = padrão (2). 0 = não mexe no prazo.
+  adjustDaysPerPiece Int?
 
   clientInstances ClientService[] // contratações deste serviço por clientes
   projects        SetorClickupList[] @relation("ServiceProjects") // projetos que entregam este serviço (carro-chefe)

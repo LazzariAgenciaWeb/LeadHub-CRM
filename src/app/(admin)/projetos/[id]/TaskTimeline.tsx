@@ -91,10 +91,19 @@ export function buildTimeline(events: TimelineEvent[], adjustments: TimelineAdju
       case "DUE":
         items.push({
           ...base, color: C.violet,
-          title: e.toText ? (e.fromText ? "Prazo mudou" : "Prazo definido") : "Prazo removido",
+          title: e.toText ? (e.fromText ? "Prazo mudou (à mão)" : "Prazo definido") : "Prazo removido",
           detail: e.toText ? (e.fromText ? `${fmtDia(e.fromText)} → ${fmtDia(e.toText)}` : fmtDia(e.toText)) : null,
         });
         break;
+      case "DUE_ADJUST": {
+        const [novo, itens, dias] = (e.toText ?? "").split("|");
+        const n = Number(itens) || 1;
+        items.push({
+          ...base, who: null, color: C.violet, title: "Prazo recalculado",
+          detail: `${fmtDia(e.fromText)} → ${fmtDia(novo)} · ${n} ${n === 1 ? "peça" : "peças"} × ${dias} dias úteis · motivo: alteração do cliente`,
+        });
+        break;
+      }
       case "ASSIGNEE":
         items.push({ ...base, color: C.slate, hollow: true, title: e.toText ? `Responsável: ${e.toText}` : "Sem responsável" });
         break;

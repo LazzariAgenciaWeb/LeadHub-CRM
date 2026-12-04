@@ -118,6 +118,7 @@ type InternalTask = {
   priority:     string;
   startDate:    string | null; // ISO — início
   dueDate:      string | null; // ISO — fim/prazo
+  originalDueDate?: string | null; // ISO — prazo antes de mudar por ajuste do cliente / à mão
   createdAt:    string; // ISO — abertura
   updatedAt:    string; // ISO — última atualização
   clickupTaskId: string | null; // vínculo ClickUp (se importada)
@@ -225,6 +226,10 @@ function describeEvent(e: TaskEvent): { icon: string; text: string; dot?: string
     case "DUE":
       if (!e.toText) return { icon: "📅", text: "removeu o prazo" };
       return { icon: "📅", text: e.fromText ? `mudou o prazo: ${fmtDia(e.fromText)} → ${fmtDia(e.toText)}` : `definiu o prazo pra ${fmtDia(e.toText)}` };
+    case "DUE_ADJUST": {
+      const [novo, itens, dias] = (e.toText ?? "").split("|");
+      return { icon: "📅", text: `prazo recalculado por ajuste do cliente: ${fmtDia(e.fromText)} → ${fmtDia(novo)} (${itens} × ${dias} dias úteis)`, dot: "bg-violet-400" };
+    }
     case "FILE":
       return { icon: "📎", text: `anexou ${e.toText ?? "arquivo"}` };
     case "FILE_REMOVED":
@@ -1417,6 +1422,12 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
   const [description, setDescription] = useState(task.description ?? "");
   const [startDate, setStartDate] = useState(toDateInputValue(task.startDate));
   const [dueDate, setDueDate] = useState(toDateInputValue(task.dueDate));
+  // O prazo pode mudar no servidor com o modal aberto (ajuste do cliente soma
+  // dias úteis): acompanha, senão o próximo auto-save devolveria o antigo.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setDueDate(toDateInputValue(task.dueDate));
+  }, [task.dueDate]);
   const [saving, setSaving] = useState(false);
   const [autoSaving, setAutoSaving] = useState(false);
   const [savedAt, setSavedAt] = useState<number | null>(null);
@@ -1988,6 +1999,14 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
         {prazo.msg && (
           <span className={`font-semibold ${prazo.late ? "text-red-300" : prazo.soon ? "text-amber-300" : "text-emerald-300"}`}>
             {prazo.msg}
+          </span>
+        )}
+        {task.originalDueDate && toDateInputValue(task.originalDueDate) !== dueDate && (
+          <span
+            className="text-violet-300/90 text-[11px]"
+            title="Prazo combinado antes das alterações pedidas pelo cliente (ou da mudança à mão). A linha do tempo mostra cada mudança."
+          >
+            original <span className="line-through">{formatBrazilDate(task.originalDueDate)}</span>
           </span>
         )}
         <div className="flex items-center gap-2 flex-wrap ml-auto">
