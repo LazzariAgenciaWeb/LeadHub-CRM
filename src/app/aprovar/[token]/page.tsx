@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { clientComments } from "@/lib/checklist";
-import { appBaseUrl, pieceFileIds, pieceLinks, embedOf, linkItemId, pendingTexts, textItemId } from "@/lib/approval";
+import { appBaseUrl, pieceFileIds, pieceLinks, embedOf, linkItemId, pendingTexts, textItemId, readPicks } from "@/lib/approval";
 import { fileVisibleToClient } from "@/lib/client-task-files";
 import { getObjectBuffer, presignDownload, MEDIA_TTL_SEC } from "@/lib/storage/s3";
 import { clientePendencias } from "@/lib/client-pendencias";
@@ -26,7 +26,7 @@ async function load(token: string) {
     where: { approvalToken: token },
     select: {
       id: true, projectId: true, title: true, description: true, status: true, comments: true, dueDate: true, originalDueDate: true,
-      approvalText: true, approvalRound: true, approvalCommentAt: true, approvalFileIds: true, approvalLinks: true, approvalSentAt: true, approvedAt: true, approvedByName: true,
+      approvalText: true, approvalRound: true, approvalCommentAt: true, approvalFileIds: true, approvalLinks: true, approvalSentAt: true, approvedAt: true, approvedByName: true, approvalPicks: true,
       project: {
         select: {
           name: true, publicToken: true, clientCompanyId: true, clientCompany: { select: { name: true } },
@@ -155,7 +155,7 @@ async function load(token: string) {
       .sort((x, y) => x.fileName.localeCompare(y.fileName, "pt-BR", { numeric: true }));
 
   type Item = {
-    kind: "sent" | "team" | "approve" | "adjust" | "note";
+    kind: "sent" | "team" | "approve" | "adjust" | "note" | "due" | "done" | "pick";
     text: string; who: string | null; at: string; round: number | null;
     files: { id: string; fileName: string; mimeType: string }[];
   };
@@ -192,8 +192,46 @@ async function load(token: string) {
       files,
     });
   }
+  // Marcos que não são conversa: previsão de entrega que mudou (depois do 1º
+  // envio), item aprovado um a um e ajuste que a equipe marcou como feito.
+  const dia = (iso: string | null) =>
+    iso ? new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo" }) : "";
+  const firstSend = sends[0]?.createdAt.getTime() ?? Infinity;
+  const marcos = await prisma.projectTaskEvent.findMany({
+    where:   { taskId: task.id, type: { in: ["DUE_ADJUST", "DUE", "ITEM_APPROVED"] } },
+    orderBy: { createdAt: "asc" },
+    take:    100,
+    select:  { type: true, fromText: true, toText: true, authorName: true, createdAt: true },
+  });
+  for (const e of marcos) {
+    const at = e.createdAt.toISOString();
+    if (e.type === "ITEM_APPROVED") {
+      const [label, nome] = (e.toText ?? "").split("|");
+      items.push({ kind: "pick", text: label, who: nome || e.authorName, at, round: roundAt(at), files: thumbs(e.fromText ? [e.fromText] : []) });
+    } else if (e.createdAt.getTime() >= firstSend && e.fromText && e.toText) {
+      const [novo, n] = e.toText.split("|");
+      const motivo = e.type === "DUE_ADJUST" ? ` · por causa ${Number(n) === 1 ? "do ajuste pedido" : `dos ${n} ajustes pedidos`}` : "";
+      items.push({ kind: "due", text: `${dia(e.fromText.length === 10 ? `${e.fromText}T15:00:00Z` : e.fromText)} → ${dia(novo.length === 10 ? `${novo}T15:00:00Z` : novo)}${motivo}`, who: null, at, round: roundAt(at), files: [] });
+    }
+  }
+  const feitos = await prisma.projectTaskAdjustment.findMany({
+    where:   { taskId: task.id, doneAt: { not: null } },
+    orderBy: { doneAt: "asc" },
+    take:    100,
+    select:  { fileLabel: true, doneAt: true },
+  });
+  const porMinuto = new Map<string, string[]>();
+  for (const a of feitos) {
+    const k = a.doneAt!.toISOString().slice(0, 16);
+    porMinuto.set(k, [...(porMinuto.get(k) ?? []), a.fileLabel ?? "peça toda"]);
+  }
+  for (const [k, labels] of porMinuto) {
+    const at = `${k}:00.000Z`;
+    items.push({ kind: "done", text: [...new Set(labels)].join(", "), who: null, at, round: roundAt(at), files: [] });
+  }
+
   items.sort((x, y) => new Date(x.at).getTime() - new Date(y.at).getTime());
-  const history = items.slice(-30);
+  const history = items.slice(-40);
 
   // Bloco "Para aprovar": textos que a equipe destacou (legenda, roteiro…).
   // Cada texto é um item: o pendente ganha "Texto N" (mesmo rótulo do ajuste),
@@ -239,7 +277,22 @@ async function load(token: string) {
   const adjustments = adjRows.filter((a) => a.round === task.approvalRound).map(adjustmentView);
   const previousAdjustments = adjRows.filter((a) => a.round === task.approvalRound - 1 && a.sentAt).map(adjustmentView);
 
-  return { task, files, links: linksSemPeca, history, highlights, previous, versionText: version?.text ?? "", adjustments, previousAdjustments };
+  // Artes aprovadas em versões anteriores (não voltam no carrossel) — a aba
+  // "O que mudou" mostra que já estão fechadas.
+  const approvedBefore = task.approvalRound > 1
+    ? comments
+        .filter((c) => c.by !== "client")
+        .flatMap((c) => c.attachments ?? [])
+        .filter((a) => a.status === "aprovada" && !current.has(a.id) && fileVisibleToClient(task.comments, a.id))
+        .filter((a, i, arr) => arr.findIndex((x) => x.id === a.id) === i)
+        .map((a) => ({ id: a.id, fileName: a.fileName, mimeType: a.mimeType }))
+        .sort((x, y) => x.fileName.localeCompare(y.fileName, "pt-BR", { numeric: true }))
+    : [];
+
+  return {
+    task, files, links: linksSemPeca, history, highlights, previous, versionText: version?.text ?? "", adjustments, previousAdjustments,
+    approvedBefore, picks: readPicks(task.approvalPicks),
+  };
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ token: string }> }): Promise<Metadata> {
@@ -273,7 +326,7 @@ export default async function AprovarPage({ params }: { params: Promise<{ token:
     );
   }
 
-  const { task, files, links, history, highlights, previous, versionText, adjustments, previousAdjustments } = data;
+  const { task, files, links, history, highlights, previous, versionText, adjustments, previousAdjustments, approvedBefore, picks } = data;
 
   // Alerta de "tem mais coisa esperando você": as OUTRAS peças em aprovação
   // (esta não entra) e os chamados dele em aberto.
@@ -317,6 +370,8 @@ export default async function AprovarPage({ params }: { params: Promise<{ token:
       pendencias={pendencias}
       adjustments={adjustments}
       previousAdjustments={previousAdjustments}
+      approvedBefore={approvedBefore}
+      picks={picks}
     />
   );
 }

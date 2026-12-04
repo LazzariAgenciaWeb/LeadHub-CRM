@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { readPicks } from "@/lib/approval";
 import {
   pieceOrder, fileLabelOf, addLateAdjustment, adjustmentView, ADJ_SELECT, MAX_ADJ_TEXT, MAX_OPEN_PER_ROUND,
 } from "@/lib/approval-adjustments";
@@ -26,7 +27,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
     where: { approvalToken: token },
     select: {
       id: true, title: true, status: true, approvedAt: true, projectId: true, comments: true, clickupTaskId: true, assigneeId: true,
-      approvalRound: true, approvalFileIds: true, approvalLinks: true, approvalSentAt: true,
+      approvalRound: true, approvalFileIds: true, approvalLinks: true, approvalSentAt: true, approvalPicks: true,
       project: { select: { setor: { select: { companyId: true } } } },
     },
   });
@@ -56,5 +57,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
     data: { taskId: task.id, round: task.approvalRound, authorName: name, text, fileId, fileLabel, deviceKey },
     select: ADJ_SELECT,
   });
+  // Pediu ajuste num item que tinha aprovado: a aprovação dele sai.
+  const picks = readPicks(task.approvalPicks);
+  if (fileId && picks.some((p) => p.id === fileId)) {
+    await prisma.projectTask.update({ where: { id: task.id }, data: { approvalPicks: picks.filter((p) => p.id !== fileId) } });
+  }
   return NextResponse.json({ ok: true, adjustment: adjustmentView(row) }, { status: 201 });
 }

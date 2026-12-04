@@ -124,6 +124,19 @@ export function markTexts(
   });
 }
 
+// ─── Aprovação item a item ────────────────────────────────────────────────────
+// O cliente pode aprovar cada arte/texto da rodada separado ("✓ Aprovar esta").
+// Fica em approvalPicks até a rodada fechar; no envio dos ajustes o item
+// aprovado vira "aprovada" mesmo quando há ajuste geral na peça.
+
+export type ApprovalPick = { id: string; by: string; at: string };
+
+export function readPicks(raw: unknown): ApprovalPick[] {
+  return Array.isArray(raw)
+    ? raw.filter((x): x is ApprovalPick => !!x && typeof x.id === "string" && typeof x.by === "string" && typeof x.at === "string")
+    : [];
+}
+
 const collator = new Intl.Collator("pt-BR", { numeric: true, sensitivity: "base" });
 export const byFileName = (a: string, b: string) => collator.compare(a, b);
 

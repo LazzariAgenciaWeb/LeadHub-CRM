@@ -1859,6 +1859,9 @@ model ProjectTask {
   // Vídeos/arquivos por LINK (Drive, YouTube) da peça nesta rodada — tocam no
   // player do próprio Google no carrossel, sem passar pelo nosso storage.
   approvalLinks       Json? // [{ url, title }]
+  // Itens que o cliente aprovou um a um NESTA rodada: [{ id, by, at }] (id =
+  // arquivo, link ou "txt:…"). Zera a cada rodada nova.
+  approvalPicks       Json?
   // Cópia do descritivo NO ENVIO. Peça só de texto (planejamento, roteiro,
   // legenda) não tem arquivo pra congelar — sem isto, editar o descritivo
   // depois mudaria o que o link mostra como "aprovado".

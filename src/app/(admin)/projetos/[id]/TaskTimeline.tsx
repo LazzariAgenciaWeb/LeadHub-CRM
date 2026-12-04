@@ -104,6 +104,12 @@ export function buildTimeline(events: TimelineEvent[], adjustments: TimelineAdju
         });
         break;
       }
+      case "ITEM_APPROVED":
+      case "ITEM_UNAPPROVED": {
+        const [label] = (e.toText ?? "").split("|");
+        items.push({ ...base, color: e.type === "ITEM_APPROVED" ? C.emerald : C.slate, hollow: true, title: e.type === "ITEM_APPROVED" ? `Cliente aprovou ${label}` : `Cliente desfez a aprovação de ${label}` });
+        break;
+      }
       case "ASSIGNEE":
         items.push({ ...base, color: C.slate, hollow: true, title: e.toText ? `Responsável: ${e.toText}` : "Sem responsável" });
         break;

@@ -230,6 +230,13 @@ function describeEvent(e: TaskEvent): { icon: string; text: string; dot?: string
       const [novo, itens, dias] = (e.toText ?? "").split("|");
       return { icon: "📅", text: `prazo recalculado por ajuste do cliente: ${fmtDia(e.fromText)} → ${fmtDia(novo)} (${itens} × ${dias} dias úteis)`, dot: "bg-violet-400" };
     }
+    case "ITEM_APPROVED":
+    case "ITEM_UNAPPROVED": {
+      const [label] = (e.toText ?? "").split("|");
+      return e.type === "ITEM_APPROVED"
+        ? { icon: "✓", text: `aprovou ${label} no link`, dot: "bg-emerald-400" }
+        : { icon: "↺", text: `desfez a aprovação de ${label}` };
+    }
     case "FILE":
       return { icon: "📎", text: `anexou ${e.toText ?? "arquivo"}` };
     case "FILE_REMOVED":

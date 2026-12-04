@@ -57,7 +57,7 @@ type Props = {
   links: { url: string; title: string }[];
   brand: { name: string; logoUrl: string | null; color: string | null };
   history: {
-    text: string; who: string | null; kind: "sent" | "approve" | "adjust" | "note" | "team"; at: string; round: number | null;
+    text: string; who: string | null; kind: "sent" | "approve" | "adjust" | "note" | "team" | "due" | "done" | "pick"; at: string; round: number | null;
     files: { id: string; fileName: string; mimeType: string }[];
   }[];
   highlights: ApprovalText[];
@@ -74,6 +74,10 @@ type Props = {
   adjustments: AdjustmentView[];
   /** Ajustes enviados na versão anterior — o cliente confere o que foi feito. */
   previousAdjustments: AdjustmentView[];
+  /** Artes aprovadas em versões anteriores (não voltam no carrossel). */
+  approvedBefore: { id: string; fileName: string; mimeType: string }[];
+  /** Itens que o cliente já aprovou um a um nesta rodada. */
+  picks: { id: string; by: string; at: string }[];
 };
 
 const NAME_KEY = "lh-aprovador-nome";
@@ -161,6 +165,43 @@ const STYLE = `
 .slide .vt button{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;border:0;background:transparent;color:var(--ink3);cursor:pointer}
 .slide .vt button.on{background:#2A3150;color:#fff}
 .vnote{font-size:13px;margin-top:10px}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin:14px 0 6px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--ink3);font-size:13px;font-weight:700;padding:8px 0;border-radius:9px;cursor:pointer}
+.tabs button.on{background:#1B2134;color:var(--ink)}
+.mudoulink{display:block;width:100%;text-align:left;margin:6px 0 4px;font-size:13px;font-weight:600;color:var(--accent);background:transparent;border:0;padding:4px 0;cursor:pointer}
+.tabbody{max-width:720px}
+.tabbody .card{margin-top:12px}
+.card.prazo{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.06)}
+.card.prazo s{color:var(--ink3)}
+.vsrow{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.vsrow:first-of-type{border-top:0}
+.vsth{display:flex;align-items:center;gap:6px;background:transparent;border:0;padding:0;cursor:pointer;flex:none}
+.vsth img{width:56px;height:70px;object-fit:cover;border-radius:8px;border:1px solid var(--line2)}
+.vsth img.old{opacity:.55;filter:grayscale(.5)}
+.vsth .arrow{color:var(--ink3)}
+.vsrow .pd{min-width:0;flex:1}
+.vsrow .pd small{display:block;font-size:11px;color:var(--ink3)}
+.vsrow .pd div{font-size:14px;color:var(--ink)}
+.iact{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:10px;flex-wrap:wrap}
+.ibtn{font-size:13px;font-weight:700;border-radius:999px;padding:8px 14px;cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--ink)}
+.ibtn.ok{background:#10B981;border-color:#10B981;color:#04140D}
+.ibtn.adj{color:var(--warn);border-color:rgba(245,181,100,.5)}
+.iok{font-size:13px;font-weight:700;color:#34D399}
+.ilink{font-size:12px;color:var(--ink3);background:transparent;border:0;text-decoration:underline;cursor:pointer}
+.dot.ok{background:#34D399}
+.dot.adj{background:var(--warn)}
+.tl{list-style:none;margin:6px 0 0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line2)}
+.tli{position:relative;padding:0 0 16px 30px}
+.tli .c{position:absolute;left:1px;top:2px;width:16px;height:16px;border-radius:50%;border:2px solid;box-shadow:0 0 0 3px var(--card)}
+.tli .w{font-size:11px;color:var(--ink3)}
+.tli .t{font-weight:700;font-size:14px;color:var(--ink)}
+.tli .d{font-size:13px;color:var(--ink);white-space:pre-wrap;word-break:break-word;margin-top:2px}
+.tli small{display:block;font-size:11px;color:var(--ink3);margin-top:2px}
+.tli .thumbs{margin-top:6px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:var(--ink3);border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.leg span{display:inline-flex;align-items:center;gap:5px}
+.leg i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .msg .mh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;font-size:12px;font-weight:700}
 .msg.adjust .mh{color:var(--warn)}
 .msg.approve .mh{color:var(--ok)}
@@ -242,6 +283,21 @@ const fmt = (iso: string) =>
   new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
 const newKey = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+// Marcadores do histórico do cliente — mesmas cores da linha do tempo da equipe.
+const HIST: Record<Props["history"][number]["kind"], { title: string; color: string; hollow?: boolean }> = {
+  sent:    { title: "Enviada pra sua aprovação", color: "#fbbf24" },
+  approve: { title: "Você aprovou",              color: "#34d399" },
+  pick:    { title: "Você aprovou um item",      color: "#34d399", hollow: true },
+  adjust:  { title: "Você pediu ajuste",         color: "#fb7185" },
+  done:    { title: "Ajuste feito pela equipe",  color: "#34d399", hollow: true },
+  due:     { title: "Previsão de entrega mudou", color: "#a78bfa" },
+  team:    { title: "Equipe",                    color: "#60a5fa" },
+  note:    { title: "Você comentou",             color: "#94a3b8" },
+};
+const LEGEND: [string, string][] = [
+  ["#fbbf24", "Com você"], ["#fb7185", "Ajuste pedido"], ["#34d399", "Aprovado / feito"], ["#60a5fa", "Equipe"], ["#a78bfa", "Prazo"],
+];
+
 const ajustes = (n: number) => `${n} ajuste${n === 1 ? "" : "s"}`;
 
 export default function AprovarClient(p: Props) {
@@ -256,6 +312,12 @@ export default function AprovarClient(p: Props) {
   const [noteFor, setNoteFor] = useState<string | null>(null);
   // Arte com versão nova mostrando a ANTERIOR (id do arquivo atual).
   const [before, setBefore] = useState<Record<string, boolean>>({});
+  // Abas: a peça (carrossel), o que mudou desde a versão anterior e o histórico.
+  const [tab, setTab] = useState<"pecas" | "mudou" | "hist">("pecas");
+  const [picks, setPicks] = useState(p.picks);
+  const picked = new Set(picks.map((x) => x.id));
+  // Itens que dá pra aprovar um a um: arquivos/vídeos + textos ainda pendentes.
+  const itemCount = p.files.length + p.highlights.filter((h) => h.label).length;
   const [adjs, setAdjs] = useState<AdjustmentView[]>(p.adjustments);
   const [mine, setMine] = useState<string[]>([]);
   const deviceKey = useRef("");
@@ -498,10 +560,53 @@ export default function AprovarClient(p: Props) {
     );
   }
 
+  // Aprova (ou desfaz) UM item. Quando todos estão aprovados e não há ajuste
+  // anotado, fecha a aprovação da peça sozinho.
+  async function approveItem(itemId: string, undo = false) {
+    setErr(null); setOkMsg(null);
+    if (!hasName()) return;
+    setBusy(true);
+    rememberName();
+    const res = await fetch(`/api/aprovar/${p.token}/peca`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ itemId, name: name.trim(), undo }),
+    }).catch(() => null);
+    setBusy(false);
+    const data = await res?.json().catch(() => null);
+    if (!res?.ok) { setErr(data?.error ?? "Não deu certo. Tente de novo."); return; }
+    setPicks(data.picks);
+    if (!undo && data.all && open.length === 0) { void act("approve"); return; }
+    if (!undo) {
+      setOkMsg(data.all ? "Tudo aprovado. Toque em ✓ Aprovar pra finalizar." : "Aprovado. Siga pros próximos.");
+      const next = p.files.findIndex((f, i) => i > idx && !data.picks.some((x: { id: string }) => x.id === f.id));
+      if (next >= 0 && p.files.some((f) => f.id === itemId)) goTo(next);
+    }
+  }
+
+  // Botões de um item: aprovar este / pedir ajuste nele (ou desfazer).
+  function itemActs(itemId: string, onAdjust: () => void, noun: string) {
+    if (!pending || itemCount < 2) return null;
+    return picked.has(itemId) ? (
+      <div className="iact">
+        <span className="iok">✓ Você aprovou {noun}</span>
+        <button type="button" className="ilink" onClick={() => void approveItem(itemId, true)} disabled={busy}>desfazer</button>
+      </div>
+    ) : (
+      <div className="iact">
+        <button type="button" className="ibtn adj" onClick={onAdjust} disabled={busy}>✎ Pedir ajuste {noun === "este texto" ? "neste texto" : "nesta"}</button>
+        <button type="button" className="ibtn ok" onClick={() => void approveItem(itemId)} disabled={busy}>✓ Aprovar {noun}</button>
+      </div>
+    );
+  }
+
   // Um texto 📌: aprovado fica marcado; pendente ganha "ajuste neste texto".
   function textBlock(h: ApprovalText) {
     const n = adjs.filter((a) => a.fileId === h.id).length;
-    const ok = h.status === "aprovada";
+    // Fechado (aprovado antes ou peça aprovada) não oferece nada; aprovado um a
+    // um nesta rodada ainda deixa desfazer.
+    const closed = h.status === "aprovada" || status === "APROVADO";
+    const ok = closed || picked.has(h.id);
     return (
       <div key={h.id} className={`hlitem${ok ? " ok" : ""}`}>
         <div className="hlh">
@@ -513,9 +618,9 @@ export default function AprovarClient(p: Props) {
         </div>
         {h.status === "alteracao" && h.note && <div className="hln">Você pediu: {h.note}</div>}
         <div className="pre" style={{ color: "var(--ink)" }}>{h.text}</div>
-        {pending && !ok && h.label && (
+        {pending && !closed && h.label && (itemActs(h.id, () => startNote(undefined, h.id), "este texto") ?? (
           <button type="button" className="hlbtn" onClick={() => startNote(undefined, h.id)}>✎ Pedir ajuste neste texto</button>
-        )}
+        ))}
       </div>
     );
   }
@@ -584,6 +689,21 @@ export default function AprovarClient(p: Props) {
 
         {/* Desktop: arte grande à esquerda (fixa ao rolar), texto e conversa à
             direita. Celular: uma coluna, arte primeiro. */}
+        {(p.history.length > 0 || p.round > 1) && (
+          <div className="tabs" role="tablist">
+            {([["pecas", "Peças"], ["mudou", "O que mudou"], ["hist", "Histórico"]] as const).map(([k, l]) => (
+              <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}</button>
+            ))}
+          </div>
+        )}
+
+        {tab === "pecas" && p.round > 1 && (
+          <button type="button" className="mudoulink" onClick={() => setTab("mudou")}>
+            Versão {p.round} · veja o que mudou desde a anterior →
+          </button>
+        )}
+
+        {tab === "pecas" && (
         <div className="lay">
           <div className="cmed">
         {p.files.length > 0 ? (
@@ -597,6 +717,7 @@ export default function AprovarClient(p: Props) {
                     {fmtOf[f.id] && <span className={`tag ${fmtOf[f.id]}`}>{fmtOf[f.id] === "story" ? "Stories" : "Feed"}</span>}
                     {countFor(f.id) > 0 && <span className="tag adjn">✎ {countFor(f.id)}</span>}
                     {f.prev && <span className="tag nv">{before[f.id] ? "Versão anterior" : "Versão nova"}</span>}
+                    {picked.has(f.id) && <span className="tag nv">✓ aprovada</span>}
                   </div>
                   {f.prev && /^image\//i.test(f.prev.mimeType) && f.mimeType.startsWith("image/") && (
                     <div className="vt" role="group" aria-label="Comparar versões">
@@ -665,7 +786,7 @@ export default function AprovarClient(p: Props) {
               <>
                 <div className="dots">
                   {p.files.map((f, i) => (
-                    <button key={f.id} className={`dot ${i === idx ? "on" : ""}`} onClick={() => goTo(i)} aria-label={`Ir para o arquivo ${i + 1}`} />
+                    <button key={f.id} className={`dot ${i === idx ? "on" : ""} ${picked.has(f.id) ? "ok" : countFor(f.id) > 0 ? "adj" : ""}`} onClick={() => goTo(i)} aria-label={`Ir para o arquivo ${i + 1}`} />
                   ))}
                 </div>
                 {p.files.filter((x) => !x.embed).length > 1 && (
@@ -684,6 +805,7 @@ export default function AprovarClient(p: Props) {
                 {/^image\//i.test(p.files[idx].prev!.mimeType) && " Toque em “Antes” pra comparar."}
               </div>
             )}
+            {p.files[idx] && itemActs(p.files[idx].id, () => { startNote(); setTarget("file"); }, "esta")}
           </>
         ) : p.highlights.length > 0 ? (
           // Rodada só de texto (ex.: legenda depois das fotos aprovadas): o
@@ -720,34 +842,6 @@ export default function AprovarClient(p: Props) {
             <div className="adjl">{adjs.map((a) => adjItem(a, true))}</div>
           </div>
         )}
-        {p.previousAdjustments.length > 0 && (
-          <div className="card">
-            <h3>O que vocês pediram na versão anterior</h3>
-            <p className="hint" style={{ margin: "0 0 10px" }}>Confira se ficou como pediram antes de aprovar.</p>
-            <div className="adjl">{p.previousAdjustments.map((a) => adjItem(a, false))}</div>
-          </div>
-        )}
-        {p.previous.length > 0 && (
-          <div className="card prev">
-            <h3>Artes que voltaram pra ajuste</h3>
-            {p.previous.map((f) => (
-              <div key={f.id} className="prevrow">
-                <a className="th" href={`/api/aprovar/${p.token}/arquivo/${f.id}`} target="_blank" rel="noopener noreferrer" title={f.fileName}>
-                  {/^image\//i.test(f.mimeType)
-                    // eslint-disable-next-line @next/next/no-img-element
-                    ? <img src={`/api/aprovar/${p.token}/arquivo/${f.id}`} alt="" loading="lazy" />
-                    : "📄"}
-                  <b className={f.status === "reprovada" ? "rep" : ""}>{f.status === "reprovada" ? "REPROVADA" : "ALTERAR"}</b>
-                </a>
-                <div className="pd">
-                  <small>{f.fileName.replace(/\.[a-z0-9]{2,5}$/i, "")}</small>
-                  <div>{f.note?.trim() || "Pedido de ajuste (veja a conversa abaixo)."}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
         {p.links.length > 0 && (
           <div className="card">
             <h3>Arquivos e links</h3>
@@ -771,44 +865,141 @@ export default function AprovarClient(p: Props) {
           </div>
         )}
 
-        {p.history.length > 0 && (
-          <div className="card">
-            <h3>Linha do tempo da peça</h3>
-            <div className="hist">
-              {p.history.map((h, i) => (
-                <div key={i} className={`msg ${h.kind}`}>
-                  <div className="mh">
-                    {h.round && <span className="ver">Versão {h.round}</span>}
-                    <span>
-                      {h.kind === "sent" ? "📣 Enviada pra aprovação"
-                        : h.kind === "approve" ? "✓ Você aprovou"
-                        : h.kind === "adjust" ? "✎ Você pediu ajuste"
-                        : h.kind === "team" ? p.brand.name
-                        : "Você comentou"}
-                    </span>
-                  </div>
-                  {h.text && <div>{h.text}</div>}
-                  {h.files.length > 0 && (
-                    <div className="thumbs">
-                      {h.files.map((f) => (
-                        <a key={f.id} href={fileUrl(f.id)} target="_blank" rel="noopener noreferrer" title={f.fileName}>
-                          {/^image\//i.test(f.mimeType)
-                            // eslint-disable-next-line @next/next/no-img-element
-                            ? <img src={`${fileUrl(f.id)}?v=thumb`} alt={f.fileName} loading="lazy" />
-                            : <span>{f.fileName.split(".").pop()}</span>}
-                        </a>
-                      ))}
+          </div>
+        </div>
+        )}
+
+        {tab === "mudou" && (
+          <div className="tabbody">
+            {p.originalDueDate && p.dueDate && fmtDate(p.originalDueDate) !== fmtDate(p.dueDate) && (
+              <div className="card prazo">
+                <h3>Previsão de entrega</h3>
+                <div><s>{fmtDate(p.originalDueDate)}</s> → <b>{fmtDate(p.dueDate)}</b></div>
+                <p className="hint" style={{ margin: "6px 0 0" }}>A previsão andou pra dar tempo de fazer os ajustes pedidos.</p>
+              </div>
+            )}
+            {p.files.some((f) => f.prev) && (
+              <div className="card">
+                <h3>Refeitas nesta versão</h3>
+                {p.files.map((f, i) => f.prev && (
+                  <div key={f.id} className="vsrow">
+                    <button type="button" className="vsth" onClick={() => { setTab("pecas"); setTimeout(() => goTo(i), 50); }} title="Ver no carrossel">
+                      {/^image\//i.test(f.prev.mimeType)
+                        // eslint-disable-next-line @next/next/no-img-element
+                        ? <img src={`${fileUrl(f.prev.id)}?v=thumb`} alt="antes" loading="lazy" className="old" />
+                        : <span>📄</span>}
+                      <span className="arrow">→</span>
+                      {/^image\//i.test(f.mimeType)
+                        // eslint-disable-next-line @next/next/no-img-element
+                        ? <img src={`${fileUrl(f.id)}?v=thumb`} alt="agora" loading="lazy" />
+                        : <span>📄</span>}
+                    </button>
+                    <div className="pd">
+                      <small>{f.fileName.replace(/\.[a-z0-9]{2,5}$/i, "")}</small>
+                      <div>{f.prev.note?.trim() ? <>Você pediu: {f.prev.note}</> : "Refeita a partir do seu pedido."}</div>
                     </div>
-                  )}
-                  <small>{h.kind === "sent" ? `${h.files.length} arquivo${h.files.length === 1 ? "" : "s"}` : h.kind === "team" ? "Equipe" : (h.who ?? "Você")} · {fmt(h.at)}</small>
+                  </div>
+                ))}
+              </div>
+            )}
+            {p.highlights.some((h) => h.label && h.note) && (
+              <div className="card">
+                <h3>Textos revisados</h3>
+                {p.highlights.filter((h) => h.label && h.note).map((h) => (
+                  <div key={h.id} className="hlitem">
+                    <div className="hlh"><b>{h.label}</b></div>
+                    <div className="hln">Você pediu: {h.note}</div>
+                    <div className="pre" style={{ color: "var(--ink)" }}>{h.text}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {p.previousAdjustments.length > 0 && (
+              <div className="card">
+                <h3>O que vocês pediram na versão anterior</h3>
+                <p className="hint" style={{ margin: "0 0 10px" }}>Confira se ficou como pediram antes de aprovar.</p>
+                <div className="adjl">{p.previousAdjustments.map((a) => adjItem(a, false))}</div>
+              </div>
+            )}
+            {p.previous.length > 0 && (
+              <div className="card prev">
+                <h3>Artes que voltaram pra ajuste</h3>
+                {p.previous.map((f) => (
+                  <div key={f.id} className="prevrow">
+                    <a className="th" href={`/api/aprovar/${p.token}/arquivo/${f.id}`} target="_blank" rel="noopener noreferrer" title={f.fileName}>
+                      {/^image\//i.test(f.mimeType)
+                        // eslint-disable-next-line @next/next/no-img-element
+                        ? <img src={`/api/aprovar/${p.token}/arquivo/${f.id}`} alt="" loading="lazy" />
+                        : "📄"}
+                      <b className={f.status === "reprovada" ? "rep" : ""}>{f.status === "reprovada" ? "REPROVADA" : "ALTERAR"}</b>
+                    </a>
+                    <div className="pd">
+                      <small>{f.fileName.replace(/\.[a-z0-9]{2,5}$/i, "")}</small>
+                      <div>{f.note?.trim() || "Pedido de ajuste (veja a conversa abaixo)."}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {p.approvedBefore.length > 0 && (
+              <div className="card">
+                <h3>Já aprovadas antes · {p.approvedBefore.length}</h3>
+                <p className="hint" style={{ margin: "0 0 10px" }}>Estas não precisam de nada — já estão fechadas.</p>
+                <div className="thumbs">
+                  {p.approvedBefore.map((f) => (
+                    <a key={f.id} href={fileUrl(f.id)} target="_blank" rel="noopener noreferrer" title={f.fileName}>
+                      {/^image\//i.test(f.mimeType)
+                        // eslint-disable-next-line @next/next/no-img-element
+                        ? <img src={`${fileUrl(f.id)}?v=thumb`} alt={f.fileName} loading="lazy" />
+                        : <span>{f.fileName.split(".").pop()}</span>}
+                    </a>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            )}
+            {p.round <= 1 && !(p.originalDueDate && p.dueDate && fmtDate(p.originalDueDate) !== fmtDate(p.dueDate)) && (
+              <div className="card"><div className="hint">Esta é a primeira versão — ainda não mudou nada.</div></div>
+            )}
           </div>
         )}
 
+        {tab === "hist" && (
+          <div className="tabbody">
+            <div className="card">
+              <h3>Histórico da peça</h3>
+              <ol className="tl">
+                {[...p.history].reverse().map((h, i) => {
+                  const t = HIST[h.kind];
+                  return (
+                    <li key={i} className="tli">
+                      <span className="c" style={{ borderColor: t.color, background: t.hollow ? "var(--card)" : t.color }} aria-hidden />
+                      <div className="w">{fmt(h.at)}{h.round ? ` · versão ${h.round}` : ""}</div>
+                      <div className="t">{h.kind === "team" ? p.brand.name : t.title}</div>
+                      {h.text && <div className="d">{h.text}</div>}
+                      {h.files.length > 0 && (
+                        <div className="thumbs">
+                          {h.files.map((f) => (
+                            <a key={f.id} href={fileUrl(f.id)} target="_blank" rel="noopener noreferrer" title={f.fileName}>
+                              {/^image\//i.test(f.mimeType)
+                                // eslint-disable-next-line @next/next/no-img-element
+                                ? <img src={`${fileUrl(f.id)}?v=thumb`} alt={f.fileName} loading="lazy" />
+                                : <span>{f.fileName.split(".").pop()}</span>}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                      {h.who && h.kind !== "team" && <small>{h.who}</small>}
+                    </li>
+                  );
+                })}
+              </ol>
+              <div className="leg">
+                {LEGEND.map(([c, l]) => <span key={l}><i style={{ background: c }} />{l}</span>)}
+              </div>
+            </div>
           </div>
-        </div>
+        )}
 
         <ClientePendencias
           aprovacoes={p.pendencias.aprovacoes}

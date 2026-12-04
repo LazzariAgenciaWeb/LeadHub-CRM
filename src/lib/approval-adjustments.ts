@@ -2,7 +2,7 @@ import { prisma } from "./prisma";
 import { readComments, sanitizeComments, type TaskComment } from "./checklist";
 import { Prisma } from "@/generated/prisma";
 import { getClickupSettings, addCommentToClickupTask } from "./clickup";
-import { resolveGroupInstanceId, pieceFileIds, pieceLinks, linkItemId, pendingTexts, textItemId, isTextItemId, markTexts } from "./approval";
+import { resolveGroupInstanceId, pieceFileIds, pieceLinks, linkItemId, pendingTexts, textItemId, isTextItemId, markTexts, readPicks } from "./approval";
 import { deliverScheduledMessage } from "./scheduled-send";
 import { sendPushToUser } from "./push";
 import { flowMove, flowEventRow, pushFlowStatusToClickup } from "./task-flow";
@@ -94,11 +94,13 @@ export async function sendAdjustments(args: {
     select: {
       id: true, title: true, status: true, comments: true, clickupTaskId: true, projectId: true,
       projectServiceId: true, flowStatus: true,
-      approvalCommentAt: true, approvalRound: true, approvalFileIds: true, approvalLinks: true, approvalSentAt: true,
+      approvalCommentAt: true, approvalRound: true, approvalFileIds: true, approvalLinks: true, approvalSentAt: true, approvalPicks: true,
       project: { select: { approvalGroupJid: true, setor: { select: { companyId: true } } } },
     },
   });
   if (!task) return { ok: false, status: 404, error: "Link inválido" };
+  // Itens que o cliente aprovou um a um nesta rodada.
+  const picked = new Set(readPicks(task.approvalPicks).map((p) => p.id));
   // Fluxo da etapa: ajuste pedido volta pro status configurado (ex.: "Alteração").
   const mov = await flowMove(task, "adjust");
   if (task.status !== "AGUARDANDO_CLIENTE") {
@@ -136,10 +138,14 @@ export async function sendAdjustments(args: {
   const notes = new Map<string, string[]>();
   for (const a of open) if (a.fileId && inPieceAll.has(a.fileId)) notes.set(a.fileId, [...(notes.get(a.fileId) ?? []), a.text]);
   const porArquivo = notes.size > 0;
+  // Pedido no item manda; aprovado um a um fica aprovado; o resto segue a regra
+  // de sempre (ajuste só geral → tudo volta; ajuste por item → o resto aprova).
+  const statusOf = (id: string): "alteracao" | "aprovada" =>
+    notes.has(id) ? "alteracao" : picked.has(id) ? "aprovada" : !porArquivo ? "alteracao" : "aprovada";
   // Textos 📌 desta rodada: mesma regra dos arquivos.
   const withTexts = markTexts(readComments(task.comments), (id) =>
     inPieceAll.has(id)
-      ? { status: !porArquivo || notes.has(id) ? "alteracao" : "aprovada", ...(notes.has(id) ? { note: notes.get(id)!.join(" · ") } : {}) }
+      ? { status: statusOf(id), ...(notes.has(id) ? { note: notes.get(id)!.join(" · ") } : {}) }
       : null,
   );
   const updated = withTexts.map((c) =>
@@ -150,7 +156,7 @@ export async function sendAdjustments(args: {
             inPiece.has(x.id)
               ? {
                   ...x,
-                  status: !porArquivo || notes.has(x.id) ? ("alteracao" as const) : ("aprovada" as const),
+                  status: statusOf(x.id),
                   ...(notes.has(x.id) ? { note: notes.get(x.id)!.join(" · ").slice(0, 500) } : {}),
                 }
               : x,

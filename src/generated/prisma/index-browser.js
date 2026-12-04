@@ -809,6 +809,7 @@ exports.Prisma.ProjectTaskScalarFieldEnum = {
   approvalCommentAt: 'approvalCommentAt',
   approvalFileIds: 'approvalFileIds',
   approvalLinks: 'approvalLinks',
+  approvalPicks: 'approvalPicks',
   approvalText: 'approvalText',
   approvalSentAt: 'approvalSentAt',
   approvalViewedAt: 'approvalViewedAt',

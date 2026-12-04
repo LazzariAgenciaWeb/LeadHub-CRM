@@ -63184,6 +63184,7 @@ export namespace Prisma {
     approvalCommentAt: number
     approvalFileIds: number
     approvalLinks: number
+    approvalPicks: number
     approvalText: number
     approvalSentAt: number
     approvalViewedAt: number
@@ -63339,6 +63340,7 @@ export namespace Prisma {
     approvalCommentAt?: true
     approvalFileIds?: true
     approvalLinks?: true
+    approvalPicks?: true
     approvalText?: true
     approvalSentAt?: true
     approvalViewedAt?: true
@@ -63475,6 +63477,7 @@ export namespace Prisma {
     approvalCommentAt: string | null
     approvalFileIds: JsonValue | null
     approvalLinks: JsonValue | null
+    approvalPicks: JsonValue | null
     approvalText: string | null
     approvalSentAt: Date | null
     approvalViewedAt: Date | null
@@ -63543,6 +63546,7 @@ export namespace Prisma {
     approvalCommentAt?: boolean
     approvalFileIds?: boolean
     approvalLinks?: boolean
+    approvalPicks?: boolean
     approvalText?: boolean
     approvalSentAt?: boolean
     approvalViewedAt?: boolean
@@ -63601,6 +63605,7 @@ export namespace Prisma {
     approvalCommentAt?: boolean
     approvalFileIds?: boolean
     approvalLinks?: boolean
+    approvalPicks?: boolean
     approvalText?: boolean
     approvalSentAt?: boolean
     approvalViewedAt?: boolean
@@ -63654,6 +63659,7 @@ export namespace Prisma {
     approvalCommentAt?: boolean
     approvalFileIds?: boolean
     approvalLinks?: boolean
+    approvalPicks?: boolean
     approvalText?: boolean
     approvalSentAt?: boolean
     approvalViewedAt?: boolean
@@ -63733,6 +63739,7 @@ export namespace Prisma {
       approvalCommentAt: string | null
       approvalFileIds: Prisma.JsonValue | null
       approvalLinks: Prisma.JsonValue | null
+      approvalPicks: Prisma.JsonValue | null
       approvalText: string | null
       approvalSentAt: Date | null
       approvalViewedAt: Date | null
@@ -64180,6 +64187,7 @@ export namespace Prisma {
     readonly approvalCommentAt: FieldRef<"ProjectTask", 'String'>
     readonly approvalFileIds: FieldRef<"ProjectTask", 'Json'>
     readonly approvalLinks: FieldRef<"ProjectTask", 'Json'>
+    readonly approvalPicks: FieldRef<"ProjectTask", 'Json'>
     readonly approvalText: FieldRef<"ProjectTask", 'String'>
     readonly approvalSentAt: FieldRef<"ProjectTask", 'DateTime'>
     readonly approvalViewedAt: FieldRef<"ProjectTask", 'DateTime'>
@@ -184080,6 +184088,7 @@ export namespace Prisma {
     approvalCommentAt: 'approvalCommentAt',
     approvalFileIds: 'approvalFileIds',
     approvalLinks: 'approvalLinks',
+    approvalPicks: 'approvalPicks',
     approvalText: 'approvalText',
     approvalSentAt: 'approvalSentAt',
     approvalViewedAt: 'approvalViewedAt',
@@ -191740,6 +191749,7 @@ export namespace Prisma {
     approvalCommentAt?: StringNullableFilter<"ProjectTask"> | string | null
     approvalFileIds?: JsonNullableFilter<"ProjectTask">
     approvalLinks?: JsonNullableFilter<"ProjectTask">
+    approvalPicks?: JsonNullableFilter<"ProjectTask">
     approvalText?: StringNullableFilter<"ProjectTask"> | string | null
     approvalSentAt?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
     approvalViewedAt?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
@@ -191797,6 +191807,7 @@ export namespace Prisma {
     approvalCommentAt?: SortOrderInput | SortOrder
     approvalFileIds?: SortOrderInput | SortOrder
     approvalLinks?: SortOrderInput | SortOrder
+    approvalPicks?: SortOrderInput | SortOrder
     approvalText?: SortOrderInput | SortOrder
     approvalSentAt?: SortOrderInput | SortOrder
     approvalViewedAt?: SortOrderInput | SortOrder
@@ -191857,6 +191868,7 @@ export namespace Prisma {
     approvalCommentAt?: StringNullableFilter<"ProjectTask"> | string | null
     approvalFileIds?: JsonNullableFilter<"ProjectTask">
     approvalLinks?: JsonNullableFilter<"ProjectTask">
+    approvalPicks?: JsonNullableFilter<"ProjectTask">
     approvalText?: StringNullableFilter<"ProjectTask"> | string | null
     approvalSentAt?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
     approvalViewedAt?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
@@ -191914,6 +191926,7 @@ export namespace Prisma {
     approvalCommentAt?: SortOrderInput | SortOrder
     approvalFileIds?: SortOrderInput | SortOrder
     approvalLinks?: SortOrderInput | SortOrder
+    approvalPicks?: SortOrderInput | SortOrder
     approvalText?: SortOrderInput | SortOrder
     approvalSentAt?: SortOrderInput | SortOrder
     approvalViewedAt?: SortOrderInput | SortOrder
@@ -191971,6 +191984,7 @@ export namespace Prisma {
     approvalCommentAt?: StringNullableWithAggregatesFilter<"ProjectTask"> | string | null
     approvalFileIds?: JsonNullableWithAggregatesFilter<"ProjectTask">
     approvalLinks?: JsonNullableWithAggregatesFilter<"ProjectTask">
+    approvalPicks?: JsonNullableWithAggregatesFilter<"ProjectTask">
     approvalText?: StringNullableWithAggregatesFilter<"ProjectTask"> | string | null
     approvalSentAt?: DateTimeNullableWithAggregatesFilter<"ProjectTask"> | Date | string | null
     approvalViewedAt?: DateTimeNullableWithAggregatesFilter<"ProjectTask"> | Date | string | null
@@ -208050,6 +208064,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -208107,6 +208122,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -208156,6 +208172,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -208213,6 +208230,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -208266,6 +208284,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -208311,6 +208330,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -208360,6 +208380,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -224672,6 +224693,7 @@ export namespace Prisma {
     approvalCommentAt?: SortOrder
     approvalFileIds?: SortOrder
     approvalLinks?: SortOrder
+    approvalPicks?: SortOrder
     approvalText?: SortOrder
     approvalSentAt?: SortOrder
     approvalViewedAt?: SortOrder
@@ -248829,6 +248851,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -248884,6 +248907,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -248943,6 +248967,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -248998,6 +249023,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -250836,6 +250862,7 @@ export namespace Prisma {
     approvalCommentAt?: StringNullableFilter<"ProjectTask"> | string | null
     approvalFileIds?: JsonNullableFilter<"ProjectTask">
     approvalLinks?: JsonNullableFilter<"ProjectTask">
+    approvalPicks?: JsonNullableFilter<"ProjectTask">
     approvalText?: StringNullableFilter<"ProjectTask"> | string | null
     approvalSentAt?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
     approvalViewedAt?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
@@ -285033,6 +285060,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -285088,6 +285116,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -287224,6 +287253,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -287280,6 +287310,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -287344,6 +287375,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -287400,6 +287432,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -287611,6 +287644,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -287666,6 +287700,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -288024,6 +288059,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -288080,6 +288116,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -288231,6 +288268,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -288287,6 +288325,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -290231,6 +290270,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -290287,6 +290327,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -290444,6 +290485,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -290500,6 +290542,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -348046,6 +348089,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -348102,6 +348146,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -348816,6 +348861,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -348872,6 +348918,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -355805,6 +355852,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -355853,6 +355901,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -357030,6 +357079,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -357085,6 +357135,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -357137,6 +357188,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -357182,6 +357234,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -357237,6 +357290,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -357289,6 +357343,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -368873,6 +368928,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -369239,6 +369295,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -369294,6 +369351,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -369346,6 +369404,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -370018,6 +370077,7 @@ export namespace Prisma {
     approvalCommentAt?: string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: string | null
     approvalSentAt?: Date | string | null
     approvalViewedAt?: Date | string | null
@@ -370096,6 +370156,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -370151,6 +370212,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -370203,6 +370265,7 @@ export namespace Prisma {
     approvalCommentAt?: NullableStringFieldUpdateOperationsInput | string | null
     approvalFileIds?: NullableJsonNullValueInput | InputJsonValue
     approvalLinks?: NullableJsonNullValueInput | InputJsonValue
+    approvalPicks?: NullableJsonNullValueInput | InputJsonValue
     approvalText?: NullableStringFieldUpdateOperationsInput | string | null
     approvalSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     approvalViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
