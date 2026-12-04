@@ -187,6 +187,12 @@ const STYLE = `
 .ibtn.ok{background:#10B981;border-color:#10B981;color:#04140D}
 .ibtn.adj{color:var(--warn);border-color:rgba(245,181,100,.5)}
 .iok{font-size:13px;font-weight:700;color:#34D399}
+.ialt{font-size:13px;font-weight:700;color:var(--warn)}
+.prog{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:12.5px;color:var(--ink3)}
+.prog b{color:var(--ink)}
+.who{display:flex;gap:6px;justify-content:center;align-items:center;font-size:12.5px;color:var(--ink3)}
+.who b{color:var(--ink)}
+.sub{font-size:12.5px;color:var(--ink3);text-align:center;line-height:1.45}
 .ilink{font-size:12px;color:var(--ink3);background:transparent;border:0;text-decoration:underline;cursor:pointer}
 .dot.ok{background:#34D399}
 .dot.adj{background:var(--warn)}
@@ -305,6 +311,8 @@ export default function AprovarClient(p: Props) {
   // idle · note (anotando um ajuste, ou corrigindo `editing`) · confirm (aprovar com ajuste anotado)
   const [mode, setMode] = useState<"idle" | "note" | "confirm">("idle");
   const [name, setName] = useState("");
+  // Nome já guardado no aparelho: mostra "Você: X · trocar" em vez do campo.
+  const [nameSet, setNameSet] = useState(false);
   const [text, setText] = useState("");
   const [target, setTarget] = useState<"file" | "all">("file");
   const [editing, setEditing] = useState<string | null>(null);
@@ -339,6 +347,12 @@ export default function AprovarClient(p: Props) {
   // Ajustes já foram pra equipe e a versão nova ainda não saiu: "Esqueci uma coisa".
   const afterSend = !pending && status !== "APROVADO" && status !== "AGUARDANDO_CLIENTE" && p.round > 0;
   const open = adjs.filter((a) => !a.sentAt);
+  // Itens ainda sem decisão (nem aprovados, nem com ajuste anotado).
+  const itemIds = [...p.files.map((f) => f.id), ...p.highlights.filter((h) => h.label).map((h) => h.id)];
+  const comAjuste = new Set(open.map((a) => a.fileId).filter((x): x is string => !!x));
+  const semDecisao = itemIds.filter((id) => !picked.has(id) && !comAjuste.has(id)).length;
+  const aprovadosN = itemIds.filter((id) => picked.has(id)).length;
+  const ajustadosN = itemIds.filter((id) => comAjuste.has(id)).length;
   const countFor = (fid: string) => adjs.filter((a) => a.fileId === fid).length;
   const fileUrl = (id: string) => `/api/aprovar/${p.token}/arquivo/${id}`;
 
@@ -346,8 +360,10 @@ export default function AprovarClient(p: Props) {
     // Nome lembrado no aparelho: só existe no navegador, então entra depois da
     // hidratação (ler no useState quebraria o HTML do servidor).
     try {
+      const saved = localStorage.getItem(NAME_KEY) ?? "";
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setName(localStorage.getItem(NAME_KEY) ?? "");
+      setName(saved);
+      setNameSet(saved.trim().length >= 2);
       let k = localStorage.getItem(DEVICE_KEY);
       if (!k) { k = newKey(); localStorage.setItem(DEVICE_KEY, k); }
       deviceKey.current = k;
@@ -441,11 +457,13 @@ export default function AprovarClient(p: Props) {
 
   function hasName(): boolean {
     if (name.trim().length >= 2) return true;
+    setNameSet(false);
     setErr("Escreva seu nome pra registrar quem pediu.");
     return false;
   }
   function rememberName() {
     try { localStorage.setItem(NAME_KEY, name.trim()); } catch { /* sem storage */ }
+    setNameSet(true);
   }
 
   // Abre a caixa pra anotar um ajuste novo (ou corrigir um já anotado).
@@ -578,7 +596,6 @@ export default function AprovarClient(p: Props) {
     setPicks(data.picks);
     if (!undo && data.all && open.length === 0) { void act("approve"); return; }
     if (!undo) {
-      setOkMsg(data.all ? "Tudo aprovado. Toque em ✓ Aprovar pra finalizar." : "Aprovado. Siga pros próximos.");
       const next = p.files.findIndex((f, i) => i > idx && !data.picks.some((x: { id: string }) => x.id === f.id));
       if (next >= 0 && p.files.some((f) => f.id === itemId)) goTo(next);
     }
@@ -587,9 +604,16 @@ export default function AprovarClient(p: Props) {
   // Botões de um item: aprovar este / pedir ajuste nele (ou desfazer).
   function itemActs(itemId: string, onAdjust: () => void, noun: string) {
     if (!pending || itemCount < 2) return null;
-    return picked.has(itemId) ? (
+    const anotados = open.filter((a) => a.fileId === itemId).length;
+    return anotados > 0 ? (
+      <div className="iact">
+        <span className="ialt">✎ {anotados === 1 ? "Ajuste anotado" : `${anotados} ajustes anotados`} {noun === "este texto" ? "neste texto" : "nesta"}</span>
+        <button type="button" className="ilink" onClick={onAdjust} disabled={busy}>anotar outro</button>
+      </div>
+    ) : picked.has(itemId) ? (
       <div className="iact">
         <span className="iok">✓ Você aprovou {noun}</span>
+        {/* eslint-disable-next-line react-hooks/refs -- o ref do carrossel só é lido no clique */}
         <button type="button" className="ilink" onClick={() => void approveItem(itemId, true)} disabled={busy}>desfazer</button>
       </div>
     ) : (
@@ -1048,7 +1072,9 @@ export default function AprovarClient(p: Props) {
                 Aprovar mesmo assim? {confirmInfo.count === 1 ? "Ele vai" : "Eles vão"} junto como observação.
               </div>
             )}
-            {(!afterSend || mode === "note") && (
+            {(!afterSend || mode === "note") && nameSet && name.trim().length >= 2 ? (
+              <div className="who">Você: <b>{name.trim()}</b> · <button type="button" className="ilink" onClick={() => setNameSet(false)}>trocar</button></div>
+            ) : (!afterSend || mode === "note") && (
               <input
                 className="f"
                 placeholder="Seu nome"
@@ -1056,6 +1082,13 @@ export default function AprovarClient(p: Props) {
                 onChange={(e) => setName(e.target.value)}
                 autoComplete="name"
               />
+            )}
+            {pending && mode === "idle" && itemCount >= 2 && (
+              <div className="prog">
+                <span><b>{aprovadosN}</b> aprovada{aprovadosN === 1 ? "" : "s"}</span>·
+                <span><b>{ajustadosN}</b> com ajuste</span>·
+                <span><b>{semDecisao}</b> pra ver</span>
+              </div>
             )}
             {err && <div className="err">{err}</div>}
             {okMsg && mode === "idle" && <div className="hint">{okMsg}</div>}
@@ -1075,18 +1108,37 @@ export default function AprovarClient(p: Props) {
               <div className="row">
                 <button className="btn ghost" onClick={() => startNote()}>＋ Esqueci uma coisa</button>
               </div>
-            ) : (
+            ) : open.length > 0 ? (
+              // Tem ajuste anotado: o único passo é mandar pra equipe.
               <>
-                <div className="row">
-                  <button className="btn ghost" onClick={() => startNote()} disabled={busy}>＋ Anotar ajuste</button>
-                  <button className="btn ok" onClick={() => void act("approve")} disabled={busy}>{busy ? "Enviando…" : "✓ Aprovar"}</button>
-                </div>
-                {open.length > 0 && (
-                  <button className="btn warn" onClick={() => void act("send")} disabled={busy}>
-                    Enviar {ajustes(open.length)} pra equipe
+                <button className="btn warn" onClick={() => void act("send")} disabled={busy}>
+                  {busy ? "Enviando…" : `Enviar ${ajustes(open.length)} pra equipe`}
+                </button>
+                <div className="sub">
+                  {itemCount >= 2 && semDecisao > 0
+                    ? `${semDecisao === 1 ? "A que não tem ajuste conta" : `As ${semDecisao} sem ajuste contam`} como aprovada${semDecisao === 1 ? "" : "s"}. `
+                    : ""}
+                  <button type="button" className="ilink" onClick={() => startNote()} disabled={busy}>
+                    {itemCount >= 2 ? "ajuste que vale pra peça toda" : "anotar outro ajuste"}
                   </button>
-                )}
+                </div>
               </>
+            ) : itemCount >= 2 ? (
+              // Vários itens: cada um tem seus botões; aqui só o atalho de aprovar o resto.
+              <>
+                <button className="btn ok" onClick={() => void act("approve")} disabled={busy}>
+                  {busy ? "Enviando…" : semDecisao === itemCount ? "✓ Aprovar tudo" : `✓ Aprovar ${semDecisao === 1 ? "a que falta" : `as ${semDecisao} que faltam`}`}
+                </button>
+                <div className="sub">
+                  Ou aprove / peça ajuste em cada uma acima.{" "}
+                  <button type="button" className="ilink" onClick={() => startNote()} disabled={busy}>ajuste que vale pra peça toda</button>
+                </div>
+              </>
+            ) : (
+              <div className="row">
+                <button className="btn ghost" onClick={() => startNote()} disabled={busy}>✎ Pedir ajuste</button>
+                <button className="btn ok" onClick={() => void act("approve")} disabled={busy}>{busy ? "Enviando…" : "✓ Aprovar"}</button>
+              </div>
             )}
           </div>
         </div>
