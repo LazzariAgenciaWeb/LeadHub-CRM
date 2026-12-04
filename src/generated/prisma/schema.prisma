@@ -129,7 +129,7 @@ model AssistantNote {
   done              Boolean              @default(false)
   doneAt            DateTime?
   remindedAt        DateTime? // lembrete já disparado (WhatsApp/push)
-  source            String               @default("APP") // APP | WHATSAPP | MCP | WEBHOOK | IPHONE
+  source            String               @default("APP") // APP | WHATSAPP | CLAUDE (usuário pelo MCP) | MCP (rotina) | WEBHOOK | IPHONE
   // Nome do recurso no CalDAV (Lembretes do iPhone) quando o item nasceu lá.
   caldavUid         String?
   // Lembrete exatamente como o iPhone gravou (com os campos internos dele) e quando.
@@ -555,6 +555,7 @@ model Company {
   aiUsageLogs              AiUsageLog[]
   services                 Service[]
   workTimeEstimates        WorkTimeEstimate[]
+  taskFlows                TaskFlow[]
   videoCategories          VideoCategory[]            @relation("CompanyVideoCategories")
   videoReleases            VideoCategoryRelease[]     @relation("CompanyVideoReleases")
   quickReplies             QuickReply[]
@@ -1811,6 +1812,10 @@ model ProjectTask {
   // duas verdades sobre a mesma tarefa.
   //   "NOVA" | "EM_PRODUCAO" | "AGUARDANDO_CLIENTE" | "APROVADO"
   status           String           @default("NOVA")
+  // Status PERSONALIZADO do fluxo da etapa (TaskFlow.statuses[].id) — ex.:
+  // "Criação de arte", "Agendada". Cada um pertence a uma das 4 fases acima, e
+  // gravar aqui sempre move `status` junto. null = fluxo padrão (só as 4 fases).
+  flowStatus       String?
   awaitingClient   Boolean          @default(false) // derivado de status=AGUARDANDO_CLIENTE (usado no painel do cliente)
   // Tarefa "ignorada": veio do ClickUp mas não interessa a este projeto. Sai da
   // Caixa de entrada sem ser apagada (some da fila, mas dá pra restaurar).
@@ -1926,6 +1931,9 @@ model ProjectService {
   // Etapa encerrada (ex.: o mês já fechou). Sai de "Tudo/Em andamento" e vai
   // pra aba "Concluído" da lista. Só GoHub — não fecha nada no ClickUp.
   completedAt     DateTime?
+  // Fluxo de status desta etapa. null = herda o do serviço (Service.taskFlow).
+  taskFlowId      String?
+  taskFlow        TaskFlow?        @relation("TaskFlowSteps", fields: [taskFlowId], references: [id], onDelete: SetNull)
   createdAt       DateTime         @default(now())
 
   tasks   ProjectTask[]
@@ -4506,11 +4514,15 @@ model Service {
   // Faixa de preço — uso interno do gestor. NÃO entra no prompt do SDR.
   priceRange          String?
 
-  isActive         Boolean @default(true)
+  isActive         Boolean   @default(true)
   // Aparece na área do cliente ("Disponível para você"). Independente de isActive
   // (que controla o uso pela IA). Um serviço pode servir só à IA, só ao cliente, ambos.
-  showInClientArea Boolean @default(false)
-  order            Int     @default(0)
+  showInClientArea Boolean   @default(false)
+  order            Int       @default(0)
+  // Fluxo de status padrão das etapas deste serviço (ex.: Gestão de Mídias →
+  // "Fluxo de Mídias"). A etapa pode trocar. null = 4 status padrão.
+  taskFlowId       String?
+  taskFlow         TaskFlow? @relation("TaskFlowServices", fields: [taskFlowId], references: [id], onDelete: SetNull)
 
   clientInstances ClientService[] // contratações deste serviço por clientes
   projects        SetorClickupList[] @relation("ServiceProjects") // projetos que entregam este serviço (carro-chefe)
@@ -5650,4 +5662,31 @@ model WorkTimeEstimate {
   updatedAt DateTime @updatedAt
 
   @@unique([companyId, kind, key])
+}
+
+// Fluxo de status das tarefas (ex.: "Fluxo de Mídias": Planejamento → Criação
+// de arte → … → Publicada). Cada status pertence a uma das 4 FASES fixas
+// (NOVA | EM_PRODUCAO | AGUARDANDO_CLIENTE | APROVADO), que continuam sendo o
+// que o resto do sistema lê (link de aprovação, painel do cliente, relatório).
+// Vale por serviço (Service.taskFlow) e a etapa pode trocar (ProjectService).
+model TaskFlow {
+  id          String   @id @default(cuid())
+  company     Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  companyId   String
+  name        String
+  // [{ id, name, phase, color }] — na ordem do fluxo. id é estável (renomear
+  // não perde o status das tarefas).
+  statuses    Json
+  // Pra onde a tarefa vai nos movimentos automáticos (id de um status acima).
+  // null = 1º status da fase correspondente.
+  onSendId    String? // enviou pra aprovação (fase AGUARDANDO_CLIENTE)
+  onApproveId String? // cliente aprovou pelo link
+  onAdjustId  String? // cliente pediu ajuste
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  services Service[]        @relation("TaskFlowServices")
+  steps    ProjectService[] @relation("TaskFlowSteps")
+
+  @@index([companyId])
 }

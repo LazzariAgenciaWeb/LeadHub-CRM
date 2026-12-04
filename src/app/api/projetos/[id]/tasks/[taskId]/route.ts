@@ -12,6 +12,8 @@ import { normalizeTags } from "@/lib/task-tags";
 import { parseMinutos } from "@/lib/work-time-format";
 import { cleanDependencies } from "@/lib/task-deps";
 import { reopenEtapaIfCompleted } from "@/lib/etapa-status";
+import { flowForStep, setClickupStatusByName } from "@/lib/task-flow";
+import { effectiveFlowStatus, findStatusByName, phaseFields, type FlowStatus } from "@/lib/task-flow-shared";
 
 // Tarefas internas (ProjectTask) só. Tarefas do ClickUp são geridas no ClickUp.
 
@@ -176,6 +178,31 @@ export async function PATCH(
     data.status = awaitingClient ? "AGUARDANDO_CLIENTE" : "EM_PRODUCAO";
     if (awaitingClient) { data.done = false; data.completedAt = null; }
   }
+  // ── Fluxo de status personalizado (da etapa/serviço) ─────────────────────
+  // flowStatus (id ou nome) escolhe o status do fluxo e move a fase junto.
+  // Mudou só a fase (círculo, "aguardando", MCP antigo) ou a etapa: o status
+  // do fluxo acompanha — fica o atual se ainda servir, senão o 1º da fase.
+  let flowAntes: FlowStatus | null = null;
+  let flowDepois: FlowStatus | null = null;
+  const flowStatusIn = body.flowStatus;
+  if (flowStatusIn !== undefined || data.status !== undefined || movedToEtapa || data.projectServiceId === null) {
+    const stepId = data.projectServiceId !== undefined ? data.projectServiceId : res.task.projectServiceId;
+    const flowAtual = await flowForStep(res.task.projectServiceId);
+    const flow = stepId === res.task.projectServiceId ? flowAtual : await flowForStep(stepId);
+    flowAntes = effectiveFlowStatus(flowAtual, res.task.flowStatus, res.task.status);
+    if (flowStatusIn !== undefined && flowStatusIn !== null && String(flowStatusIn).trim()) {
+      const alvo = flow?.statuses.find((s) => s.id === String(flowStatusIn)) ?? (flow ? findStatusByName(flow, String(flowStatusIn)) : null);
+      if (!alvo) return NextResponse.json({ error: "Status não existe no fluxo desta etapa." }, { status: 400 });
+      Object.assign(data, phaseFields(alvo.phase, { keepCompletedAt: res.task.done }));
+      data.flowStatus = alvo.id;
+      flowDepois = alvo;
+    } else {
+      const fase = (data.status ?? res.task.status) as string;
+      flowDepois = effectiveFlowStatus(flow, flowAntes && flow?.statuses.some((s) => s.id === flowAntes!.id) ? flowAntes.id : res.task.flowStatus, fase);
+      data.flowStatus = flowDepois?.id ?? null;
+    }
+  }
+
   // Ignorar: sai da Caixa de entrada sem apagar. Restaurar = ignored:false.
   if (ignored !== undefined) data.ignoredAt = ignored ? new Date() : null;
   if (visibleToClient !== undefined) data.visibleToClient = !!visibleToClient;
@@ -206,6 +233,10 @@ export async function PATCH(
 
     if (data.status !== undefined && data.status !== res.task.status) {
       push("STATUS", res.task.status, data.status);
+    }
+    // Status do fluxo (nome legível) — o feed mostra este no lugar da fase.
+    if (flowDepois && flowDepois.id !== flowAntes?.id) {
+      push("FLOW_STATUS", flowAntes?.name ?? null, `${flowDepois.name}|${flowDepois.color}`);
     }
     if (data.aiAssignedAt instanceof Date) push("ASSIGNEE", null, "Claude (IA)");
     else if (data.aiAssignedAt === null && res.task.aiAssignedAt) push("ASSIGNEE", "Claude (IA)", task.assignee?.name ?? null);
@@ -253,7 +284,12 @@ export async function PATCH(
     data.startDate   !== undefined ||
     data.description !== undefined;
   const syncDone   = data.done === true;  // concluir → fecha no ClickUp
-  const syncReopen = data.done === false; // reabrir → volta pro status aberto no ClickUp
+  // reabrir → volta pro status aberto no ClickUp. Só quando ESTAVA concluída:
+  // trocar entre status abertos não pode jogar a tarefa de volta pro 1º de lá.
+  const syncReopen = data.done === false && res.task.done;
+  // Fluxo personalizado: põe a tarefa no status de MESMO NOME no ClickUp. Se a
+  // lista de lá não tiver esse nome, cai no concluir/reabrir de sempre.
+  const syncFlow   = flowDepois && flowDepois.id !== flowAntes?.id ? flowDepois.name : null;
 
   // Mudou de etapa: no ClickUp isso é trocar a tarefa-mãe da subtarefa. Tarefa
   // que ainda não está no ClickUp sobe agora, já pendurada na etapa de destino.
@@ -266,7 +302,7 @@ export async function PATCH(
   }
   const syncParent = !!(newParent && res.task.clickupTaskId);
 
-  if (res.task.clickupTaskId && (syncFields || syncDone || syncReopen || syncParent)) {
+  if (res.task.clickupTaskId && (syncFields || syncDone || syncReopen || syncParent || syncFlow)) {
     try {
       const settings = await getClickupSettings(res.task.project.setor.companyId);
       if (settings) {
@@ -281,10 +317,11 @@ export async function PATCH(
             startDate:   data.startDate !== undefined ? (data.startDate instanceof Date ? data.startDate.getTime() : null) : undefined,
           });
         }
-        if (syncDone) {
+        const flowOk = syncFlow ? await setClickupStatusByName(settings.apiToken, res.task.clickupTaskId, syncFlow) : false;
+        if (syncDone && !flowOk) {
           await markClickupTaskDone(settings.apiToken, res.task.clickupTaskId, settings.statusChamadoConcluido);
         }
-        if (syncReopen) {
+        if (syncReopen && !flowOk) {
           await reopenClickupTask(settings.apiToken, res.task.clickupTaskId);
         }
       }

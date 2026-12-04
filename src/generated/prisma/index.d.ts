@@ -771,6 +771,11 @@ export type LoginHandoff = $Result.DefaultSelection<Prisma.$LoginHandoffPayload>
  * 
  */
 export type WorkTimeEstimate = $Result.DefaultSelection<Prisma.$WorkTimeEstimatePayload>
+/**
+ * Model TaskFlow
+ * 
+ */
+export type TaskFlow = $Result.DefaultSelection<Prisma.$TaskFlowPayload>
 
 /**
  * Enums
@@ -3312,6 +3317,16 @@ export class PrismaClient<
     * ```
     */
   get workTimeEstimate(): Prisma.WorkTimeEstimateDelegate<ExtArgs>;
+
+  /**
+   * `prisma.taskFlow`: Exposes CRUD operations for the **TaskFlow** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TaskFlows
+    * const taskFlows = await prisma.taskFlow.findMany()
+    * ```
+    */
+  get taskFlow(): Prisma.TaskFlowDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -3902,7 +3917,8 @@ export namespace Prisma {
     BioEvent: 'BioEvent',
     BioDomain: 'BioDomain',
     LoginHandoff: 'LoginHandoff',
-    WorkTimeEstimate: 'WorkTimeEstimate'
+    WorkTimeEstimate: 'WorkTimeEstimate',
+    TaskFlow: 'TaskFlow'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -3918,7 +3934,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "user" | "assistantNote" | "assistantDigestItem" | "assistantNoteEvent" | "assistantTurn" | "assistantPendingAction" | "quickReply" | "vaultEmailChallenge" | "vaultTrustedSession" | "userGoogleConnection" | "company" | "campaign" | "trackingLink" | "clickEvent" | "lead" | "tag" | "leadTag" | "customFieldDef" | "leadCustomValue" | "companyCustomFieldDef" | "companyCustomValue" | "task" | "leadComment" | "pipelineStageConfig" | "companyContact" | "whatsappInstance" | "message" | "keywordRule" | "setting" | "whatsappQuota" | "conversation" | "conversationNote" | "activity" | "ticket" | "ticketMessage" | "setor" | "setorEmailAccount" | "setorClickupList" | "projectTask" | "projectTaskAdjustment" | "projectService" | "projectTaskEvent" | "ticketAccessUser" | "projectAccessUser" | "projectTaskState" | "projectActivity" | "projectMember" | "projectMaterial" | "setorUser" | "setorInstance" | "companyAsset" | "companyCredential" | "credentialAccessLog" | "companySecureNote" | "secureNoteAccessLog" | "marketingIntegration" | "blingIntegration" | "cpanelIntegration" | "metaConversionConfig" | "metaConversionLog" | "instagramAccount" | "igAutomation" | "igAutomationRun" | "igAiReply" | "igConversation" | "igMessage" | "facebookPage" | "analyticsSnapshot" | "analyticsTopPage" | "analyticsTrafficSource" | "analyticsGeoData" | "analyticsEventDaily" | "analyticsEventParamDaily" | "marketingEventConfig" | "searchConsoleQuery" | "gbpInsight" | "gbpReview" | "gbpSearchKeyword" | "gbpProfileSnapshot" | "adCampaignDaily" | "adSearchTermDaily" | "adCreative" | "adCreativeDaily" | "subscription" | "businessHoursConfig" | "businessHoursInterval" | "reward" | "rewardRedemption" | "userScore" | "userBadge" | "scoreEvent" | "scoreRuleConfig" | "pushSubscription" | "userNotifPreferences" | "companyEmailConfig" | "emailTemplate" | "emailCampaign" | "emailRecipient" | "emailEvent" | "emailUnsubscribe" | "emailAccount" | "inboxEmail" | "emailDraft" | "inboxSenderRule" | "inboxEmailAttachment" | "inboxEmailTag" | "billingEvent" | "subscriptionAddon" | "coupon" | "couponRedemption" | "adminAuditLog" | "assistant" | "scheduledMessage" | "assistantRoute" | "aiUsageLog" | "service" | "clientService" | "billingSkip" | "financeLog" | "clientInvoice" | "sale" | "bonusClosure" | "bonus" | "monthlyTarget" | "videoCategory" | "videoCategoryRelease" | "video" | "timePunch" | "workScheduleDay" | "timeOffEntry" | "punchAdjustRequest" | "timesheetSignature" | "storageObject" | "clientLibraryItem" | "clientDocument" | "mcpOAuthClient" | "mcpOAuthCode" | "mcpOAuthToken" | "internalIp" | "assistantRule" | "caldavRequestLog" | "bioPage" | "bioBlock" | "bioQuestion" | "bioSubmission" | "bioProgress" | "bioEvent" | "bioDomain" | "loginHandoff" | "workTimeEstimate"
+      modelProps: "user" | "assistantNote" | "assistantDigestItem" | "assistantNoteEvent" | "assistantTurn" | "assistantPendingAction" | "quickReply" | "vaultEmailChallenge" | "vaultTrustedSession" | "userGoogleConnection" | "company" | "campaign" | "trackingLink" | "clickEvent" | "lead" | "tag" | "leadTag" | "customFieldDef" | "leadCustomValue" | "companyCustomFieldDef" | "companyCustomValue" | "task" | "leadComment" | "pipelineStageConfig" | "companyContact" | "whatsappInstance" | "message" | "keywordRule" | "setting" | "whatsappQuota" | "conversation" | "conversationNote" | "activity" | "ticket" | "ticketMessage" | "setor" | "setorEmailAccount" | "setorClickupList" | "projectTask" | "projectTaskAdjustment" | "projectService" | "projectTaskEvent" | "ticketAccessUser" | "projectAccessUser" | "projectTaskState" | "projectActivity" | "projectMember" | "projectMaterial" | "setorUser" | "setorInstance" | "companyAsset" | "companyCredential" | "credentialAccessLog" | "companySecureNote" | "secureNoteAccessLog" | "marketingIntegration" | "blingIntegration" | "cpanelIntegration" | "metaConversionConfig" | "metaConversionLog" | "instagramAccount" | "igAutomation" | "igAutomationRun" | "igAiReply" | "igConversation" | "igMessage" | "facebookPage" | "analyticsSnapshot" | "analyticsTopPage" | "analyticsTrafficSource" | "analyticsGeoData" | "analyticsEventDaily" | "analyticsEventParamDaily" | "marketingEventConfig" | "searchConsoleQuery" | "gbpInsight" | "gbpReview" | "gbpSearchKeyword" | "gbpProfileSnapshot" | "adCampaignDaily" | "adSearchTermDaily" | "adCreative" | "adCreativeDaily" | "subscription" | "businessHoursConfig" | "businessHoursInterval" | "reward" | "rewardRedemption" | "userScore" | "userBadge" | "scoreEvent" | "scoreRuleConfig" | "pushSubscription" | "userNotifPreferences" | "companyEmailConfig" | "emailTemplate" | "emailCampaign" | "emailRecipient" | "emailEvent" | "emailUnsubscribe" | "emailAccount" | "inboxEmail" | "emailDraft" | "inboxSenderRule" | "inboxEmailAttachment" | "inboxEmailTag" | "billingEvent" | "subscriptionAddon" | "coupon" | "couponRedemption" | "adminAuditLog" | "assistant" | "scheduledMessage" | "assistantRoute" | "aiUsageLog" | "service" | "clientService" | "billingSkip" | "financeLog" | "clientInvoice" | "sale" | "bonusClosure" | "bonus" | "monthlyTarget" | "videoCategory" | "videoCategoryRelease" | "video" | "timePunch" | "workScheduleDay" | "timeOffEntry" | "punchAdjustRequest" | "timesheetSignature" | "storageObject" | "clientLibraryItem" | "clientDocument" | "mcpOAuthClient" | "mcpOAuthCode" | "mcpOAuthToken" | "internalIp" | "assistantRule" | "caldavRequestLog" | "bioPage" | "bioBlock" | "bioQuestion" | "bioSubmission" | "bioProgress" | "bioEvent" | "bioDomain" | "loginHandoff" | "workTimeEstimate" | "taskFlow"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -14422,6 +14438,76 @@ export namespace Prisma {
           }
         }
       }
+      TaskFlow: {
+        payload: Prisma.$TaskFlowPayload<ExtArgs>
+        fields: Prisma.TaskFlowFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TaskFlowFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskFlowPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TaskFlowFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskFlowPayload>
+          }
+          findFirst: {
+            args: Prisma.TaskFlowFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskFlowPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TaskFlowFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskFlowPayload>
+          }
+          findMany: {
+            args: Prisma.TaskFlowFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskFlowPayload>[]
+          }
+          create: {
+            args: Prisma.TaskFlowCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskFlowPayload>
+          }
+          createMany: {
+            args: Prisma.TaskFlowCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TaskFlowCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskFlowPayload>[]
+          }
+          delete: {
+            args: Prisma.TaskFlowDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskFlowPayload>
+          }
+          update: {
+            args: Prisma.TaskFlowUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskFlowPayload>
+          }
+          deleteMany: {
+            args: Prisma.TaskFlowDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TaskFlowUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.TaskFlowUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskFlowPayload>
+          }
+          aggregate: {
+            args: Prisma.TaskFlowAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTaskFlow>
+          }
+          groupBy: {
+            args: Prisma.TaskFlowGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TaskFlowGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TaskFlowCountArgs<ExtArgs>
+            result: $Utils.Optional<TaskFlowCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -15059,6 +15145,7 @@ export namespace Prisma {
     aiUsageLogs: number
     services: number
     workTimeEstimates: number
+    taskFlows: number
     videoCategories: number
     videoReleases: number
     quickReplies: number
@@ -15153,6 +15240,7 @@ export namespace Prisma {
     aiUsageLogs?: boolean | CompanyCountOutputTypeCountAiUsageLogsArgs
     services?: boolean | CompanyCountOutputTypeCountServicesArgs
     workTimeEstimates?: boolean | CompanyCountOutputTypeCountWorkTimeEstimatesArgs
+    taskFlows?: boolean | CompanyCountOutputTypeCountTaskFlowsArgs
     videoCategories?: boolean | CompanyCountOutputTypeCountVideoCategoriesArgs
     videoReleases?: boolean | CompanyCountOutputTypeCountVideoReleasesArgs
     quickReplies?: boolean | CompanyCountOutputTypeCountQuickRepliesArgs
@@ -15741,6 +15829,13 @@ export namespace Prisma {
    */
   export type CompanyCountOutputTypeCountWorkTimeEstimatesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: WorkTimeEstimateWhereInput
+  }
+
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountTaskFlowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskFlowWhereInput
   }
 
   /**
@@ -17552,6 +17647,46 @@ export namespace Prisma {
    */
   export type BioPageCountOutputTypeCountProgressArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: BioProgressWhereInput
+  }
+
+
+  /**
+   * Count Type TaskFlowCountOutputType
+   */
+
+  export type TaskFlowCountOutputType = {
+    services: number
+    steps: number
+  }
+
+  export type TaskFlowCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    services?: boolean | TaskFlowCountOutputTypeCountServicesArgs
+    steps?: boolean | TaskFlowCountOutputTypeCountStepsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * TaskFlowCountOutputType without action
+   */
+  export type TaskFlowCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskFlowCountOutputType
+     */
+    select?: TaskFlowCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TaskFlowCountOutputType without action
+   */
+  export type TaskFlowCountOutputTypeCountServicesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ServiceWhereInput
+  }
+
+  /**
+   * TaskFlowCountOutputType without action
+   */
+  export type TaskFlowCountOutputTypeCountStepsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProjectServiceWhereInput
   }
 
 
@@ -29300,6 +29435,7 @@ export namespace Prisma {
     aiUsageLogs?: boolean | Company$aiUsageLogsArgs<ExtArgs>
     services?: boolean | Company$servicesArgs<ExtArgs>
     workTimeEstimates?: boolean | Company$workTimeEstimatesArgs<ExtArgs>
+    taskFlows?: boolean | Company$taskFlowsArgs<ExtArgs>
     videoCategories?: boolean | Company$videoCategoriesArgs<ExtArgs>
     videoReleases?: boolean | Company$videoReleasesArgs<ExtArgs>
     quickReplies?: boolean | Company$quickRepliesArgs<ExtArgs>
@@ -29513,6 +29649,7 @@ export namespace Prisma {
     aiUsageLogs?: boolean | Company$aiUsageLogsArgs<ExtArgs>
     services?: boolean | Company$servicesArgs<ExtArgs>
     workTimeEstimates?: boolean | Company$workTimeEstimatesArgs<ExtArgs>
+    taskFlows?: boolean | Company$taskFlowsArgs<ExtArgs>
     videoCategories?: boolean | Company$videoCategoriesArgs<ExtArgs>
     videoReleases?: boolean | Company$videoReleasesArgs<ExtArgs>
     quickReplies?: boolean | Company$quickRepliesArgs<ExtArgs>
@@ -29620,6 +29757,7 @@ export namespace Prisma {
       aiUsageLogs: Prisma.$AiUsageLogPayload<ExtArgs>[]
       services: Prisma.$ServicePayload<ExtArgs>[]
       workTimeEstimates: Prisma.$WorkTimeEstimatePayload<ExtArgs>[]
+      taskFlows: Prisma.$TaskFlowPayload<ExtArgs>[]
       videoCategories: Prisma.$VideoCategoryPayload<ExtArgs>[]
       videoReleases: Prisma.$VideoCategoryReleasePayload<ExtArgs>[]
       quickReplies: Prisma.$QuickReplyPayload<ExtArgs>[]
@@ -30136,6 +30274,7 @@ export namespace Prisma {
     aiUsageLogs<T extends Company$aiUsageLogsArgs<ExtArgs> = {}>(args?: Subset<T, Company$aiUsageLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiUsageLogPayload<ExtArgs>, T, "findMany"> | Null>
     services<T extends Company$servicesArgs<ExtArgs> = {}>(args?: Subset<T, Company$servicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServicePayload<ExtArgs>, T, "findMany"> | Null>
     workTimeEstimates<T extends Company$workTimeEstimatesArgs<ExtArgs> = {}>(args?: Subset<T, Company$workTimeEstimatesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WorkTimeEstimatePayload<ExtArgs>, T, "findMany"> | Null>
+    taskFlows<T extends Company$taskFlowsArgs<ExtArgs> = {}>(args?: Subset<T, Company$taskFlowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskFlowPayload<ExtArgs>, T, "findMany"> | Null>
     videoCategories<T extends Company$videoCategoriesArgs<ExtArgs> = {}>(args?: Subset<T, Company$videoCategoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VideoCategoryPayload<ExtArgs>, T, "findMany"> | Null>
     videoReleases<T extends Company$videoReleasesArgs<ExtArgs> = {}>(args?: Subset<T, Company$videoReleasesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VideoCategoryReleasePayload<ExtArgs>, T, "findMany"> | Null>
     quickReplies<T extends Company$quickRepliesArgs<ExtArgs> = {}>(args?: Subset<T, Company$quickRepliesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$QuickReplyPayload<ExtArgs>, T, "findMany"> | Null>
@@ -32239,6 +32378,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: WorkTimeEstimateScalarFieldEnum | WorkTimeEstimateScalarFieldEnum[]
+  }
+
+  /**
+   * Company.taskFlows
+   */
+  export type Company$taskFlowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskFlow
+     */
+    select?: TaskFlowSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskFlowInclude<ExtArgs> | null
+    where?: TaskFlowWhereInput
+    orderBy?: TaskFlowOrderByWithRelationInput | TaskFlowOrderByWithRelationInput[]
+    cursor?: TaskFlowWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TaskFlowScalarFieldEnum | TaskFlowScalarFieldEnum[]
   }
 
   /**
@@ -62916,6 +63075,7 @@ export namespace Prisma {
     projectServiceId: string | null
     clickupTaskId: string | null
     status: string | null
+    flowStatus: string | null
     awaitingClient: boolean | null
     ignoredAt: Date | null
     visibleToClient: boolean | null
@@ -62957,6 +63117,7 @@ export namespace Prisma {
     projectServiceId: string | null
     clickupTaskId: string | null
     status: string | null
+    flowStatus: string | null
     awaitingClient: boolean | null
     ignoredAt: Date | null
     visibleToClient: boolean | null
@@ -63002,6 +63163,7 @@ export namespace Prisma {
     comments: number
     clickupTaskId: number
     status: number
+    flowStatus: number
     awaitingClient: number
     ignoredAt: number
     visibleToClient: number
@@ -63065,6 +63227,7 @@ export namespace Prisma {
     projectServiceId?: true
     clickupTaskId?: true
     status?: true
+    flowStatus?: true
     awaitingClient?: true
     ignoredAt?: true
     visibleToClient?: true
@@ -63106,6 +63269,7 @@ export namespace Prisma {
     projectServiceId?: true
     clickupTaskId?: true
     status?: true
+    flowStatus?: true
     awaitingClient?: true
     ignoredAt?: true
     visibleToClient?: true
@@ -63151,6 +63315,7 @@ export namespace Prisma {
     comments?: true
     clickupTaskId?: true
     status?: true
+    flowStatus?: true
     awaitingClient?: true
     ignoredAt?: true
     visibleToClient?: true
@@ -63285,6 +63450,7 @@ export namespace Prisma {
     comments: JsonValue | null
     clickupTaskId: string | null
     status: string
+    flowStatus: string | null
     awaitingClient: boolean
     ignoredAt: Date | null
     visibleToClient: boolean
@@ -63351,6 +63517,7 @@ export namespace Prisma {
     comments?: boolean
     clickupTaskId?: boolean
     status?: boolean
+    flowStatus?: boolean
     awaitingClient?: boolean
     ignoredAt?: boolean
     visibleToClient?: boolean
@@ -63407,6 +63574,7 @@ export namespace Prisma {
     comments?: boolean
     clickupTaskId?: boolean
     status?: boolean
+    flowStatus?: boolean
     awaitingClient?: boolean
     ignoredAt?: boolean
     visibleToClient?: boolean
@@ -63458,6 +63626,7 @@ export namespace Prisma {
     comments?: boolean
     clickupTaskId?: boolean
     status?: boolean
+    flowStatus?: boolean
     awaitingClient?: boolean
     ignoredAt?: boolean
     visibleToClient?: boolean
@@ -63535,6 +63704,7 @@ export namespace Prisma {
       comments: Prisma.JsonValue | null
       clickupTaskId: string | null
       status: string
+      flowStatus: string | null
       awaitingClient: boolean
       ignoredAt: Date | null
       visibleToClient: boolean
@@ -63980,6 +64150,7 @@ export namespace Prisma {
     readonly comments: FieldRef<"ProjectTask", 'Json'>
     readonly clickupTaskId: FieldRef<"ProjectTask", 'String'>
     readonly status: FieldRef<"ProjectTask", 'String'>
+    readonly flowStatus: FieldRef<"ProjectTask", 'String'>
     readonly awaitingClient: FieldRef<"ProjectTask", 'Boolean'>
     readonly ignoredAt: FieldRef<"ProjectTask", 'DateTime'>
     readonly visibleToClient: FieldRef<"ProjectTask", 'Boolean'>
@@ -65573,6 +65744,7 @@ export namespace Prisma {
     order: number | null
     visibleToClient: boolean | null
     completedAt: Date | null
+    taskFlowId: string | null
     createdAt: Date | null
   }
 
@@ -65585,6 +65757,7 @@ export namespace Prisma {
     order: number | null
     visibleToClient: boolean | null
     completedAt: Date | null
+    taskFlowId: string | null
     createdAt: Date | null
   }
 
@@ -65597,6 +65770,7 @@ export namespace Prisma {
     order: number
     visibleToClient: number
     completedAt: number
+    taskFlowId: number
     createdAt: number
     _all: number
   }
@@ -65619,6 +65793,7 @@ export namespace Prisma {
     order?: true
     visibleToClient?: true
     completedAt?: true
+    taskFlowId?: true
     createdAt?: true
   }
 
@@ -65631,6 +65806,7 @@ export namespace Prisma {
     order?: true
     visibleToClient?: true
     completedAt?: true
+    taskFlowId?: true
     createdAt?: true
   }
 
@@ -65643,6 +65819,7 @@ export namespace Prisma {
     order?: true
     visibleToClient?: true
     completedAt?: true
+    taskFlowId?: true
     createdAt?: true
     _all?: true
   }
@@ -65742,6 +65919,7 @@ export namespace Prisma {
     order: number
     visibleToClient: boolean
     completedAt: Date | null
+    taskFlowId: string | null
     createdAt: Date
     _count: ProjectServiceCountAggregateOutputType | null
     _avg: ProjectServiceAvgAggregateOutputType | null
@@ -65773,9 +65951,11 @@ export namespace Prisma {
     order?: boolean
     visibleToClient?: boolean
     completedAt?: boolean
+    taskFlowId?: boolean
     createdAt?: boolean
     project?: boolean | SetorClickupListDefaultArgs<ExtArgs>
     service?: boolean | ProjectService$serviceArgs<ExtArgs>
+    taskFlow?: boolean | ProjectService$taskFlowArgs<ExtArgs>
     tasks?: boolean | ProjectService$tasksArgs<ExtArgs>
     tickets?: boolean | ProjectService$ticketsArgs<ExtArgs>
     _count?: boolean | ProjectServiceCountOutputTypeDefaultArgs<ExtArgs>
@@ -65790,9 +65970,11 @@ export namespace Prisma {
     order?: boolean
     visibleToClient?: boolean
     completedAt?: boolean
+    taskFlowId?: boolean
     createdAt?: boolean
     project?: boolean | SetorClickupListDefaultArgs<ExtArgs>
     service?: boolean | ProjectService$serviceArgs<ExtArgs>
+    taskFlow?: boolean | ProjectService$taskFlowArgs<ExtArgs>
   }, ExtArgs["result"]["projectService"]>
 
   export type ProjectServiceSelectScalar = {
@@ -65804,12 +65986,14 @@ export namespace Prisma {
     order?: boolean
     visibleToClient?: boolean
     completedAt?: boolean
+    taskFlowId?: boolean
     createdAt?: boolean
   }
 
   export type ProjectServiceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     project?: boolean | SetorClickupListDefaultArgs<ExtArgs>
     service?: boolean | ProjectService$serviceArgs<ExtArgs>
+    taskFlow?: boolean | ProjectService$taskFlowArgs<ExtArgs>
     tasks?: boolean | ProjectService$tasksArgs<ExtArgs>
     tickets?: boolean | ProjectService$ticketsArgs<ExtArgs>
     _count?: boolean | ProjectServiceCountOutputTypeDefaultArgs<ExtArgs>
@@ -65817,6 +66001,7 @@ export namespace Prisma {
   export type ProjectServiceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     project?: boolean | SetorClickupListDefaultArgs<ExtArgs>
     service?: boolean | ProjectService$serviceArgs<ExtArgs>
+    taskFlow?: boolean | ProjectService$taskFlowArgs<ExtArgs>
   }
 
   export type $ProjectServicePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -65824,6 +66009,7 @@ export namespace Prisma {
     objects: {
       project: Prisma.$SetorClickupListPayload<ExtArgs>
       service: Prisma.$ServicePayload<ExtArgs> | null
+      taskFlow: Prisma.$TaskFlowPayload<ExtArgs> | null
       tasks: Prisma.$ProjectTaskPayload<ExtArgs>[]
       tickets: Prisma.$TicketPayload<ExtArgs>[]
     }
@@ -65836,6 +66022,7 @@ export namespace Prisma {
       order: number
       visibleToClient: boolean
       completedAt: Date | null
+      taskFlowId: string | null
       createdAt: Date
     }, ExtArgs["result"]["projectService"]>
     composites: {}
@@ -66203,6 +66390,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     project<T extends SetorClickupListDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SetorClickupListDefaultArgs<ExtArgs>>): Prisma__SetorClickupListClient<$Result.GetResult<Prisma.$SetorClickupListPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     service<T extends ProjectService$serviceArgs<ExtArgs> = {}>(args?: Subset<T, ProjectService$serviceArgs<ExtArgs>>): Prisma__ServiceClient<$Result.GetResult<Prisma.$ServicePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    taskFlow<T extends ProjectService$taskFlowArgs<ExtArgs> = {}>(args?: Subset<T, ProjectService$taskFlowArgs<ExtArgs>>): Prisma__TaskFlowClient<$Result.GetResult<Prisma.$TaskFlowPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     tasks<T extends ProjectService$tasksArgs<ExtArgs> = {}>(args?: Subset<T, ProjectService$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectTaskPayload<ExtArgs>, T, "findMany"> | Null>
     tickets<T extends ProjectService$ticketsArgs<ExtArgs> = {}>(args?: Subset<T, ProjectService$ticketsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TicketPayload<ExtArgs>, T, "findMany"> | Null>
     /**
@@ -66242,6 +66430,7 @@ export namespace Prisma {
     readonly order: FieldRef<"ProjectService", 'Int'>
     readonly visibleToClient: FieldRef<"ProjectService", 'Boolean'>
     readonly completedAt: FieldRef<"ProjectService", 'DateTime'>
+    readonly taskFlowId: FieldRef<"ProjectService", 'String'>
     readonly createdAt: FieldRef<"ProjectService", 'DateTime'>
   }
     
@@ -66573,6 +66762,21 @@ export namespace Prisma {
      */
     include?: ServiceInclude<ExtArgs> | null
     where?: ServiceWhereInput
+  }
+
+  /**
+   * ProjectService.taskFlow
+   */
+  export type ProjectService$taskFlowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskFlow
+     */
+    select?: TaskFlowSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskFlowInclude<ExtArgs> | null
+    where?: TaskFlowWhereInput
   }
 
   /**
@@ -144824,6 +145028,7 @@ export namespace Prisma {
     isActive: boolean | null
     showInClientArea: boolean | null
     order: number | null
+    taskFlowId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -144840,6 +145045,7 @@ export namespace Prisma {
     isActive: boolean | null
     showInClientArea: boolean | null
     order: number | null
+    taskFlowId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -144856,6 +145062,7 @@ export namespace Prisma {
     isActive: number
     showInClientArea: number
     order: number
+    taskFlowId: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -144882,6 +145089,7 @@ export namespace Prisma {
     isActive?: true
     showInClientArea?: true
     order?: true
+    taskFlowId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -144898,6 +145106,7 @@ export namespace Prisma {
     isActive?: true
     showInClientArea?: true
     order?: true
+    taskFlowId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -144914,6 +145123,7 @@ export namespace Prisma {
     isActive?: true
     showInClientArea?: true
     order?: true
+    taskFlowId?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -145017,6 +145227,7 @@ export namespace Prisma {
     isActive: boolean
     showInClientArea: boolean
     order: number
+    taskFlowId: string | null
     createdAt: Date
     updatedAt: Date
     _count: ServiceCountAggregateOutputType | null
@@ -145052,9 +145263,11 @@ export namespace Prisma {
     isActive?: boolean
     showInClientArea?: boolean
     order?: boolean
+    taskFlowId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     company?: boolean | CompanyDefaultArgs<ExtArgs>
+    taskFlow?: boolean | Service$taskFlowArgs<ExtArgs>
     clientInstances?: boolean | Service$clientInstancesArgs<ExtArgs>
     projects?: boolean | Service$projectsArgs<ExtArgs>
     projectSteps?: boolean | Service$projectStepsArgs<ExtArgs>
@@ -145073,9 +145286,11 @@ export namespace Prisma {
     isActive?: boolean
     showInClientArea?: boolean
     order?: boolean
+    taskFlowId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     company?: boolean | CompanyDefaultArgs<ExtArgs>
+    taskFlow?: boolean | Service$taskFlowArgs<ExtArgs>
   }, ExtArgs["result"]["service"]>
 
   export type ServiceSelectScalar = {
@@ -145090,12 +145305,14 @@ export namespace Prisma {
     isActive?: boolean
     showInClientArea?: boolean
     order?: boolean
+    taskFlowId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
   export type ServiceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     company?: boolean | CompanyDefaultArgs<ExtArgs>
+    taskFlow?: boolean | Service$taskFlowArgs<ExtArgs>
     clientInstances?: boolean | Service$clientInstancesArgs<ExtArgs>
     projects?: boolean | Service$projectsArgs<ExtArgs>
     projectSteps?: boolean | Service$projectStepsArgs<ExtArgs>
@@ -145103,12 +145320,14 @@ export namespace Prisma {
   }
   export type ServiceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     company?: boolean | CompanyDefaultArgs<ExtArgs>
+    taskFlow?: boolean | Service$taskFlowArgs<ExtArgs>
   }
 
   export type $ServicePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Service"
     objects: {
       company: Prisma.$CompanyPayload<ExtArgs>
+      taskFlow: Prisma.$TaskFlowPayload<ExtArgs> | null
       clientInstances: Prisma.$ClientServicePayload<ExtArgs>[]
       projects: Prisma.$SetorClickupListPayload<ExtArgs>[]
       projectSteps: Prisma.$ProjectServicePayload<ExtArgs>[]
@@ -145125,6 +145344,7 @@ export namespace Prisma {
       isActive: boolean
       showInClientArea: boolean
       order: number
+      taskFlowId: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["service"]>
@@ -145492,6 +145712,7 @@ export namespace Prisma {
   export interface Prisma__ServiceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    taskFlow<T extends Service$taskFlowArgs<ExtArgs> = {}>(args?: Subset<T, Service$taskFlowArgs<ExtArgs>>): Prisma__TaskFlowClient<$Result.GetResult<Prisma.$TaskFlowPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     clientInstances<T extends Service$clientInstancesArgs<ExtArgs> = {}>(args?: Subset<T, Service$clientInstancesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientServicePayload<ExtArgs>, T, "findMany"> | Null>
     projects<T extends Service$projectsArgs<ExtArgs> = {}>(args?: Subset<T, Service$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SetorClickupListPayload<ExtArgs>, T, "findMany"> | Null>
     projectSteps<T extends Service$projectStepsArgs<ExtArgs> = {}>(args?: Subset<T, Service$projectStepsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectServicePayload<ExtArgs>, T, "findMany"> | Null>
@@ -145535,6 +145756,7 @@ export namespace Prisma {
     readonly isActive: FieldRef<"Service", 'Boolean'>
     readonly showInClientArea: FieldRef<"Service", 'Boolean'>
     readonly order: FieldRef<"Service", 'Int'>
+    readonly taskFlowId: FieldRef<"Service", 'String'>
     readonly createdAt: FieldRef<"Service", 'DateTime'>
     readonly updatedAt: FieldRef<"Service", 'DateTime'>
   }
@@ -145852,6 +146074,21 @@ export namespace Prisma {
      * Filter which Services to delete
      */
     where?: ServiceWhereInput
+  }
+
+  /**
+   * Service.taskFlow
+   */
+  export type Service$taskFlowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskFlow
+     */
+    select?: TaskFlowSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskFlowInclude<ExtArgs> | null
+    where?: TaskFlowWhereInput
   }
 
   /**
@@ -181974,6 +182211,1033 @@ export namespace Prisma {
 
 
   /**
+   * Model TaskFlow
+   */
+
+  export type AggregateTaskFlow = {
+    _count: TaskFlowCountAggregateOutputType | null
+    _min: TaskFlowMinAggregateOutputType | null
+    _max: TaskFlowMaxAggregateOutputType | null
+  }
+
+  export type TaskFlowMinAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    name: string | null
+    onSendId: string | null
+    onApproveId: string | null
+    onAdjustId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TaskFlowMaxAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    name: string | null
+    onSendId: string | null
+    onApproveId: string | null
+    onAdjustId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TaskFlowCountAggregateOutputType = {
+    id: number
+    companyId: number
+    name: number
+    statuses: number
+    onSendId: number
+    onApproveId: number
+    onAdjustId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TaskFlowMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    name?: true
+    onSendId?: true
+    onApproveId?: true
+    onAdjustId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TaskFlowMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    name?: true
+    onSendId?: true
+    onApproveId?: true
+    onAdjustId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TaskFlowCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    name?: true
+    statuses?: true
+    onSendId?: true
+    onApproveId?: true
+    onAdjustId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TaskFlowAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TaskFlow to aggregate.
+     */
+    where?: TaskFlowWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaskFlows to fetch.
+     */
+    orderBy?: TaskFlowOrderByWithRelationInput | TaskFlowOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TaskFlowWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaskFlows from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaskFlows.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TaskFlows
+    **/
+    _count?: true | TaskFlowCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TaskFlowMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TaskFlowMaxAggregateInputType
+  }
+
+  export type GetTaskFlowAggregateType<T extends TaskFlowAggregateArgs> = {
+        [P in keyof T & keyof AggregateTaskFlow]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTaskFlow[P]>
+      : GetScalarType<T[P], AggregateTaskFlow[P]>
+  }
+
+
+
+
+  export type TaskFlowGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskFlowWhereInput
+    orderBy?: TaskFlowOrderByWithAggregationInput | TaskFlowOrderByWithAggregationInput[]
+    by: TaskFlowScalarFieldEnum[] | TaskFlowScalarFieldEnum
+    having?: TaskFlowScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TaskFlowCountAggregateInputType | true
+    _min?: TaskFlowMinAggregateInputType
+    _max?: TaskFlowMaxAggregateInputType
+  }
+
+  export type TaskFlowGroupByOutputType = {
+    id: string
+    companyId: string
+    name: string
+    statuses: JsonValue
+    onSendId: string | null
+    onApproveId: string | null
+    onAdjustId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: TaskFlowCountAggregateOutputType | null
+    _min: TaskFlowMinAggregateOutputType | null
+    _max: TaskFlowMaxAggregateOutputType | null
+  }
+
+  type GetTaskFlowGroupByPayload<T extends TaskFlowGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TaskFlowGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TaskFlowGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TaskFlowGroupByOutputType[P]>
+            : GetScalarType<T[P], TaskFlowGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TaskFlowSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    name?: boolean
+    statuses?: boolean
+    onSendId?: boolean
+    onApproveId?: boolean
+    onAdjustId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    services?: boolean | TaskFlow$servicesArgs<ExtArgs>
+    steps?: boolean | TaskFlow$stepsArgs<ExtArgs>
+    _count?: boolean | TaskFlowCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["taskFlow"]>
+
+  export type TaskFlowSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    name?: boolean
+    statuses?: boolean
+    onSendId?: boolean
+    onApproveId?: boolean
+    onAdjustId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["taskFlow"]>
+
+  export type TaskFlowSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    name?: boolean
+    statuses?: boolean
+    onSendId?: boolean
+    onApproveId?: boolean
+    onAdjustId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TaskFlowInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    services?: boolean | TaskFlow$servicesArgs<ExtArgs>
+    steps?: boolean | TaskFlow$stepsArgs<ExtArgs>
+    _count?: boolean | TaskFlowCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type TaskFlowIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+
+  export type $TaskFlowPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TaskFlow"
+    objects: {
+      company: Prisma.$CompanyPayload<ExtArgs>
+      services: Prisma.$ServicePayload<ExtArgs>[]
+      steps: Prisma.$ProjectServicePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      companyId: string
+      name: string
+      statuses: Prisma.JsonValue
+      onSendId: string | null
+      onApproveId: string | null
+      onAdjustId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["taskFlow"]>
+    composites: {}
+  }
+
+  type TaskFlowGetPayload<S extends boolean | null | undefined | TaskFlowDefaultArgs> = $Result.GetResult<Prisma.$TaskFlowPayload, S>
+
+  type TaskFlowCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<TaskFlowFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: TaskFlowCountAggregateInputType | true
+    }
+
+  export interface TaskFlowDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TaskFlow'], meta: { name: 'TaskFlow' } }
+    /**
+     * Find zero or one TaskFlow that matches the filter.
+     * @param {TaskFlowFindUniqueArgs} args - Arguments to find a TaskFlow
+     * @example
+     * // Get one TaskFlow
+     * const taskFlow = await prisma.taskFlow.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TaskFlowFindUniqueArgs>(args: SelectSubset<T, TaskFlowFindUniqueArgs<ExtArgs>>): Prisma__TaskFlowClient<$Result.GetResult<Prisma.$TaskFlowPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one TaskFlow that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {TaskFlowFindUniqueOrThrowArgs} args - Arguments to find a TaskFlow
+     * @example
+     * // Get one TaskFlow
+     * const taskFlow = await prisma.taskFlow.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TaskFlowFindUniqueOrThrowArgs>(args: SelectSubset<T, TaskFlowFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TaskFlowClient<$Result.GetResult<Prisma.$TaskFlowPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first TaskFlow that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskFlowFindFirstArgs} args - Arguments to find a TaskFlow
+     * @example
+     * // Get one TaskFlow
+     * const taskFlow = await prisma.taskFlow.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TaskFlowFindFirstArgs>(args?: SelectSubset<T, TaskFlowFindFirstArgs<ExtArgs>>): Prisma__TaskFlowClient<$Result.GetResult<Prisma.$TaskFlowPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first TaskFlow that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskFlowFindFirstOrThrowArgs} args - Arguments to find a TaskFlow
+     * @example
+     * // Get one TaskFlow
+     * const taskFlow = await prisma.taskFlow.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TaskFlowFindFirstOrThrowArgs>(args?: SelectSubset<T, TaskFlowFindFirstOrThrowArgs<ExtArgs>>): Prisma__TaskFlowClient<$Result.GetResult<Prisma.$TaskFlowPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more TaskFlows that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskFlowFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TaskFlows
+     * const taskFlows = await prisma.taskFlow.findMany()
+     * 
+     * // Get first 10 TaskFlows
+     * const taskFlows = await prisma.taskFlow.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const taskFlowWithIdOnly = await prisma.taskFlow.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TaskFlowFindManyArgs>(args?: SelectSubset<T, TaskFlowFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskFlowPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a TaskFlow.
+     * @param {TaskFlowCreateArgs} args - Arguments to create a TaskFlow.
+     * @example
+     * // Create one TaskFlow
+     * const TaskFlow = await prisma.taskFlow.create({
+     *   data: {
+     *     // ... data to create a TaskFlow
+     *   }
+     * })
+     * 
+     */
+    create<T extends TaskFlowCreateArgs>(args: SelectSubset<T, TaskFlowCreateArgs<ExtArgs>>): Prisma__TaskFlowClient<$Result.GetResult<Prisma.$TaskFlowPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many TaskFlows.
+     * @param {TaskFlowCreateManyArgs} args - Arguments to create many TaskFlows.
+     * @example
+     * // Create many TaskFlows
+     * const taskFlow = await prisma.taskFlow.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TaskFlowCreateManyArgs>(args?: SelectSubset<T, TaskFlowCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TaskFlows and returns the data saved in the database.
+     * @param {TaskFlowCreateManyAndReturnArgs} args - Arguments to create many TaskFlows.
+     * @example
+     * // Create many TaskFlows
+     * const taskFlow = await prisma.taskFlow.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TaskFlows and only return the `id`
+     * const taskFlowWithIdOnly = await prisma.taskFlow.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TaskFlowCreateManyAndReturnArgs>(args?: SelectSubset<T, TaskFlowCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskFlowPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a TaskFlow.
+     * @param {TaskFlowDeleteArgs} args - Arguments to delete one TaskFlow.
+     * @example
+     * // Delete one TaskFlow
+     * const TaskFlow = await prisma.taskFlow.delete({
+     *   where: {
+     *     // ... filter to delete one TaskFlow
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TaskFlowDeleteArgs>(args: SelectSubset<T, TaskFlowDeleteArgs<ExtArgs>>): Prisma__TaskFlowClient<$Result.GetResult<Prisma.$TaskFlowPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one TaskFlow.
+     * @param {TaskFlowUpdateArgs} args - Arguments to update one TaskFlow.
+     * @example
+     * // Update one TaskFlow
+     * const taskFlow = await prisma.taskFlow.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TaskFlowUpdateArgs>(args: SelectSubset<T, TaskFlowUpdateArgs<ExtArgs>>): Prisma__TaskFlowClient<$Result.GetResult<Prisma.$TaskFlowPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more TaskFlows.
+     * @param {TaskFlowDeleteManyArgs} args - Arguments to filter TaskFlows to delete.
+     * @example
+     * // Delete a few TaskFlows
+     * const { count } = await prisma.taskFlow.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TaskFlowDeleteManyArgs>(args?: SelectSubset<T, TaskFlowDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TaskFlows.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskFlowUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TaskFlows
+     * const taskFlow = await prisma.taskFlow.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TaskFlowUpdateManyArgs>(args: SelectSubset<T, TaskFlowUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one TaskFlow.
+     * @param {TaskFlowUpsertArgs} args - Arguments to update or create a TaskFlow.
+     * @example
+     * // Update or create a TaskFlow
+     * const taskFlow = await prisma.taskFlow.upsert({
+     *   create: {
+     *     // ... data to create a TaskFlow
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TaskFlow we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TaskFlowUpsertArgs>(args: SelectSubset<T, TaskFlowUpsertArgs<ExtArgs>>): Prisma__TaskFlowClient<$Result.GetResult<Prisma.$TaskFlowPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of TaskFlows.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskFlowCountArgs} args - Arguments to filter TaskFlows to count.
+     * @example
+     * // Count the number of TaskFlows
+     * const count = await prisma.taskFlow.count({
+     *   where: {
+     *     // ... the filter for the TaskFlows we want to count
+     *   }
+     * })
+    **/
+    count<T extends TaskFlowCountArgs>(
+      args?: Subset<T, TaskFlowCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TaskFlowCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TaskFlow.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskFlowAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TaskFlowAggregateArgs>(args: Subset<T, TaskFlowAggregateArgs>): Prisma.PrismaPromise<GetTaskFlowAggregateType<T>>
+
+    /**
+     * Group by TaskFlow.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskFlowGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TaskFlowGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TaskFlowGroupByArgs['orderBy'] }
+        : { orderBy?: TaskFlowGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TaskFlowGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTaskFlowGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TaskFlow model
+   */
+  readonly fields: TaskFlowFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TaskFlow.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TaskFlowClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    services<T extends TaskFlow$servicesArgs<ExtArgs> = {}>(args?: Subset<T, TaskFlow$servicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServicePayload<ExtArgs>, T, "findMany"> | Null>
+    steps<T extends TaskFlow$stepsArgs<ExtArgs> = {}>(args?: Subset<T, TaskFlow$stepsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectServicePayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TaskFlow model
+   */ 
+  interface TaskFlowFieldRefs {
+    readonly id: FieldRef<"TaskFlow", 'String'>
+    readonly companyId: FieldRef<"TaskFlow", 'String'>
+    readonly name: FieldRef<"TaskFlow", 'String'>
+    readonly statuses: FieldRef<"TaskFlow", 'Json'>
+    readonly onSendId: FieldRef<"TaskFlow", 'String'>
+    readonly onApproveId: FieldRef<"TaskFlow", 'String'>
+    readonly onAdjustId: FieldRef<"TaskFlow", 'String'>
+    readonly createdAt: FieldRef<"TaskFlow", 'DateTime'>
+    readonly updatedAt: FieldRef<"TaskFlow", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TaskFlow findUnique
+   */
+  export type TaskFlowFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskFlow
+     */
+    select?: TaskFlowSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskFlowInclude<ExtArgs> | null
+    /**
+     * Filter, which TaskFlow to fetch.
+     */
+    where: TaskFlowWhereUniqueInput
+  }
+
+  /**
+   * TaskFlow findUniqueOrThrow
+   */
+  export type TaskFlowFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskFlow
+     */
+    select?: TaskFlowSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskFlowInclude<ExtArgs> | null
+    /**
+     * Filter, which TaskFlow to fetch.
+     */
+    where: TaskFlowWhereUniqueInput
+  }
+
+  /**
+   * TaskFlow findFirst
+   */
+  export type TaskFlowFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskFlow
+     */
+    select?: TaskFlowSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskFlowInclude<ExtArgs> | null
+    /**
+     * Filter, which TaskFlow to fetch.
+     */
+    where?: TaskFlowWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaskFlows to fetch.
+     */
+    orderBy?: TaskFlowOrderByWithRelationInput | TaskFlowOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TaskFlows.
+     */
+    cursor?: TaskFlowWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaskFlows from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaskFlows.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TaskFlows.
+     */
+    distinct?: TaskFlowScalarFieldEnum | TaskFlowScalarFieldEnum[]
+  }
+
+  /**
+   * TaskFlow findFirstOrThrow
+   */
+  export type TaskFlowFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskFlow
+     */
+    select?: TaskFlowSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskFlowInclude<ExtArgs> | null
+    /**
+     * Filter, which TaskFlow to fetch.
+     */
+    where?: TaskFlowWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaskFlows to fetch.
+     */
+    orderBy?: TaskFlowOrderByWithRelationInput | TaskFlowOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TaskFlows.
+     */
+    cursor?: TaskFlowWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaskFlows from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaskFlows.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TaskFlows.
+     */
+    distinct?: TaskFlowScalarFieldEnum | TaskFlowScalarFieldEnum[]
+  }
+
+  /**
+   * TaskFlow findMany
+   */
+  export type TaskFlowFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskFlow
+     */
+    select?: TaskFlowSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskFlowInclude<ExtArgs> | null
+    /**
+     * Filter, which TaskFlows to fetch.
+     */
+    where?: TaskFlowWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaskFlows to fetch.
+     */
+    orderBy?: TaskFlowOrderByWithRelationInput | TaskFlowOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TaskFlows.
+     */
+    cursor?: TaskFlowWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaskFlows from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaskFlows.
+     */
+    skip?: number
+    distinct?: TaskFlowScalarFieldEnum | TaskFlowScalarFieldEnum[]
+  }
+
+  /**
+   * TaskFlow create
+   */
+  export type TaskFlowCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskFlow
+     */
+    select?: TaskFlowSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskFlowInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TaskFlow.
+     */
+    data: XOR<TaskFlowCreateInput, TaskFlowUncheckedCreateInput>
+  }
+
+  /**
+   * TaskFlow createMany
+   */
+  export type TaskFlowCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TaskFlows.
+     */
+    data: TaskFlowCreateManyInput | TaskFlowCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TaskFlow createManyAndReturn
+   */
+  export type TaskFlowCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskFlow
+     */
+    select?: TaskFlowSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many TaskFlows.
+     */
+    data: TaskFlowCreateManyInput | TaskFlowCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskFlowIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TaskFlow update
+   */
+  export type TaskFlowUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskFlow
+     */
+    select?: TaskFlowSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskFlowInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TaskFlow.
+     */
+    data: XOR<TaskFlowUpdateInput, TaskFlowUncheckedUpdateInput>
+    /**
+     * Choose, which TaskFlow to update.
+     */
+    where: TaskFlowWhereUniqueInput
+  }
+
+  /**
+   * TaskFlow updateMany
+   */
+  export type TaskFlowUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TaskFlows.
+     */
+    data: XOR<TaskFlowUpdateManyMutationInput, TaskFlowUncheckedUpdateManyInput>
+    /**
+     * Filter which TaskFlows to update
+     */
+    where?: TaskFlowWhereInput
+  }
+
+  /**
+   * TaskFlow upsert
+   */
+  export type TaskFlowUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskFlow
+     */
+    select?: TaskFlowSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskFlowInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TaskFlow to update in case it exists.
+     */
+    where: TaskFlowWhereUniqueInput
+    /**
+     * In case the TaskFlow found by the `where` argument doesn't exist, create a new TaskFlow with this data.
+     */
+    create: XOR<TaskFlowCreateInput, TaskFlowUncheckedCreateInput>
+    /**
+     * In case the TaskFlow was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TaskFlowUpdateInput, TaskFlowUncheckedUpdateInput>
+  }
+
+  /**
+   * TaskFlow delete
+   */
+  export type TaskFlowDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskFlow
+     */
+    select?: TaskFlowSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskFlowInclude<ExtArgs> | null
+    /**
+     * Filter which TaskFlow to delete.
+     */
+    where: TaskFlowWhereUniqueInput
+  }
+
+  /**
+   * TaskFlow deleteMany
+   */
+  export type TaskFlowDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TaskFlows to delete
+     */
+    where?: TaskFlowWhereInput
+  }
+
+  /**
+   * TaskFlow.services
+   */
+  export type TaskFlow$servicesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Service
+     */
+    select?: ServiceSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServiceInclude<ExtArgs> | null
+    where?: ServiceWhereInput
+    orderBy?: ServiceOrderByWithRelationInput | ServiceOrderByWithRelationInput[]
+    cursor?: ServiceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ServiceScalarFieldEnum | ServiceScalarFieldEnum[]
+  }
+
+  /**
+   * TaskFlow.steps
+   */
+  export type TaskFlow$stepsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectService
+     */
+    select?: ProjectServiceSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectServiceInclude<ExtArgs> | null
+    where?: ProjectServiceWhereInput
+    orderBy?: ProjectServiceOrderByWithRelationInput | ProjectServiceOrderByWithRelationInput[]
+    cursor?: ProjectServiceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProjectServiceScalarFieldEnum | ProjectServiceScalarFieldEnum[]
+  }
+
+  /**
+   * TaskFlow without action
+   */
+  export type TaskFlowDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskFlow
+     */
+    select?: TaskFlowSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskFlowInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -182769,6 +184033,7 @@ export namespace Prisma {
     comments: 'comments',
     clickupTaskId: 'clickupTaskId',
     status: 'status',
+    flowStatus: 'flowStatus',
     awaitingClient: 'awaitingClient',
     ignoredAt: 'ignoredAt',
     visibleToClient: 'visibleToClient',
@@ -182835,6 +184100,7 @@ export namespace Prisma {
     order: 'order',
     visibleToClient: 'visibleToClient',
     completedAt: 'completedAt',
+    taskFlowId: 'taskFlowId',
     createdAt: 'createdAt'
   };
 
@@ -184209,6 +185475,7 @@ export namespace Prisma {
     isActive: 'isActive',
     showInClientArea: 'showInClientArea',
     order: 'order',
+    taskFlowId: 'taskFlowId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -184835,6 +186102,21 @@ export namespace Prisma {
   };
 
   export type WorkTimeEstimateScalarFieldEnum = (typeof WorkTimeEstimateScalarFieldEnum)[keyof typeof WorkTimeEstimateScalarFieldEnum]
+
+
+  export const TaskFlowScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    name: 'name',
+    statuses: 'statuses',
+    onSendId: 'onSendId',
+    onApproveId: 'onApproveId',
+    onAdjustId: 'onAdjustId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TaskFlowScalarFieldEnum = (typeof TaskFlowScalarFieldEnum)[keyof typeof TaskFlowScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -186961,6 +188243,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogListRelationFilter
     services?: ServiceListRelationFilter
     workTimeEstimates?: WorkTimeEstimateListRelationFilter
+    taskFlows?: TaskFlowListRelationFilter
     videoCategories?: VideoCategoryListRelationFilter
     videoReleases?: VideoCategoryReleaseListRelationFilter
     quickReplies?: QuickReplyListRelationFilter
@@ -187114,6 +188397,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogOrderByRelationAggregateInput
     services?: ServiceOrderByRelationAggregateInput
     workTimeEstimates?: WorkTimeEstimateOrderByRelationAggregateInput
+    taskFlows?: TaskFlowOrderByRelationAggregateInput
     videoCategories?: VideoCategoryOrderByRelationAggregateInput
     videoReleases?: VideoCategoryReleaseOrderByRelationAggregateInput
     quickReplies?: QuickReplyOrderByRelationAggregateInput
@@ -187270,6 +188554,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogListRelationFilter
     services?: ServiceListRelationFilter
     workTimeEstimates?: WorkTimeEstimateListRelationFilter
+    taskFlows?: TaskFlowListRelationFilter
     videoCategories?: VideoCategoryListRelationFilter
     videoReleases?: VideoCategoryReleaseListRelationFilter
     quickReplies?: QuickReplyListRelationFilter
@@ -190406,6 +191691,7 @@ export namespace Prisma {
     comments?: JsonNullableFilter<"ProjectTask">
     clickupTaskId?: StringNullableFilter<"ProjectTask"> | string | null
     status?: StringFilter<"ProjectTask"> | string
+    flowStatus?: StringNullableFilter<"ProjectTask"> | string | null
     awaitingClient?: BoolFilter<"ProjectTask"> | boolean
     ignoredAt?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
     visibleToClient?: BoolFilter<"ProjectTask"> | boolean
@@ -190461,6 +191747,7 @@ export namespace Prisma {
     comments?: SortOrderInput | SortOrder
     clickupTaskId?: SortOrderInput | SortOrder
     status?: SortOrder
+    flowStatus?: SortOrderInput | SortOrder
     awaitingClient?: SortOrder
     ignoredAt?: SortOrderInput | SortOrder
     visibleToClient?: SortOrder
@@ -190520,6 +191807,7 @@ export namespace Prisma {
     comments?: JsonNullableFilter<"ProjectTask">
     clickupTaskId?: StringNullableFilter<"ProjectTask"> | string | null
     status?: StringFilter<"ProjectTask"> | string
+    flowStatus?: StringNullableFilter<"ProjectTask"> | string | null
     awaitingClient?: BoolFilter<"ProjectTask"> | boolean
     ignoredAt?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
     visibleToClient?: BoolFilter<"ProjectTask"> | boolean
@@ -190574,6 +191862,7 @@ export namespace Prisma {
     comments?: SortOrderInput | SortOrder
     clickupTaskId?: SortOrderInput | SortOrder
     status?: SortOrder
+    flowStatus?: SortOrderInput | SortOrder
     awaitingClient?: SortOrder
     ignoredAt?: SortOrderInput | SortOrder
     visibleToClient?: SortOrder
@@ -190629,6 +191918,7 @@ export namespace Prisma {
     comments?: JsonNullableWithAggregatesFilter<"ProjectTask">
     clickupTaskId?: StringNullableWithAggregatesFilter<"ProjectTask"> | string | null
     status?: StringWithAggregatesFilter<"ProjectTask"> | string
+    flowStatus?: StringNullableWithAggregatesFilter<"ProjectTask"> | string | null
     awaitingClient?: BoolWithAggregatesFilter<"ProjectTask"> | boolean
     ignoredAt?: DateTimeNullableWithAggregatesFilter<"ProjectTask"> | Date | string | null
     visibleToClient?: BoolWithAggregatesFilter<"ProjectTask"> | boolean
@@ -190777,9 +192067,11 @@ export namespace Prisma {
     order?: IntFilter<"ProjectService"> | number
     visibleToClient?: BoolFilter<"ProjectService"> | boolean
     completedAt?: DateTimeNullableFilter<"ProjectService"> | Date | string | null
+    taskFlowId?: StringNullableFilter<"ProjectService"> | string | null
     createdAt?: DateTimeFilter<"ProjectService"> | Date | string
     project?: XOR<SetorClickupListRelationFilter, SetorClickupListWhereInput>
     service?: XOR<ServiceNullableRelationFilter, ServiceWhereInput> | null
+    taskFlow?: XOR<TaskFlowNullableRelationFilter, TaskFlowWhereInput> | null
     tasks?: ProjectTaskListRelationFilter
     tickets?: TicketListRelationFilter
   }
@@ -190793,9 +192085,11 @@ export namespace Prisma {
     order?: SortOrder
     visibleToClient?: SortOrder
     completedAt?: SortOrderInput | SortOrder
+    taskFlowId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     project?: SetorClickupListOrderByWithRelationInput
     service?: ServiceOrderByWithRelationInput
+    taskFlow?: TaskFlowOrderByWithRelationInput
     tasks?: ProjectTaskOrderByRelationAggregateInput
     tickets?: TicketOrderByRelationAggregateInput
   }
@@ -190812,9 +192106,11 @@ export namespace Prisma {
     order?: IntFilter<"ProjectService"> | number
     visibleToClient?: BoolFilter<"ProjectService"> | boolean
     completedAt?: DateTimeNullableFilter<"ProjectService"> | Date | string | null
+    taskFlowId?: StringNullableFilter<"ProjectService"> | string | null
     createdAt?: DateTimeFilter<"ProjectService"> | Date | string
     project?: XOR<SetorClickupListRelationFilter, SetorClickupListWhereInput>
     service?: XOR<ServiceNullableRelationFilter, ServiceWhereInput> | null
+    taskFlow?: XOR<TaskFlowNullableRelationFilter, TaskFlowWhereInput> | null
     tasks?: ProjectTaskListRelationFilter
     tickets?: TicketListRelationFilter
   }, "id">
@@ -190828,6 +192124,7 @@ export namespace Prisma {
     order?: SortOrder
     visibleToClient?: SortOrder
     completedAt?: SortOrderInput | SortOrder
+    taskFlowId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: ProjectServiceCountOrderByAggregateInput
     _avg?: ProjectServiceAvgOrderByAggregateInput
@@ -190848,6 +192145,7 @@ export namespace Prisma {
     order?: IntWithAggregatesFilter<"ProjectService"> | number
     visibleToClient?: BoolWithAggregatesFilter<"ProjectService"> | boolean
     completedAt?: DateTimeNullableWithAggregatesFilter<"ProjectService"> | Date | string | null
+    taskFlowId?: StringNullableWithAggregatesFilter<"ProjectService"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"ProjectService"> | Date | string
   }
 
@@ -197940,9 +199238,11 @@ export namespace Prisma {
     isActive?: BoolFilter<"Service"> | boolean
     showInClientArea?: BoolFilter<"Service"> | boolean
     order?: IntFilter<"Service"> | number
+    taskFlowId?: StringNullableFilter<"Service"> | string | null
     createdAt?: DateTimeFilter<"Service"> | Date | string
     updatedAt?: DateTimeFilter<"Service"> | Date | string
     company?: XOR<CompanyRelationFilter, CompanyWhereInput>
+    taskFlow?: XOR<TaskFlowNullableRelationFilter, TaskFlowWhereInput> | null
     clientInstances?: ClientServiceListRelationFilter
     projects?: SetorClickupListListRelationFilter
     projectSteps?: ProjectServiceListRelationFilter
@@ -197960,9 +199260,11 @@ export namespace Prisma {
     isActive?: SortOrder
     showInClientArea?: SortOrder
     order?: SortOrder
+    taskFlowId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     company?: CompanyOrderByWithRelationInput
+    taskFlow?: TaskFlowOrderByWithRelationInput
     clientInstances?: ClientServiceOrderByRelationAggregateInput
     projects?: SetorClickupListOrderByRelationAggregateInput
     projectSteps?: ProjectServiceOrderByRelationAggregateInput
@@ -197983,9 +199285,11 @@ export namespace Prisma {
     isActive?: BoolFilter<"Service"> | boolean
     showInClientArea?: BoolFilter<"Service"> | boolean
     order?: IntFilter<"Service"> | number
+    taskFlowId?: StringNullableFilter<"Service"> | string | null
     createdAt?: DateTimeFilter<"Service"> | Date | string
     updatedAt?: DateTimeFilter<"Service"> | Date | string
     company?: XOR<CompanyRelationFilter, CompanyWhereInput>
+    taskFlow?: XOR<TaskFlowNullableRelationFilter, TaskFlowWhereInput> | null
     clientInstances?: ClientServiceListRelationFilter
     projects?: SetorClickupListListRelationFilter
     projectSteps?: ProjectServiceListRelationFilter
@@ -198003,6 +199307,7 @@ export namespace Prisma {
     isActive?: SortOrder
     showInClientArea?: SortOrder
     order?: SortOrder
+    taskFlowId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ServiceCountOrderByAggregateInput
@@ -198027,6 +199332,7 @@ export namespace Prisma {
     isActive?: BoolWithAggregatesFilter<"Service"> | boolean
     showInClientArea?: BoolWithAggregatesFilter<"Service"> | boolean
     order?: IntWithAggregatesFilter<"Service"> | number
+    taskFlowId?: StringNullableWithAggregatesFilter<"Service"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Service"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Service"> | Date | string
   }
@@ -201312,6 +202618,87 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"WorkTimeEstimate"> | Date | string
   }
 
+  export type TaskFlowWhereInput = {
+    AND?: TaskFlowWhereInput | TaskFlowWhereInput[]
+    OR?: TaskFlowWhereInput[]
+    NOT?: TaskFlowWhereInput | TaskFlowWhereInput[]
+    id?: StringFilter<"TaskFlow"> | string
+    companyId?: StringFilter<"TaskFlow"> | string
+    name?: StringFilter<"TaskFlow"> | string
+    statuses?: JsonFilter<"TaskFlow">
+    onSendId?: StringNullableFilter<"TaskFlow"> | string | null
+    onApproveId?: StringNullableFilter<"TaskFlow"> | string | null
+    onAdjustId?: StringNullableFilter<"TaskFlow"> | string | null
+    createdAt?: DateTimeFilter<"TaskFlow"> | Date | string
+    updatedAt?: DateTimeFilter<"TaskFlow"> | Date | string
+    company?: XOR<CompanyRelationFilter, CompanyWhereInput>
+    services?: ServiceListRelationFilter
+    steps?: ProjectServiceListRelationFilter
+  }
+
+  export type TaskFlowOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    name?: SortOrder
+    statuses?: SortOrder
+    onSendId?: SortOrderInput | SortOrder
+    onApproveId?: SortOrderInput | SortOrder
+    onAdjustId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    company?: CompanyOrderByWithRelationInput
+    services?: ServiceOrderByRelationAggregateInput
+    steps?: ProjectServiceOrderByRelationAggregateInput
+  }
+
+  export type TaskFlowWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: TaskFlowWhereInput | TaskFlowWhereInput[]
+    OR?: TaskFlowWhereInput[]
+    NOT?: TaskFlowWhereInput | TaskFlowWhereInput[]
+    companyId?: StringFilter<"TaskFlow"> | string
+    name?: StringFilter<"TaskFlow"> | string
+    statuses?: JsonFilter<"TaskFlow">
+    onSendId?: StringNullableFilter<"TaskFlow"> | string | null
+    onApproveId?: StringNullableFilter<"TaskFlow"> | string | null
+    onAdjustId?: StringNullableFilter<"TaskFlow"> | string | null
+    createdAt?: DateTimeFilter<"TaskFlow"> | Date | string
+    updatedAt?: DateTimeFilter<"TaskFlow"> | Date | string
+    company?: XOR<CompanyRelationFilter, CompanyWhereInput>
+    services?: ServiceListRelationFilter
+    steps?: ProjectServiceListRelationFilter
+  }, "id">
+
+  export type TaskFlowOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    name?: SortOrder
+    statuses?: SortOrder
+    onSendId?: SortOrderInput | SortOrder
+    onApproveId?: SortOrderInput | SortOrder
+    onAdjustId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: TaskFlowCountOrderByAggregateInput
+    _max?: TaskFlowMaxOrderByAggregateInput
+    _min?: TaskFlowMinOrderByAggregateInput
+  }
+
+  export type TaskFlowScalarWhereWithAggregatesInput = {
+    AND?: TaskFlowScalarWhereWithAggregatesInput | TaskFlowScalarWhereWithAggregatesInput[]
+    OR?: TaskFlowScalarWhereWithAggregatesInput[]
+    NOT?: TaskFlowScalarWhereWithAggregatesInput | TaskFlowScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TaskFlow"> | string
+    companyId?: StringWithAggregatesFilter<"TaskFlow"> | string
+    name?: StringWithAggregatesFilter<"TaskFlow"> | string
+    statuses?: JsonWithAggregatesFilter<"TaskFlow">
+    onSendId?: StringNullableWithAggregatesFilter<"TaskFlow"> | string | null
+    onApproveId?: StringNullableWithAggregatesFilter<"TaskFlow"> | string | null
+    onAdjustId?: StringNullableWithAggregatesFilter<"TaskFlow"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"TaskFlow"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"TaskFlow"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     name: string
@@ -202598,6 +203985,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -202750,6 +204138,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -202902,6 +204291,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -203054,6 +204444,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -206602,6 +207993,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -206655,6 +208047,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -206704,6 +208097,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -206757,6 +208151,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -206808,6 +208203,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -206853,6 +208249,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -206898,6 +208295,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -207060,6 +208458,7 @@ export namespace Prisma {
     createdAt?: Date | string
     project: SetorClickupListCreateNestedOneWithoutServiceStepsInput
     service?: ServiceCreateNestedOneWithoutProjectStepsInput
+    taskFlow?: TaskFlowCreateNestedOneWithoutStepsInput
     tasks?: ProjectTaskCreateNestedManyWithoutProjectServiceInput
     tickets?: TicketCreateNestedManyWithoutEtapaInput
   }
@@ -207073,6 +208472,7 @@ export namespace Prisma {
     order?: number
     visibleToClient?: boolean
     completedAt?: Date | string | null
+    taskFlowId?: string | null
     createdAt?: Date | string
     tasks?: ProjectTaskUncheckedCreateNestedManyWithoutProjectServiceInput
     tickets?: TicketUncheckedCreateNestedManyWithoutEtapaInput
@@ -207088,6 +208488,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: SetorClickupListUpdateOneRequiredWithoutServiceStepsNestedInput
     service?: ServiceUpdateOneWithoutProjectStepsNestedInput
+    taskFlow?: TaskFlowUpdateOneWithoutStepsNestedInput
     tasks?: ProjectTaskUpdateManyWithoutProjectServiceNestedInput
     tickets?: TicketUpdateManyWithoutEtapaNestedInput
   }
@@ -207101,6 +208502,7 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: ProjectTaskUncheckedUpdateManyWithoutProjectServiceNestedInput
     tickets?: TicketUncheckedUpdateManyWithoutEtapaNestedInput
@@ -207115,6 +208517,7 @@ export namespace Prisma {
     order?: number
     visibleToClient?: boolean
     completedAt?: Date | string | null
+    taskFlowId?: string | null
     createdAt?: Date | string
   }
 
@@ -207137,6 +208540,7 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -215088,6 +216492,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutServicesInput
+    taskFlow?: TaskFlowCreateNestedOneWithoutServicesInput
     clientInstances?: ClientServiceCreateNestedManyWithoutServiceInput
     projects?: SetorClickupListCreateNestedManyWithoutServiceInput
     projectSteps?: ProjectServiceCreateNestedManyWithoutServiceInput
@@ -215105,6 +216510,7 @@ export namespace Prisma {
     isActive?: boolean
     showInClientArea?: boolean
     order?: number
+    taskFlowId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientInstances?: ClientServiceUncheckedCreateNestedManyWithoutServiceInput
@@ -215126,6 +216532,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutServicesNestedInput
+    taskFlow?: TaskFlowUpdateOneWithoutServicesNestedInput
     clientInstances?: ClientServiceUpdateManyWithoutServiceNestedInput
     projects?: SetorClickupListUpdateManyWithoutServiceNestedInput
     projectSteps?: ProjectServiceUpdateManyWithoutServiceNestedInput
@@ -215143,6 +216550,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
+    taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientInstances?: ClientServiceUncheckedUpdateManyWithoutServiceNestedInput
@@ -215162,6 +216570,7 @@ export namespace Prisma {
     isActive?: boolean
     showInClientArea?: boolean
     order?: number
+    taskFlowId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -215193,6 +216602,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
+    taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -218856,6 +220266,97 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type TaskFlowCreateInput = {
+    id?: string
+    name: string
+    statuses: JsonNullValueInput | InputJsonValue
+    onSendId?: string | null
+    onApproveId?: string | null
+    onAdjustId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutTaskFlowsInput
+    services?: ServiceCreateNestedManyWithoutTaskFlowInput
+    steps?: ProjectServiceCreateNestedManyWithoutTaskFlowInput
+  }
+
+  export type TaskFlowUncheckedCreateInput = {
+    id?: string
+    companyId: string
+    name: string
+    statuses: JsonNullValueInput | InputJsonValue
+    onSendId?: string | null
+    onApproveId?: string | null
+    onAdjustId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    services?: ServiceUncheckedCreateNestedManyWithoutTaskFlowInput
+    steps?: ProjectServiceUncheckedCreateNestedManyWithoutTaskFlowInput
+  }
+
+  export type TaskFlowUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    statuses?: JsonNullValueInput | InputJsonValue
+    onSendId?: NullableStringFieldUpdateOperationsInput | string | null
+    onApproveId?: NullableStringFieldUpdateOperationsInput | string | null
+    onAdjustId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutTaskFlowsNestedInput
+    services?: ServiceUpdateManyWithoutTaskFlowNestedInput
+    steps?: ProjectServiceUpdateManyWithoutTaskFlowNestedInput
+  }
+
+  export type TaskFlowUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    statuses?: JsonNullValueInput | InputJsonValue
+    onSendId?: NullableStringFieldUpdateOperationsInput | string | null
+    onApproveId?: NullableStringFieldUpdateOperationsInput | string | null
+    onAdjustId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    services?: ServiceUncheckedUpdateManyWithoutTaskFlowNestedInput
+    steps?: ProjectServiceUncheckedUpdateManyWithoutTaskFlowNestedInput
+  }
+
+  export type TaskFlowCreateManyInput = {
+    id?: string
+    companyId: string
+    name: string
+    statuses: JsonNullValueInput | InputJsonValue
+    onSendId?: string | null
+    onApproveId?: string | null
+    onAdjustId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TaskFlowUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    statuses?: JsonNullValueInput | InputJsonValue
+    onSendId?: NullableStringFieldUpdateOperationsInput | string | null
+    onApproveId?: NullableStringFieldUpdateOperationsInput | string | null
+    onAdjustId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskFlowUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    statuses?: JsonNullValueInput | InputJsonValue
+    onSendId?: NullableStringFieldUpdateOperationsInput | string | null
+    onApproveId?: NullableStringFieldUpdateOperationsInput | string | null
+    onAdjustId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -220383,6 +221884,12 @@ export namespace Prisma {
     none?: WorkTimeEstimateWhereInput
   }
 
+  export type TaskFlowListRelationFilter = {
+    every?: TaskFlowWhereInput
+    some?: TaskFlowWhereInput
+    none?: TaskFlowWhereInput
+  }
+
   export type VideoCategoryListRelationFilter = {
     every?: VideoCategoryWhereInput
     some?: VideoCategoryWhereInput
@@ -220672,6 +222179,10 @@ export namespace Prisma {
   }
 
   export type WorkTimeEstimateOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TaskFlowOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -223088,6 +224599,7 @@ export namespace Prisma {
     comments?: SortOrder
     clickupTaskId?: SortOrder
     status?: SortOrder
+    flowStatus?: SortOrder
     awaitingClient?: SortOrder
     ignoredAt?: SortOrder
     visibleToClient?: SortOrder
@@ -223140,6 +224652,7 @@ export namespace Prisma {
     projectServiceId?: SortOrder
     clickupTaskId?: SortOrder
     status?: SortOrder
+    flowStatus?: SortOrder
     awaitingClient?: SortOrder
     ignoredAt?: SortOrder
     visibleToClient?: SortOrder
@@ -223181,6 +224694,7 @@ export namespace Prisma {
     projectServiceId?: SortOrder
     clickupTaskId?: SortOrder
     status?: SortOrder
+    flowStatus?: SortOrder
     awaitingClient?: SortOrder
     ignoredAt?: SortOrder
     visibleToClient?: SortOrder
@@ -223286,6 +224800,11 @@ export namespace Prisma {
     round?: SortOrder
   }
 
+  export type TaskFlowNullableRelationFilter = {
+    is?: TaskFlowWhereInput | null
+    isNot?: TaskFlowWhereInput | null
+  }
+
   export type ProjectServiceCountOrderByAggregateInput = {
     id?: SortOrder
     projectId?: SortOrder
@@ -223295,6 +224814,7 @@ export namespace Prisma {
     order?: SortOrder
     visibleToClient?: SortOrder
     completedAt?: SortOrder
+    taskFlowId?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -223311,6 +224831,7 @@ export namespace Prisma {
     order?: SortOrder
     visibleToClient?: SortOrder
     completedAt?: SortOrder
+    taskFlowId?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -223323,6 +224844,7 @@ export namespace Prisma {
     order?: SortOrder
     visibleToClient?: SortOrder
     completedAt?: SortOrder
+    taskFlowId?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -228168,6 +229690,7 @@ export namespace Prisma {
     isActive?: SortOrder
     showInClientArea?: SortOrder
     order?: SortOrder
+    taskFlowId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -228188,6 +229711,7 @@ export namespace Prisma {
     isActive?: SortOrder
     showInClientArea?: SortOrder
     order?: SortOrder
+    taskFlowId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -228204,6 +229728,7 @@ export namespace Prisma {
     isActive?: SortOrder
     showInClientArea?: SortOrder
     order?: SortOrder
+    taskFlowId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -230262,6 +231787,40 @@ export namespace Prisma {
 
   export type WorkTimeEstimateSumOrderByAggregateInput = {
     minutes?: SortOrder
+  }
+
+  export type TaskFlowCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    name?: SortOrder
+    statuses?: SortOrder
+    onSendId?: SortOrder
+    onApproveId?: SortOrder
+    onAdjustId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TaskFlowMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    name?: SortOrder
+    onSendId?: SortOrder
+    onApproveId?: SortOrder
+    onAdjustId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TaskFlowMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    name?: SortOrder
+    onSendId?: SortOrder
+    onApproveId?: SortOrder
+    onAdjustId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type UserCreatehiddenWaInstanceIdsInput = {
@@ -232779,6 +234338,13 @@ export namespace Prisma {
     connect?: WorkTimeEstimateWhereUniqueInput | WorkTimeEstimateWhereUniqueInput[]
   }
 
+  export type TaskFlowCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<TaskFlowCreateWithoutCompanyInput, TaskFlowUncheckedCreateWithoutCompanyInput> | TaskFlowCreateWithoutCompanyInput[] | TaskFlowUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: TaskFlowCreateOrConnectWithoutCompanyInput | TaskFlowCreateOrConnectWithoutCompanyInput[]
+    createMany?: TaskFlowCreateManyCompanyInputEnvelope
+    connect?: TaskFlowWhereUniqueInput | TaskFlowWhereUniqueInput[]
+  }
+
   export type VideoCategoryCreateNestedManyWithoutCompanyInput = {
     create?: XOR<VideoCategoryCreateWithoutCompanyInput, VideoCategoryUncheckedCreateWithoutCompanyInput> | VideoCategoryCreateWithoutCompanyInput[] | VideoCategoryUncheckedCreateWithoutCompanyInput[]
     connectOrCreate?: VideoCategoryCreateOrConnectWithoutCompanyInput | VideoCategoryCreateOrConnectWithoutCompanyInput[]
@@ -233450,6 +235016,13 @@ export namespace Prisma {
     connectOrCreate?: WorkTimeEstimateCreateOrConnectWithoutCompanyInput | WorkTimeEstimateCreateOrConnectWithoutCompanyInput[]
     createMany?: WorkTimeEstimateCreateManyCompanyInputEnvelope
     connect?: WorkTimeEstimateWhereUniqueInput | WorkTimeEstimateWhereUniqueInput[]
+  }
+
+  export type TaskFlowUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<TaskFlowCreateWithoutCompanyInput, TaskFlowUncheckedCreateWithoutCompanyInput> | TaskFlowCreateWithoutCompanyInput[] | TaskFlowUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: TaskFlowCreateOrConnectWithoutCompanyInput | TaskFlowCreateOrConnectWithoutCompanyInput[]
+    createMany?: TaskFlowCreateManyCompanyInputEnvelope
+    connect?: TaskFlowWhereUniqueInput | TaskFlowWhereUniqueInput[]
   }
 
   export type VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput = {
@@ -234724,6 +236297,20 @@ export namespace Prisma {
     update?: WorkTimeEstimateUpdateWithWhereUniqueWithoutCompanyInput | WorkTimeEstimateUpdateWithWhereUniqueWithoutCompanyInput[]
     updateMany?: WorkTimeEstimateUpdateManyWithWhereWithoutCompanyInput | WorkTimeEstimateUpdateManyWithWhereWithoutCompanyInput[]
     deleteMany?: WorkTimeEstimateScalarWhereInput | WorkTimeEstimateScalarWhereInput[]
+  }
+
+  export type TaskFlowUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<TaskFlowCreateWithoutCompanyInput, TaskFlowUncheckedCreateWithoutCompanyInput> | TaskFlowCreateWithoutCompanyInput[] | TaskFlowUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: TaskFlowCreateOrConnectWithoutCompanyInput | TaskFlowCreateOrConnectWithoutCompanyInput[]
+    upsert?: TaskFlowUpsertWithWhereUniqueWithoutCompanyInput | TaskFlowUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: TaskFlowCreateManyCompanyInputEnvelope
+    set?: TaskFlowWhereUniqueInput | TaskFlowWhereUniqueInput[]
+    disconnect?: TaskFlowWhereUniqueInput | TaskFlowWhereUniqueInput[]
+    delete?: TaskFlowWhereUniqueInput | TaskFlowWhereUniqueInput[]
+    connect?: TaskFlowWhereUniqueInput | TaskFlowWhereUniqueInput[]
+    update?: TaskFlowUpdateWithWhereUniqueWithoutCompanyInput | TaskFlowUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: TaskFlowUpdateManyWithWhereWithoutCompanyInput | TaskFlowUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: TaskFlowScalarWhereInput | TaskFlowScalarWhereInput[]
   }
 
   export type VideoCategoryUpdateManyWithoutCompanyNestedInput = {
@@ -236058,6 +237645,20 @@ export namespace Prisma {
     update?: WorkTimeEstimateUpdateWithWhereUniqueWithoutCompanyInput | WorkTimeEstimateUpdateWithWhereUniqueWithoutCompanyInput[]
     updateMany?: WorkTimeEstimateUpdateManyWithWhereWithoutCompanyInput | WorkTimeEstimateUpdateManyWithWhereWithoutCompanyInput[]
     deleteMany?: WorkTimeEstimateScalarWhereInput | WorkTimeEstimateScalarWhereInput[]
+  }
+
+  export type TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<TaskFlowCreateWithoutCompanyInput, TaskFlowUncheckedCreateWithoutCompanyInput> | TaskFlowCreateWithoutCompanyInput[] | TaskFlowUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: TaskFlowCreateOrConnectWithoutCompanyInput | TaskFlowCreateOrConnectWithoutCompanyInput[]
+    upsert?: TaskFlowUpsertWithWhereUniqueWithoutCompanyInput | TaskFlowUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: TaskFlowCreateManyCompanyInputEnvelope
+    set?: TaskFlowWhereUniqueInput | TaskFlowWhereUniqueInput[]
+    disconnect?: TaskFlowWhereUniqueInput | TaskFlowWhereUniqueInput[]
+    delete?: TaskFlowWhereUniqueInput | TaskFlowWhereUniqueInput[]
+    connect?: TaskFlowWhereUniqueInput | TaskFlowWhereUniqueInput[]
+    update?: TaskFlowUpdateWithWhereUniqueWithoutCompanyInput | TaskFlowUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: TaskFlowUpdateManyWithWhereWithoutCompanyInput | TaskFlowUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: TaskFlowScalarWhereInput | TaskFlowScalarWhereInput[]
   }
 
   export type VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput = {
@@ -239690,6 +241291,12 @@ export namespace Prisma {
     connect?: ServiceWhereUniqueInput
   }
 
+  export type TaskFlowCreateNestedOneWithoutStepsInput = {
+    create?: XOR<TaskFlowCreateWithoutStepsInput, TaskFlowUncheckedCreateWithoutStepsInput>
+    connectOrCreate?: TaskFlowCreateOrConnectWithoutStepsInput
+    connect?: TaskFlowWhereUniqueInput
+  }
+
   export type ProjectTaskCreateNestedManyWithoutProjectServiceInput = {
     create?: XOR<ProjectTaskCreateWithoutProjectServiceInput, ProjectTaskUncheckedCreateWithoutProjectServiceInput> | ProjectTaskCreateWithoutProjectServiceInput[] | ProjectTaskUncheckedCreateWithoutProjectServiceInput[]
     connectOrCreate?: ProjectTaskCreateOrConnectWithoutProjectServiceInput | ProjectTaskCreateOrConnectWithoutProjectServiceInput[]
@@ -239734,6 +241341,16 @@ export namespace Prisma {
     delete?: ServiceWhereInput | boolean
     connect?: ServiceWhereUniqueInput
     update?: XOR<XOR<ServiceUpdateToOneWithWhereWithoutProjectStepsInput, ServiceUpdateWithoutProjectStepsInput>, ServiceUncheckedUpdateWithoutProjectStepsInput>
+  }
+
+  export type TaskFlowUpdateOneWithoutStepsNestedInput = {
+    create?: XOR<TaskFlowCreateWithoutStepsInput, TaskFlowUncheckedCreateWithoutStepsInput>
+    connectOrCreate?: TaskFlowCreateOrConnectWithoutStepsInput
+    upsert?: TaskFlowUpsertWithoutStepsInput
+    disconnect?: TaskFlowWhereInput | boolean
+    delete?: TaskFlowWhereInput | boolean
+    connect?: TaskFlowWhereUniqueInput
+    update?: XOR<XOR<TaskFlowUpdateToOneWithWhereWithoutStepsInput, TaskFlowUpdateWithoutStepsInput>, TaskFlowUncheckedUpdateWithoutStepsInput>
   }
 
   export type ProjectTaskUpdateManyWithoutProjectServiceNestedInput = {
@@ -242619,6 +244236,12 @@ export namespace Prisma {
     connect?: CompanyWhereUniqueInput
   }
 
+  export type TaskFlowCreateNestedOneWithoutServicesInput = {
+    create?: XOR<TaskFlowCreateWithoutServicesInput, TaskFlowUncheckedCreateWithoutServicesInput>
+    connectOrCreate?: TaskFlowCreateOrConnectWithoutServicesInput
+    connect?: TaskFlowWhereUniqueInput
+  }
+
   export type ClientServiceCreateNestedManyWithoutServiceInput = {
     create?: XOR<ClientServiceCreateWithoutServiceInput, ClientServiceUncheckedCreateWithoutServiceInput> | ClientServiceCreateWithoutServiceInput[] | ClientServiceUncheckedCreateWithoutServiceInput[]
     connectOrCreate?: ClientServiceCreateOrConnectWithoutServiceInput | ClientServiceCreateOrConnectWithoutServiceInput[]
@@ -242667,6 +244290,16 @@ export namespace Prisma {
     upsert?: CompanyUpsertWithoutServicesInput
     connect?: CompanyWhereUniqueInput
     update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutServicesInput, CompanyUpdateWithoutServicesInput>, CompanyUncheckedUpdateWithoutServicesInput>
+  }
+
+  export type TaskFlowUpdateOneWithoutServicesNestedInput = {
+    create?: XOR<TaskFlowCreateWithoutServicesInput, TaskFlowUncheckedCreateWithoutServicesInput>
+    connectOrCreate?: TaskFlowCreateOrConnectWithoutServicesInput
+    upsert?: TaskFlowUpsertWithoutServicesInput
+    disconnect?: TaskFlowWhereInput | boolean
+    delete?: TaskFlowWhereInput | boolean
+    connect?: TaskFlowWhereUniqueInput
+    update?: XOR<XOR<TaskFlowUpdateToOneWithWhereWithoutServicesInput, TaskFlowUpdateWithoutServicesInput>, TaskFlowUncheckedUpdateWithoutServicesInput>
   }
 
   export type ClientServiceUpdateManyWithoutServiceNestedInput = {
@@ -244524,6 +246157,104 @@ export namespace Prisma {
     update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutWorkTimeEstimatesInput, CompanyUpdateWithoutWorkTimeEstimatesInput>, CompanyUncheckedUpdateWithoutWorkTimeEstimatesInput>
   }
 
+  export type CompanyCreateNestedOneWithoutTaskFlowsInput = {
+    create?: XOR<CompanyCreateWithoutTaskFlowsInput, CompanyUncheckedCreateWithoutTaskFlowsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutTaskFlowsInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type ServiceCreateNestedManyWithoutTaskFlowInput = {
+    create?: XOR<ServiceCreateWithoutTaskFlowInput, ServiceUncheckedCreateWithoutTaskFlowInput> | ServiceCreateWithoutTaskFlowInput[] | ServiceUncheckedCreateWithoutTaskFlowInput[]
+    connectOrCreate?: ServiceCreateOrConnectWithoutTaskFlowInput | ServiceCreateOrConnectWithoutTaskFlowInput[]
+    createMany?: ServiceCreateManyTaskFlowInputEnvelope
+    connect?: ServiceWhereUniqueInput | ServiceWhereUniqueInput[]
+  }
+
+  export type ProjectServiceCreateNestedManyWithoutTaskFlowInput = {
+    create?: XOR<ProjectServiceCreateWithoutTaskFlowInput, ProjectServiceUncheckedCreateWithoutTaskFlowInput> | ProjectServiceCreateWithoutTaskFlowInput[] | ProjectServiceUncheckedCreateWithoutTaskFlowInput[]
+    connectOrCreate?: ProjectServiceCreateOrConnectWithoutTaskFlowInput | ProjectServiceCreateOrConnectWithoutTaskFlowInput[]
+    createMany?: ProjectServiceCreateManyTaskFlowInputEnvelope
+    connect?: ProjectServiceWhereUniqueInput | ProjectServiceWhereUniqueInput[]
+  }
+
+  export type ServiceUncheckedCreateNestedManyWithoutTaskFlowInput = {
+    create?: XOR<ServiceCreateWithoutTaskFlowInput, ServiceUncheckedCreateWithoutTaskFlowInput> | ServiceCreateWithoutTaskFlowInput[] | ServiceUncheckedCreateWithoutTaskFlowInput[]
+    connectOrCreate?: ServiceCreateOrConnectWithoutTaskFlowInput | ServiceCreateOrConnectWithoutTaskFlowInput[]
+    createMany?: ServiceCreateManyTaskFlowInputEnvelope
+    connect?: ServiceWhereUniqueInput | ServiceWhereUniqueInput[]
+  }
+
+  export type ProjectServiceUncheckedCreateNestedManyWithoutTaskFlowInput = {
+    create?: XOR<ProjectServiceCreateWithoutTaskFlowInput, ProjectServiceUncheckedCreateWithoutTaskFlowInput> | ProjectServiceCreateWithoutTaskFlowInput[] | ProjectServiceUncheckedCreateWithoutTaskFlowInput[]
+    connectOrCreate?: ProjectServiceCreateOrConnectWithoutTaskFlowInput | ProjectServiceCreateOrConnectWithoutTaskFlowInput[]
+    createMany?: ProjectServiceCreateManyTaskFlowInputEnvelope
+    connect?: ProjectServiceWhereUniqueInput | ProjectServiceWhereUniqueInput[]
+  }
+
+  export type CompanyUpdateOneRequiredWithoutTaskFlowsNestedInput = {
+    create?: XOR<CompanyCreateWithoutTaskFlowsInput, CompanyUncheckedCreateWithoutTaskFlowsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutTaskFlowsInput
+    upsert?: CompanyUpsertWithoutTaskFlowsInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutTaskFlowsInput, CompanyUpdateWithoutTaskFlowsInput>, CompanyUncheckedUpdateWithoutTaskFlowsInput>
+  }
+
+  export type ServiceUpdateManyWithoutTaskFlowNestedInput = {
+    create?: XOR<ServiceCreateWithoutTaskFlowInput, ServiceUncheckedCreateWithoutTaskFlowInput> | ServiceCreateWithoutTaskFlowInput[] | ServiceUncheckedCreateWithoutTaskFlowInput[]
+    connectOrCreate?: ServiceCreateOrConnectWithoutTaskFlowInput | ServiceCreateOrConnectWithoutTaskFlowInput[]
+    upsert?: ServiceUpsertWithWhereUniqueWithoutTaskFlowInput | ServiceUpsertWithWhereUniqueWithoutTaskFlowInput[]
+    createMany?: ServiceCreateManyTaskFlowInputEnvelope
+    set?: ServiceWhereUniqueInput | ServiceWhereUniqueInput[]
+    disconnect?: ServiceWhereUniqueInput | ServiceWhereUniqueInput[]
+    delete?: ServiceWhereUniqueInput | ServiceWhereUniqueInput[]
+    connect?: ServiceWhereUniqueInput | ServiceWhereUniqueInput[]
+    update?: ServiceUpdateWithWhereUniqueWithoutTaskFlowInput | ServiceUpdateWithWhereUniqueWithoutTaskFlowInput[]
+    updateMany?: ServiceUpdateManyWithWhereWithoutTaskFlowInput | ServiceUpdateManyWithWhereWithoutTaskFlowInput[]
+    deleteMany?: ServiceScalarWhereInput | ServiceScalarWhereInput[]
+  }
+
+  export type ProjectServiceUpdateManyWithoutTaskFlowNestedInput = {
+    create?: XOR<ProjectServiceCreateWithoutTaskFlowInput, ProjectServiceUncheckedCreateWithoutTaskFlowInput> | ProjectServiceCreateWithoutTaskFlowInput[] | ProjectServiceUncheckedCreateWithoutTaskFlowInput[]
+    connectOrCreate?: ProjectServiceCreateOrConnectWithoutTaskFlowInput | ProjectServiceCreateOrConnectWithoutTaskFlowInput[]
+    upsert?: ProjectServiceUpsertWithWhereUniqueWithoutTaskFlowInput | ProjectServiceUpsertWithWhereUniqueWithoutTaskFlowInput[]
+    createMany?: ProjectServiceCreateManyTaskFlowInputEnvelope
+    set?: ProjectServiceWhereUniqueInput | ProjectServiceWhereUniqueInput[]
+    disconnect?: ProjectServiceWhereUniqueInput | ProjectServiceWhereUniqueInput[]
+    delete?: ProjectServiceWhereUniqueInput | ProjectServiceWhereUniqueInput[]
+    connect?: ProjectServiceWhereUniqueInput | ProjectServiceWhereUniqueInput[]
+    update?: ProjectServiceUpdateWithWhereUniqueWithoutTaskFlowInput | ProjectServiceUpdateWithWhereUniqueWithoutTaskFlowInput[]
+    updateMany?: ProjectServiceUpdateManyWithWhereWithoutTaskFlowInput | ProjectServiceUpdateManyWithWhereWithoutTaskFlowInput[]
+    deleteMany?: ProjectServiceScalarWhereInput | ProjectServiceScalarWhereInput[]
+  }
+
+  export type ServiceUncheckedUpdateManyWithoutTaskFlowNestedInput = {
+    create?: XOR<ServiceCreateWithoutTaskFlowInput, ServiceUncheckedCreateWithoutTaskFlowInput> | ServiceCreateWithoutTaskFlowInput[] | ServiceUncheckedCreateWithoutTaskFlowInput[]
+    connectOrCreate?: ServiceCreateOrConnectWithoutTaskFlowInput | ServiceCreateOrConnectWithoutTaskFlowInput[]
+    upsert?: ServiceUpsertWithWhereUniqueWithoutTaskFlowInput | ServiceUpsertWithWhereUniqueWithoutTaskFlowInput[]
+    createMany?: ServiceCreateManyTaskFlowInputEnvelope
+    set?: ServiceWhereUniqueInput | ServiceWhereUniqueInput[]
+    disconnect?: ServiceWhereUniqueInput | ServiceWhereUniqueInput[]
+    delete?: ServiceWhereUniqueInput | ServiceWhereUniqueInput[]
+    connect?: ServiceWhereUniqueInput | ServiceWhereUniqueInput[]
+    update?: ServiceUpdateWithWhereUniqueWithoutTaskFlowInput | ServiceUpdateWithWhereUniqueWithoutTaskFlowInput[]
+    updateMany?: ServiceUpdateManyWithWhereWithoutTaskFlowInput | ServiceUpdateManyWithWhereWithoutTaskFlowInput[]
+    deleteMany?: ServiceScalarWhereInput | ServiceScalarWhereInput[]
+  }
+
+  export type ProjectServiceUncheckedUpdateManyWithoutTaskFlowNestedInput = {
+    create?: XOR<ProjectServiceCreateWithoutTaskFlowInput, ProjectServiceUncheckedCreateWithoutTaskFlowInput> | ProjectServiceCreateWithoutTaskFlowInput[] | ProjectServiceUncheckedCreateWithoutTaskFlowInput[]
+    connectOrCreate?: ProjectServiceCreateOrConnectWithoutTaskFlowInput | ProjectServiceCreateOrConnectWithoutTaskFlowInput[]
+    upsert?: ProjectServiceUpsertWithWhereUniqueWithoutTaskFlowInput | ProjectServiceUpsertWithWhereUniqueWithoutTaskFlowInput[]
+    createMany?: ProjectServiceCreateManyTaskFlowInputEnvelope
+    set?: ProjectServiceWhereUniqueInput | ProjectServiceWhereUniqueInput[]
+    disconnect?: ProjectServiceWhereUniqueInput | ProjectServiceWhereUniqueInput[]
+    delete?: ProjectServiceWhereUniqueInput | ProjectServiceWhereUniqueInput[]
+    connect?: ProjectServiceWhereUniqueInput | ProjectServiceWhereUniqueInput[]
+    update?: ProjectServiceUpdateWithWhereUniqueWithoutTaskFlowInput | ProjectServiceUpdateWithWhereUniqueWithoutTaskFlowInput[]
+    updateMany?: ProjectServiceUpdateManyWithWhereWithoutTaskFlowInput | ProjectServiceUpdateManyWithWhereWithoutTaskFlowInput[]
+    deleteMany?: ProjectServiceScalarWhereInput | ProjectServiceScalarWhereInput[]
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -246093,6 +247824,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -246244,6 +247976,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -247017,6 +248750,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -247069,6 +248803,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -247127,6 +248862,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -247179,6 +248915,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -248253,6 +249990,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -248404,6 +250142,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -249012,6 +250751,7 @@ export namespace Prisma {
     comments?: JsonNullableFilter<"ProjectTask">
     clickupTaskId?: StringNullableFilter<"ProjectTask"> | string | null
     status?: StringFilter<"ProjectTask"> | string
+    flowStatus?: StringNullableFilter<"ProjectTask"> | string | null
     awaitingClient?: BoolFilter<"ProjectTask"> | boolean
     ignoredAt?: DateTimeNullableFilter<"ProjectTask"> | Date | string | null
     visibleToClient?: BoolFilter<"ProjectTask"> | boolean
@@ -250881,6 +252621,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     timePunches?: TimePunchCreateNestedManyWithoutCompanyInput
@@ -251032,6 +252773,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     timePunches?: TimePunchUncheckedCreateNestedManyWithoutCompanyInput
@@ -251334,6 +253076,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     timePunches?: TimePunchUpdateManyWithoutCompanyNestedInput
@@ -251485,6 +253228,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     timePunches?: TimePunchUncheckedUpdateManyWithoutCompanyNestedInput
@@ -252738,6 +254482,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -252889,6 +254634,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -253045,6 +254791,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -253196,6 +254943,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -257163,6 +258911,7 @@ export namespace Prisma {
     order?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    taskFlow?: TaskFlowCreateNestedOneWithoutServicesInput
     clientInstances?: ClientServiceCreateNestedManyWithoutServiceInput
     projects?: SetorClickupListCreateNestedManyWithoutServiceInput
     projectSteps?: ProjectServiceCreateNestedManyWithoutServiceInput
@@ -257179,6 +258928,7 @@ export namespace Prisma {
     isActive?: boolean
     showInClientArea?: boolean
     order?: number
+    taskFlowId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientInstances?: ClientServiceUncheckedCreateNestedManyWithoutServiceInput
@@ -257219,6 +258969,42 @@ export namespace Prisma {
 
   export type WorkTimeEstimateCreateManyCompanyInputEnvelope = {
     data: WorkTimeEstimateCreateManyCompanyInput | WorkTimeEstimateCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TaskFlowCreateWithoutCompanyInput = {
+    id?: string
+    name: string
+    statuses: JsonNullValueInput | InputJsonValue
+    onSendId?: string | null
+    onApproveId?: string | null
+    onAdjustId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    services?: ServiceCreateNestedManyWithoutTaskFlowInput
+    steps?: ProjectServiceCreateNestedManyWithoutTaskFlowInput
+  }
+
+  export type TaskFlowUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    name: string
+    statuses: JsonNullValueInput | InputJsonValue
+    onSendId?: string | null
+    onApproveId?: string | null
+    onAdjustId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    services?: ServiceUncheckedCreateNestedManyWithoutTaskFlowInput
+    steps?: ProjectServiceUncheckedCreateNestedManyWithoutTaskFlowInput
+  }
+
+  export type TaskFlowCreateOrConnectWithoutCompanyInput = {
+    where: TaskFlowWhereUniqueInput
+    create: XOR<TaskFlowCreateWithoutCompanyInput, TaskFlowUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type TaskFlowCreateManyCompanyInputEnvelope = {
+    data: TaskFlowCreateManyCompanyInput | TaskFlowCreateManyCompanyInput[]
     skipDuplicates?: boolean
   }
 
@@ -257896,6 +259682,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -258047,6 +259834,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -260836,6 +262624,7 @@ export namespace Prisma {
     isActive?: BoolFilter<"Service"> | boolean
     showInClientArea?: BoolFilter<"Service"> | boolean
     order?: IntFilter<"Service"> | number
+    taskFlowId?: StringNullableFilter<"Service"> | string | null
     createdAt?: DateTimeFilter<"Service"> | Date | string
     updatedAt?: DateTimeFilter<"Service"> | Date | string
   }
@@ -260866,6 +262655,37 @@ export namespace Prisma {
     key?: StringFilter<"WorkTimeEstimate"> | string
     minutes?: IntFilter<"WorkTimeEstimate"> | number
     updatedAt?: DateTimeFilter<"WorkTimeEstimate"> | Date | string
+  }
+
+  export type TaskFlowUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: TaskFlowWhereUniqueInput
+    update: XOR<TaskFlowUpdateWithoutCompanyInput, TaskFlowUncheckedUpdateWithoutCompanyInput>
+    create: XOR<TaskFlowCreateWithoutCompanyInput, TaskFlowUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type TaskFlowUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: TaskFlowWhereUniqueInput
+    data: XOR<TaskFlowUpdateWithoutCompanyInput, TaskFlowUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type TaskFlowUpdateManyWithWhereWithoutCompanyInput = {
+    where: TaskFlowScalarWhereInput
+    data: XOR<TaskFlowUpdateManyMutationInput, TaskFlowUncheckedUpdateManyWithoutCompanyInput>
+  }
+
+  export type TaskFlowScalarWhereInput = {
+    AND?: TaskFlowScalarWhereInput | TaskFlowScalarWhereInput[]
+    OR?: TaskFlowScalarWhereInput[]
+    NOT?: TaskFlowScalarWhereInput | TaskFlowScalarWhereInput[]
+    id?: StringFilter<"TaskFlow"> | string
+    companyId?: StringFilter<"TaskFlow"> | string
+    name?: StringFilter<"TaskFlow"> | string
+    statuses?: JsonFilter<"TaskFlow">
+    onSendId?: StringNullableFilter<"TaskFlow"> | string | null
+    onApproveId?: StringNullableFilter<"TaskFlow"> | string | null
+    onAdjustId?: StringNullableFilter<"TaskFlow"> | string | null
+    createdAt?: DateTimeFilter<"TaskFlow"> | Date | string
+    updatedAt?: DateTimeFilter<"TaskFlow"> | Date | string
   }
 
   export type VideoCategoryUpsertWithWhereUniqueWithoutCompanyInput = {
@@ -261310,6 +263130,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -261461,6 +263282,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -261928,6 +263750,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -262079,6 +263902,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -262335,6 +264159,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -262486,6 +264311,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -262870,6 +264696,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -263021,6 +264848,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -263320,6 +265148,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -263471,6 +265300,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -264431,6 +266261,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -264582,6 +266413,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -265332,6 +267164,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -265483,6 +267316,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -265670,6 +267504,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -265821,6 +267656,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -266328,6 +268164,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -266479,6 +268316,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -266672,6 +268510,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -266823,6 +268662,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -267342,6 +269182,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -267493,6 +269334,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -267686,6 +269528,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -267837,6 +269680,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -268004,6 +269848,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -268155,6 +270000,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -268351,6 +270197,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -268502,6 +270349,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -268827,6 +270675,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -268978,6 +270827,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -269560,6 +271410,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -269711,6 +271562,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -270428,6 +272280,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -270579,6 +272432,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -270746,6 +272600,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -270897,6 +272752,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -271048,6 +272904,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -271199,6 +273056,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -271501,6 +273359,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -271652,6 +273511,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -272079,6 +273939,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -272230,6 +274091,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -272856,6 +274718,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -273007,6 +274870,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -273246,6 +275110,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -273397,6 +275262,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -274007,6 +275873,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -274158,6 +276025,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -274782,6 +276650,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -274933,6 +276802,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -275141,6 +277011,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -275292,6 +277163,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -275743,6 +277615,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -275894,6 +277767,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -276610,6 +278484,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -276761,6 +278636,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -277464,6 +279340,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -277615,6 +279492,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -278103,6 +279981,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -278254,6 +280133,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -278405,6 +280285,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -278556,6 +280437,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -278847,6 +280729,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -278998,6 +280881,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -279322,6 +281206,7 @@ export namespace Prisma {
     createdAt?: Date | string
     project: SetorClickupListCreateNestedOneWithoutServiceStepsInput
     service?: ServiceCreateNestedOneWithoutProjectStepsInput
+    taskFlow?: TaskFlowCreateNestedOneWithoutStepsInput
     tasks?: ProjectTaskCreateNestedManyWithoutProjectServiceInput
   }
 
@@ -279334,6 +281219,7 @@ export namespace Prisma {
     order?: number
     visibleToClient?: boolean
     completedAt?: Date | string | null
+    taskFlowId?: string | null
     createdAt?: Date | string
     tasks?: ProjectTaskUncheckedCreateNestedManyWithoutProjectServiceInput
   }
@@ -279723,6 +281609,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -279874,6 +281761,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -280177,6 +282065,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -280328,6 +282217,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -280676,6 +282566,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: SetorClickupListUpdateOneRequiredWithoutServiceStepsNestedInput
     service?: ServiceUpdateOneWithoutProjectStepsNestedInput
+    taskFlow?: TaskFlowUpdateOneWithoutStepsNestedInput
     tasks?: ProjectTaskUpdateManyWithoutProjectServiceNestedInput
   }
 
@@ -280688,6 +282579,7 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: ProjectTaskUncheckedUpdateManyWithoutProjectServiceNestedInput
   }
@@ -281160,6 +283052,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -281311,6 +283204,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -281834,6 +283728,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -281985,6 +283880,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -282642,6 +284538,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -282793,6 +284690,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -282826,6 +284724,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutServicesInput
+    taskFlow?: TaskFlowCreateNestedOneWithoutServicesInput
     clientInstances?: ClientServiceCreateNestedManyWithoutServiceInput
     projectSteps?: ProjectServiceCreateNestedManyWithoutServiceInput
   }
@@ -282842,6 +284741,7 @@ export namespace Prisma {
     isActive?: boolean
     showInClientArea?: boolean
     order?: number
+    taskFlowId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientInstances?: ClientServiceUncheckedCreateNestedManyWithoutServiceInput
@@ -283044,6 +284944,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -283095,6 +284996,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -283250,6 +285152,7 @@ export namespace Prisma {
     completedAt?: Date | string | null
     createdAt?: Date | string
     service?: ServiceCreateNestedOneWithoutProjectStepsInput
+    taskFlow?: TaskFlowCreateNestedOneWithoutStepsInput
     tasks?: ProjectTaskCreateNestedManyWithoutProjectServiceInput
     tickets?: TicketCreateNestedManyWithoutEtapaInput
   }
@@ -283262,6 +285165,7 @@ export namespace Prisma {
     order?: number
     visibleToClient?: boolean
     completedAt?: Date | string | null
+    taskFlowId?: string | null
     createdAt?: Date | string
     tasks?: ProjectTaskUncheckedCreateNestedManyWithoutProjectServiceInput
     tickets?: TicketUncheckedCreateNestedManyWithoutEtapaInput
@@ -283676,6 +285580,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -283827,6 +285732,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -283866,6 +285772,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutServicesNestedInput
+    taskFlow?: TaskFlowUpdateOneWithoutServicesNestedInput
     clientInstances?: ClientServiceUpdateManyWithoutServiceNestedInput
     projectSteps?: ProjectServiceUpdateManyWithoutServiceNestedInput
   }
@@ -283882,6 +285789,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
+    taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientInstances?: ClientServiceUncheckedUpdateManyWithoutServiceNestedInput
@@ -284116,6 +286024,7 @@ export namespace Prisma {
     order?: IntFilter<"ProjectService"> | number
     visibleToClient?: BoolFilter<"ProjectService"> | boolean
     completedAt?: DateTimeNullableFilter<"ProjectService"> | Date | string | null
+    taskFlowId?: StringNullableFilter<"ProjectService"> | string | null
     createdAt?: DateTimeFilter<"ProjectService"> | Date | string
   }
 
@@ -284248,6 +286157,7 @@ export namespace Prisma {
     createdAt?: Date | string
     project: SetorClickupListCreateNestedOneWithoutServiceStepsInput
     service?: ServiceCreateNestedOneWithoutProjectStepsInput
+    taskFlow?: TaskFlowCreateNestedOneWithoutStepsInput
     tickets?: TicketCreateNestedManyWithoutEtapaInput
   }
 
@@ -284260,6 +286170,7 @@ export namespace Prisma {
     order?: number
     visibleToClient?: boolean
     completedAt?: Date | string | null
+    taskFlowId?: string | null
     createdAt?: Date | string
     tickets?: TicketUncheckedCreateNestedManyWithoutEtapaInput
   }
@@ -284825,6 +286736,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: SetorClickupListUpdateOneRequiredWithoutServiceStepsNestedInput
     service?: ServiceUpdateOneWithoutProjectStepsNestedInput
+    taskFlow?: TaskFlowUpdateOneWithoutStepsNestedInput
     tickets?: TicketUpdateManyWithoutEtapaNestedInput
   }
 
@@ -284837,6 +286749,7 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tickets?: TicketUncheckedUpdateManyWithoutEtapaNestedInput
   }
@@ -285218,6 +287131,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -285270,6 +287184,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -285334,6 +287249,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -285386,6 +287302,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -285524,6 +287441,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutServicesInput
+    taskFlow?: TaskFlowCreateNestedOneWithoutServicesInput
     clientInstances?: ClientServiceCreateNestedManyWithoutServiceInput
     projects?: SetorClickupListCreateNestedManyWithoutServiceInput
   }
@@ -285540,6 +287458,7 @@ export namespace Prisma {
     isActive?: boolean
     showInClientArea?: boolean
     order?: number
+    taskFlowId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientInstances?: ClientServiceUncheckedCreateNestedManyWithoutServiceInput
@@ -285549,6 +287468,37 @@ export namespace Prisma {
   export type ServiceCreateOrConnectWithoutProjectStepsInput = {
     where: ServiceWhereUniqueInput
     create: XOR<ServiceCreateWithoutProjectStepsInput, ServiceUncheckedCreateWithoutProjectStepsInput>
+  }
+
+  export type TaskFlowCreateWithoutStepsInput = {
+    id?: string
+    name: string
+    statuses: JsonNullValueInput | InputJsonValue
+    onSendId?: string | null
+    onApproveId?: string | null
+    onAdjustId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutTaskFlowsInput
+    services?: ServiceCreateNestedManyWithoutTaskFlowInput
+  }
+
+  export type TaskFlowUncheckedCreateWithoutStepsInput = {
+    id?: string
+    companyId: string
+    name: string
+    statuses: JsonNullValueInput | InputJsonValue
+    onSendId?: string | null
+    onApproveId?: string | null
+    onAdjustId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    services?: ServiceUncheckedCreateNestedManyWithoutTaskFlowInput
+  }
+
+  export type TaskFlowCreateOrConnectWithoutStepsInput = {
+    where: TaskFlowWhereUniqueInput
+    create: XOR<TaskFlowCreateWithoutStepsInput, TaskFlowUncheckedCreateWithoutStepsInput>
   }
 
   export type ProjectTaskCreateWithoutProjectServiceInput = {
@@ -285562,6 +287512,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -285613,6 +287564,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -285865,6 +287817,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutServicesNestedInput
+    taskFlow?: TaskFlowUpdateOneWithoutServicesNestedInput
     clientInstances?: ClientServiceUpdateManyWithoutServiceNestedInput
     projects?: SetorClickupListUpdateManyWithoutServiceNestedInput
   }
@@ -285881,10 +287834,48 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
+    taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientInstances?: ClientServiceUncheckedUpdateManyWithoutServiceNestedInput
     projects?: SetorClickupListUncheckedUpdateManyWithoutServiceNestedInput
+  }
+
+  export type TaskFlowUpsertWithoutStepsInput = {
+    update: XOR<TaskFlowUpdateWithoutStepsInput, TaskFlowUncheckedUpdateWithoutStepsInput>
+    create: XOR<TaskFlowCreateWithoutStepsInput, TaskFlowUncheckedCreateWithoutStepsInput>
+    where?: TaskFlowWhereInput
+  }
+
+  export type TaskFlowUpdateToOneWithWhereWithoutStepsInput = {
+    where?: TaskFlowWhereInput
+    data: XOR<TaskFlowUpdateWithoutStepsInput, TaskFlowUncheckedUpdateWithoutStepsInput>
+  }
+
+  export type TaskFlowUpdateWithoutStepsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    statuses?: JsonNullValueInput | InputJsonValue
+    onSendId?: NullableStringFieldUpdateOperationsInput | string | null
+    onApproveId?: NullableStringFieldUpdateOperationsInput | string | null
+    onAdjustId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutTaskFlowsNestedInput
+    services?: ServiceUpdateManyWithoutTaskFlowNestedInput
+  }
+
+  export type TaskFlowUncheckedUpdateWithoutStepsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    statuses?: JsonNullValueInput | InputJsonValue
+    onSendId?: NullableStringFieldUpdateOperationsInput | string | null
+    onApproveId?: NullableStringFieldUpdateOperationsInput | string | null
+    onAdjustId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    services?: ServiceUncheckedUpdateManyWithoutTaskFlowNestedInput
   }
 
   export type ProjectTaskUpsertWithWhereUniqueWithoutProjectServiceInput = {
@@ -285930,6 +287921,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -285982,6 +287974,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -286133,6 +288126,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -286185,6 +288179,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -288129,6 +290124,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -288181,6 +290177,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -288338,6 +290335,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -288390,6 +290388,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -289240,6 +291239,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -289391,6 +291391,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -289608,6 +291609,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -289759,6 +291761,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -290132,6 +292135,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -290283,6 +292287,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -290501,6 +292506,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -290652,6 +292658,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -290803,6 +292810,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -290954,6 +292962,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -291155,6 +293164,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -291306,6 +293316,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -291504,6 +293515,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -291655,6 +293667,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -291859,6 +293872,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -292010,6 +294024,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -292161,6 +294176,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -292312,6 +294328,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -292479,6 +294496,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -292630,6 +294648,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -292782,6 +294801,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -292933,6 +294953,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -293100,6 +295121,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -293251,6 +295273,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -293402,6 +295425,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -293553,6 +295577,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -293720,6 +295745,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -293871,6 +295897,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -294021,6 +296048,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -294172,6 +296200,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -294339,6 +296368,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -294490,6 +296520,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -294641,6 +296672,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -294792,6 +296824,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -294959,6 +296992,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -295110,6 +297144,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -295261,6 +297296,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -295412,6 +297448,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -295903,6 +297940,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -296054,6 +298092,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -296285,6 +298324,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -296436,6 +298476,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -296750,6 +298791,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -296901,6 +298943,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -297139,6 +299182,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -297290,6 +299334,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -297571,6 +299616,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -297722,6 +299768,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -297999,6 +300046,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -298150,6 +300198,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -298431,6 +300480,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -298582,6 +300632,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -298859,6 +300910,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -299010,6 +301062,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -299395,6 +301448,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -299546,6 +301600,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -300035,6 +302090,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -300186,6 +302242,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -300353,6 +302410,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -300504,6 +302562,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -300655,6 +302714,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -300806,6 +302866,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -300973,6 +303034,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -301124,6 +303186,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -301275,6 +303338,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -301426,6 +303490,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -301593,6 +303658,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -301744,6 +303810,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -301895,6 +303962,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -302046,6 +304114,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -302213,6 +304282,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -302364,6 +304434,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -302515,6 +304586,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -302666,6 +304738,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -302833,6 +304906,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -302984,6 +305058,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -303135,6 +305210,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -303286,6 +305362,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -303453,6 +305530,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -303604,6 +305682,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -303755,6 +305834,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -303906,6 +305986,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -304073,6 +306154,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -304224,6 +306306,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -304375,6 +306458,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -304526,6 +306610,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -304693,6 +306778,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -304844,6 +306930,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -304995,6 +307082,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -305146,6 +307234,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -305313,6 +307402,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -305464,6 +307554,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -305615,6 +307706,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -305766,6 +307858,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -305933,6 +308026,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -306084,6 +308178,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -306235,6 +308330,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -306386,6 +308482,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -306553,6 +308650,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -306704,6 +308802,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -306855,6 +308954,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -307006,6 +309106,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -307173,6 +309274,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -307324,6 +309426,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -307475,6 +309578,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -307626,6 +309730,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -307793,6 +309898,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -307944,6 +310050,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -308095,6 +310202,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -308246,6 +310354,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -308413,6 +310522,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -308564,6 +310674,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -308715,6 +310826,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -308866,6 +310978,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -309033,6 +311146,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -309184,6 +311298,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -309335,6 +311450,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -309486,6 +311602,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -309653,6 +311770,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -309804,6 +311922,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -309955,6 +312074,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -310106,6 +312226,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -310273,6 +312394,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -310424,6 +312546,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -310575,6 +312698,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -310726,6 +312850,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -310893,6 +313018,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -311044,6 +313170,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -311195,6 +313322,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -311346,6 +313474,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -311537,6 +313666,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -311688,6 +313818,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -311926,6 +314057,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -312077,6 +314209,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -312280,6 +314413,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -312431,6 +314565,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -312733,6 +314868,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -312884,6 +315020,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -313223,6 +315360,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -313374,6 +315512,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -313697,6 +315836,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -313848,6 +315988,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -314156,6 +316297,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -314307,6 +316449,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -314593,6 +316736,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -314744,6 +316888,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -315052,6 +317197,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -315203,6 +317349,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -315489,6 +317636,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -315640,6 +317788,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -315948,6 +318097,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -316099,6 +318249,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -316250,6 +318401,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -316401,6 +318553,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -316568,6 +318721,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -316719,6 +318873,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -317422,6 +319577,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -317573,6 +319729,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -317740,6 +319897,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -317891,6 +320049,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -318042,6 +320201,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -318193,6 +320353,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -318422,6 +320583,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -318573,6 +320735,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -318767,6 +320930,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -318918,6 +321082,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -319443,6 +321608,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -319594,6 +321760,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -320467,6 +322634,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -320618,6 +322786,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -320785,6 +322954,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -320936,6 +323106,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -321087,6 +323258,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -321238,6 +323410,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -321517,6 +323690,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -321668,6 +323842,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -321851,6 +324026,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -322002,6 +324178,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -322447,6 +324624,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -322598,6 +324776,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -322814,6 +324993,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -322965,6 +325145,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -323434,6 +325615,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -323585,6 +325767,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -323781,6 +325964,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -323932,6 +326116,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -324099,6 +326284,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -324250,6 +326436,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -324401,6 +326588,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -324552,6 +326740,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -324719,6 +326908,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -324870,6 +327060,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -325197,6 +327388,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -325348,6 +327540,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -325600,6 +327793,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -325751,6 +327945,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -325918,6 +328113,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -326069,6 +328265,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -326236,6 +328433,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -326387,6 +328585,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -326538,6 +328737,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -326689,6 +328889,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -326856,6 +329057,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -327007,6 +329209,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -327241,6 +329444,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -327392,6 +329596,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -327606,6 +329811,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -327757,6 +329963,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -327908,6 +330115,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -328059,6 +330267,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -328656,6 +330865,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -328807,6 +331017,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -329378,6 +331589,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -329529,6 +331741,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -329741,6 +331954,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -329892,6 +332106,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -330442,6 +332657,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -330593,6 +332809,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -330855,6 +333072,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -331006,6 +333224,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -331258,6 +333477,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -331409,6 +333629,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -331426,6 +333647,37 @@ export namespace Prisma {
   export type CompanyCreateOrConnectWithoutServicesInput = {
     where: CompanyWhereUniqueInput
     create: XOR<CompanyCreateWithoutServicesInput, CompanyUncheckedCreateWithoutServicesInput>
+  }
+
+  export type TaskFlowCreateWithoutServicesInput = {
+    id?: string
+    name: string
+    statuses: JsonNullValueInput | InputJsonValue
+    onSendId?: string | null
+    onApproveId?: string | null
+    onAdjustId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutTaskFlowsInput
+    steps?: ProjectServiceCreateNestedManyWithoutTaskFlowInput
+  }
+
+  export type TaskFlowUncheckedCreateWithoutServicesInput = {
+    id?: string
+    companyId: string
+    name: string
+    statuses: JsonNullValueInput | InputJsonValue
+    onSendId?: string | null
+    onApproveId?: string | null
+    onAdjustId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    steps?: ProjectServiceUncheckedCreateNestedManyWithoutTaskFlowInput
+  }
+
+  export type TaskFlowCreateOrConnectWithoutServicesInput = {
+    where: TaskFlowWhereUniqueInput
+    create: XOR<TaskFlowCreateWithoutServicesInput, TaskFlowUncheckedCreateWithoutServicesInput>
   }
 
   export type ClientServiceCreateWithoutServiceInput = {
@@ -331595,6 +333847,7 @@ export namespace Prisma {
     completedAt?: Date | string | null
     createdAt?: Date | string
     project: SetorClickupListCreateNestedOneWithoutServiceStepsInput
+    taskFlow?: TaskFlowCreateNestedOneWithoutStepsInput
     tasks?: ProjectTaskCreateNestedManyWithoutProjectServiceInput
     tickets?: TicketCreateNestedManyWithoutEtapaInput
   }
@@ -331607,6 +333860,7 @@ export namespace Prisma {
     order?: number
     visibleToClient?: boolean
     completedAt?: Date | string | null
+    taskFlowId?: string | null
     createdAt?: Date | string
     tasks?: ProjectTaskUncheckedCreateNestedManyWithoutProjectServiceInput
     tickets?: TicketUncheckedCreateNestedManyWithoutEtapaInput
@@ -331770,6 +334024,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -331921,6 +334176,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -331933,6 +334189,43 @@ export namespace Prisma {
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
+  }
+
+  export type TaskFlowUpsertWithoutServicesInput = {
+    update: XOR<TaskFlowUpdateWithoutServicesInput, TaskFlowUncheckedUpdateWithoutServicesInput>
+    create: XOR<TaskFlowCreateWithoutServicesInput, TaskFlowUncheckedCreateWithoutServicesInput>
+    where?: TaskFlowWhereInput
+  }
+
+  export type TaskFlowUpdateToOneWithWhereWithoutServicesInput = {
+    where?: TaskFlowWhereInput
+    data: XOR<TaskFlowUpdateWithoutServicesInput, TaskFlowUncheckedUpdateWithoutServicesInput>
+  }
+
+  export type TaskFlowUpdateWithoutServicesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    statuses?: JsonNullValueInput | InputJsonValue
+    onSendId?: NullableStringFieldUpdateOperationsInput | string | null
+    onApproveId?: NullableStringFieldUpdateOperationsInput | string | null
+    onAdjustId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutTaskFlowsNestedInput
+    steps?: ProjectServiceUpdateManyWithoutTaskFlowNestedInput
+  }
+
+  export type TaskFlowUncheckedUpdateWithoutServicesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    statuses?: JsonNullValueInput | InputJsonValue
+    onSendId?: NullableStringFieldUpdateOperationsInput | string | null
+    onApproveId?: NullableStringFieldUpdateOperationsInput | string | null
+    onAdjustId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    steps?: ProjectServiceUncheckedUpdateManyWithoutTaskFlowNestedInput
   }
 
   export type ClientServiceUpsertWithWhereUniqueWithoutServiceInput = {
@@ -332120,6 +334413,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -332271,6 +334565,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -332304,6 +334599,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutServicesInput
+    taskFlow?: TaskFlowCreateNestedOneWithoutServicesInput
     projects?: SetorClickupListCreateNestedManyWithoutServiceInput
     projectSteps?: ProjectServiceCreateNestedManyWithoutServiceInput
   }
@@ -332320,6 +334616,7 @@ export namespace Prisma {
     isActive?: boolean
     showInClientArea?: boolean
     order?: number
+    taskFlowId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     projects?: SetorClickupListUncheckedCreateNestedManyWithoutServiceInput
@@ -332698,6 +334995,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -332849,6 +335147,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -332888,6 +335187,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutServicesNestedInput
+    taskFlow?: TaskFlowUpdateOneWithoutServicesNestedInput
     projects?: SetorClickupListUpdateManyWithoutServiceNestedInput
     projectSteps?: ProjectServiceUpdateManyWithoutServiceNestedInput
   }
@@ -332904,6 +335204,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
+    taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     projects?: SetorClickupListUncheckedUpdateManyWithoutServiceNestedInput
@@ -333328,6 +335629,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -333479,6 +335781,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -333808,6 +336111,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -333959,6 +336263,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -334284,6 +336589,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -334435,6 +336741,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -334730,6 +337037,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -334881,6 +337189,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -335324,6 +337633,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -335475,6 +337785,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -335782,6 +338093,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -335933,6 +338245,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -336270,6 +338583,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -336421,6 +338735,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -336588,6 +338903,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -336739,6 +339055,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -336890,6 +339207,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -337041,6 +339359,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -337505,6 +339824,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -337656,6 +339976,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -338122,6 +340443,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -338273,6 +340595,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -338440,6 +340763,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -338591,6 +340915,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -338743,6 +341068,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
     timePunches?: TimePunchCreateNestedManyWithoutCompanyInput
@@ -338894,6 +341220,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
     timePunches?: TimePunchUncheckedCreateNestedManyWithoutCompanyInput
@@ -339119,6 +341446,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
     timePunches?: TimePunchUpdateManyWithoutCompanyNestedInput
@@ -339270,6 +341598,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
     timePunches?: TimePunchUncheckedUpdateManyWithoutCompanyNestedInput
@@ -339507,6 +341836,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
     timePunches?: TimePunchCreateNestedManyWithoutCompanyInput
@@ -339658,6 +341988,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
     timePunches?: TimePunchUncheckedCreateNestedManyWithoutCompanyInput
@@ -339868,6 +342199,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
     timePunches?: TimePunchUpdateManyWithoutCompanyNestedInput
@@ -340019,6 +342351,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
     timePunches?: TimePunchUncheckedUpdateManyWithoutCompanyNestedInput
@@ -340250,6 +342583,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -340401,6 +342735,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -340703,6 +343038,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -340854,6 +343190,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -341146,6 +343483,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -341297,6 +343635,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -341599,6 +343938,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -341750,6 +344090,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -342042,6 +344383,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -342193,6 +344535,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -342630,6 +344973,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -342781,6 +345125,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -343214,6 +345559,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -343365,6 +345711,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -343802,6 +346149,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -343953,6 +346301,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -344386,6 +346735,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -344537,6 +346887,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -344839,6 +347190,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -344990,6 +347342,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -345282,6 +347635,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -345433,6 +347787,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -345576,6 +347931,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -345628,6 +347984,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -346028,6 +348385,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -346179,6 +348537,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -346340,6 +348699,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -346392,6 +348752,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -346794,6 +349155,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -346945,6 +349307,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -347157,6 +349520,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -347308,6 +349672,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -347509,6 +349874,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -347660,6 +350026,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -348079,6 +350446,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -348230,6 +350598,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -349050,6 +351419,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -349201,6 +351571,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
     workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -349762,6 +352133,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -349913,6 +352285,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -351805,6 +354178,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
@@ -351956,6 +354330,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
     aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
     videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
     videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
     quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
@@ -352123,6 +354498,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -352274,6 +354650,7 @@ export namespace Prisma {
     scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -352286,6 +354663,748 @@ export namespace Prisma {
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
+  }
+
+  export type CompanyCreateWithoutTaskFlowsInput = {
+    id?: string
+    name: string
+    tradeName?: string | null
+    slug: string
+    reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
+    segment?: string | null
+    phone?: string | null
+    email?: string | null
+    website?: string | null
+    logoUrl?: string | null
+    brandColor?: string | null
+    googleReviewUrl?: string | null
+    status?: $Enums.CompanyStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    document?: string | null
+    blingContactId?: string | null
+    billingNotes?: string | null
+    driveFolderUrl?: string | null
+    clickupListUrl?: string | null
+    hasSystemAccess?: boolean
+    fullSystemAccess?: boolean
+    moduleWhatsapp?: boolean
+    moduleCrm?: boolean
+    moduleTickets?: boolean
+    moduleAI?: boolean
+    moduleGamificacao?: boolean
+    moduleProjetos?: boolean
+    moduleCalendario?: boolean
+    moduleEmailMarketing?: boolean
+    moduleEmailInbox?: boolean
+    moduleProspeccao?: boolean
+    serpapiKey?: string | null
+    moduleClickup?: boolean
+    moduleCampanhas?: boolean
+    moduleBling?: boolean
+    moduleRelatorioMarketing?: boolean
+    moduleLinks?: boolean
+    moduleInstagram?: boolean
+    moduleEspacoCliente?: boolean
+    moduleVideos?: boolean
+    modoAtendimento?: $Enums.ModoAtendimento
+    aiMonthlyQuota?: number
+    aiUsedThisMonth?: number
+    aiQuotaResetAt?: Date | string | null
+    emailAiTriageAuto?: boolean
+    emailAutoSpam?: boolean
+    triggerOnly?: boolean
+    webhookToken?: string | null
+    clientDocuments?: ClientDocumentCreateNestedManyWithoutClientCompanyInput
+    clientEmails?: InboxEmailCreateNestedManyWithoutClientCompanyInput
+    parentCompany?: CompanyCreateNestedOneWithoutSubCompaniesInput
+    subCompanies?: CompanyCreateNestedManyWithoutParentCompanyInput
+    users?: UserCreateNestedManyWithoutCompanyInput
+    userScores?: UserScoreCreateNestedManyWithoutCompanyInput
+    userBadges?: UserBadgeCreateNestedManyWithoutCompanyInput
+    scoreEvents?: ScoreEventCreateNestedManyWithoutCompanyInput
+    scoreRuleConfigs?: ScoreRuleConfigCreateNestedManyWithoutCompanyInput
+    setorClickupListsAsClient?: SetorClickupListCreateNestedManyWithoutClientCompanyInput
+    rewards?: RewardCreateNestedManyWithoutCompanyInput
+    rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutCompanyInput
+    businessHours?: BusinessHoursConfigCreateNestedManyWithoutCompanyInput
+    campaigns?: CampaignCreateNestedManyWithoutCompanyInput
+    leads?: LeadCreateNestedManyWithoutCompanyInput
+    tasks?: TaskCreateNestedManyWithoutCompanyInput
+    tags?: TagCreateNestedManyWithoutCompanyInput
+    customFieldDefs?: CustomFieldDefCreateNestedManyWithoutCompanyInput
+    emailConfig?: CompanyEmailConfigCreateNestedOneWithoutCompanyInput
+    emailTemplates?: EmailTemplateCreateNestedManyWithoutCompanyInput
+    emailCampaigns?: EmailCampaignCreateNestedManyWithoutCompanyInput
+    emailUnsubscribes?: EmailUnsubscribeCreateNestedManyWithoutCompanyInput
+    emailAccounts?: EmailAccountCreateNestedManyWithoutCompanyInput
+    inboxEmails?: InboxEmailCreateNestedManyWithoutCompanyInput
+    inboxSenderRules?: InboxSenderRuleCreateNestedManyWithoutCompanyInput
+    inboxEmailTags?: InboxEmailTagCreateNestedManyWithoutCompanyInput
+    emailDrafts?: EmailDraftCreateNestedManyWithoutCompanyInput
+    companyFieldDefs?: CompanyCustomFieldDefCreateNestedManyWithoutOwnerCompanyInput
+    companyCustomValues?: CompanyCustomValueCreateNestedManyWithoutCompanyInput
+    whatsappInstances?: WhatsappInstanceCreateNestedManyWithoutCompanyInput
+    messages?: MessageCreateNestedManyWithoutCompanyInput
+    keywordRules?: KeywordRuleCreateNestedManyWithoutCompanyInput
+    tickets?: TicketCreateNestedManyWithoutCompanyInput
+    ticketsAsClient?: TicketCreateNestedManyWithoutClientCompanyInput
+    clientServices?: ClientServiceCreateNestedManyWithoutClientCompanyInput
+    clientInvoices?: ClientInvoiceCreateNestedManyWithoutClientCompanyInput
+    monthlyTargets?: MonthlyTargetCreateNestedManyWithoutCompanyInput
+    bonuses?: BonusCreateNestedManyWithoutCompanyInput
+    bonusClosures?: BonusClosureCreateNestedManyWithoutCompanyInput
+    salesAsAgency?: SaleCreateNestedManyWithoutCompanyInput
+    salesAsClient?: SaleCreateNestedManyWithoutClientCompanyInput
+    trackingLinks?: TrackingLinkCreateNestedManyWithoutCompanyInput
+    bioPage?: BioPageCreateNestedOneWithoutCompanyInput
+    pipelineStages?: PipelineStageConfigCreateNestedManyWithoutCompanyInput
+    contacts?: CompanyContactCreateNestedManyWithoutCompanyInput
+    setores?: SetorCreateNestedManyWithoutCompanyInput
+    conversations?: ConversationCreateNestedManyWithoutCompanyInput
+    activities?: ActivityCreateNestedManyWithoutCompanyInput
+    assets?: CompanyAssetCreateNestedManyWithoutCompanyInput
+    credentialAccessLogs?: CredentialAccessLogCreateNestedManyWithoutCompanyInput
+    secureNotes?: CompanySecureNoteCreateNestedManyWithoutCompanyInput
+    secureNoteAccessLogs?: SecureNoteAccessLogCreateNestedManyWithoutCompanyInput
+    marketingIntegrations?: MarketingIntegrationCreateNestedManyWithoutCompanyInput
+    metaConversionConfig?: MetaConversionConfigCreateNestedOneWithoutCompanyInput
+    metaConversionLogs?: MetaConversionLogCreateNestedManyWithoutCompanyInput
+    instagramAccounts?: InstagramAccountCreateNestedManyWithoutCompanyInput
+    igAutomations?: IgAutomationCreateNestedManyWithoutCompanyInput
+    igAutomationRuns?: IgAutomationRunCreateNestedManyWithoutCompanyInput
+    igAiReplies?: IgAiReplyCreateNestedManyWithoutCompanyInput
+    igConversations?: IgConversationCreateNestedManyWithoutCompanyInput
+    facebookPages?: FacebookPageCreateNestedManyWithoutCompanyInput
+    analyticsSnapshots?: AnalyticsSnapshotCreateNestedManyWithoutCompanyInput
+    analyticsTopPages?: AnalyticsTopPageCreateNestedManyWithoutCompanyInput
+    analyticsTrafficSources?: AnalyticsTrafficSourceCreateNestedManyWithoutCompanyInput
+    analyticsGeoData?: AnalyticsGeoDataCreateNestedManyWithoutCompanyInput
+    analyticsEventDaily?: AnalyticsEventDailyCreateNestedManyWithoutCompanyInput
+    analyticsEventParamDaily?: AnalyticsEventParamDailyCreateNestedManyWithoutCompanyInput
+    marketingEventConfig?: MarketingEventConfigCreateNestedManyWithoutCompanyInput
+    searchConsoleQueries?: SearchConsoleQueryCreateNestedManyWithoutCompanyInput
+    gbpInsights?: GbpInsightCreateNestedManyWithoutCompanyInput
+    gbpReviews?: GbpReviewCreateNestedManyWithoutCompanyInput
+    gbpSearchKeywords?: GbpSearchKeywordCreateNestedManyWithoutCompanyInput
+    gbpProfileSnapshots?: GbpProfileSnapshotCreateNestedManyWithoutCompanyInput
+    adCampaignDailies?: AdCampaignDailyCreateNestedManyWithoutCompanyInput
+    adSearchTermDailies?: AdSearchTermDailyCreateNestedManyWithoutCompanyInput
+    adCreatives?: AdCreativeCreateNestedManyWithoutCompanyInput
+    adCreativeDailies?: AdCreativeDailyCreateNestedManyWithoutCompanyInput
+    subscription?: SubscriptionCreateNestedOneWithoutCompanyInput
+    billingEvents?: BillingEventCreateNestedManyWithoutCompanyInput
+    addons?: SubscriptionAddonCreateNestedManyWithoutCompanyInput
+    couponRedemptions?: CouponRedemptionCreateNestedManyWithoutCompanyInput
+    assistants?: AssistantCreateNestedManyWithoutCompanyInput
+    scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
+    aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
+    services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
+    videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
+    quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
+    timePunches?: TimePunchCreateNestedManyWithoutCompanyInput
+    workScheduleDays?: WorkScheduleDayCreateNestedManyWithoutCompanyInput
+    timeOffEntries?: TimeOffEntryCreateNestedManyWithoutCompanyInput
+    punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
+    timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
+    blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
+    storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
+    libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutTaskFlowsInput = {
+    id?: string
+    name: string
+    tradeName?: string | null
+    slug: string
+    reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
+    segment?: string | null
+    phone?: string | null
+    email?: string | null
+    website?: string | null
+    logoUrl?: string | null
+    brandColor?: string | null
+    googleReviewUrl?: string | null
+    status?: $Enums.CompanyStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    document?: string | null
+    blingContactId?: string | null
+    billingNotes?: string | null
+    driveFolderUrl?: string | null
+    clickupListUrl?: string | null
+    hasSystemAccess?: boolean
+    fullSystemAccess?: boolean
+    moduleWhatsapp?: boolean
+    moduleCrm?: boolean
+    moduleTickets?: boolean
+    moduleAI?: boolean
+    moduleGamificacao?: boolean
+    moduleProjetos?: boolean
+    moduleCalendario?: boolean
+    moduleEmailMarketing?: boolean
+    moduleEmailInbox?: boolean
+    moduleProspeccao?: boolean
+    serpapiKey?: string | null
+    moduleClickup?: boolean
+    moduleCampanhas?: boolean
+    moduleBling?: boolean
+    moduleRelatorioMarketing?: boolean
+    moduleLinks?: boolean
+    moduleInstagram?: boolean
+    moduleEspacoCliente?: boolean
+    moduleVideos?: boolean
+    modoAtendimento?: $Enums.ModoAtendimento
+    aiMonthlyQuota?: number
+    aiUsedThisMonth?: number
+    aiQuotaResetAt?: Date | string | null
+    parentCompanyId?: string | null
+    emailAiTriageAuto?: boolean
+    emailAutoSpam?: boolean
+    triggerOnly?: boolean
+    webhookToken?: string | null
+    clientDocuments?: ClientDocumentUncheckedCreateNestedManyWithoutClientCompanyInput
+    clientEmails?: InboxEmailUncheckedCreateNestedManyWithoutClientCompanyInput
+    subCompanies?: CompanyUncheckedCreateNestedManyWithoutParentCompanyInput
+    users?: UserUncheckedCreateNestedManyWithoutCompanyInput
+    userScores?: UserScoreUncheckedCreateNestedManyWithoutCompanyInput
+    userBadges?: UserBadgeUncheckedCreateNestedManyWithoutCompanyInput
+    scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutCompanyInput
+    scoreRuleConfigs?: ScoreRuleConfigUncheckedCreateNestedManyWithoutCompanyInput
+    setorClickupListsAsClient?: SetorClickupListUncheckedCreateNestedManyWithoutClientCompanyInput
+    rewards?: RewardUncheckedCreateNestedManyWithoutCompanyInput
+    rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutCompanyInput
+    businessHours?: BusinessHoursConfigUncheckedCreateNestedManyWithoutCompanyInput
+    campaigns?: CampaignUncheckedCreateNestedManyWithoutCompanyInput
+    leads?: LeadUncheckedCreateNestedManyWithoutCompanyInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutCompanyInput
+    tags?: TagUncheckedCreateNestedManyWithoutCompanyInput
+    customFieldDefs?: CustomFieldDefUncheckedCreateNestedManyWithoutCompanyInput
+    emailConfig?: CompanyEmailConfigUncheckedCreateNestedOneWithoutCompanyInput
+    emailTemplates?: EmailTemplateUncheckedCreateNestedManyWithoutCompanyInput
+    emailCampaigns?: EmailCampaignUncheckedCreateNestedManyWithoutCompanyInput
+    emailUnsubscribes?: EmailUnsubscribeUncheckedCreateNestedManyWithoutCompanyInput
+    emailAccounts?: EmailAccountUncheckedCreateNestedManyWithoutCompanyInput
+    inboxEmails?: InboxEmailUncheckedCreateNestedManyWithoutCompanyInput
+    inboxSenderRules?: InboxSenderRuleUncheckedCreateNestedManyWithoutCompanyInput
+    inboxEmailTags?: InboxEmailTagUncheckedCreateNestedManyWithoutCompanyInput
+    emailDrafts?: EmailDraftUncheckedCreateNestedManyWithoutCompanyInput
+    companyFieldDefs?: CompanyCustomFieldDefUncheckedCreateNestedManyWithoutOwnerCompanyInput
+    companyCustomValues?: CompanyCustomValueUncheckedCreateNestedManyWithoutCompanyInput
+    whatsappInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutCompanyInput
+    messages?: MessageUncheckedCreateNestedManyWithoutCompanyInput
+    keywordRules?: KeywordRuleUncheckedCreateNestedManyWithoutCompanyInput
+    tickets?: TicketUncheckedCreateNestedManyWithoutCompanyInput
+    ticketsAsClient?: TicketUncheckedCreateNestedManyWithoutClientCompanyInput
+    clientServices?: ClientServiceUncheckedCreateNestedManyWithoutClientCompanyInput
+    clientInvoices?: ClientInvoiceUncheckedCreateNestedManyWithoutClientCompanyInput
+    monthlyTargets?: MonthlyTargetUncheckedCreateNestedManyWithoutCompanyInput
+    bonuses?: BonusUncheckedCreateNestedManyWithoutCompanyInput
+    bonusClosures?: BonusClosureUncheckedCreateNestedManyWithoutCompanyInput
+    salesAsAgency?: SaleUncheckedCreateNestedManyWithoutCompanyInput
+    salesAsClient?: SaleUncheckedCreateNestedManyWithoutClientCompanyInput
+    trackingLinks?: TrackingLinkUncheckedCreateNestedManyWithoutCompanyInput
+    bioPage?: BioPageUncheckedCreateNestedOneWithoutCompanyInput
+    pipelineStages?: PipelineStageConfigUncheckedCreateNestedManyWithoutCompanyInput
+    contacts?: CompanyContactUncheckedCreateNestedManyWithoutCompanyInput
+    setores?: SetorUncheckedCreateNestedManyWithoutCompanyInput
+    conversations?: ConversationUncheckedCreateNestedManyWithoutCompanyInput
+    activities?: ActivityUncheckedCreateNestedManyWithoutCompanyInput
+    assets?: CompanyAssetUncheckedCreateNestedManyWithoutCompanyInput
+    credentialAccessLogs?: CredentialAccessLogUncheckedCreateNestedManyWithoutCompanyInput
+    secureNotes?: CompanySecureNoteUncheckedCreateNestedManyWithoutCompanyInput
+    secureNoteAccessLogs?: SecureNoteAccessLogUncheckedCreateNestedManyWithoutCompanyInput
+    marketingIntegrations?: MarketingIntegrationUncheckedCreateNestedManyWithoutCompanyInput
+    metaConversionConfig?: MetaConversionConfigUncheckedCreateNestedOneWithoutCompanyInput
+    metaConversionLogs?: MetaConversionLogUncheckedCreateNestedManyWithoutCompanyInput
+    instagramAccounts?: InstagramAccountUncheckedCreateNestedManyWithoutCompanyInput
+    igAutomations?: IgAutomationUncheckedCreateNestedManyWithoutCompanyInput
+    igAutomationRuns?: IgAutomationRunUncheckedCreateNestedManyWithoutCompanyInput
+    igAiReplies?: IgAiReplyUncheckedCreateNestedManyWithoutCompanyInput
+    igConversations?: IgConversationUncheckedCreateNestedManyWithoutCompanyInput
+    facebookPages?: FacebookPageUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsSnapshots?: AnalyticsSnapshotUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsTopPages?: AnalyticsTopPageUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsTrafficSources?: AnalyticsTrafficSourceUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsGeoData?: AnalyticsGeoDataUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsEventDaily?: AnalyticsEventDailyUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsEventParamDaily?: AnalyticsEventParamDailyUncheckedCreateNestedManyWithoutCompanyInput
+    marketingEventConfig?: MarketingEventConfigUncheckedCreateNestedManyWithoutCompanyInput
+    searchConsoleQueries?: SearchConsoleQueryUncheckedCreateNestedManyWithoutCompanyInput
+    gbpInsights?: GbpInsightUncheckedCreateNestedManyWithoutCompanyInput
+    gbpReviews?: GbpReviewUncheckedCreateNestedManyWithoutCompanyInput
+    gbpSearchKeywords?: GbpSearchKeywordUncheckedCreateNestedManyWithoutCompanyInput
+    gbpProfileSnapshots?: GbpProfileSnapshotUncheckedCreateNestedManyWithoutCompanyInput
+    adCampaignDailies?: AdCampaignDailyUncheckedCreateNestedManyWithoutCompanyInput
+    adSearchTermDailies?: AdSearchTermDailyUncheckedCreateNestedManyWithoutCompanyInput
+    adCreatives?: AdCreativeUncheckedCreateNestedManyWithoutCompanyInput
+    adCreativeDailies?: AdCreativeDailyUncheckedCreateNestedManyWithoutCompanyInput
+    subscription?: SubscriptionUncheckedCreateNestedOneWithoutCompanyInput
+    billingEvents?: BillingEventUncheckedCreateNestedManyWithoutCompanyInput
+    addons?: SubscriptionAddonUncheckedCreateNestedManyWithoutCompanyInput
+    couponRedemptions?: CouponRedemptionUncheckedCreateNestedManyWithoutCompanyInput
+    assistants?: AssistantUncheckedCreateNestedManyWithoutCompanyInput
+    scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
+    aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
+    services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
+    videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
+    quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
+    timePunches?: TimePunchUncheckedCreateNestedManyWithoutCompanyInput
+    workScheduleDays?: WorkScheduleDayUncheckedCreateNestedManyWithoutCompanyInput
+    timeOffEntries?: TimeOffEntryUncheckedCreateNestedManyWithoutCompanyInput
+    punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
+    timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
+    blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
+    libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutTaskFlowsInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutTaskFlowsInput, CompanyUncheckedCreateWithoutTaskFlowsInput>
+  }
+
+  export type ServiceCreateWithoutTaskFlowInput = {
+    id?: string
+    name: string
+    description?: string | null
+    qualifyingQuestions?: string | null
+    salesArguments?: string | null
+    references?: string | null
+    priceRange?: string | null
+    isActive?: boolean
+    showInClientArea?: boolean
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutServicesInput
+    clientInstances?: ClientServiceCreateNestedManyWithoutServiceInput
+    projects?: SetorClickupListCreateNestedManyWithoutServiceInput
+    projectSteps?: ProjectServiceCreateNestedManyWithoutServiceInput
+  }
+
+  export type ServiceUncheckedCreateWithoutTaskFlowInput = {
+    id?: string
+    companyId: string
+    name: string
+    description?: string | null
+    qualifyingQuestions?: string | null
+    salesArguments?: string | null
+    references?: string | null
+    priceRange?: string | null
+    isActive?: boolean
+    showInClientArea?: boolean
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clientInstances?: ClientServiceUncheckedCreateNestedManyWithoutServiceInput
+    projects?: SetorClickupListUncheckedCreateNestedManyWithoutServiceInput
+    projectSteps?: ProjectServiceUncheckedCreateNestedManyWithoutServiceInput
+  }
+
+  export type ServiceCreateOrConnectWithoutTaskFlowInput = {
+    where: ServiceWhereUniqueInput
+    create: XOR<ServiceCreateWithoutTaskFlowInput, ServiceUncheckedCreateWithoutTaskFlowInput>
+  }
+
+  export type ServiceCreateManyTaskFlowInputEnvelope = {
+    data: ServiceCreateManyTaskFlowInput | ServiceCreateManyTaskFlowInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProjectServiceCreateWithoutTaskFlowInput = {
+    id?: string
+    name?: string | null
+    clickupTaskId?: string | null
+    order?: number
+    visibleToClient?: boolean
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    project: SetorClickupListCreateNestedOneWithoutServiceStepsInput
+    service?: ServiceCreateNestedOneWithoutProjectStepsInput
+    tasks?: ProjectTaskCreateNestedManyWithoutProjectServiceInput
+    tickets?: TicketCreateNestedManyWithoutEtapaInput
+  }
+
+  export type ProjectServiceUncheckedCreateWithoutTaskFlowInput = {
+    id?: string
+    projectId: string
+    serviceId?: string | null
+    name?: string | null
+    clickupTaskId?: string | null
+    order?: number
+    visibleToClient?: boolean
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    tasks?: ProjectTaskUncheckedCreateNestedManyWithoutProjectServiceInput
+    tickets?: TicketUncheckedCreateNestedManyWithoutEtapaInput
+  }
+
+  export type ProjectServiceCreateOrConnectWithoutTaskFlowInput = {
+    where: ProjectServiceWhereUniqueInput
+    create: XOR<ProjectServiceCreateWithoutTaskFlowInput, ProjectServiceUncheckedCreateWithoutTaskFlowInput>
+  }
+
+  export type ProjectServiceCreateManyTaskFlowInputEnvelope = {
+    data: ProjectServiceCreateManyTaskFlowInput | ProjectServiceCreateManyTaskFlowInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CompanyUpsertWithoutTaskFlowsInput = {
+    update: XOR<CompanyUpdateWithoutTaskFlowsInput, CompanyUncheckedUpdateWithoutTaskFlowsInput>
+    create: XOR<CompanyCreateWithoutTaskFlowsInput, CompanyUncheckedCreateWithoutTaskFlowsInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutTaskFlowsInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutTaskFlowsInput, CompanyUncheckedUpdateWithoutTaskFlowsInput>
+  }
+
+  export type CompanyUpdateWithoutTaskFlowsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tradeName?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
+    segment?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    brandColor?: NullableStringFieldUpdateOperationsInput | string | null
+    googleReviewUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumCompanyStatusFieldUpdateOperationsInput | $Enums.CompanyStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    document?: NullableStringFieldUpdateOperationsInput | string | null
+    blingContactId?: NullableStringFieldUpdateOperationsInput | string | null
+    billingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    clickupListUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSystemAccess?: BoolFieldUpdateOperationsInput | boolean
+    fullSystemAccess?: BoolFieldUpdateOperationsInput | boolean
+    moduleWhatsapp?: BoolFieldUpdateOperationsInput | boolean
+    moduleCrm?: BoolFieldUpdateOperationsInput | boolean
+    moduleTickets?: BoolFieldUpdateOperationsInput | boolean
+    moduleAI?: BoolFieldUpdateOperationsInput | boolean
+    moduleGamificacao?: BoolFieldUpdateOperationsInput | boolean
+    moduleProjetos?: BoolFieldUpdateOperationsInput | boolean
+    moduleCalendario?: BoolFieldUpdateOperationsInput | boolean
+    moduleEmailMarketing?: BoolFieldUpdateOperationsInput | boolean
+    moduleEmailInbox?: BoolFieldUpdateOperationsInput | boolean
+    moduleProspeccao?: BoolFieldUpdateOperationsInput | boolean
+    serpapiKey?: NullableStringFieldUpdateOperationsInput | string | null
+    moduleClickup?: BoolFieldUpdateOperationsInput | boolean
+    moduleCampanhas?: BoolFieldUpdateOperationsInput | boolean
+    moduleBling?: BoolFieldUpdateOperationsInput | boolean
+    moduleRelatorioMarketing?: BoolFieldUpdateOperationsInput | boolean
+    moduleLinks?: BoolFieldUpdateOperationsInput | boolean
+    moduleInstagram?: BoolFieldUpdateOperationsInput | boolean
+    moduleEspacoCliente?: BoolFieldUpdateOperationsInput | boolean
+    moduleVideos?: BoolFieldUpdateOperationsInput | boolean
+    modoAtendimento?: EnumModoAtendimentoFieldUpdateOperationsInput | $Enums.ModoAtendimento
+    aiMonthlyQuota?: IntFieldUpdateOperationsInput | number
+    aiUsedThisMonth?: IntFieldUpdateOperationsInput | number
+    aiQuotaResetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailAiTriageAuto?: BoolFieldUpdateOperationsInput | boolean
+    emailAutoSpam?: BoolFieldUpdateOperationsInput | boolean
+    triggerOnly?: BoolFieldUpdateOperationsInput | boolean
+    webhookToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientDocuments?: ClientDocumentUpdateManyWithoutClientCompanyNestedInput
+    clientEmails?: InboxEmailUpdateManyWithoutClientCompanyNestedInput
+    parentCompany?: CompanyUpdateOneWithoutSubCompaniesNestedInput
+    subCompanies?: CompanyUpdateManyWithoutParentCompanyNestedInput
+    users?: UserUpdateManyWithoutCompanyNestedInput
+    userScores?: UserScoreUpdateManyWithoutCompanyNestedInput
+    userBadges?: UserBadgeUpdateManyWithoutCompanyNestedInput
+    scoreEvents?: ScoreEventUpdateManyWithoutCompanyNestedInput
+    scoreRuleConfigs?: ScoreRuleConfigUpdateManyWithoutCompanyNestedInput
+    setorClickupListsAsClient?: SetorClickupListUpdateManyWithoutClientCompanyNestedInput
+    rewards?: RewardUpdateManyWithoutCompanyNestedInput
+    rewardRedemptions?: RewardRedemptionUpdateManyWithoutCompanyNestedInput
+    businessHours?: BusinessHoursConfigUpdateManyWithoutCompanyNestedInput
+    campaigns?: CampaignUpdateManyWithoutCompanyNestedInput
+    leads?: LeadUpdateManyWithoutCompanyNestedInput
+    tasks?: TaskUpdateManyWithoutCompanyNestedInput
+    tags?: TagUpdateManyWithoutCompanyNestedInput
+    customFieldDefs?: CustomFieldDefUpdateManyWithoutCompanyNestedInput
+    emailConfig?: CompanyEmailConfigUpdateOneWithoutCompanyNestedInput
+    emailTemplates?: EmailTemplateUpdateManyWithoutCompanyNestedInput
+    emailCampaigns?: EmailCampaignUpdateManyWithoutCompanyNestedInput
+    emailUnsubscribes?: EmailUnsubscribeUpdateManyWithoutCompanyNestedInput
+    emailAccounts?: EmailAccountUpdateManyWithoutCompanyNestedInput
+    inboxEmails?: InboxEmailUpdateManyWithoutCompanyNestedInput
+    inboxSenderRules?: InboxSenderRuleUpdateManyWithoutCompanyNestedInput
+    inboxEmailTags?: InboxEmailTagUpdateManyWithoutCompanyNestedInput
+    emailDrafts?: EmailDraftUpdateManyWithoutCompanyNestedInput
+    companyFieldDefs?: CompanyCustomFieldDefUpdateManyWithoutOwnerCompanyNestedInput
+    companyCustomValues?: CompanyCustomValueUpdateManyWithoutCompanyNestedInput
+    whatsappInstances?: WhatsappInstanceUpdateManyWithoutCompanyNestedInput
+    messages?: MessageUpdateManyWithoutCompanyNestedInput
+    keywordRules?: KeywordRuleUpdateManyWithoutCompanyNestedInput
+    tickets?: TicketUpdateManyWithoutCompanyNestedInput
+    ticketsAsClient?: TicketUpdateManyWithoutClientCompanyNestedInput
+    clientServices?: ClientServiceUpdateManyWithoutClientCompanyNestedInput
+    clientInvoices?: ClientInvoiceUpdateManyWithoutClientCompanyNestedInput
+    monthlyTargets?: MonthlyTargetUpdateManyWithoutCompanyNestedInput
+    bonuses?: BonusUpdateManyWithoutCompanyNestedInput
+    bonusClosures?: BonusClosureUpdateManyWithoutCompanyNestedInput
+    salesAsAgency?: SaleUpdateManyWithoutCompanyNestedInput
+    salesAsClient?: SaleUpdateManyWithoutClientCompanyNestedInput
+    trackingLinks?: TrackingLinkUpdateManyWithoutCompanyNestedInput
+    bioPage?: BioPageUpdateOneWithoutCompanyNestedInput
+    pipelineStages?: PipelineStageConfigUpdateManyWithoutCompanyNestedInput
+    contacts?: CompanyContactUpdateManyWithoutCompanyNestedInput
+    setores?: SetorUpdateManyWithoutCompanyNestedInput
+    conversations?: ConversationUpdateManyWithoutCompanyNestedInput
+    activities?: ActivityUpdateManyWithoutCompanyNestedInput
+    assets?: CompanyAssetUpdateManyWithoutCompanyNestedInput
+    credentialAccessLogs?: CredentialAccessLogUpdateManyWithoutCompanyNestedInput
+    secureNotes?: CompanySecureNoteUpdateManyWithoutCompanyNestedInput
+    secureNoteAccessLogs?: SecureNoteAccessLogUpdateManyWithoutCompanyNestedInput
+    marketingIntegrations?: MarketingIntegrationUpdateManyWithoutCompanyNestedInput
+    metaConversionConfig?: MetaConversionConfigUpdateOneWithoutCompanyNestedInput
+    metaConversionLogs?: MetaConversionLogUpdateManyWithoutCompanyNestedInput
+    instagramAccounts?: InstagramAccountUpdateManyWithoutCompanyNestedInput
+    igAutomations?: IgAutomationUpdateManyWithoutCompanyNestedInput
+    igAutomationRuns?: IgAutomationRunUpdateManyWithoutCompanyNestedInput
+    igAiReplies?: IgAiReplyUpdateManyWithoutCompanyNestedInput
+    igConversations?: IgConversationUpdateManyWithoutCompanyNestedInput
+    facebookPages?: FacebookPageUpdateManyWithoutCompanyNestedInput
+    analyticsSnapshots?: AnalyticsSnapshotUpdateManyWithoutCompanyNestedInput
+    analyticsTopPages?: AnalyticsTopPageUpdateManyWithoutCompanyNestedInput
+    analyticsTrafficSources?: AnalyticsTrafficSourceUpdateManyWithoutCompanyNestedInput
+    analyticsGeoData?: AnalyticsGeoDataUpdateManyWithoutCompanyNestedInput
+    analyticsEventDaily?: AnalyticsEventDailyUpdateManyWithoutCompanyNestedInput
+    analyticsEventParamDaily?: AnalyticsEventParamDailyUpdateManyWithoutCompanyNestedInput
+    marketingEventConfig?: MarketingEventConfigUpdateManyWithoutCompanyNestedInput
+    searchConsoleQueries?: SearchConsoleQueryUpdateManyWithoutCompanyNestedInput
+    gbpInsights?: GbpInsightUpdateManyWithoutCompanyNestedInput
+    gbpReviews?: GbpReviewUpdateManyWithoutCompanyNestedInput
+    gbpSearchKeywords?: GbpSearchKeywordUpdateManyWithoutCompanyNestedInput
+    gbpProfileSnapshots?: GbpProfileSnapshotUpdateManyWithoutCompanyNestedInput
+    adCampaignDailies?: AdCampaignDailyUpdateManyWithoutCompanyNestedInput
+    adSearchTermDailies?: AdSearchTermDailyUpdateManyWithoutCompanyNestedInput
+    adCreatives?: AdCreativeUpdateManyWithoutCompanyNestedInput
+    adCreativeDailies?: AdCreativeDailyUpdateManyWithoutCompanyNestedInput
+    subscription?: SubscriptionUpdateOneWithoutCompanyNestedInput
+    billingEvents?: BillingEventUpdateManyWithoutCompanyNestedInput
+    addons?: SubscriptionAddonUpdateManyWithoutCompanyNestedInput
+    couponRedemptions?: CouponRedemptionUpdateManyWithoutCompanyNestedInput
+    assistants?: AssistantUpdateManyWithoutCompanyNestedInput
+    scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
+    aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
+    services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
+    videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
+    quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
+    timePunches?: TimePunchUpdateManyWithoutCompanyNestedInput
+    workScheduleDays?: WorkScheduleDayUpdateManyWithoutCompanyNestedInput
+    timeOffEntries?: TimeOffEntryUpdateManyWithoutCompanyNestedInput
+    punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
+    timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
+    blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
+    storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
+    libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutTaskFlowsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tradeName?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
+    segment?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    brandColor?: NullableStringFieldUpdateOperationsInput | string | null
+    googleReviewUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumCompanyStatusFieldUpdateOperationsInput | $Enums.CompanyStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    document?: NullableStringFieldUpdateOperationsInput | string | null
+    blingContactId?: NullableStringFieldUpdateOperationsInput | string | null
+    billingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    clickupListUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSystemAccess?: BoolFieldUpdateOperationsInput | boolean
+    fullSystemAccess?: BoolFieldUpdateOperationsInput | boolean
+    moduleWhatsapp?: BoolFieldUpdateOperationsInput | boolean
+    moduleCrm?: BoolFieldUpdateOperationsInput | boolean
+    moduleTickets?: BoolFieldUpdateOperationsInput | boolean
+    moduleAI?: BoolFieldUpdateOperationsInput | boolean
+    moduleGamificacao?: BoolFieldUpdateOperationsInput | boolean
+    moduleProjetos?: BoolFieldUpdateOperationsInput | boolean
+    moduleCalendario?: BoolFieldUpdateOperationsInput | boolean
+    moduleEmailMarketing?: BoolFieldUpdateOperationsInput | boolean
+    moduleEmailInbox?: BoolFieldUpdateOperationsInput | boolean
+    moduleProspeccao?: BoolFieldUpdateOperationsInput | boolean
+    serpapiKey?: NullableStringFieldUpdateOperationsInput | string | null
+    moduleClickup?: BoolFieldUpdateOperationsInput | boolean
+    moduleCampanhas?: BoolFieldUpdateOperationsInput | boolean
+    moduleBling?: BoolFieldUpdateOperationsInput | boolean
+    moduleRelatorioMarketing?: BoolFieldUpdateOperationsInput | boolean
+    moduleLinks?: BoolFieldUpdateOperationsInput | boolean
+    moduleInstagram?: BoolFieldUpdateOperationsInput | boolean
+    moduleEspacoCliente?: BoolFieldUpdateOperationsInput | boolean
+    moduleVideos?: BoolFieldUpdateOperationsInput | boolean
+    modoAtendimento?: EnumModoAtendimentoFieldUpdateOperationsInput | $Enums.ModoAtendimento
+    aiMonthlyQuota?: IntFieldUpdateOperationsInput | number
+    aiUsedThisMonth?: IntFieldUpdateOperationsInput | number
+    aiQuotaResetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parentCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
+    emailAiTriageAuto?: BoolFieldUpdateOperationsInput | boolean
+    emailAutoSpam?: BoolFieldUpdateOperationsInput | boolean
+    triggerOnly?: BoolFieldUpdateOperationsInput | boolean
+    webhookToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientDocuments?: ClientDocumentUncheckedUpdateManyWithoutClientCompanyNestedInput
+    clientEmails?: InboxEmailUncheckedUpdateManyWithoutClientCompanyNestedInput
+    subCompanies?: CompanyUncheckedUpdateManyWithoutParentCompanyNestedInput
+    users?: UserUncheckedUpdateManyWithoutCompanyNestedInput
+    userScores?: UserScoreUncheckedUpdateManyWithoutCompanyNestedInput
+    userBadges?: UserBadgeUncheckedUpdateManyWithoutCompanyNestedInput
+    scoreEvents?: ScoreEventUncheckedUpdateManyWithoutCompanyNestedInput
+    scoreRuleConfigs?: ScoreRuleConfigUncheckedUpdateManyWithoutCompanyNestedInput
+    setorClickupListsAsClient?: SetorClickupListUncheckedUpdateManyWithoutClientCompanyNestedInput
+    rewards?: RewardUncheckedUpdateManyWithoutCompanyNestedInput
+    rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutCompanyNestedInput
+    businessHours?: BusinessHoursConfigUncheckedUpdateManyWithoutCompanyNestedInput
+    campaigns?: CampaignUncheckedUpdateManyWithoutCompanyNestedInput
+    leads?: LeadUncheckedUpdateManyWithoutCompanyNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutCompanyNestedInput
+    tags?: TagUncheckedUpdateManyWithoutCompanyNestedInput
+    customFieldDefs?: CustomFieldDefUncheckedUpdateManyWithoutCompanyNestedInput
+    emailConfig?: CompanyEmailConfigUncheckedUpdateOneWithoutCompanyNestedInput
+    emailTemplates?: EmailTemplateUncheckedUpdateManyWithoutCompanyNestedInput
+    emailCampaigns?: EmailCampaignUncheckedUpdateManyWithoutCompanyNestedInput
+    emailUnsubscribes?: EmailUnsubscribeUncheckedUpdateManyWithoutCompanyNestedInput
+    emailAccounts?: EmailAccountUncheckedUpdateManyWithoutCompanyNestedInput
+    inboxEmails?: InboxEmailUncheckedUpdateManyWithoutCompanyNestedInput
+    inboxSenderRules?: InboxSenderRuleUncheckedUpdateManyWithoutCompanyNestedInput
+    inboxEmailTags?: InboxEmailTagUncheckedUpdateManyWithoutCompanyNestedInput
+    emailDrafts?: EmailDraftUncheckedUpdateManyWithoutCompanyNestedInput
+    companyFieldDefs?: CompanyCustomFieldDefUncheckedUpdateManyWithoutOwnerCompanyNestedInput
+    companyCustomValues?: CompanyCustomValueUncheckedUpdateManyWithoutCompanyNestedInput
+    whatsappInstances?: WhatsappInstanceUncheckedUpdateManyWithoutCompanyNestedInput
+    messages?: MessageUncheckedUpdateManyWithoutCompanyNestedInput
+    keywordRules?: KeywordRuleUncheckedUpdateManyWithoutCompanyNestedInput
+    tickets?: TicketUncheckedUpdateManyWithoutCompanyNestedInput
+    ticketsAsClient?: TicketUncheckedUpdateManyWithoutClientCompanyNestedInput
+    clientServices?: ClientServiceUncheckedUpdateManyWithoutClientCompanyNestedInput
+    clientInvoices?: ClientInvoiceUncheckedUpdateManyWithoutClientCompanyNestedInput
+    monthlyTargets?: MonthlyTargetUncheckedUpdateManyWithoutCompanyNestedInput
+    bonuses?: BonusUncheckedUpdateManyWithoutCompanyNestedInput
+    bonusClosures?: BonusClosureUncheckedUpdateManyWithoutCompanyNestedInput
+    salesAsAgency?: SaleUncheckedUpdateManyWithoutCompanyNestedInput
+    salesAsClient?: SaleUncheckedUpdateManyWithoutClientCompanyNestedInput
+    trackingLinks?: TrackingLinkUncheckedUpdateManyWithoutCompanyNestedInput
+    bioPage?: BioPageUncheckedUpdateOneWithoutCompanyNestedInput
+    pipelineStages?: PipelineStageConfigUncheckedUpdateManyWithoutCompanyNestedInput
+    contacts?: CompanyContactUncheckedUpdateManyWithoutCompanyNestedInput
+    setores?: SetorUncheckedUpdateManyWithoutCompanyNestedInput
+    conversations?: ConversationUncheckedUpdateManyWithoutCompanyNestedInput
+    activities?: ActivityUncheckedUpdateManyWithoutCompanyNestedInput
+    assets?: CompanyAssetUncheckedUpdateManyWithoutCompanyNestedInput
+    credentialAccessLogs?: CredentialAccessLogUncheckedUpdateManyWithoutCompanyNestedInput
+    secureNotes?: CompanySecureNoteUncheckedUpdateManyWithoutCompanyNestedInput
+    secureNoteAccessLogs?: SecureNoteAccessLogUncheckedUpdateManyWithoutCompanyNestedInput
+    marketingIntegrations?: MarketingIntegrationUncheckedUpdateManyWithoutCompanyNestedInput
+    metaConversionConfig?: MetaConversionConfigUncheckedUpdateOneWithoutCompanyNestedInput
+    metaConversionLogs?: MetaConversionLogUncheckedUpdateManyWithoutCompanyNestedInput
+    instagramAccounts?: InstagramAccountUncheckedUpdateManyWithoutCompanyNestedInput
+    igAutomations?: IgAutomationUncheckedUpdateManyWithoutCompanyNestedInput
+    igAutomationRuns?: IgAutomationRunUncheckedUpdateManyWithoutCompanyNestedInput
+    igAiReplies?: IgAiReplyUncheckedUpdateManyWithoutCompanyNestedInput
+    igConversations?: IgConversationUncheckedUpdateManyWithoutCompanyNestedInput
+    facebookPages?: FacebookPageUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsSnapshots?: AnalyticsSnapshotUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsTopPages?: AnalyticsTopPageUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsTrafficSources?: AnalyticsTrafficSourceUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsGeoData?: AnalyticsGeoDataUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsEventDaily?: AnalyticsEventDailyUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsEventParamDaily?: AnalyticsEventParamDailyUncheckedUpdateManyWithoutCompanyNestedInput
+    marketingEventConfig?: MarketingEventConfigUncheckedUpdateManyWithoutCompanyNestedInput
+    searchConsoleQueries?: SearchConsoleQueryUncheckedUpdateManyWithoutCompanyNestedInput
+    gbpInsights?: GbpInsightUncheckedUpdateManyWithoutCompanyNestedInput
+    gbpReviews?: GbpReviewUncheckedUpdateManyWithoutCompanyNestedInput
+    gbpSearchKeywords?: GbpSearchKeywordUncheckedUpdateManyWithoutCompanyNestedInput
+    gbpProfileSnapshots?: GbpProfileSnapshotUncheckedUpdateManyWithoutCompanyNestedInput
+    adCampaignDailies?: AdCampaignDailyUncheckedUpdateManyWithoutCompanyNestedInput
+    adSearchTermDailies?: AdSearchTermDailyUncheckedUpdateManyWithoutCompanyNestedInput
+    adCreatives?: AdCreativeUncheckedUpdateManyWithoutCompanyNestedInput
+    adCreativeDailies?: AdCreativeDailyUncheckedUpdateManyWithoutCompanyNestedInput
+    subscription?: SubscriptionUncheckedUpdateOneWithoutCompanyNestedInput
+    billingEvents?: BillingEventUncheckedUpdateManyWithoutCompanyNestedInput
+    addons?: SubscriptionAddonUncheckedUpdateManyWithoutCompanyNestedInput
+    couponRedemptions?: CouponRedemptionUncheckedUpdateManyWithoutCompanyNestedInput
+    assistants?: AssistantUncheckedUpdateManyWithoutCompanyNestedInput
+    scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
+    aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
+    services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
+    videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
+    quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
+    timePunches?: TimePunchUncheckedUpdateManyWithoutCompanyNestedInput
+    workScheduleDays?: WorkScheduleDayUncheckedUpdateManyWithoutCompanyNestedInput
+    timeOffEntries?: TimeOffEntryUncheckedUpdateManyWithoutCompanyNestedInput
+    punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
+    timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
+    blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
+    libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
+  }
+
+  export type ServiceUpsertWithWhereUniqueWithoutTaskFlowInput = {
+    where: ServiceWhereUniqueInput
+    update: XOR<ServiceUpdateWithoutTaskFlowInput, ServiceUncheckedUpdateWithoutTaskFlowInput>
+    create: XOR<ServiceCreateWithoutTaskFlowInput, ServiceUncheckedCreateWithoutTaskFlowInput>
+  }
+
+  export type ServiceUpdateWithWhereUniqueWithoutTaskFlowInput = {
+    where: ServiceWhereUniqueInput
+    data: XOR<ServiceUpdateWithoutTaskFlowInput, ServiceUncheckedUpdateWithoutTaskFlowInput>
+  }
+
+  export type ServiceUpdateManyWithWhereWithoutTaskFlowInput = {
+    where: ServiceScalarWhereInput
+    data: XOR<ServiceUpdateManyMutationInput, ServiceUncheckedUpdateManyWithoutTaskFlowInput>
+  }
+
+  export type ProjectServiceUpsertWithWhereUniqueWithoutTaskFlowInput = {
+    where: ProjectServiceWhereUniqueInput
+    update: XOR<ProjectServiceUpdateWithoutTaskFlowInput, ProjectServiceUncheckedUpdateWithoutTaskFlowInput>
+    create: XOR<ProjectServiceCreateWithoutTaskFlowInput, ProjectServiceUncheckedCreateWithoutTaskFlowInput>
+  }
+
+  export type ProjectServiceUpdateWithWhereUniqueWithoutTaskFlowInput = {
+    where: ProjectServiceWhereUniqueInput
+    data: XOR<ProjectServiceUpdateWithoutTaskFlowInput, ProjectServiceUncheckedUpdateWithoutTaskFlowInput>
+  }
+
+  export type ProjectServiceUpdateManyWithWhereWithoutTaskFlowInput = {
+    where: ProjectServiceScalarWhereInput
+    data: XOR<ProjectServiceUpdateManyMutationInput, ProjectServiceUncheckedUpdateManyWithoutTaskFlowInput>
   }
 
   export type TicketCreateManyCreatedByInput = {
@@ -352564,6 +355683,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -352610,6 +355730,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -353786,6 +356907,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -353838,6 +356960,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -353888,6 +357011,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -353932,6 +357056,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -353984,6 +357109,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -354034,6 +357160,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -356548,6 +359675,7 @@ export namespace Prisma {
     isActive?: boolean
     showInClientArea?: boolean
     order?: number
+    taskFlowId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -356557,6 +359685,17 @@ export namespace Prisma {
     kind: string
     key: string
     minutes: number
+    updatedAt?: Date | string
+  }
+
+  export type TaskFlowCreateManyCompanyInput = {
+    id?: string
+    name: string
+    statuses: JsonNullValueInput | InputJsonValue
+    onSendId?: string | null
+    onApproveId?: string | null
+    onAdjustId?: string | null
+    createdAt?: Date | string
     updatedAt?: Date | string
   }
 
@@ -356984,6 +360123,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
@@ -357135,6 +360275,7 @@ export namespace Prisma {
     aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
     workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
     videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
     videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
     quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
@@ -361543,6 +364684,7 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    taskFlow?: TaskFlowUpdateOneWithoutServicesNestedInput
     clientInstances?: ClientServiceUpdateManyWithoutServiceNestedInput
     projects?: SetorClickupListUpdateManyWithoutServiceNestedInput
     projectSteps?: ProjectServiceUpdateManyWithoutServiceNestedInput
@@ -361559,6 +364701,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
+    taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientInstances?: ClientServiceUncheckedUpdateManyWithoutServiceNestedInput
@@ -361577,6 +364720,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     showInClientArea?: BoolFieldUpdateOperationsInput | boolean
     order?: IntFieldUpdateOperationsInput | number
+    taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -361602,6 +364746,43 @@ export namespace Prisma {
     kind?: StringFieldUpdateOperationsInput | string
     key?: StringFieldUpdateOperationsInput | string
     minutes?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskFlowUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    statuses?: JsonNullValueInput | InputJsonValue
+    onSendId?: NullableStringFieldUpdateOperationsInput | string | null
+    onApproveId?: NullableStringFieldUpdateOperationsInput | string | null
+    onAdjustId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    services?: ServiceUpdateManyWithoutTaskFlowNestedInput
+    steps?: ProjectServiceUpdateManyWithoutTaskFlowNestedInput
+  }
+
+  export type TaskFlowUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    statuses?: JsonNullValueInput | InputJsonValue
+    onSendId?: NullableStringFieldUpdateOperationsInput | string | null
+    onApproveId?: NullableStringFieldUpdateOperationsInput | string | null
+    onAdjustId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    services?: ServiceUncheckedUpdateManyWithoutTaskFlowNestedInput
+    steps?: ProjectServiceUncheckedUpdateManyWithoutTaskFlowNestedInput
+  }
+
+  export type TaskFlowUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    statuses?: JsonNullValueInput | InputJsonValue
+    onSendId?: NullableStringFieldUpdateOperationsInput | string | null
+    onApproveId?: NullableStringFieldUpdateOperationsInput | string | null
+    onAdjustId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -365557,6 +368738,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -365633,6 +368815,7 @@ export namespace Prisma {
     order?: number
     visibleToClient?: boolean
     completedAt?: Date | string | null
+    taskFlowId?: string | null
     createdAt?: Date | string
   }
 
@@ -365922,6 +369105,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -365973,6 +369157,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -366023,6 +369208,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -366168,6 +369354,7 @@ export namespace Prisma {
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     service?: ServiceUpdateOneWithoutProjectStepsNestedInput
+    taskFlow?: TaskFlowUpdateOneWithoutStepsNestedInput
     tasks?: ProjectTaskUpdateManyWithoutProjectServiceNestedInput
     tickets?: TicketUpdateManyWithoutEtapaNestedInput
   }
@@ -366180,6 +369367,7 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: ProjectTaskUncheckedUpdateManyWithoutProjectServiceNestedInput
     tickets?: TicketUncheckedUpdateManyWithoutEtapaNestedInput
@@ -366193,6 +369381,7 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -366690,6 +369879,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: string | null
     status?: string
+    flowStatus?: string | null
     awaitingClient?: boolean
     ignoredAt?: Date | string | null
     visibleToClient?: boolean
@@ -366768,6 +369958,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -366819,6 +370010,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -366869,6 +370061,7 @@ export namespace Prisma {
     comments?: NullableJsonNullValueInput | InputJsonValue
     clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    flowStatus?: NullableStringFieldUpdateOperationsInput | string | null
     awaitingClient?: BoolFieldUpdateOperationsInput | boolean
     ignoredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
@@ -368998,6 +372191,7 @@ export namespace Prisma {
     order?: number
     visibleToClient?: boolean
     completedAt?: Date | string | null
+    taskFlowId?: string | null
     createdAt?: Date | string
   }
 
@@ -369203,6 +372397,7 @@ export namespace Prisma {
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: SetorClickupListUpdateOneRequiredWithoutServiceStepsNestedInput
+    taskFlow?: TaskFlowUpdateOneWithoutStepsNestedInput
     tasks?: ProjectTaskUpdateManyWithoutProjectServiceNestedInput
     tickets?: TicketUpdateManyWithoutEtapaNestedInput
   }
@@ -369215,6 +372410,7 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: ProjectTaskUncheckedUpdateManyWithoutProjectServiceNestedInput
     tickets?: TicketUncheckedUpdateManyWithoutEtapaNestedInput
@@ -369228,6 +372424,7 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     visibleToClient?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    taskFlowId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -370443,6 +373640,128 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ServiceCreateManyTaskFlowInput = {
+    id?: string
+    companyId: string
+    name: string
+    description?: string | null
+    qualifyingQuestions?: string | null
+    salesArguments?: string | null
+    references?: string | null
+    priceRange?: string | null
+    isActive?: boolean
+    showInClientArea?: boolean
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProjectServiceCreateManyTaskFlowInput = {
+    id?: string
+    projectId: string
+    serviceId?: string | null
+    name?: string | null
+    clickupTaskId?: string | null
+    order?: number
+    visibleToClient?: boolean
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type ServiceUpdateWithoutTaskFlowInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    qualifyingQuestions?: NullableStringFieldUpdateOperationsInput | string | null
+    salesArguments?: NullableStringFieldUpdateOperationsInput | string | null
+    references?: NullableStringFieldUpdateOperationsInput | string | null
+    priceRange?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    showInClientArea?: BoolFieldUpdateOperationsInput | boolean
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutServicesNestedInput
+    clientInstances?: ClientServiceUpdateManyWithoutServiceNestedInput
+    projects?: SetorClickupListUpdateManyWithoutServiceNestedInput
+    projectSteps?: ProjectServiceUpdateManyWithoutServiceNestedInput
+  }
+
+  export type ServiceUncheckedUpdateWithoutTaskFlowInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    qualifyingQuestions?: NullableStringFieldUpdateOperationsInput | string | null
+    salesArguments?: NullableStringFieldUpdateOperationsInput | string | null
+    references?: NullableStringFieldUpdateOperationsInput | string | null
+    priceRange?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    showInClientArea?: BoolFieldUpdateOperationsInput | boolean
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInstances?: ClientServiceUncheckedUpdateManyWithoutServiceNestedInput
+    projects?: SetorClickupListUncheckedUpdateManyWithoutServiceNestedInput
+    projectSteps?: ProjectServiceUncheckedUpdateManyWithoutServiceNestedInput
+  }
+
+  export type ServiceUncheckedUpdateManyWithoutTaskFlowInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    qualifyingQuestions?: NullableStringFieldUpdateOperationsInput | string | null
+    salesArguments?: NullableStringFieldUpdateOperationsInput | string | null
+    references?: NullableStringFieldUpdateOperationsInput | string | null
+    priceRange?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    showInClientArea?: BoolFieldUpdateOperationsInput | boolean
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProjectServiceUpdateWithoutTaskFlowInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
+    order?: IntFieldUpdateOperationsInput | number
+    visibleToClient?: BoolFieldUpdateOperationsInput | boolean
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: SetorClickupListUpdateOneRequiredWithoutServiceStepsNestedInput
+    service?: ServiceUpdateOneWithoutProjectStepsNestedInput
+    tasks?: ProjectTaskUpdateManyWithoutProjectServiceNestedInput
+    tickets?: TicketUpdateManyWithoutEtapaNestedInput
+  }
+
+  export type ProjectServiceUncheckedUpdateWithoutTaskFlowInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    serviceId?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
+    order?: IntFieldUpdateOperationsInput | number
+    visibleToClient?: BoolFieldUpdateOperationsInput | boolean
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: ProjectTaskUncheckedUpdateManyWithoutProjectServiceNestedInput
+    tickets?: TicketUncheckedUpdateManyWithoutEtapaNestedInput
+  }
+
+  export type ProjectServiceUncheckedUpdateManyWithoutTaskFlowInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    serviceId?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    clickupTaskId?: NullableStringFieldUpdateOperationsInput | string | null
+    order?: IntFieldUpdateOperationsInput | number
+    visibleToClient?: BoolFieldUpdateOperationsInput | boolean
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
 
 
   /**
@@ -370608,6 +373927,10 @@ export namespace Prisma {
      * @deprecated Use BioPageCountOutputTypeDefaultArgs instead
      */
     export type BioPageCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = BioPageCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use TaskFlowCountOutputTypeDefaultArgs instead
+     */
+    export type TaskFlowCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TaskFlowCountOutputTypeDefaultArgs<ExtArgs>
     /**
      * @deprecated Use UserDefaultArgs instead
      */
@@ -371208,6 +374531,10 @@ export namespace Prisma {
      * @deprecated Use WorkTimeEstimateDefaultArgs instead
      */
     export type WorkTimeEstimateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = WorkTimeEstimateDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use TaskFlowDefaultArgs instead
+     */
+    export type TaskFlowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TaskFlowDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

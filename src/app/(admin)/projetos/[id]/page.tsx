@@ -7,6 +7,7 @@ import ProjectDetail from "./ProjectDetail";
 import ProjectMateriais from "./ProjectMateriais";
 import { CLAUDE_ASSIGNEE, CLAUDE_LABEL } from "@/lib/project-ai";
 import { estimateTaskMinutes, loadWorkEstimates } from "@/lib/work-estimates";
+import { flowsForSteps } from "@/lib/task-flow";
 
 export const dynamic = "force-dynamic";
 
@@ -166,6 +167,7 @@ export default async function ProjectDetailPage({
     parentClickupTaskId: t.clickupTaskId ? (paiDe.get(t.clickupTaskId) ?? null) : null,
     subtarefasTotal: t.clickupTaskId ? (nFilhasDe.get(t.clickupTaskId) ?? 0) : 0,
     status:       (t as any).status ?? "NOVA",
+    flowStatus:   t.flowStatus ?? null,
     awaitingClient: t.awaitingClient,
     visibleToClient: t.visibleToClient,
     ignored:      t.ignoredAt != null,
@@ -248,12 +250,20 @@ export default async function ProjectDetailPage({
   const serviceStepsRaw = await prisma.projectService.findMany({
     where:   { projectId: project.id },
     orderBy: [{ order: "asc" }, { createdAt: "asc" }],
-    select:  { id: true, name: true, order: true, visibleToClient: true, clickupTaskId: true, serviceId: true, completedAt: true, service: { select: { name: true } } },
+    select:  { id: true, name: true, order: true, visibleToClient: true, clickupTaskId: true, serviceId: true, completedAt: true, taskFlowId: true, service: { select: { name: true } } },
   });
+  // Fluxo de status de cada etapa (o da etapa, senão o do serviço) + os fluxos
+  // da empresa, pra trocar o de uma etapa específica.
+  const [fluxosDasEtapas, fluxosEmpresa] = await Promise.all([
+    flowsForSteps(serviceStepsRaw.map((s) => s.id)),
+    prisma.taskFlow.findMany({ where: { companyId: project.setor.companyId }, orderBy: { createdAt: "asc" }, select: { id: true, name: true } }),
+  ]);
   const serviceSteps = serviceStepsRaw.map((s) => ({
     id: s.id, order: s.order, name: s.name || s.service?.name || "Serviço",
     visibleToClient: s.visibleToClient,
     completedAt: s.completedAt?.toISOString() ?? null, // etapa concluída → aba Concluído
+    flow: fluxosDasEtapas.get(s.id) ?? null, // passos personalizados das tarefas desta etapa
+    taskFlowId: s.taskFlowId ?? null,         // trocado na etapa (null = o do serviço)
     // Tarefa principal da etapa no ClickUp — a caixa usa pra reagrupar embaixo
     // da etapa as subtarefas que ainda não entraram nela.
     clickupTaskId: s.clickupTaskId ?? null,
@@ -301,6 +311,7 @@ export default async function ProjectDetailPage({
       companySetores={companySetores}
       companySegments={segmentosUsados.map((x) => x.type as string)}
       companyTags={companyTags}
+      companyFlows={fluxosEmpresa}
       accessUserIds={project.accessUsers.map((a) => a.userId)}
       activities={activities}
       clientCompanies={clientCompanies}

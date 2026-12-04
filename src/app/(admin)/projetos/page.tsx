@@ -106,6 +106,9 @@ export default async function ProjetosPage({
           </p>
         </div>
         <div className="flex items-center gap-3">
+          <Link href="/projetos/fluxos" className="text-slate-400 hover:text-white text-sm" title="Passos de cada tipo de serviço (ex.: mídias: criação → aprovação → agendada → publicada)">
+            🔀 Fluxos de status
+          </Link>
           <Link href="/projetos/tempo-estimado" className="text-slate-400 hover:text-white text-sm" title="Tempo médio por tipo de trabalho, usado no relatório do cliente">
             ⏱ Tempo estimado
           </Link>

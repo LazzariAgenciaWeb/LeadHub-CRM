@@ -28,6 +28,7 @@ import { DescricaoEditor } from "@/components/DescricaoRich";
 import { RichMessageBody } from "@/components/RichMessageBody";
 import { CLAUDE_ASSIGNEE, CLAUDE_LABEL } from "@/lib/project-ai";
 import { normalizeTags, sameTag, tagTone, TAG_MAX } from "@/lib/task-tags";
+import { effectiveFlowStatus, colorCls, type Flow } from "@/lib/task-flow-shared";
 
 type Project = {
   id:                  string;
@@ -122,6 +123,7 @@ type InternalTask = {
   parentClickupTaskId: string | null; // tarefa-mãe no ClickUp (null = primeiro nível)
   subtarefasTotal: number; // quantas subtarefas ela tem no ClickUp (0 = não é mãe)
   status:       string;  // NOVA | EM_PRODUCAO | AGUARDANDO_CLIENTE | APROVADO
+  flowStatus:   string | null; // passo do fluxo personalizado da etapa (null = 1º da fase)
   awaitingClient: boolean; // derivado do status
   visibleToClient: boolean; // aparece pro cliente no painel
   ignored:      boolean; // veio do ClickUp mas foi descartada — fora da fila
@@ -212,6 +214,11 @@ function describeEvent(e: TaskEvent): { icon: string; text: string; dot?: string
       return { icon: "✨", text: "criou a tarefa" };
     case "STATUS":
       return { icon: "🔄", text: `mudou o status: ${statusOf(e.fromText ?? "").label} → ${statusOf(e.toText ?? "").label}`, dot: statusOf(e.toText ?? "").dot };
+    case "FLOW_STATUS": {
+      // toText = "Nome|cor" (passo do fluxo personalizado da etapa)
+      const [nome, cor] = (e.toText ?? "").split("|");
+      return { icon: "🔄", text: e.fromText ? `mudou o status: ${e.fromText} → ${nome}` : `status: ${nome}`, dot: colorCls(cor).dot };
+    }
     case "ASSIGNEE":
       return { icon: "👤", text: e.toText ? `atribuiu a ${e.toText}` : "removeu o responsável" };
     case "DUE":
@@ -262,9 +269,10 @@ const NAV_SECTIONS: NavSection[] = [
 
 export default function ProjectDetail({
   project, availableUsers, companyUsers, companySetores, companySegments, companyTags, accessUserIds, activities, clientCompanies, openTasks, internalTasks, chamados,
-  catalogServices, serviceSteps, currentServiceId, materials, publicToken, contracts,
+  catalogServices, serviceSteps, currentServiceId, materials, publicToken, contracts, companyFlows = [],
 }: {
   project: Project;
+  companyFlows?: { id: string; name: string }[];
   availableUsers: { id: string; name: string }[];
   companyUsers: { id: string; name: string }[];
   companySetores: { id: string; name: string }[];
@@ -277,7 +285,7 @@ export default function ProjectDetail({
   internalTasks: InternalTask[];
   chamados: Chamado[];
   catalogServices: { id: string; name: string }[];
-  serviceSteps: { id: string; name: string; order: number; taskCount: number; doneCount: number; visibleToClient: boolean; clickupTaskId?: string | null; completedAt?: string | null }[];
+  serviceSteps: { id: string; name: string; order: number; taskCount: number; doneCount: number; visibleToClient: boolean; clickupTaskId?: string | null; completedAt?: string | null; flow?: Flow | null; taskFlowId?: string | null }[];
   currentServiceId: string | null;
   materials: { id: string; kind: string; taskId: string | null; stage: string | null; title: string; docHtml: string | null; url: string | null; ata: string | null; featured: boolean; visibleToClient: boolean }[];
   publicToken: string | null;
@@ -578,6 +586,7 @@ export default function ProjectDetail({
             availableUsers={availableUsers}
             internalTasks={internalTasks}
             companyTags={companyTags}
+            companyFlows={companyFlows}
             hasClickup={!!project.clickupListId}
             serviceSteps={serviceSteps}
             clientId={project.clientCompany?.id ?? null}
@@ -1361,7 +1370,7 @@ function CommentAttachmentCard({
  * Editor inline de uma tarefa: título, descrição, início/fim, e um atalho pra
  * adicionar link/anexo direto na tarefa (cria ProjectMaterial com taskId).
  */
-function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions = [], depOptions = [], serviceSteps, hasClickup, availableUsers, clientId = null, hasApprovalGroup = false }: { projectId: string; task: InternalTask; onClose: () => void; stageSuggestions: string[]; tagSuggestions?: string[]; depOptions?: DepOption[]; serviceSteps: { id: string; name: string; order: number; taskCount: number; doneCount: number }[]; hasClickup: boolean; availableUsers: { id: string; name: string }[]; clientId?: string | null; hasApprovalGroup?: boolean }) {
+function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions = [], depOptions = [], serviceSteps, hasClickup, availableUsers, clientId = null, hasApprovalGroup = false }: { projectId: string; task: InternalTask; onClose: () => void; stageSuggestions: string[]; tagSuggestions?: string[]; depOptions?: DepOption[]; serviceSteps: { id: string; name: string; order: number; taskCount: number; doneCount: number; flow?: Flow | null }[]; hasClickup: boolean; availableUsers: { id: string; name: string }[]; clientId?: string | null; hasApprovalGroup?: boolean }) {
   const router = useRouter();
   const [title, setTitle] = useState(task.title);
   const [stage, setStage] = useState(task.stage ?? "");
@@ -1374,6 +1383,10 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const dirtyRef = useRef(false);
   const [taskStatus, setTaskStatus] = useState(task.status);
+  const [flowStatus, setFlowStatus] = useState<string | null>(task.flowStatus);
+  // Fluxo de status da etapa escolhida (do serviço ou trocado na etapa).
+  const editorFlow = serviceSteps.find((s) => s.id === svcId)?.flow ?? null;
+  const flowAtual = effectiveFlowStatus(editorFlow, flowStatus, taskStatus);
   const [assigneeId, setAssigneeId] = useState(task.assigneeId ?? "");
   const [tags, setTags] = useState<string[]>(task.tags);
   const [deps, setDeps] = useState<string[]>(task.dependsOnIds);
@@ -1421,6 +1434,22 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
     return () => clearTimeout(id);
   }, [savedAt]);
 
+  // Passo do fluxo personalizado da etapa: grava o passo e a fase vem junto.
+  async function changeFlowStatus(id: string, phase: string) {
+    const antes = { s: taskStatus, f: flowStatus };
+    setTaskStatus(phase);
+    setFlowStatus(id);
+    setAutoSaving(true);
+    const res = await fetch(`/api/projetos/${projectId}/tasks/${task.id}`, {
+      method:  "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify({ flowStatus: id }),
+    }).catch(() => null);
+    setAutoSaving(false);
+    if (res?.ok) { setSavedAt(Date.now()); void loadEvents(); router.refresh(); }
+    else { setTaskStatus(antes.s); setFlowStatus(antes.f); }
+  }
+
   async function changeStatus(next: string) {
     setTaskStatus(next);
     setAutoSaving(true);
@@ -1441,7 +1470,13 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
     const res = await fetch(`/api/projetos/${projectId}/tasks/${task.id}`).catch(() => null);
     if (!res?.ok) return;
     const data = await res.json().catch(() => null);
-    if (Array.isArray(data?.events)) setEvents(data.events);
+    if (Array.isArray(data?.events)) {
+      // Troca de passo do fluxo já conta a história: esconde a troca de fase
+      // gravada no mesmo instante (senão aparece "mudou o status" duas vezes).
+      const list = data.events as TaskEvent[];
+      const flowAt = list.filter((e) => e.type === "FLOW_STATUS").map((e) => new Date(e.createdAt).getTime());
+      setEvents(list.filter((e) => e.type !== "STATUS" || !flowAt.some((t) => Math.abs(t - new Date(e.createdAt).getTime()) < 5000)));
+    }
   }
   useEffect(() => { void loadEvents(); }, [task.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const [matTitle, setMatTitle] = useState("");
@@ -1804,7 +1839,34 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
         </div>
       )}
 
-      {/* Trilha de status (uma linha inteira) — ação principal */}
+      {/* Trilha de status (uma linha inteira) — ação principal. Etapa com
+          fluxo personalizado mostra os passos do fluxo no lugar das 4 fases. */}
+      {editorFlow ? (
+        <div className="shrink-0 mb-2 flex flex-wrap items-center gap-1" title={`Fluxo: ${editorFlow.name}`}>
+          {editorFlow.statuses.map((s, i) => {
+            const cur = editorFlow.statuses.findIndex((x) => x.id === flowAtual?.id);
+            const isCur = s.id === flowAtual?.id;
+            const passed = i < cur;
+            const c = colorCls(s.color);
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => { if (!isCur) void changeFlowStatus(s.id, s.phase); }}
+                title={`Marcar como ${s.name}`}
+                className={`${editorFlow.statuses.length <= 5 ? "flex-1" : ""} flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-md border text-[11px] font-semibold transition-colors ${
+                  isCur ? c.badge : passed
+                    ? "bg-[#0f1729] border-[#1e2d45] text-slate-400"
+                    : "bg-[#0a0f1a] border-[#1e2d45] text-slate-600 hover:text-slate-300"
+                }`}
+              >
+                <span className={`w-1.5 h-1.5 rounded-full ${isCur || passed ? c.dot : "bg-slate-700"}`} />
+                {s.name}
+              </button>
+            );
+          })}
+        </div>
+      ) : (
       <div className="shrink-0 mb-2 flex items-center gap-1">
         {TASK_STATUS.map((s, i) => {
           const cur = TASK_STATUS.findIndex((x) => x.id === taskStatus);
@@ -1828,6 +1890,7 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
           );
         })}
       </div>
+      )}
 
       <TaskApprovalBar
         projectId={projectId}
@@ -2477,9 +2540,11 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
  */
 function ProjectTasksCard({
   projectId, availableUsers, internalTasks, companyTags = [], hasClickup, serviceSteps, clientId = null, clientName = "", hasApprovalGroup = false,
-  chamados = [],
+  chamados = [], companyFlows = [],
 }: {
   projectId: string;
+  /** Fluxos de status da empresa — pra trocar o de uma etapa. */
+  companyFlows?: { id: string; name: string }[];
   /** Chamados do projeto — os ligados a uma etapa aparecem dentro dela. */
   chamados?: Chamado[];
   /** Nome do cliente (ou do projeto, se não tem cliente) — início do caminho no modal da tarefa. */
@@ -2492,7 +2557,7 @@ function ProjectTasksCard({
   availableUsers: { id: string; name: string }[];
   internalTasks: InternalTask[];
   hasClickup: boolean;
-  serviceSteps: { id: string; name: string; order: number; taskCount: number; doneCount: number; completedAt?: string | null }[];
+  serviceSteps: { id: string; name: string; order: number; taskCount: number; doneCount: number; completedAt?: string | null; flow?: Flow | null; taskFlowId?: string | null }[];
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -2679,6 +2744,18 @@ function ProjectTasksCard({
     router.refresh();
   }
 
+  // Troca o fluxo de status de UMA etapa (null = volta pro do serviço).
+  async function setEtapaFlow(stepId: string, taskFlowId: string | null) {
+    setEtapaBusy(stepId);
+    await fetch(`/api/projetos/${projectId}/servicos/${stepId}`, {
+      method:  "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify({ taskFlowId }),
+    }).catch(() => null);
+    setEtapaBusy(null);
+    router.refresh();
+  }
+
   // Etiqueta em massa: soma (ou tira) sem mexer nas outras etiquetas de cada tarefa.
   async function applyBulkTag(mode: "add" | "remove") {
     const tags = normalizeTags(bulkTag);
@@ -2730,6 +2807,15 @@ function ProjectTasksCard({
       headers: { "Content-Type": "application/json" },
       body:    JSON.stringify({ done: !t.done }),
     });
+    router.refresh();
+  }
+
+  async function setFlowStatus(t: InternalTask, flowStatus: string) {
+    await fetch(`/api/projetos/${projectId}/tasks/${t.id}`, {
+      method:  "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify({ flowStatus }),
+    }).catch(() => {});
     router.refresh();
   }
 
@@ -3170,15 +3256,33 @@ function ProjectTasksCard({
 
               <div className="flex items-center gap-2 flex-none pt-0.5">
                 {/* Status — troca sem abrir a tarefa */}
-                <select
-                  value={t.status}
-                  onClick={(e) => e.stopPropagation()}
-                  onChange={(e) => { e.stopPropagation(); setStatus(t, e.target.value); }}
-                  title="Status da tarefa"
-                  className={`text-[10px] font-semibold rounded-full border px-1.5 py-0.5 cursor-pointer focus:outline-none appearance-none text-center ${statusOf(t.status).badge}`}
-                >
-                  {TASK_STATUS.map((s) => <option key={s.id} value={s.id} className="bg-[#0f1729] text-slate-200">{s.label}</option>)}
-                </select>
+                {(() => {
+                  // Etapa com fluxo personalizado: o select lista os passos do fluxo.
+                  const fl = t.projectServiceId ? serviceSteps.find((x) => x.id === t.projectServiceId)?.flow : null;
+                  const eff = effectiveFlowStatus(fl, t.flowStatus, t.status);
+                  if (fl && eff) return (
+                    <select
+                      value={eff.id}
+                      onClick={(e) => e.stopPropagation()}
+                      onChange={(e) => { e.stopPropagation(); setFlowStatus(t, e.target.value); }}
+                      title={`Status da tarefa · fluxo ${fl.name}`}
+                      className={`text-[10px] font-semibold rounded-full border px-1.5 py-0.5 cursor-pointer focus:outline-none appearance-none text-center max-w-36 truncate ${colorCls(eff.color).badge}`}
+                    >
+                      {fl.statuses.map((s) => <option key={s.id} value={s.id} className="bg-[#0f1729] text-slate-200">{s.name}</option>)}
+                    </select>
+                  );
+                  return (
+                    <select
+                      value={t.status}
+                      onClick={(e) => e.stopPropagation()}
+                      onChange={(e) => { e.stopPropagation(); setStatus(t, e.target.value); }}
+                      title="Status da tarefa"
+                      className={`text-[10px] font-semibold rounded-full border px-1.5 py-0.5 cursor-pointer focus:outline-none appearance-none text-center ${statusOf(t.status).badge}`}
+                    >
+                      {TASK_STATUS.map((s) => <option key={s.id} value={s.id} className="bg-[#0f1729] text-slate-200">{s.label}</option>)}
+                    </select>
+                  );
+                })()}
                 {inline?.id === t.id && inline.field === "dueDate" ? (
                   <input
                     type="date"
@@ -3370,6 +3474,21 @@ function ProjectTasksCard({
                   <span className={`text-[13px] font-semibold tracking-tight ${muted ? "text-slate-400" : "text-white"}`}>{label}</span>
                 )}
                 <div className="flex items-center gap-2 flex-none">
+                  {stepId && companyFlows.length > 0 && (() => {
+                    const st = serviceSteps.find((x) => x.id === stepId);
+                    return (
+                      <select
+                        value={st?.taskFlowId ?? ""}
+                        onChange={(e) => setEtapaFlow(stepId, e.target.value || null)}
+                        disabled={etapaBusy === stepId}
+                        title="Fluxo de status das tarefas desta etapa"
+                        className="text-[10px] text-slate-500 hover:text-slate-200 bg-transparent border border-transparent hover:border-[#1e2d45] rounded-full px-1.5 py-0.5 cursor-pointer focus:outline-none max-w-40 truncate"
+                      >
+                        <option value="" className="bg-[#0f1729]">{st?.flow && !st.taskFlowId ? `🔀 ${st.flow.name}` : "🔀 Fluxo do serviço"}</option>
+                        {companyFlows.map((f) => <option key={f.id} value={f.id} className="bg-[#0f1729]">🔀 {f.name}</option>)}
+                      </select>
+                    );
+                  })()}
                   {stepId && (completedAt ? (
                     <>
                       <span className="text-[10px] font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-2 py-0.5">

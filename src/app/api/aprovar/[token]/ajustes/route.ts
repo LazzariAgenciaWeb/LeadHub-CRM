@@ -25,13 +25,14 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
   const task = await prisma.projectTask.findUnique({
     where: { approvalToken: token },
     select: {
-      id: true, title: true, status: true, projectId: true, comments: true, clickupTaskId: true, assigneeId: true,
+      id: true, title: true, status: true, approvedAt: true, projectId: true, comments: true, clickupTaskId: true, assigneeId: true,
       approvalRound: true, approvalFileIds: true, approvalLinks: true, approvalSentAt: true,
       project: { select: { setor: { select: { companyId: true } } } },
     },
   });
   if (!task) return NextResponse.json({ error: "Link inválido" }, { status: 404 });
-  if (task.status === "APROVADO") return NextResponse.json({ error: "Esta peça já foi aprovada." }, { status: 409 });
+  // Aprovada (inclusive quando o fluxo segue pra "agendar" depois de aprovar).
+  if (task.status === "APROVADO" || (task.approvedAt && task.status !== "AGUARDANDO_CLIENTE")) return NextResponse.json({ error: "Esta peça já foi aprovada." }, { status: 409 });
   if (task.approvalRound < 1) return NextResponse.json({ error: "Esta peça ainda não foi enviada pra aprovação." }, { status: 409 });
 
   const order = await pieceOrder(task);

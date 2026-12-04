@@ -2,6 +2,8 @@ import { prisma } from "@/lib/prisma";
 import { fetchClickupTaskDescription, fetchClickupTaskComments, getClickupSettings, fetchClickupTaskLite, type ClickupTaskLite } from "@/lib/clickup";
 import { listClickupAttachments } from "@/lib/clickup-files";
 import { readComments, sanitizeComments } from "@/lib/checklist";
+import { flowForStep } from "@/lib/task-flow";
+import { findStatusByName, phaseFields } from "@/lib/task-flow-shared";
 
 export type LinkedTask = {
   id: string;
@@ -10,10 +12,13 @@ export type LinkedTask = {
   description: string | null;
   updatedAt: Date;
   done: boolean;
+  projectServiceId?: string | null;
+  flowStatus?: string | null;
 };
 
 export const LINKED_TASK_SELECT = {
   id: true, clickupTaskId: true, comments: true, description: true, updatedAt: true, done: true,
+  projectServiceId: true, flowStatus: true,
 } as const;
 
 /**
@@ -86,6 +91,22 @@ export async function pullClickupIntoTask(apiToken: string, lt: LinkedTask, src:
         ? { done: false, completedAt: null, status: "EM_PRODUCAO" }
         : {};
 
+  // Fluxo personalizado da etapa: status do ClickUp com o MESMO NOME de um
+  // status do fluxo traz ele pra cá (e a fase junto). Vale quando o ClickUp
+  // mudou depois daqui, ou quando a tarefa ainda não tem status do fluxo
+  // (recém-importada / fluxo recém-ligado ao serviço). Sem nome igual, fica o
+  // concluir/reabrir de sempre.
+  let statusChange: Record<string, unknown> = doneChange;
+  if (src.statusName && lt.projectServiceId) {
+    const flow = await flowForStep(lt.projectServiceId, { cached: true }).catch(() => null);
+    const st = flow ? findStatusByName(flow, src.statusName) : null;
+    if (st) {
+      statusChange = st.id !== lt.flowStatus && (remoteWins || !lt.flowStatus)
+        ? { ...phaseFields(st.phase, { keepCompletedAt: lt.done }), flowStatus: st.id }
+        : {};
+    }
+  }
+
   await prisma.projectTask.update({
     where: { id: lt.id },
     data: {
@@ -93,7 +114,7 @@ export async function pullClickupIntoTask(apiToken: string, lt: LinkedTask, src:
       ...(desc ? { description: desc } : {}),
       ...(remoteWins ? { dueDate:   src.dueDate   != null ? new Date(src.dueDate)   : null } : {}),
       ...(remoteWins ? { startDate: src.startDate != null ? new Date(src.startDate) : null } : {}),
-      ...doneChange,
+      ...statusChange,
       ...(mergedComments ? { comments: mergedComments } : {}),
     },
   }).catch(() => {});

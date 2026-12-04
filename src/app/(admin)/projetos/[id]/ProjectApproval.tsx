@@ -131,7 +131,8 @@ export function ApprovalCard({
 
   const waiting = tasks.filter((t) => t.status === "AGUARDANDO_CLIENTE" && t.approval?.sentAt);
   const approved = tasks
-    .filter((t) => t.status === "APROVADO" && t.approval?.approvedAt)
+    // Aprovada = fase concluída OU aprovada pelo link e seguindo o fluxo (ex.: "Aprovada → agendar").
+    .filter((t) => t.approval?.approvedAt && t.status !== "AGUARDANDO_CLIENTE")
     .sort((a, b) => (b.approval!.approvedAt! > a.approval!.approvedAt! ? 1 : -1))
     .slice(0, 5);
 
@@ -313,6 +314,8 @@ export function TaskApprovalBar({
   }
 
   const waiting = status === "AGUARDANDO_CLIENTE" && approval?.sentAt;
+  // Aprovada pelo link mesmo que o fluxo tenha seguido (ex.: "Aprovada → agendar").
+  const aprovada = !!approval?.approvedAt && status !== "AGUARDANDO_CLIENTE";
   // Peça aprovada trava o envio — a não ser que haja texto destacado (📌)
   // esperando aprovação, como a legenda depois das fotos.
   const textoAposAprovar = status === "APROVADO" && hasHighlights;
@@ -324,8 +327,8 @@ export function TaskApprovalBar({
     <div className="shrink-0 mb-2 flex items-center gap-2 flex-wrap text-[11px] bg-[#0a0f1a] border border-[#1e2d45] rounded-lg px-2.5 py-1.5">
       <span className="text-slate-500">Aprovação:</span>
       {!approval && <span className="text-slate-400">anexe a peça ou escreva no descritivo e envie</span>}
-      {approval && status === "APROVADO" && approval.approvedAt && (
-        <span className="text-emerald-300">✓ aprovada por {approval.approvedBy ?? "cliente"} em {fmt(approval.approvedAt)}</span>
+      {approval && aprovada && (
+        <span className="text-emerald-300">✓ aprovada por {approval.approvedBy ?? "cliente"} em {fmt(approval.approvedAt!)}</span>
       )}
       {waiting && (
         <span className="text-amber-300">
@@ -333,7 +336,7 @@ export function TaskApprovalBar({
           {approval!.nudgeCount > 0 && ` · ${approval!.nudgeCount} lembrete${approval!.nudgeCount > 1 ? "s" : ""}`}
         </span>
       )}
-      {approval && !waiting && status !== "APROVADO" && <span className="text-slate-400">v{approval.round} voltou pra ajuste</span>}
+      {approval && !waiting && !aprovada && status !== "APROVADO" && <span className="text-slate-400">v{approval.round} voltou pra ajuste</span>}
       <span className="ml-auto flex items-center gap-2">
         {token && <CopyLink token={token} />}
         <button

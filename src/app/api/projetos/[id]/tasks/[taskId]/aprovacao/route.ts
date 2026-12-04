@@ -9,6 +9,7 @@ import {
   newApprovalToken, approvalUrl, latestVersionComment, resolveGroupInstanceId, sendMessageText, collectApprovalFiles, readFileIds, collectApprovalLinks, readLinks,
 } from "@/lib/approval";
 import { deliverScheduledMessage } from "@/lib/scheduled-send";
+import { flowMove, flowEventRow, pushFlowStatusToClickup } from "@/lib/task-flow";
 
 // POST /api/projetos/[id]/tasks/[taskId]/aprovacao
 // Body: { send?: boolean }  (default true)
@@ -134,6 +135,10 @@ export async function POST(
   const round = sameRound ? task.approvalRound : task.approvalRound + 1;
   const now   = new Date();
 
+  // Fluxo da etapa: "enviou pra aprovação" vai pro status configurado (ex.:
+  // "Aguardando aprovação") e reflete no ClickUp com o mesmo nome.
+  const mov = await flowMove(task, "send");
+
   await prisma.projectTask.update({
     where: { id: taskId },
     data: {
@@ -152,6 +157,7 @@ export async function POST(
       approvedAt:         null,
       approvedByName:     null,
       status:             "AGUARDANDO_CLIENTE",
+      flowStatus:         mov.target?.id ?? null,
       awaitingClient:     true,
       done:               false,
       completedAt:        null,
@@ -167,9 +173,14 @@ export async function POST(
         : []),
       // fromText = arquivos desta rodada (ids) — a linha do tempo do cliente
       // mostra as miniaturas do que foi enviado em cada versão.
+      ...flowEventRow({ taskId, projectId: id, authorId: userId ?? null, authorName: userName ?? null }, mov.before, mov.target),
       { taskId, projectId: id, type: "APPROVAL_SENT", fromText: fileIds.join(","), toText: `Rodada ${round}${onlyText ? " · só texto" : ""}${sameRound ? " · reenviada" : ""}${send ? " · no grupo" : " · link gerado"}`, authorId: userId ?? null, authorName: userName ?? null },
     ],
   }).catch(() => {});
+
+  if (mov.target && mov.target.id !== mov.before?.id) {
+    await pushFlowStatusToClickup(task.project.setor.companyId, task.clickupTaskId, mov.target.name);
+  }
 
   let delivery: "sent" | "failed" | "skipped" | null = null;
   if (send && instanceId) {

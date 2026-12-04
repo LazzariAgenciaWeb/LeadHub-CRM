@@ -274,7 +274,9 @@ export default async function AprovarPage({ params }: { params: Promise<{ token:
       clientName={task.project.clientCompany?.name ?? null}
       projectName={task.project.name}
       panelToken={task.project.publicToken}
-      status={task.status}
+      // Aprovada e já seguindo o fluxo (ex.: "Aprovada → agendar"): pro cliente
+      // continua "aprovada" — o resto do fluxo é trabalho interno.
+      status={task.approvedAt && task.status !== "AGUARDANDO_CLIENTE" ? "APROVADO" : task.status}
       round={task.approvalRound}
       sentAt={task.approvalSentAt?.toISOString() ?? null}
       dueDate={task.dueDate?.toISOString() ?? null}

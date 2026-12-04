@@ -6,6 +6,8 @@ import { getClickupSettings, addCommentToClickupTask, markClickupTaskDone } from
 import { resolveGroupInstanceId, pieceFileIds } from "@/lib/approval";
 import { deliverScheduledMessage } from "@/lib/scheduled-send";
 import { sendAdjustments, adjustmentLine, authorsOf, ADJ_SELECT } from "@/lib/approval-adjustments";
+import { flowMove, flowEventRow, setClickupStatusByName } from "@/lib/task-flow";
+import { phaseFields } from "@/lib/task-flow-shared";
 
 // POST /api/aprovar/[token]
 // Body: { action: "approve" | "send" | "adjust", name: string, text?: string, force?: boolean,
@@ -35,6 +37,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
     where: { approvalToken: token },
     select: {
       id: true, title: true, status: true, comments: true, clickupTaskId: true, projectId: true,
+      projectServiceId: true, flowStatus: true, approvedAt: true,
       approvalCommentAt: true, approvalRound: true, approvalFileIds: true, approvalLinks: true, approvalSentAt: true,
       project: { select: { approvalGroupJid: true, setor: { select: { companyId: true } } } },
     },
@@ -54,7 +57,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
 
   if (task.status !== "AGUARDANDO_CLIENTE") {
     return NextResponse.json(
-      { error: task.status === "APROVADO" ? "Esta peça já foi aprovada." : "Esta peça já voltou pra equipe ajustar." },
+      { error: task.status === "APROVADO" || task.approvedAt ? "Esta peça já foi aprovada." : "Esta peça já voltou pra equipe ajustar." },
       { status: 409 },
     );
   }
@@ -85,14 +88,21 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
   const clientText = `✓ Aprovado por ${name}${text ? `\n${text}` : ""}${obs}`;
   const clientComment: TaskComment = { text: clientText.slice(0, 2000), at: new Date().toISOString(), by: "client" };
 
-  // ClickUp (best-effort): comentário do cliente + conclusão.
+  // Fluxo da etapa: aprovada pode ir pra um status que ainda não conclui
+  // (mídias: "Aprovada → agendar" — falta agendar e publicar).
+  const mov = await flowMove(task, "approve");
+
+  // ClickUp (best-effort): comentário do cliente + conclusão (ou o status do fluxo).
   if (task.clickupTaskId) {
     try {
       const settings = await getClickupSettings(task.project.setor.companyId);
       if (settings?.apiToken) {
         const cid = await addCommentToClickupTask({ apiToken: settings.apiToken, taskId: task.clickupTaskId, comment: `[Cliente] ${clientText}` });
         if (cid) clientComment.cid = cid;
-        await markClickupTaskDone(settings.apiToken, task.clickupTaskId, settings.statusChamadoConcluido);
+        const flowOk = mov.target ? await setClickupStatusByName(settings.apiToken, task.clickupTaskId, mov.target.name) : false;
+        if (!flowOk && mov.phase === "APROVADO") {
+          await markClickupTaskDone(settings.apiToken, task.clickupTaskId, settings.statusChamadoConcluido);
+        }
       }
     } catch { /* silencioso */ }
   }
@@ -102,10 +112,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
   const r = await prisma.projectTask.updateMany({
     where: { id: task.id, status: "AGUARDANDO_CLIENTE" },
     data: {
-      status:         "APROVADO",
-      awaitingClient: false,
-      done:           true,
-      completedAt:    now,
+      ...phaseFields(mov.phase),
+      ...(mov.phase === "APROVADO" ? { completedAt: now } : {}),
+      flowStatus:     mov.target?.id ?? null,
       approvedAt:     now,
       approvedByName: name,
       // A rodada fecha: o que o cliente aprovou vira a lista da versão.
@@ -124,7 +133,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
 
   await prisma.projectTaskEvent.createMany({
     data: [
-      { taskId: task.id, projectId: task.projectId, type: "STATUS", fromText: "AGUARDANDO_CLIENTE", toText: "APROVADO", authorName: name, byClient: true },
+      { taskId: task.id, projectId: task.projectId, type: "STATUS", fromText: "AGUARDANDO_CLIENTE", toText: mov.phase, authorName: name, byClient: true },
+      ...flowEventRow({ taskId: task.id, projectId: task.projectId, authorName: name, byClient: true }, mov.before, mov.target),
       { taskId: task.id, projectId: task.projectId, type: "COMMENT", toText: clientText.slice(0, 500), authorName: name, byClient: true },
     ],
   }).catch(() => {});

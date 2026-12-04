@@ -19,6 +19,8 @@ import { DEFAULT_SEGMENTS, normalizeSegment, segmentLabel } from "@/lib/project-
 import { normalizeTags, sameTag } from "@/lib/task-tags";
 import { cleanDependencies } from "@/lib/task-deps";
 import { reopenEtapaIfCompleted } from "@/lib/etapa-status";
+import { flowForStep, flowsForSteps, setClickupStatusByName } from "@/lib/task-flow";
+import { effectiveFlowStatus, findStatusByName, phaseFields, PHASE_LABEL, type FlowStatus } from "@/lib/task-flow-shared";
 
 /**
  * Etapas e tarefas de projeto pelo assistente.
@@ -52,7 +54,7 @@ async function loadTask(id: string, companyId: string) {
     where: { id, project: { setor: { companyId } } },
     select: {
       id: true, title: true, description: true, status: true, done: true, dueDate: true,
-      comments: true, clickupTaskId: true, projectServiceId: true, assigneeId: true, aiAssignedAt: true,
+      comments: true, clickupTaskId: true, projectServiceId: true, assigneeId: true, aiAssignedAt: true, flowStatus: true,
       project: {
         select: { id: true, name: true, clickupListId: true, setor: { select: { companyId: true } } },
       },
@@ -83,7 +85,7 @@ function isClaude(v: string | undefined | null): boolean {
 export const listarEtapasProjeto: ToolDef<{ projetoId: string }> = {
   name: "listar_etapas_projeto",
   description:
-    "Lista as etapas de um projeto na ordem (use listar_projetos pra achar o projetoId). Retorna id, nome, ordem, se a etapa está concluída e quantas tarefas abertas e concluídas cada etapa tem. O id daqui é o etapaId usado em criar_tarefa_projeto, listar_tarefas_projeto e atualizar_tarefa_projeto.",
+    "Lista as etapas de um projeto na ordem (use listar_projetos pra achar o projetoId). Retorna id, nome, ordem, se a etapa está concluída, quantas tarefas abertas e concluídas cada etapa tem e o fluxo de status personalizado da etapa (passos, com a fase de cada um) quando houver — use o NOME do passo no status de atualizar_tarefa_projeto. O id daqui é o etapaId usado em criar_tarefa_projeto, listar_tarefas_projeto e atualizar_tarefa_projeto.",
   input_schema: {
     type: "object",
     properties: { projetoId: { type: "string" } },
@@ -93,7 +95,12 @@ export const listarEtapasProjeto: ToolDef<{ projetoId: string }> = {
     const project = await loadProject(projetoId, ctx.companyId);
     if (!project) return fail("Projeto não encontrado. Use listar_projetos pra conferir o projetoId.");
 
-    const etapas = await listEtapas(project.id);
+    const etapasRaw = await listEtapas(project.id);
+    const fluxos = await flowsForSteps(etapasRaw.map((e) => e.id));
+    const etapas = etapasRaw.map((e) => {
+      const f = fluxos.get(e.id);
+      return { ...e, fluxo: f ? { nome: f.name, passos: f.statuses.map((x) => `${x.name} (${PHASE_LABEL[x.phase]})`) } : null };
+    });
     if (etapas.length === 0) {
       return ok(
         `O projeto "${project.name}" ainda não tem etapas. Use criar_etapa_projeto pra criar a primeira (ex.: "Novembro/2026").`,
@@ -103,7 +110,8 @@ export const listarEtapasProjeto: ToolDef<{ projetoId: string }> = {
 
     const lines = etapas.map((e, i) =>
       `${String(i + 1).padStart(2, "0")}. ${e.label} · id=${e.id} · ordem ${e.order}${e.completedAt ? ` · ✓ ETAPA CONCLUÍDA em ${fmtDate(e.completedAt)}` : ""} · ${e.abertas} aberta(s), ${e.feitas} concluída(s)` +
-      (e.clickupTaskId ? "" : " · sem tarefa principal no ClickUp"),
+      (e.clickupTaskId ? "" : " · sem tarefa principal no ClickUp") +
+      (e.fluxo ? `\n    🔀 fluxo "${e.fluxo.nome}": ${e.fluxo.passos.join(" → ")}` : ""),
     );
     return ok(
       `Etapas de "${project.name}":\n${lines.join("\n")}`,
@@ -220,7 +228,7 @@ export const listarTarefasProjeto: ToolDef<{
       },
       select: {
         id: true, title: true, description: true, status: true, done: true, dueDate: true, tags: true, dependsOnIds: true, checklist: true,
-        clickupTaskId: true, aiAssignedAt: true, comments: true,
+        clickupTaskId: true, aiAssignedAt: true, comments: true, flowStatus: true, projectServiceId: true,
         assignee: { select: { name: true } },
         project: { select: { id: true, name: true, clientCompany: { select: { id: true, name: true } } } },
         projectService: { select: { id: true, name: true, service: { select: { name: true } } } },
@@ -243,8 +251,10 @@ export const listarTarefasProjeto: ToolDef<{
       ? await prisma.projectTask.findMany({ where: { id: { in: depIds } }, select: { id: true, title: true, done: true } })
       : [];
     const depById = new Map(depRows.map((d) => [d.id, d]));
+    const fluxos = await flowsForSteps(rows.map((t) => t.projectServiceId ?? "").filter(Boolean));
 
     const data = rows.map((t) => {
+      const passo = effectiveFlowStatus(t.projectServiceId ? fluxos.get(t.projectServiceId) : null, t.flowStatus, t.status);
       const comentarios = readComments(t.comments).slice(-3).map((c) => ({ autor: autorDe(c), data: c.at, texto: trecho(c.text, 400) }));
       return {
         id: t.id, titulo: t.title,
@@ -255,7 +265,7 @@ export const listarTarefasProjeto: ToolDef<{
         checklist: readChecklist(t.checklist).map((c, i) => ({ n: i + 1, item: c.text, feito: c.done })),
         dependeDe: t.dependsOnIds.filter((id) => depById.has(id)),
         aguardando: t.done ? [] : t.dependsOnIds.map((id) => depById.get(id)).filter((d) => d && !d.done).map((d) => ({ id: d!.id, titulo: d!.title })),
-        status: t.status, concluida: t.done, prazo: t.dueDate,
+        status: t.status, statusFluxo: passo?.name ?? null, concluida: t.done, prazo: t.dueDate,
         responsavel: t.aiAssignedAt ? CLAUDE_LABEL : (t.assignee?.name ?? null),
         dono: t.assignee?.name ?? null, comClaudeDesde: t.aiAssignedAt,
         link: taskLink(t.project.id, t.id),
@@ -267,7 +277,7 @@ export const listarTarefasProjeto: ToolDef<{
 
     const lines = data.map((t) =>
       `- ${t.titulo} · id=${t.id}` +
-      `\n    ${t.cliente ?? "sem cliente"} › ${t.projeto} › ${t.etapa ?? "sem etapa"}${t.etiquetas.length ? ` · 🏷 ${t.etiquetas.join(", ")}` : ""} · ${STATUS_LABEL[t.status] ?? t.status}` +
+      `\n    ${t.cliente ?? "sem cliente"} › ${t.projeto} › ${t.etapa ?? "sem etapa"}${t.etiquetas.length ? ` · 🏷 ${t.etiquetas.join(", ")}` : ""} · ${t.statusFluxo ?? STATUS_LABEL[t.status] ?? t.status}` +
       (t.aguardando.length ? ` · ⏳ aguardando: ${t.aguardando.map((d) => d.titulo).join(" · ")}` : "") +
       (t.checklist.length ? ` · ☑ checklist ${t.checklist.filter((c) => c.feito).length}/${t.checklist.length}` : "") +
       ` · ${t.responsavel ?? "sem responsável"}${t.comClaudeDesde ? ` (dono: ${t.dono ?? "—"})` : ""} · prazo ${fmtDate(t.prazo)}` +
@@ -324,12 +334,12 @@ export const atualizarTarefaProjeto: ToolDef<{
 }> = {
   name: "atualizar_tarefa_projeto",
   description:
-    "Atualiza uma tarefa de projeto (id de listar_tarefas_projeto). Só mexe nos campos enviados. status: NOVA, EM_PRODUCAO, AGUARDANDO_CLIENTE ou APROVADO (APROVADO conclui; qualquer outro reabre). dueDate em ISO 8601 com fuso -03:00, null remove o prazo. etapaId move de etapa (de listar_etapas_projeto) — no ClickUp a tarefa passa a ser subtarefa da tarefa principal dessa etapa. assigneeId='claude' despacha pro Claude (IA); um id de usuário (listar_usuarios) devolve pra essa pessoa e tira do Claude — ao terminar, devolva pro dono (campo dono de listar_tarefas_projeto). Etiquetas: adicionarEtiquetas/removerEtiquetas somam ou tiram sem mexer nas outras; etiquetas substitui a lista inteira ([] limpa). Etiqueta só existe no GoHub. dependeDe: ids de tarefas DO MESMO PROJETO que precisam estar concluídas antes desta (ex.: agendar post depende de 'acesso às mídias') — substitui a lista, [] limpa; só gera aviso 'aguardando', não trava, e não vai pro ClickUp. No ClickUp refletem: título, descrição, prazo, etapa, concluir (APROVADO) e reabrir. NÃO refletem: responsável (o Claude só existe no GoHub) e os status intermediários (NOVA/EM_PRODUCAO/AGUARDANDO_CLIENTE) — só concluir/reabrir mudam o status lá.",
+    "Atualiza uma tarefa de projeto (id de listar_tarefas_projeto). Só mexe nos campos enviados. status: NOVA, EM_PRODUCAO, AGUARDANDO_CLIENTE ou APROVADO (APROVADO conclui; qualquer outro reabre) — ou, quando a etapa tem fluxo de status personalizado (listar_etapas_projeto mostra os passos), o NOME do passo (ex.: 'Criação de arte', 'Agendada', 'Publicada / Finalizada'); a fase vem junto e o ClickUp recebe o status de mesmo nome. dueDate em ISO 8601 com fuso -03:00, null remove o prazo. etapaId move de etapa (de listar_etapas_projeto) — no ClickUp a tarefa passa a ser subtarefa da tarefa principal dessa etapa. assigneeId='claude' despacha pro Claude (IA); um id de usuário (listar_usuarios) devolve pra essa pessoa e tira do Claude — ao terminar, devolva pro dono (campo dono de listar_tarefas_projeto). Etiquetas: adicionarEtiquetas/removerEtiquetas somam ou tiram sem mexer nas outras; etiquetas substitui a lista inteira ([] limpa). Etiqueta só existe no GoHub. dependeDe: ids de tarefas DO MESMO PROJETO que precisam estar concluídas antes desta (ex.: agendar post depende de 'acesso às mídias') — substitui a lista, [] limpa; só gera aviso 'aguardando', não trava, e não vai pro ClickUp. No ClickUp refletem: título, descrição, prazo, etapa, concluir (APROVADO), reabrir e o passo do fluxo (quando a lista do ClickUp tem um status com o mesmo nome). NÃO refletem: responsável (o Claude só existe no GoHub) e as fases intermediárias sem fluxo (NOVA/EM_PRODUCAO/AGUARDANDO_CLIENTE).",
   input_schema: {
     type: "object",
     properties: {
       id: { type: "string" },
-      status: { type: "string", enum: [...STATUSES] },
+      status: { type: "string", description: "NOVA | EM_PRODUCAO | AGUARDANDO_CLIENTE | APROVADO, ou o NOME de um passo do fluxo da etapa (ex.: 'Agendada')" },
       dueDate: { type: ["string", "null"], description: "ISO 8601 com fuso -03:00. null remove o prazo." },
       assigneeId: { type: "string", description: "'claude' = despacha pro Claude (IA); id de usuário (listar_usuarios) = devolve pra ele" },
       etapaId: { type: "string", description: "Etapa de destino (de listar_etapas_projeto)" },
@@ -394,17 +404,40 @@ export const atualizarTarefaProjeto: ToolDef<{
       data.assignee = { connect: { id: u.id } }; data.aiAssignedAt = null;
       mudou.push(`responsável → ${u.name}${task.aiAssignedAt ? " (saiu do Claude)" : ""}`);
     }
+    // Fluxo da etapa (a de destino, se está mudando de etapa).
+    const etapaFinal = input.etapaId ?? task.projectServiceId;
+    const flow = (input.status !== undefined || input.etapaId !== undefined) ? await flowForStep(etapaFinal) : null;
+    const flowAntes = effectiveFlowStatus(await flowForStep(task.projectServiceId), task.flowStatus, task.status);
+    let flowDepois: FlowStatus | null = null;
+    let novaFase: string = task.status;
     if (input.status !== undefined) {
-      if (!(STATUSES as readonly string[]).includes(input.status)) {
-        return fail(`status inválido. Use um de: ${STATUSES.join(", ")}.`);
+      const st = String(input.status).trim();
+      const base = st.toUpperCase();
+      if ((STATUSES as readonly string[]).includes(base)) {
+        // status é a fonte única: done/completedAt/awaitingClient derivam dele.
+        Object.assign(data, phaseFields(base as (typeof STATUSES)[number]));
+        novaFase = base;
+        mudou.push(`status → ${STATUS_LABEL[base]}`);
+      } else {
+        const alvo = flow ? findStatusByName(flow, st) : null;
+        if (!alvo) {
+          return fail(flow
+            ? `"${st}" não é um passo do fluxo "${flow.name}". Passos: ${flow.statuses.map((x) => x.name).join(" · ")}. Ou use ${STATUSES.join(", ")}.`
+            : `status inválido. Esta etapa não tem fluxo personalizado — use um de: ${STATUSES.join(", ")}.`);
+        }
+        Object.assign(data, phaseFields(alvo.phase, { keepCompletedAt: task.done }));
+        data.flowStatus = alvo.id;
+        flowDepois = alvo;
+        novaFase = alvo.phase;
+        mudou.push(`status → ${alvo.name}`);
       }
-      // status é a fonte única: done/completedAt/awaitingClient derivam dele.
-      data.status         = input.status;
-      data.done           = input.status === "APROVADO";
-      data.completedAt    = input.status === "APROVADO" ? new Date() : null;
-      data.awaitingClient = input.status === "AGUARDANDO_CLIENTE";
-      mudou.push(`status → ${STATUS_LABEL[input.status]}`);
     }
+    if (!flowDepois && (input.status !== undefined || input.etapaId !== undefined)) {
+      // Mudou só a fase (ou a etapa): o passo do fluxo acompanha.
+      flowDepois = effectiveFlowStatus(flow, flowAntes?.id ?? task.flowStatus, novaFase);
+      data.flowStatus = flowDepois?.id ?? null;
+    }
+    const flowMudou = !!flowDepois && flowDepois.id !== flowAntes?.id;
 
     let novaEtapa: { id: string; label: string; clickupTaskId: string | null } | null = null;
     if (input.etapaId !== undefined) {
@@ -432,8 +465,11 @@ export const atualizarTarefaProjeto: ToolDef<{
 
     // Histórico da tarefa, igual a tela grava.
     const eventos: { projectId: string; taskId: string; type: string; fromText?: string | null; toText?: string | null }[] = [];
-    if (input.status !== undefined && input.status !== task.status) {
-      eventos.push({ projectId: task.project.id, taskId: task.id, type: "STATUS", fromText: task.status, toText: input.status });
+    if (input.status !== undefined && novaFase !== task.status) {
+      eventos.push({ projectId: task.project.id, taskId: task.id, type: "STATUS", fromText: task.status, toText: novaFase });
+    }
+    if (flowMudou) {
+      eventos.push({ projectId: task.project.id, taskId: task.id, type: "FLOW_STATUS", fromText: flowAntes?.name ?? null, toText: `${flowDepois!.name}|${flowDepois!.color}` });
     }
     if (input.assigneeId !== undefined) {
       const para = isClaude(input.assigneeId) ? "Claude (IA)" : mudou.find((m) => m.startsWith("responsável"))?.replace(/^responsável → /, "") ?? null;
@@ -486,11 +522,14 @@ export const atualizarTarefaProjeto: ToolDef<{
             if (parent) avisos.push("tarefa-mãe trocada no ClickUp");
           }
           if (input.assigneeId !== undefined) avisos.push("responsável não vai pro ClickUp");
-          if (input.status !== undefined && input.status !== "APROVADO" && !task.done) avisos.push("status intermediário não muda no ClickUp");
-          if (input.status === "APROVADO" && !task.done) {
+          const flowOk = flowMudou ? await setClickupStatusByName(settings.apiToken, clickupTaskId, flowDepois!.name) : false;
+          if (flowOk) avisos.push(`status "${flowDepois!.name}" no ClickUp`);
+          else if (flowMudou) avisos.push(`a lista do ClickUp não tem o status "${flowDepois!.name}"`);
+          if (!flowOk && input.status !== undefined && novaFase !== "APROVADO" && !task.done && !flowMudou) avisos.push("status intermediário não muda no ClickUp");
+          if (!flowOk && novaFase === "APROVADO" && !task.done) {
             await markClickupTaskDone(settings.apiToken, clickupTaskId, settings.statusChamadoConcluido);
             avisos.push("fechada no ClickUp");
-          } else if (input.status !== undefined && input.status !== "APROVADO" && task.done) {
+          } else if (!flowOk && input.status !== undefined && novaFase !== "APROVADO" && task.done) {
             await reopenClickupTask(settings.apiToken, clickupTaskId);
             avisos.push("reaberta no ClickUp");
           }

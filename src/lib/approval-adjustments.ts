@@ -5,6 +5,8 @@ import { getClickupSettings, addCommentToClickupTask } from "./clickup";
 import { resolveGroupInstanceId, pieceFileIds, pieceLinks, linkItemId } from "./approval";
 import { deliverScheduledMessage } from "./scheduled-send";
 import { sendPushToUser } from "./push";
+import { flowMove, flowEventRow, pushFlowStatusToClickup } from "./task-flow";
+import { phaseFields } from "./task-flow-shared";
 
 // Ajustes pedidos pelo cliente no link de aprovação (ProjectTaskAdjustment).
 //
@@ -84,11 +86,14 @@ export async function sendAdjustments(args: {
     where: { id: taskId },
     select: {
       id: true, title: true, status: true, comments: true, clickupTaskId: true, projectId: true,
+      projectServiceId: true, flowStatus: true,
       approvalCommentAt: true, approvalRound: true, approvalFileIds: true, approvalLinks: true, approvalSentAt: true,
       project: { select: { approvalGroupJid: true, setor: { select: { companyId: true } } } },
     },
   });
   if (!task) return { ok: false, status: 404, error: "Link inválido" };
+  // Fluxo da etapa: ajuste pedido volta pro status configurado (ex.: "Alteração").
+  const mov = await flowMove(task, "adjust");
   if (task.status !== "AGUARDANDO_CLIENTE") {
     return {
       ok: false, status: 409,
@@ -162,7 +167,7 @@ export async function sendAdjustments(args: {
   const r = await prisma.projectTask.updateMany({
     where: { id: taskId, status: "AGUARDANDO_CLIENTE" },
     data: {
-      status: "EM_PRODUCAO", awaitingClient: false, done: false, completedAt: null,
+      ...phaseFields(mov.phase), flowStatus: mov.target?.id ?? null,
       approvedAt: null, approvedByName: null,
       // A rodada fecha: o que o cliente viu (inclusive o que subiu depois do
       // envio) vira a lista da versão.
@@ -179,13 +184,18 @@ export async function sendAdjustments(args: {
 
   await prisma.projectTaskEvent.createMany({
     data: [
-      { taskId, projectId: task.projectId, type: "STATUS", fromText: "AGUARDANDO_CLIENTE", toText: "EM_PRODUCAO",
+      { taskId, projectId: task.projectId, type: "STATUS", fromText: "AGUARDANDO_CLIENTE", toText: mov.phase,
         authorId: byTeam?.userId ?? null, authorName: byTeam?.name ?? sender, byClient: !byTeam },
+      ...flowEventRow({ taskId, projectId: task.projectId, authorId: byTeam?.userId ?? null, authorName: byTeam?.name ?? sender, byClient: !byTeam }, mov.before, mov.target),
       { taskId, projectId: task.projectId, type: "COMMENT",
         toText: `${byTeam ? `${byTeam.name} puxou ` : `${sender} enviou `}${open.length} ${plural(open.length, "ajuste", "ajustes")}: ${open.map((a) => a.text).join(" · ")}`.slice(0, 500),
         authorId: byTeam?.userId ?? null, authorName: byTeam?.name ?? sender, byClient: !byTeam },
     ],
   }).catch(() => {});
+
+  if (mov.target && mov.target.id !== mov.before?.id) {
+    await pushFlowStatusToClickup(task.project.setor.companyId, task.clickupTaskId, mov.target.name);
+  }
 
   // Devolutiva no grupo: o cliente vê que chegou e a equipe recebe na caixa.
   const groupJid = task.project.approvalGroupJid;

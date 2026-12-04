@@ -790,6 +790,7 @@ exports.Prisma.ProjectTaskScalarFieldEnum = {
   comments: 'comments',
   clickupTaskId: 'clickupTaskId',
   status: 'status',
+  flowStatus: 'flowStatus',
   awaitingClient: 'awaitingClient',
   ignoredAt: 'ignoredAt',
   visibleToClient: 'visibleToClient',
@@ -850,6 +851,7 @@ exports.Prisma.ProjectServiceScalarFieldEnum = {
   order: 'order',
   visibleToClient: 'visibleToClient',
   completedAt: 'completedAt',
+  taskFlowId: 'taskFlowId',
   createdAt: 'createdAt'
 };
 
@@ -1999,6 +2001,7 @@ exports.Prisma.ServiceScalarFieldEnum = {
   isActive: 'isActive',
   showInClientArea: 'showInClientArea',
   order: 'order',
+  taskFlowId: 'taskFlowId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -2519,6 +2522,18 @@ exports.Prisma.WorkTimeEstimateScalarFieldEnum = {
   kind: 'kind',
   key: 'key',
   minutes: 'minutes',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TaskFlowScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  name: 'name',
+  statuses: 'statuses',
+  onSendId: 'onSendId',
+  onApproveId: 'onApproveId',
+  onAdjustId: 'onAdjustId',
+  createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
 
@@ -3194,7 +3209,8 @@ exports.Prisma.ModelName = {
   BioEvent: 'BioEvent',
   BioDomain: 'BioDomain',
   LoginHandoff: 'LoginHandoff',
-  WorkTimeEstimate: 'WorkTimeEstimate'
+  WorkTimeEstimate: 'WorkTimeEstimate',
+  TaskFlow: 'TaskFlow'
 };
 
 /**

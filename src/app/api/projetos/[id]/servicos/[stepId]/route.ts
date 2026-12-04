@@ -21,7 +21,7 @@ async function ownedStep(projectId: string, stepId: string, session: any) {
 
 // PATCH /api/projetos/[id]/servicos/[stepId]
 // Body: { name?: string | null } para renomear, { move: "up" | "down" } para reordenar,
-// { completed: boolean } pra concluir/reabrir a etapa.
+// { completed: boolean } pra concluir/reabrir a etapa, { taskFlowId } pra trocar o fluxo de status.
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string; stepId: string }> }) {
   const session = await getEffectiveSession();
   if (!session) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
@@ -56,6 +56,19 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   // Concluir / reabrir a etapa (só GoHub — não mexe no ClickUp).
   if (typeof body.completed === "boolean") {
     await prisma.projectService.update({ where: { id: stepId }, data: { completedAt: body.completed ? new Date() : null } });
+    return NextResponse.json({ ok: true });
+  }
+
+  // Fluxo de status desta etapa ({ taskFlowId: id | null } — null volta pro do serviço).
+  if (body.taskFlowId !== undefined) {
+    let flowId: string | null = null;
+    if (body.taskFlowId) {
+      const step = await prisma.projectService.findUnique({ where: { id: stepId }, select: { project: { select: { setor: { select: { companyId: true } } } } } });
+      const f = await prisma.taskFlow.findFirst({ where: { id: String(body.taskFlowId), companyId: step?.project.setor.companyId ?? "" }, select: { id: true } });
+      if (!f) return NextResponse.json({ error: "Fluxo não encontrado" }, { status: 404 });
+      flowId = f.id;
+    }
+    await prisma.projectService.update({ where: { id: stepId }, data: { taskFlowId: flowId } });
     return NextResponse.json({ ok: true });
   }
 
