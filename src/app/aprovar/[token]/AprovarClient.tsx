@@ -120,8 +120,8 @@ const STYLE = `
 .arr:disabled{opacity:.25;cursor:default}
 .arr.l{left:6px}.arr.r{right:6px}
 .dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
-.dot{width:7px;height:7px;border-radius:999px;background:var(--line2);border:0;padding:0}
-.dot.on{background:var(--accent);width:18px}
+.dot{width:8px;height:8px;border-radius:999px;background:var(--line2);border:0;padding:0;flex:none;cursor:pointer;transition:width .2s}
+.dot.on{background:var(--accent);width:22px}
 .count{text-align:center;color:var(--ink3);font-size:12px;margin-top:6px}
 .card.texto{padding:20px 20px 22px;border-color:var(--line2)}
 .card.prev{border-color:rgba(251,146,60,.3);background:rgba(251,146,60,.05)}
@@ -194,8 +194,8 @@ const STYLE = `
 .who b{color:var(--ink)}
 .sub{font-size:12.5px;color:var(--ink3);text-align:center;line-height:1.45}
 .ilink{font-size:12px;color:var(--ink3);background:transparent;border:0;text-decoration:underline;cursor:pointer}
-.dot.ok{background:#34D399}
-.dot.adj{background:var(--warn)}
+.dot.d-ok{background:#34D399}
+.dot.d-adj{background:var(--warn)}
 .tl{list-style:none;margin:6px 0 0;padding:0;position:relative}
 .tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line2)}
 .tli{position:relative;padding:0 0 16px 30px}
@@ -810,7 +810,7 @@ export default function AprovarClient(p: Props) {
               <>
                 <div className="dots">
                   {p.files.map((f, i) => (
-                    <button key={f.id} className={`dot ${i === idx ? "on" : ""} ${picked.has(f.id) ? "ok" : countFor(f.id) > 0 ? "adj" : ""}`} onClick={() => goTo(i)} aria-label={`Ir para o arquivo ${i + 1}`} />
+                    <button key={f.id} className={`dot ${i === idx ? "on" : ""} ${picked.has(f.id) ? "d-ok" : countFor(f.id) > 0 ? "d-adj" : ""}`} onClick={() => goTo(i)} aria-label={`Ir para o arquivo ${i + 1}`} />
                   ))}
                 </div>
                 {p.files.filter((x) => !x.embed).length > 1 && (
