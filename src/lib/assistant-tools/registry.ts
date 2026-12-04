@@ -8,6 +8,7 @@ import { filaDoDia } from "./fila";
 import { avisarNoWhatsapp } from "./avisos";
 import { leadsTools, concluirTarefaLead } from "./leads";
 import { gruposTools } from "./grupos";
+import { conversasTools } from "./conversas";
 import { projetosTools } from "./projetos";
 import { emailsTools } from "./emails";
 import { centralTools } from "./central";
@@ -22,6 +23,7 @@ export const ALL_TOOLS: ToolDef[] = [
   filaDoDia,
   ...consultaTools,
   ...gruposTools,
+  ...conversasTools,
   ...projetosTools,
   ...emailsTools,
   ...centralTools,

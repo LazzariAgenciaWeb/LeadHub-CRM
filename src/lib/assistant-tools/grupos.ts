@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { type ToolDef, ok, fail, appUrl, fmtDateTime } from "./types";
+import { escopoWhatsapp, semAcesso, convAnd, msgWhere, MSG_SEM_ACESSO } from "./escopo-whatsapp";
 
 /**
  * Ferramentas de GRUPOS DE WHATSAPP — triagem e contexto.
@@ -16,7 +17,7 @@ import { type ToolDef, ok, fail, appUrl, fmtDateTime } from "./types";
  */
 
 /** Status de conversa que NÃO conta como "esperando nossa resposta". */
-const STATUS_RESOLVIDO = ["CLOSED", "SCHEDULED", "WAITING_CUSTOMER"] as const;
+export const STATUS_RESOLVIDO = ["CLOSED", "SCHEDULED", "WAITING_CUSTOMER"] as const;
 
 type GroupContact = {
   phone: string;
@@ -56,12 +57,12 @@ async function loadGroupContacts(companyId: string, jids: string[]): Promise<Map
   return map;
 }
 
-function horasDesde(d: Date | null | undefined, now: Date): number | null {
+export function horasDesde(d: Date | null | undefined, now: Date): number | null {
   if (!d) return null;
   return Math.floor((now.getTime() - d.getTime()) / 3_600_000);
 }
 
-function tempoHumano(horas: number | null): string {
+export function tempoHumano(horas: number | null): string {
   if (horas === null) return "sem mensagem";
   if (horas < 1) return "menos de 1h";
   if (horas < 48) return `${horas}h`;
@@ -69,13 +70,13 @@ function tempoHumano(horas: number | null): string {
 }
 
 /** Como chamar a instância nossa que enviou: nome amigável + número. */
-function nomeInstancia(i: { instanceName: string; label: string | null; phone: string | null } | null): string {
+export function nomeInstancia(i: { instanceName: string; label: string | null; phone: string | null } | null): string {
   if (!i) return "instância não registrada";
   const nome = i.label ?? i.instanceName;
   return i.phone ? `${nome} / ${i.phone}` : nome;
 }
 
-function trecho(s: string | null | undefined, n = 110): string {
+export function trecho(s: string | null | undefined, n = 110): string {
   const t = (s ?? "").replace(/\s+/g, " ").trim();
   if (!t) return "(sem texto — mídia ou anexo)";
   return t.length > n ? `${t.slice(0, n)}…` : t;
@@ -98,7 +99,7 @@ export type Reacao = { emoji: string; autor: string; ehEquipe: boolean; em: stri
  * `lidsDaEquipe`). Sem isso, reação nossa feita do aparelho — que não vem com
  * fromMe — passaria por reação do cliente.
  */
-function lerReacoes(raw: unknown, fonesEquipe: Set<string>): Reacao[] {
+export function lerReacoes(raw: unknown, fonesEquipe: Set<string>): Reacao[] {
   if (!raw || typeof raw !== "object") return [];
   const out: Reacao[] = [];
   type Bruta = { emoji?: unknown; name?: unknown; fromMe?: unknown; at?: unknown };
@@ -124,7 +125,7 @@ function lerReacoes(raw: unknown, fonesEquipe: Set<string>): Reacao[] {
  * número sozinho não reconhece o atendente que reagiu do próprio aparelho.
  * Quem aparece como autor de mensagem OUTBOUND aqui é nosso, por definição.
  */
-function lidsDaEquipe(msgs: Array<{ direction: string; participantPhone: string | null }>): Set<string> {
+export function lidsDaEquipe(msgs: Array<{ direction: string; participantPhone: string | null }>): Set<string> {
   const out = new Set<string>();
   for (const m of msgs) {
     if (m.direction === "OUTBOUND" && m.participantPhone) out.add(soNumero(m.participantPhone));
@@ -133,7 +134,7 @@ function lidsDaEquipe(msgs: Array<{ direction: string; participantPhone: string 
 }
 
 /** Números das nossas instâncias, pra reconhecer reação da equipe. */
-async function loadFonesEquipe(companyId: string): Promise<Set<string>> {
+export async function loadFonesEquipe(companyId: string): Promise<Set<string>> {
   const rows = await prisma.whatsappInstance.findMany({
     where:  { companyId },
     select: { phone: true },
@@ -142,7 +143,7 @@ async function loadFonesEquipe(companyId: string): Promise<Set<string>> {
 }
 
 /** Sufixo pra linha de mensagem: " {👍 NÓS, ❤️ Raíssa}". Vazio quando não há. */
-function reacoesTexto(rs: Reacao[]): string {
+export function reacoesTexto(rs: Reacao[]): string {
   if (rs.length === 0) return "";
   return ` {${rs.map((r) => `${r.emoji} ${r.ehEquipe ? "NÓS" : r.autor}`).join(", ")}}`;
 }
@@ -188,10 +189,14 @@ export const gruposPendentes: ToolDef<{ horasSemResposta?: number; incluirRespon
     const minHoras = Math.max(input.horasSemResposta ?? 0, 0);
     const incluirRespondidos = input.incluirRespondidos === true;
 
+    const escopo = await escopoWhatsapp(ctx);
+    if (semAcesso(escopo)) return fail(MSG_SEM_ACESSO);
+
     const convs = await prisma.conversation.findMany({
       where: {
         companyId: ctx.companyId,
         isGroup: true,
+        AND: convAnd(escopo),
         syncBlocked: false,
         status: incluirRespondidos ? { not: "CLOSED" } : { notIn: [...STATUS_RESOLVIDO] },
         ...(incluirRespondidos ? {} : { lastMessageDirection: "INBOUND" }),
@@ -229,7 +234,7 @@ export const gruposPendentes: ToolDef<{ horasSemResposta?: number; incluirRespon
       loadGroupContacts(ctx.companyId, jids),
       loadFonesEquipe(ctx.companyId),
       prisma.message.findMany({
-        where: { companyId: ctx.companyId, phone: { in: jids } },
+        where: { companyId: ctx.companyId, phone: { in: jids }, ...msgWhere(escopo) },
         orderBy: { receivedAt: "desc" },
         take: jids.length * 6,
         select: { phone: true, direction: true, participantName: true, participantPhone: true, receivedAt: true, reactions: true },
@@ -340,6 +345,9 @@ export const historicoGrupo: ToolDef<{ grupo: string; limite?: number }> = {
     if (!termo) return fail("Informe o nome ou o JID do grupo.");
     const limite = Math.min(Math.max(input.limite ?? 30, 1), 120);
 
+    const escopo = await escopoWhatsapp(ctx);
+    if (semAcesso(escopo)) return fail(MSG_SEM_ACESSO);
+
     // 1. Resolver o grupo
     let jid: string | null = termo.includes("@g.us") ? termo : null;
     if (!jid) {
@@ -364,14 +372,25 @@ export const historicoGrupo: ToolDef<{ grupo: string; limite?: number }> = {
       }
       const unicos = [...porJid.values()];
 
-      const comConversa = unicos.length
-        ? await prisma.conversation.findMany({
-            where: { companyId: ctx.companyId, isGroup: true, phone: { in: unicos.map((c) => c.phone) } },
-            select: { phone: true },
-          })
-        : [];
-      const validos = unicos.filter((c) => comConversa.some((v) => v.phone === c.phone));
-      const lista = validos.length > 0 ? validos : unicos;
+      // Conversas desses grupos: todas, e as que ESTE usuário pode ver. Grupo de
+      // instância privada de outra pessoa não pode nem aparecer na lista de
+      // "vários grupos batem" — o nome já é informação.
+      const fones = unicos.map((c) => c.phone);
+      const [todas, visiveis] = unicos.length
+        ? await Promise.all([
+            prisma.conversation.findMany({
+              where:  { companyId: ctx.companyId, isGroup: true, phone: { in: fones } },
+              select: { phone: true },
+            }),
+            prisma.conversation.findMany({
+              where:  { companyId: ctx.companyId, isGroup: true, phone: { in: fones }, AND: convAnd(escopo) },
+              select: { phone: true },
+            }),
+          ])
+        : [[], []];
+      const validos     = unicos.filter((c) => visiveis.some((v) => v.phone === c.phone));
+      const semConversa = unicos.filter((c) => !todas.some((v) => v.phone === c.phone));
+      const lista = validos.length > 0 ? validos : semConversa;
       if (lista.length === 0) return fail(`Nenhum grupo com "${termo}" no nome. Use grupos_pendentes pra ver os grupos ativos.`);
       if (lista.length > 1) {
         return ok(
@@ -384,7 +403,16 @@ export const historicoGrupo: ToolDef<{ grupo: string; limite?: number }> = {
       jid = lista[0].phone;
     }
 
-    // 2. Conversa + contexto
+    // 2. Conversa + contexto. Grupo que existe mas está numa instância que este
+    // usuário não vê responde igual a grupo inexistente — nem a existência vaza.
+    const visivel = await prisma.conversation.findFirst({
+      where:  { companyId: ctx.companyId, phone: jid },
+      select: { id: true, instanceId: true, syncBlocked: true },
+    });
+    if (visivel) {
+      const pode = await prisma.conversation.count({ where: { id: visivel.id, AND: convAnd(escopo) } });
+      if (!pode) return fail(`Nenhum grupo com "${termo}" no nome. Use grupos_pendentes pra ver os grupos ativos.`);
+    }
     const conv = await prisma.conversation.findUnique({
       where: { companyId_phone: { companyId: ctx.companyId, phone: jid } },
       select: {
@@ -403,7 +431,7 @@ export const historicoGrupo: ToolDef<{ grupo: string; limite?: number }> = {
 
     const [msgs, fonesEquipe, ticketsGrupo, ticketsCliente, projetos] = await Promise.all([
       prisma.message.findMany({
-        where: { companyId: ctx.companyId, phone: jid },
+        where: { companyId: ctx.companyId, phone: jid, ...msgWhere(escopo) },
         orderBy: { receivedAt: "desc" },
         take: limite,
         select: {
