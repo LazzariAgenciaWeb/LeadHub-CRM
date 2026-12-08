@@ -51,8 +51,8 @@ function plusDays(d: number, hour = 9): string { const x = new Date(); x.setDate
 interface NoteEvent { id: string; type: "CREATED" | "EDITED" | "DONE" | "REOPENED" | string; detail: string | null; source: string; createdAt: string }
 interface Note { id: string; kind: string; title: string; body: string | null; dueAt: string | null; done: boolean; doneAt?: string | null; doneNote?: string | null; createdAt: string; tags: string[]; events?: NoteEvent[]; important?: boolean; urgent?: boolean; inMatrix?: boolean; archivedAt?: string | null; source?: string; projectTasks?: ProjectTaskRef[]; delegated?: Delegation | null }
 /** Item delegado: chamado interno do responsável; fica em Delegar até o chamado fechar. */
-interface Delegation { ticketId: string; link: string; to: string | null; at: string | null; status: string | null }
-const TICKET_STATUS: Record<string, string> = { OPEN: "aberto", IN_PROGRESS: "em andamento", RESOLVED: "resolvido", CLOSED: "fechado" };
+interface Delegation { ticketId: string | null; link: string; to: string | null; at: string | null; status: string | null; task?: boolean }
+const TICKET_STATUS: Record<string, string> = { OPEN: "aberto", IN_PROGRESS: "em andamento", RESOLVED: "resolvido", CLOSED: "fechado", TASK: "tarefa do projeto" };
 /** Tarefa de projeto que o item acompanha: vira o botão "Abrir tarefa" e conclui o item quando fecha. */
 interface ProjectTaskRef { id: string; title: string; link: string; done: boolean }
 
@@ -87,7 +87,7 @@ function OpenTaskButton({ tasks, compact = false }: { tasks?: ProjectTaskRef[]; 
 function DelegatedChip({ d, compact = false }: { d?: Delegation | null; compact?: boolean }) {
   if (!d) return null;
   return (
-    <a {...linkProps(d.link)} onClick={(e) => e.stopPropagation()} title={`Delegado para ${d.to ?? "?"} · chamado ${TICKET_STATUS[d.status ?? ""] ?? ""} — abrir chamado`}
+    <a {...linkProps(d.link)} onClick={(e) => e.stopPropagation()} title={d.task ? `Delegado para ${d.to ?? "?"} · a tarefa do projeto é dele(a) — abrir tarefa` : `Delegado para ${d.to ?? "?"} · chamado ${TICKET_STATUS[d.status ?? ""] ?? ""} — abrir chamado`}
       className={`inline-flex items-center gap-1 flex-shrink-0 rounded-md border border-amber-500/35 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 hover:text-white transition-colors ${compact ? "text-[10px] px-1.5 py-0.5" : "text-[11px] px-2.5 py-1"}`}>
       <Forward className={compact ? "w-3 h-3" : "w-3.5 h-3.5"} /><span className="truncate max-w-[110px]">{(d.to ?? "delegado").split(" ")[0]}</span>
       {!compact && <span className="text-amber-300/70">· {TICKET_STATUS[d.status ?? ""] ?? "chamado"}</span>}
@@ -1031,7 +1031,7 @@ function NoteItem({ note, users, open, onToggleOpen, onToggleDone, onDelete, onS
           {note.delegated && (
             <div className="flex flex-wrap items-center gap-2 text-[10px] text-slate-500">
               <DelegatedChip d={note.delegated} />
-              <span>delegado{note.delegated.at ? ` em ${fmtWhen(note.delegated.at)}` : ""} · some sozinho quando o chamado for resolvido</span>
+              <span>delegado{note.delegated.at ? ` em ${fmtWhen(note.delegated.at)}` : ""} · some sozinho quando {note.delegated.task ? "a tarefa for concluída no projeto" : "o chamado for resolvido"}</span>
             </div>
           )}
           {note.projectTasks?.length ? (

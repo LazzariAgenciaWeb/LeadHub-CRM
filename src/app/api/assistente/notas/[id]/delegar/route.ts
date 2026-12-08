@@ -24,9 +24,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   if (note.projectTaskIds.length === 1) {
     const r = await runToolDirect(auth.userId, "APP", "atualizar_tarefa_projeto", { id: note.projectTaskIds[0], assigneeId: assignee.id });
     if (!r.ok) return NextResponse.json({ error: r.error }, { status: 400 });
-    const doneNote = `Delegado para ${assignee.name} — a tarefa do projeto passou pra ele(a).`;
-    await prisma.assistantNote.update({ where: { id: note.id }, data: { done: true, doneAt: new Date(), doneNote } });
-    await logNoteEvent(note.id, "DONE", "APP", doneNote);
+    // Fica aberto no quadrante Delegar pra acompanhar (fora da fila e dos
+    // alarmes) e conclui sozinho quando a tarefa for concluída (task-links).
+    await prisma.assistantNote.update({ where: { id: note.id }, data: { important: false, urgent: true, inMatrix: true, delegatedToName: assignee.name, delegatedAt: new Date() } });
+    await logNoteEvent(note.id, "EDITED", "APP", `Delegado para ${assignee.name} — a tarefa do projeto passou pra ele(a).`);
     return NextResponse.json({ ok: true, assignee: assignee.name, reassigned: true });
   }
 

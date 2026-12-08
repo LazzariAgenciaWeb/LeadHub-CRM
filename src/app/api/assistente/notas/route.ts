@@ -42,7 +42,10 @@ export async function GET(req: NextRequest) {
   return NextResponse.json(rows.map((r) => ({
     ...r,
     projectTasks: r.projectTaskIds.map((id) => info.get(id)).filter(Boolean),
-    delegated: r.delegatedTicketId ? { ticketId: r.delegatedTicketId, link: `/chamados/${r.delegatedTicketId}`, to: r.delegatedToName, at: r.delegatedAt, status: tStatus.get(r.delegatedTicketId) ?? null } : null,
+    delegated: r.delegatedTicketId ? { ticketId: r.delegatedTicketId, link: `/chamados/${r.delegatedTicketId}`, to: r.delegatedToName, at: r.delegatedAt, status: tStatus.get(r.delegatedTicketId) ?? null }
+      // Tarefa de projeto reatribuída (sem chamado): acompanha pela própria tarefa.
+      : r.delegatedAt ? { ticketId: null, link: info.get(r.projectTaskIds[0])?.link ?? "/projetos", to: r.delegatedToName, at: r.delegatedAt, status: "TASK", task: true }
+      : null,
   })));
 }
 

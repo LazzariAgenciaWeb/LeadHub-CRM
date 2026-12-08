@@ -94,10 +94,18 @@ async function closeDelegatedNotes(scope: { done: false; userId?: string }): Pro
   if (scope.userId) {
     const old = await prisma.assistantNote.findMany({
       where: { userId: scope.userId, done: true, delegatedTicketId: null, doneNote: { startsWith: "Delegado para " }, NOT: { doneNote: { contains: "pela regra" } } },
-      select: { id: true, doneNote: true, doneAt: true },
+      select: { id: true, doneNote: true, doneAt: true, projectTaskIds: true },
       take: 100,
     });
     for (const n of old) {
+      // Tarefa de projeto reatribuída (08/12/2026 concluía na hora): volta pro
+      // Delegar enquanto a tarefa estiver aberta.
+      const mt = n.doneNote!.match(/^Delegado para (.+?) — a tarefa do projeto passou/);
+      if (mt && n.projectTaskIds.length) {
+        const open = await prisma.projectTask.count({ where: { id: { in: n.projectTaskIds }, done: false } });
+        if (open) await prisma.assistantNote.update({ where: { id: n.id }, data: { done: false, doneAt: null, doneNote: null, important: false, urgent: true, inMatrix: true, delegatedToName: mt[1], delegatedAt: n.doneAt } });
+        continue;
+      }
       const m = n.doneNote!.match(/^Delegado para (.+?) — chamado \S*\/chamados\/([\w-]+)/);
       if (!m) continue;
       const t = await prisma.ticket.findUnique({ where: { id: m[2] }, select: { status: true } });
