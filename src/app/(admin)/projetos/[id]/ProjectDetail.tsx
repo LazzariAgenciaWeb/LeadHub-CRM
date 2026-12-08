@@ -18,6 +18,7 @@ import ProjectInbox from "./ProjectInbox";
 import ProjectMateriais from "./ProjectMateriais";
 import { ApprovalCard, TaskApprovalBar, TaskAdjustments, type TaskApproval } from "./ProjectApproval";
 import ClickupAttachments from "./ClickupAttachments";
+import TaskDriveImport from "./TaskDriveImport";
 import AttachmentsPanel from "@/components/attachments/AttachmentsPanel";
 import TaskImageGen from "./TaskImageGen";
 import TaskClientReportFields from "./TaskClientReportFields";
@@ -2106,6 +2107,13 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
             projectId={projectId}
             taskId={task.id}
             onAttached={() => { setAttachRefreshKey((k) => k + 1); void loadEvents(); }}
+          />
+
+          <TaskDriveImport
+            projectId={projectId}
+            taskId={task.id}
+            refreshKey={attachRefreshKey}
+            onImported={() => { setAttachRefreshKey((k) => k + 1); void loadEvents(); router.refresh(); }}
           />
 
           {task.clickupTaskId && (

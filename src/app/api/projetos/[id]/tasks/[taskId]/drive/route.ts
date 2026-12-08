@@ -1,0 +1,108 @@
+import { NextRequest, NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+import { assertModule } from "@/lib/billing";
+import { getEffectiveSession } from "@/lib/effective-session";
+import { getViewer, canSeeProject } from "@/lib/visibility";
+import { isClientPortalUser } from "@/lib/client-portal";
+import {
+  driveEnabled, driveServiceEmail, driveGet, driveFileMeta, parseDriveId, isFolder, isMedia, listDriveFolder, DriveError, type DriveFile,
+} from "@/lib/google-drive";
+import { importDriveFiles } from "@/lib/drive-files";
+
+/**
+ * Google Drive direto na tarefa (sem ligar pasta na etapa).
+ *   GET  → Drive ligado? quantos arquivos da tarefa vieram do Drive
+ *   POST { url } → traz o arquivo (ou as artes da pasta) do link
+ *   POST {}      → confere os arquivos que já vieram e traz o que mudou como versão nova
+ */
+
+type Params = { params: Promise<{ id: string; taskId: string }> };
+
+async function authorize(projectId: string, taskId: string) {
+  const session = await getEffectiveSession();
+  if (!session) return { error: NextResponse.json({ error: "Não autorizado" }, { status: 401 }) };
+  const gate = await assertModule(session, "projetos");
+  if (!gate.ok) return { error: gate.response };
+  const user = session.user as { id?: string; name?: string | null; role?: string; companyId?: string };
+  const task = await prisma.projectTask.findUnique({
+    where:  { id: taskId },
+    select: {
+      id: true, projectId: true,
+      project: {
+        select: {
+          visibility: true, setorId: true, setor: { select: { companyId: true } },
+          members: { select: { userId: true } }, accessUsers: { select: { userId: true } },
+        },
+      },
+    },
+  });
+  if (!task || task.projectId !== projectId) return { error: NextResponse.json({ error: "Tarefa não encontrada" }, { status: 404 }) };
+  if (user.role !== "SUPER_ADMIN" && task.project.setor.companyId !== user.companyId) {
+    return { error: NextResponse.json({ error: "Sem permissão" }, { status: 403 }) };
+  }
+  if (await isClientPortalUser(session)) return { error: NextResponse.json({ error: "Sem permissão" }, { status: 403 }) };
+  const viewer = await getViewer(session);
+  if (!canSeeProject(viewer, {
+    visibility: task.project.visibility, setorId: task.project.setorId,
+    memberIds: task.project.members.map((m) => m.userId), accessUserIds: task.project.accessUsers.map((a) => a.userId),
+  })) return { error: NextResponse.json({ error: "Sem permissão" }, { status: 403 }) };
+  return { task, user: { id: user.id ?? null, name: user.name ?? null } };
+}
+
+const fail = (e: unknown) =>
+  e instanceof DriveError
+    ? NextResponse.json({ error: e.message }, { status: e.status })
+    : NextResponse.json({ error: (e as Error)?.message ?? "Falha ao falar com o Google Drive" }, { status: 502 });
+
+/** Arquivos do Drive que já vieram pra esta tarefa (um por arquivo do Drive). */
+async function linkedDriveIds(taskId: string): Promise<string[]> {
+  const rows = await prisma.storageObject.findMany({
+    where:  { projectTaskId: taskId, driveFileId: { not: null } },
+    select: { driveFileId: true },
+  });
+  return [...new Set(rows.map((r) => r.driveFileId!))];
+}
+
+export async function GET(_req: NextRequest, { params }: Params) {
+  const { id, taskId } = await params;
+  const a = await authorize(id, taskId);
+  if ("error" in a) return a.error;
+  return NextResponse.json({ enabled: driveEnabled(), serviceEmail: driveServiceEmail(), linked: (await linkedDriveIds(taskId)).length });
+}
+
+export async function POST(req: NextRequest, { params }: Params) {
+  const { id, taskId } = await params;
+  const a = await authorize(id, taskId);
+  if ("error" in a) return a.error;
+  if (!driveEnabled()) return NextResponse.json({ error: "Google Drive não configurado no servidor." }, { status: 503 });
+  const body = await req.json().catch(() => ({}));
+  const url = typeof body?.url === "string" ? body.url.trim() : "";
+
+  try {
+    let files: DriveFile[] = [];
+    if (url) {
+      const driveId = parseDriveId(url);
+      if (!driveId) return NextResponse.json({ error: "Isso não parece um link do Google Drive." }, { status: 400 });
+      const head = await driveGet(driveId);
+      if (isFolder(head)) {
+        const l = await listDriveFolder(head.id, { fresh: true });
+        files = [...l.files, ...l.subfolders.flatMap((s) => s.files)];
+        if (!files.length) return NextResponse.json({ error: "A pasta não tem imagem, vídeo nem PDF." }, { status: 400 });
+      } else {
+        const meta = await driveFileMeta(head.id);
+        if (!meta) throw new DriveError(`A conta do GoHub não enxerga esse arquivo. Compartilhe com ${driveServiceEmail() ?? "a conta do GoHub"}.`, 404);
+        if (!isMedia(meta)) return NextResponse.json({ error: "Só dá pra trazer imagem, vídeo ou PDF (Docs/Planilhas ficam como link)." }, { status: 400 });
+        files = [meta];
+      }
+    } else {
+      // Atualizar: confere cada arquivo que já veio; o que mudou entra como versão nova.
+      const ids = await linkedDriveIds(taskId);
+      if (!ids.length) return NextResponse.json({ error: "Nenhum arquivo desta tarefa veio do Drive ainda." }, { status: 400 });
+      files = (await Promise.all(ids.map((d) => driveFileMeta(d).catch(() => null)))).filter((f): f is DriveFile => !!f);
+    }
+    const r = await importDriveFiles(taskId, files, a.user);
+    return NextResponse.json(r);
+  } catch (e) {
+    return fail(e);
+  }
+}

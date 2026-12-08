@@ -228,3 +228,18 @@ export async function driveMedia(fileId: string, range: string | null): Promise<
     cache: "no-store",
   });
 }
+
+/** Dados completos de UM arquivo (pra trazer pra tarefa). null se a conta não enxerga. */
+export async function driveFileMeta(id: string): Promise<DriveFile | null> {
+  const res = await driveFetch(`/files/${encodeURIComponent(id)}`, {
+    fields: "id,name,mimeType,modifiedTime,size,md5Checksum,thumbnailLink,parents,trashed",
+  });
+  if (!res.ok) return null;
+  const f = await res.json();
+  if (f.trashed) return null;
+  return {
+    id: f.id, name: String(f.name ?? ""), mimeType: String(f.mimeType ?? ""), modifiedTime: String(f.modifiedTime ?? ""),
+    size: f.size != null ? Number(f.size) : null, md5: f.md5Checksum ?? null, thumbnailLink: f.thumbnailLink ?? null,
+    parentId: f.parents?.[0] ?? null,
+  };
+}
