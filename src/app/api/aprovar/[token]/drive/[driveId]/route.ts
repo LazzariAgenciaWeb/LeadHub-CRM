@@ -5,7 +5,7 @@ import { driveEnabled, driveGet, driveMedia, parseDriveId } from "@/lib/google-d
 
 // GET /api/aprovar/[token]/drive/[driveId]
 //
-// Vídeo do Google Drive tocado pela conta do GoHub — o cliente assiste sem
+// Vídeo/imagem do Google Drive servido pela conta do GoHub — o cliente assiste sem
 // precisar de acesso ao arquivo no Drive. O token só abre vídeos que estão
 // NA PEÇA desta tarefa (link colado pela equipe), nada mais do Drive.
 // ?download=1 → baixa o arquivo original com o nome do Drive.

@@ -114,18 +114,22 @@ async function load(token: string) {
     // Vídeo do Drive que a conta do GoHub enxerga: toca pelo nosso servidor,
     // sem o cliente precisar de acesso ao arquivo. Senão, player do Google.
     let stream: string | undefined;
+    let streamType: string | undefined;
     const driveId = e.kind === "drive" ? parseDriveId(l.url) : null;
     if (driveId && driveEnabled()) {
       const meta = await driveGet(driveId).catch(() => null);
       // Atalho do Drive (id diferente) fica no player do Google.
-      if (meta && meta.id === driveId && /^video\//.test(meta.mimeType)) stream = `/api/aprovar/${token}/drive/${driveId}`;
+      if (meta && meta.id === driveId && /^(video|image)\//.test(meta.mimeType)) {
+        stream = `/api/aprovar/${token}/drive/${driveId}`;
+        streamType = meta.mimeType;
+      }
     }
     files.push({
       id: linkItemId(l.url),
-      fileName: l.title?.trim() || (e.kind === "youtube" ? "Vídeo (YouTube)" : "Vídeo (Google Drive)"),
+      fileName: l.title?.trim() || (e.kind === "youtube" ? "Vídeo (YouTube)" : streamType?.startsWith("image/") ? "Imagem (Google Drive)" : "Vídeo (Google Drive)"),
       mimeType: "application/x-embed",
       status: null, note: null,
-      embed: e.embed, href: l.url, stream,
+      embed: e.embed, href: l.url, stream, streamType,
     });
   }
   const linksSemPeca = links.filter((l) => { const e = embedOf(l.url); return !e || !emPeca.has(e.embed); });

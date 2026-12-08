@@ -30,6 +30,8 @@ export type ApprovalFile = {
   href?: string;
   /** Vídeo do Drive tocado pelo GoHub (conta de serviço); falhou → volta pro `embed`. */
   stream?: string;
+  /** Tipo do arquivo no Drive (video/… ou image/…). */
+  streamType?: string;
   /** Versão anterior que esta substitui (voltou com ajuste) — mostra Antes/Agora. */
   prev?: { id: string; fileName: string; mimeType: string; note: string | null };
 };
@@ -761,7 +763,21 @@ export default function AprovarClient(p: Props) {
                   {/* Nome sobreposto no rodapé: bom na imagem, mas no vídeo cobre
                       o play e a barra de tempo — ali o nome fica só embaixo do carrossel. */}
                   {f.text === undefined && !f.embed && !f.mimeType.startsWith("video/") && <div className="wm">{f.fileName.replace(/\.[a-z0-9]{2,5}$/i, "")}</div>}
-                  {f.stream && !streamFail[f.id] ? (
+                  {f.stream && !streamFail[f.id] && f.streamType?.startsWith("image/") ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={f.stream}
+                      alt={`${p.title}: ${f.fileName}`}
+                      loading={i < 2 ? "eager" : "lazy"}
+                      onError={() => setStreamFail((m) => ({ ...m, [f.id]: true }))}
+                      onLoad={(e) => {
+                        const im = e.currentTarget;
+                        if (!im.naturalWidth) return;
+                        const kind = im.naturalHeight / im.naturalWidth >= 1.6 ? "story" : "feed";
+                        setFmtOf((m) => (m[f.id] === kind ? m : { ...m, [f.id]: kind }));
+                      }}
+                    />
+                  ) : f.stream && !streamFail[f.id] ? (
                     <video
                       src={f.stream}
                       controls
