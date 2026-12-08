@@ -28,6 +28,8 @@ export type ApprovalFile = {
   /** Vídeo/arquivo por link (Drive, YouTube): URL do player e o link original. */
   embed?: string;
   href?: string;
+  /** Vídeo do Drive tocado pelo GoHub (conta de serviço); falhou → volta pro `embed`. */
+  stream?: string;
   /** Versão anterior que esta substitui (voltou com ajuste) — mostra Antes/Agora. */
   prev?: { id: string; fileName: string; mimeType: string; note: string | null };
 };
@@ -320,6 +322,8 @@ export default function AprovarClient(p: Props) {
   const [noteFor, setNoteFor] = useState<string | null>(null);
   // Arte com versão nova mostrando a ANTERIOR (id do arquivo atual).
   const [before, setBefore] = useState<Record<string, boolean>>({});
+  // Vídeo do Drive pelo GoHub que não tocou: cai no player do Google.
+  const [streamFail, setStreamFail] = useState<Record<string, boolean>>({});
   // Abas: a peça (carrossel), o que mudou desde a versão anterior e o histórico.
   const [tab, setTab] = useState<"pecas" | "mudou" | "hist">("pecas");
   const [picks, setPicks] = useState(p.picks);
@@ -755,7 +759,15 @@ export default function AprovarClient(p: Props) {
                   {/* Nome sobreposto no rodapé: bom na imagem, mas no vídeo cobre
                       o play e a barra de tempo — ali o nome fica só embaixo do carrossel. */}
                   {f.text === undefined && !f.embed && !f.mimeType.startsWith("video/") && <div className="wm">{f.fileName.replace(/\.[a-z0-9]{2,5}$/i, "")}</div>}
-                  {f.embed ? (
+                  {f.stream && !streamFail[f.id] ? (
+                    <video
+                      src={f.stream}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      onError={() => setStreamFail((m) => ({ ...m, [f.id]: true }))}
+                    />
+                  ) : f.embed ? (
                     // Player do próprio Google/YouTube: o vídeo não passa pelo
                     // nosso servidor. Drive exige "qualquer pessoa com o link".
                     <iframe

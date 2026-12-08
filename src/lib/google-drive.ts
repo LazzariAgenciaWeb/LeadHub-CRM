@@ -214,3 +214,17 @@ export async function driveThumbnail(f: DriveFile, px = 400): Promise<{ buf: Buf
   if (!res?.ok) return null;
   return { buf: Buffer.from(await res.arrayBuffer()), type: res.headers.get("content-type") ?? "image/jpeg" };
 }
+
+/**
+ * Conteúdo do arquivo em streaming, repassando o pedaço pedido (`Range`) —
+ * é o que o <video> do navegador usa pra tocar e avançar sem baixar tudo.
+ * Devolve a resposta crua do Drive (200 ou 206).
+ */
+export async function driveMedia(fileId: string, range: string | null): Promise<Response> {
+  const token = await accessToken();
+  const qs = new URLSearchParams({ supportsAllDrives: "true", alt: "media" });
+  return fetch(`${API}/files/${encodeURIComponent(fileId)}?${qs}`, {
+    headers: { Authorization: `Bearer ${token}`, ...(range ? { Range: range } : {}) },
+    cache: "no-store",
+  });
+}

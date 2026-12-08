@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { clientComments } from "@/lib/checklist";
 import { appBaseUrl, pieceFileIds, pieceLinks, embedOf, linkItemId, pendingTexts, textItemId, readPicks } from "@/lib/approval";
 import { fileVisibleToClient } from "@/lib/client-task-files";
+import { driveEnabled, driveGet, parseDriveId } from "@/lib/google-drive";
 import { getObjectBuffer, presignDownload, MEDIA_TTL_SEC } from "@/lib/storage/s3";
 import { clientePendencias } from "@/lib/client-pendencias";
 import { adjustmentView, ADJ_SELECT } from "@/lib/approval-adjustments";
@@ -110,12 +111,21 @@ async function load(token: string) {
   const emPeca = new Set(videoLinks.map((l) => embedOf(l.url)!.embed));
   for (const l of videoLinks) {
     const e = embedOf(l.url)!;
+    // Vídeo do Drive que a conta do GoHub enxerga: toca pelo nosso servidor,
+    // sem o cliente precisar de acesso ao arquivo. Senão, player do Google.
+    let stream: string | undefined;
+    const driveId = e.kind === "drive" ? parseDriveId(l.url) : null;
+    if (driveId && driveEnabled()) {
+      const meta = await driveGet(driveId).catch(() => null);
+      // Atalho do Drive (id diferente) fica no player do Google.
+      if (meta && meta.id === driveId && /^video\//.test(meta.mimeType)) stream = `/api/aprovar/${token}/drive/${driveId}`;
+    }
     files.push({
       id: linkItemId(l.url),
       fileName: l.title?.trim() || (e.kind === "youtube" ? "Vídeo (YouTube)" : "Vídeo (Google Drive)"),
       mimeType: "application/x-embed",
       status: null, note: null,
-      embed: e.embed, href: l.url,
+      embed: e.embed, href: l.url, stream,
     });
   }
   const linksSemPeca = links.filter((l) => { const e = embedOf(l.url); return !e || !emPeca.has(e.embed); });
