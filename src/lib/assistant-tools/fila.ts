@@ -30,6 +30,8 @@ export interface FilaItem {
   /** Ações rápidas na fila: finalizar conversa (whatsapp) / excluir lead (followup). */
   conversationId?: string;
   leadId?: string;
+  /** Tarefa de projeto: pode ser arrastada pra matriz (vira item que a acompanha). */
+  projectTaskId?: string;
 }
 
 export interface FilaDoDia {
@@ -87,7 +89,7 @@ export async function buildFilaDoDia(params: { userId: string; companyId: string
     }),
     prisma.assistantNote.findMany({
       where: { userId, done: false, archivedAt: null, delegatedTicketId: null }, // delegado: acompanha na matriz, não cobra
-      select: { id: true, kind: true, title: true, dueAt: true, createdAt: true, important: true, urgent: true, source: true },
+      select: { id: true, kind: true, title: true, dueAt: true, createdAt: true, important: true, urgent: true, source: true, projectTaskIds: true },
       orderBy: [{ urgent: "desc" }, { important: "desc" }, { dueAt: { sort: "asc", nulls: "last" } }, { createdAt: "desc" }], take: 80,
     }),
     prisma.setorClickupList.findMany({
@@ -146,7 +148,9 @@ export async function buildFilaDoDia(params: { userId: string; companyId: string
   const atrasadosAntigos: FilaItem[] = [];
   const pushDue = (it: FilaItem) => ((it.when && it.when < oldCut) ? atrasadosAntigos : hoje).push(it);
   for (const t of leadTasks) pushDue({ id: t.id, kind: "tarefa", title: t.title, sub: `Lead ${t.lead.name ?? fmtPhone(t.lead.phone)}`, when: t.dueAt, overdue: t.dueAt < now, link: leadHref(t.lead), quadrant: "fazer" });
-  for (const t of projTasks) pushDue({ id: t.id, kind: "tarefa", title: t.title, sub: `Projeto ${t.project.name}`, when: t.dueDate, overdue: !!t.dueDate && t.dueDate < now, link: appUrl(`/projetos/${t.project.id}`), quadrant: "fazer" });
+  // Tarefa que já tem item no bloquinho acompanhando (arrastada pra matriz) aparece pelo item.
+  const tracked = new Set(notes.flatMap((n) => n.projectTaskIds));
+  for (const t of projTasks.filter((t) => !tracked.has(t.id))) pushDue({ id: t.id, projectTaskId: t.id, kind: "tarefa", title: t.title, sub: `Projeto ${t.project.name}`, when: t.dueDate, overdue: !!t.dueDate && t.dueDate < now, link: appUrl(`/projetos/${t.project.id}`), quadrant: "fazer" });
   // Entrada (rotinas) não cobra: só o que o usuário anotou entra na fila.
   const isRoutineNote = (n: { source: string }) => n.source === "MCP" || n.source === "WEBHOOK";
   const entradaCount = notes.filter(isRoutineNote).length;

@@ -13,7 +13,7 @@ interface ExecutedAction { tool: string; ok: boolean; message: string; link?: st
 interface ChatMsg { role: "user" | "assistant"; content: string; actions?: ExecutedAction[]; transcribed?: boolean }
 interface Pending { id: string; summary: string }
 type Quadrant = "fazer" | "agendar" | "delegar" | "eliminar";
-interface FilaItem { id: string; kind: string; title: string; sub?: string; when?: string | null; overdue?: boolean; link?: string; quadrant?: Quadrant; noteId?: string; fromRoutine?: boolean; tag?: "Oportunidade" | "Lead"; conversationId?: string; leadId?: string }
+interface FilaItem { id: string; kind: string; title: string; sub?: string; when?: string | null; overdue?: boolean; link?: string; quadrant?: Quadrant; noteId?: string; fromRoutine?: boolean; tag?: "Oportunidade" | "Lead"; conversationId?: string; leadId?: string; projectTaskId?: string }
 interface Fila { esperandoPorMim: FilaItem[]; hoje: FilaItem[]; atrasadosAntigos: FilaItem[]; followUps: FilaItem[]; semProximaAcao: FilaItem[]; financeiro: FilaItem[]; bloquinho: FilaItem[]; entradaCount?: number; generatedAt: string }
 interface CompanyUser { id: string; name: string }
 const QUAD: Record<Quadrant, { Icon: LucideIcon; color: string; label: string; hint: string; cls: string }> = {
@@ -41,7 +41,12 @@ function SlotIcon({ s, className = "w-3.5 h-3.5" }: { s: Slot; className?: strin
 }
 const slotLabel = (s: Slot) => (s === "anotado" ? ANOTADO.label : QUAD[s].label);
 /** Arrastar da lista pra matriz: o card carrega o id do item. */
-function dragNote(e: React.DragEvent, id: string) { e.dataTransfer.setData("text/plain", id); e.dataTransfer.effectAllowed = "move"; }
+// Tipos próprios no arrastar: o link dentro do item também é arrastável e
+// mandava a URL como "id" (a matriz tentava salvar um item que não existe → "Falhou").
+const DND_NOTE = "application/x-gohub-note";
+const DND_PROJTASK = "application/x-gohub-projtask";
+function dragNote(e: React.DragEvent, id: string) { e.dataTransfer.setData(DND_NOTE, id); e.dataTransfer.effectAllowed = "move"; }
+function dragProjTask(e: React.DragEvent, id: string) { e.dataTransfer.setData(DND_PROJTASK, id); e.dataTransfer.effectAllowed = "move"; }
 function plusDays(d: number, hour = 9): string { const x = new Date(); x.setDate(x.getDate() + d); x.setHours(hour, 0, 0, 0); return x.toISOString(); }
 interface NoteEvent { id: string; type: "CREATED" | "EDITED" | "DONE" | "REOPENED" | string; detail: string | null; source: string; createdAt: string }
 interface Note { id: string; kind: string; title: string; body: string | null; dueAt: string | null; done: boolean; doneAt?: string | null; doneNote?: string | null; createdAt: string; tags: string[]; events?: NoteEvent[]; important?: boolean; urgent?: boolean; inMatrix?: boolean; archivedAt?: string | null; source?: string; projectTasks?: ProjectTaskRef[]; delegated?: Delegation | null }
@@ -428,7 +433,7 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
                   </div>
                   <div className="space-y-1.5 max-h-[260px] overflow-y-auto pr-0.5">
                     {items.map((it) => (
-                      <div key={it.id} draggable={!!it.noteId} onDragStart={(e) => it.noteId && dragNote(e, it.noteId)} title={it.noteId ? "Arraste pra um quadrante da matriz" : undefined} className={`group flex items-start gap-2 px-2.5 py-2 rounded-lg bg-[#131c2c] hover:bg-[#182234] border border-transparent hover:border-[#253449] transition-colors ${it.noteId ? "cursor-grab active:cursor-grabbing" : ""}`}>
+                      <div key={it.id} draggable={!!(it.noteId || it.projectTaskId)} onDragStart={(e) => { if (it.noteId) dragNote(e, it.noteId); else if (it.projectTaskId) dragProjTask(e, it.projectTaskId); }} title={it.noteId || it.projectTaskId ? "Arraste pra um quadrante da matriz" : undefined} className={`group flex items-start gap-2 px-2.5 py-2 rounded-lg bg-[#131c2c] hover:bg-[#182234] border border-transparent hover:border-[#253449] transition-colors ${it.noteId || it.projectTaskId ? "cursor-grab active:cursor-grabbing" : ""}`}>
                         {it.quadrant && <span className="mt-0.5"><QuadIcon q={it.quadrant} /></span>}
                         {it.tag && <span className={`mt-0.5 text-[9px] font-semibold px-1.5 py-0.5 rounded border flex-shrink-0 ${it.tag === "Oportunidade" ? "text-amber-300 bg-amber-500/15 border-amber-500/30" : "text-indigo-300 bg-indigo-500/15 border-indigo-500/30"}`}>{it.tag}</span>}
                         <a {...linkProps(it.link)} onClick={(e) => { const n = it.noteId && notes.find((x) => x.id === it.noteId); if (n) { e.preventDefault(); openFromMatrix(n); } }} className="flex-1 min-w-0">
@@ -534,6 +539,13 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
               quick(id, { set });
             }}
             onQuick={(id, op) => quick(id, op)}
+            onDropProjectTask={async (taskId, q) => {
+              const r = await fetch("/api/assistente/notas/de-tarefa", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ projectTaskId: taskId, quadrant: q }) });
+              if (!r.ok) { const j = await r.json().catch(() => ({})); alert(j.error ?? "Não consegui levar a tarefa pra matriz"); return null; }
+              const n = await r.json();
+              await Promise.all([loadNotes(), loadFila()]);
+              return n.id as string;
+            }}
             onFilter={(q) => { if (tab === "fila") setTab("bloquinho"); setQuadFilter(quadFilter === q ? null : q); }}
             activeFilter={tab === "fila" ? null : quadFilter}
           />
@@ -787,9 +799,10 @@ const ORIGIN = {
 } as const;
 const MATRIX_ORDER: Quadrant[] = ["fazer", "agendar", "delegar", "eliminar"]; // linhas: importante/não · colunas: urgente/não
 
-function EisenhowerMatrix({ notes, all, users, isRoutine, filaIds, onOpen, onMove, onQuick, onFilter, activeFilter }: {
+function EisenhowerMatrix({ notes, all, users, isRoutine, filaIds, onOpen, onMove, onQuick, onDropProjectTask, onFilter, activeFilter }: {
   notes: Note[]; all: Note[]; users: CompanyUser[]; isRoutine: (n: Note) => boolean; filaIds: Set<string>;
   onOpen: (n: Note) => void; onMove: (id: string, q: Slot) => void;
+  onDropProjectTask: (taskId: string, q: Quadrant) => Promise<string | null>;
   onQuick: (id: string, op: QuickOp) => void; onFilter: (q: Slot) => void; activeFilter: Slot | null;
 }) {
   const [over, setOver] = useState<Slot | null>(null);
@@ -893,9 +906,16 @@ function EisenhowerMatrix({ notes, all, users, isRoutine, filaIds, onOpen, onMov
       onDragLeave: (e: React.DragEvent) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOver((o) => (o === q ? null : o)); },
       onDrop: (e: React.DragEvent) => {
         e.preventDefault(); setOver(null);
-        const id = e.dataTransfer.getData("text/plain");
-        if (!id) return;
+        const taskId = e.dataTransfer.getData(DND_PROJTASK);
+        if (taskId) {
+          // Tarefa de projeto da fila: vira item que acompanha a tarefa; depois pergunta o próximo passo.
+          if (q === "anotado") return;
+          onDropProjectTask(taskId, q as Quadrant).then((noteId) => { if (noteId && q !== "fazer") setAfter({ id: noteId, q: q as Quadrant }); });
+          return;
+        }
+        const id = e.dataTransfer.getData(DND_NOTE);
         const n = all.find((x) => x.id === id);
+        if (!id || !n) return; // link, texto ou item que não é do bloquinho: ignora
         onMove(id, q);
         // Pergunta o próximo passo do quadrante quando ainda falta.
         const needs = n && q !== "anotado" && (q === "delegar" ? !n.delegated && users.length > 0 : q === "agendar" ? !n.dueAt : q === "eliminar");
