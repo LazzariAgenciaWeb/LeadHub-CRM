@@ -22,7 +22,14 @@ export async function authenticateAssistantToken(req: NextRequest, tokenOverride
     return { userId: t.userId };
   }
 
-  // 2) token pessoal (Meu Perfil) — Claude Code, webhook, URL /api/mcp/t/<token>
+  // 2) chave com nome (uma por app: Claude Code, MUSE…)
+  const key = await prisma.mcpAccessKey.findUnique({ where: { tokenHash: hash }, select: { id: true, userId: true } });
+  if (key) {
+    prisma.mcpAccessKey.update({ where: { id: key.id }, data: { lastUsedAt: new Date() } }).catch(() => {});
+    return { userId: key.userId };
+  }
+
+  // 3) chave principal (a antiga, em User) — Claude Code, webhook, URL /api/mcp/t/<token>
   const user = await prisma.user.findUnique({ where: { mcpTokenHash: hash }, select: { id: true } });
   if (!user) return null;
   prisma.user.update({ where: { id: user.id }, data: { mcpTokenLastUsedAt: new Date() } }).catch(() => {});

@@ -5,29 +5,23 @@ import { useEffect, useState } from "react";
 /**
  * Meu Perfil → Assistente pessoal:
  *  1. Vincular grupo do WhatsApp (pareamento por código)
- *  2. Token pessoal pra conectar o Claude via MCP
+ *  2. Acessos ao MCP: chaves com nome (uma por app) + apps autorizados
  *  3. Lembretes do iPhone (conta CalDAV, sincroniza nos dois sentidos)
  */
 export default function AssistentePessoalSettings({
   initialLinked,
   assistantInstance,
   instances,
-  hasMcpToken,
-  mcpTokenCreatedAt,
 }: {
   initialLinked: boolean;
   assistantInstance: { label: string | null; instanceName: string; phone: string | null } | null;
   instances: { id: string; label: string | null; instanceName: string; phone: string | null; status: string; acceptGroups: boolean }[];
-  hasMcpToken: boolean;
-  mcpTokenCreatedAt: string | null;
 }) {
   const [linked, setLinked] = useState(initialLinked);
   const [code, setCode] = useState<{ code: string; expiresAt: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
-  const [tokenState, setTokenState] = useState<{ has: boolean; createdAt: string | null }>({ has: hasMcpToken, createdAt: mcpTokenCreatedAt });
-  const [freshToken, setFreshToken] = useState<{ token: string; mcpUrl: string } | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
 
   const noGroupInstances = instances.filter((i) => !i.acceptGroups);
@@ -50,35 +44,9 @@ export default function AssistentePessoalSettings({
     await fetch("/api/assistente/pareamento", { method: "DELETE" });
     setLinked(false); setBusy(false);
   }
-  async function gerarToken() {
-    if (tokenState.has && !confirm("Gerar um novo token invalida o anterior. Continuar?")) return;
-    setBusy(true); setErr(null);
-    try {
-      const res = await fetch("/api/assistente/mcp-token", { method: "POST" });
-      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? `Erro ${res.status}`);
-      const j = await res.json();
-      setFreshToken(j);
-      setTokenState({ has: true, createdAt: new Date().toISOString() });
-    } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
-  }
-  async function revogarToken() {
-    if (!confirm("Revogar o token? O Claude vai perder acesso ao GoHub.")) return;
-    setBusy(true);
-    await fetch("/api/assistente/mcp-token", { method: "DELETE" });
-    setTokenState({ has: false, createdAt: null }); setFreshToken(null); setBusy(false);
-  }
   function copy(text: string, key: string) {
     navigator.clipboard?.writeText(text).then(() => { setCopied(key); setTimeout(() => setCopied(null), 1500); });
   }
-
-  const claudeCmd = freshToken
-    ? `claude mcp add --transport http gohub ${freshToken.mcpUrl} --header "Authorization: Bearer ${freshToken.token}"`
-    : null;
-  const inboxUrl = freshToken ? freshToken.mcpUrl.replace(/\/api\/mcp$/, "/api/assistente/inbox") : null;
-  const claudeAiUrl = freshToken ? freshToken.mcpUrl : null;
-  const curlCmd = freshToken && inboxUrl
-    ? `curl -X POST ${inboxUrl} -H "Authorization: Bearer ${freshToken.token}" -H "Content-Type: application/json" -d '{"title":"Reels novo pra gravar: 3 erros no tráfego","body":"Roteiro no ClickUp","tags":["reels"],"link":"https://app.clickup.com/t/xxxx","source":"rotina-reels"}'`
-    : null;
 
   return (
     <>
@@ -134,82 +102,7 @@ export default function AssistentePessoalSettings({
         </div>
       </section>
 
-      {/* ── MCP / Claude ── */}
-      <section className="bg-[#0f1623] border border-[#1e2d45] rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#1e2d45]">
-          <h2 className="text-white font-bold text-sm">🔌 Conectar o Claude (MCP)</h2>
-          <p className="text-slate-500 text-xs mt-0.5">
-            Com o token, o Claude (Claude Code ou claude.ai) consegue criar tarefas, chamados, anotações e consultar clientes direto no GoHub, em seu nome. O token aparece uma única vez.
-          </p>
-        </div>
-        <div className="p-5 space-y-4">
-          <div className="flex items-center justify-between gap-3">
-            <div className="text-xs text-slate-400">
-              {tokenState.has ? <>Token ativo{tokenState.createdAt ? ` desde ${new Date(tokenState.createdAt).toLocaleDateString("pt-BR")}` : ""}</> : "Nenhum token gerado."}
-            </div>
-            <div className="flex gap-2">
-              <button onClick={gerarToken} disabled={busy} className="text-xs px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-40">{tokenState.has ? "Gerar novo" : "Gerar token"}</button>
-              {tokenState.has && <button onClick={revogarToken} disabled={busy} className="text-xs px-3 py-1.5 rounded-lg border border-[#1e2d45] text-slate-400 hover:text-red-300 hover:border-red-500/40 disabled:opacity-40">Revogar</button>}
-            </div>
-          </div>
-          {freshToken && claudeCmd && (
-            <div className="space-y-3">
-              <div className="px-3 py-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 text-[11px] text-amber-200">
-                Guarde agora — não será mostrado de novo.
-              </div>
-              <div>
-                <div className="text-slate-400 text-[10px] uppercase tracking-wide font-semibold mb-1">Token</div>
-                <div className="flex gap-2">
-                  <code className="flex-1 bg-[#161f30] border border-[#1e2d45] rounded-lg px-3 py-2 text-xs text-white font-mono break-all">{freshToken.token}</code>
-                  <button onClick={() => copy(freshToken.token, "tok")} className="text-xs px-2 rounded bg-[#1a2535] border border-[#253449] text-slate-300 hover:text-white">{copied === "tok" ? "Copiado!" : "Copiar"}</button>
-                </div>
-              </div>
-              {claudeAiUrl && (
-                <div>
-                  <div className="text-slate-400 text-[10px] uppercase tracking-wide font-semibold mb-1">claude.ai (site/app) — tarefas agendadas e chats</div>
-                  <div className="flex gap-2">
-                    <code className="flex-1 bg-[#161f30] border border-[#1e2d45] rounded-lg px-3 py-2 text-[11px] text-slate-200 font-mono break-all">{claudeAiUrl}</code>
-                    <button onClick={() => copy(claudeAiUrl, "ai")} className="text-xs px-2 rounded bg-[#1a2535] border border-[#253449] text-slate-300 hover:text-white">{copied === "ai" ? "Copiado!" : "Copiar"}</button>
-                  </div>
-                  <div className="text-[11px] text-slate-500 mt-1">
-                    No claude.ai: Configurações → Conectores → <b>Adicionar conector personalizado</b> → nome "GoHub", cole esta URL e deixe OAuth Client ID/Secret em branco. Ao conectar, o claude.ai abre o GoHub e você clica em <b>Autorizar</b> (sem copiar token). Depois ative o conector "GoHub" nas suas tarefas agendadas.
-                  </div>
-                </div>
-              )}
-              <div>
-                <div className="text-slate-400 text-[10px] uppercase tracking-wide font-semibold mb-1">Claude Code (terminal)</div>
-                <div className="flex gap-2">
-                  <code className="flex-1 bg-[#161f30] border border-[#1e2d45] rounded-lg px-3 py-2 text-[11px] text-slate-200 font-mono break-all">{claudeCmd}</code>
-                  <button onClick={() => copy(claudeCmd, "cmd")} className="text-xs px-2 rounded bg-[#1a2535] border border-[#253449] text-slate-300 hover:text-white">{copied === "cmd" ? "Copiado!" : "Copiar"}</button>
-                </div>
-              </div>
-              <div className="text-[11px] text-slate-500">
-                URL do servidor: <code className="text-slate-400">{freshToken.mcpUrl}</code> · transporte HTTP · header <code className="text-slate-400">Authorization: Bearer &lt;token&gt;</code>.
-              </div>
-              {curlCmd && (
-                <div>
-                  <div className="text-slate-400 text-[10px] uppercase tracking-wide font-semibold mb-1">Rotinas externas → bloquinho + WhatsApp (webhook)</div>
-                  <div className="flex gap-2">
-                    <code className="flex-1 bg-[#161f30] border border-[#1e2d45] rounded-lg px-3 py-2 text-[11px] text-slate-200 font-mono break-all">{curlCmd}</code>
-                    <button onClick={() => copy(curlCmd, "curl")} className="text-xs px-2 rounded bg-[#1a2535] border border-[#253449] text-slate-300 hover:text-white">{copied === "curl" ? "Copiado!" : "Copiar"}</button>
-                  </div>
-                  <div className="text-[11px] text-slate-500 mt-1">
-                    Qualquer rotina (Claude agendado, n8n, cron) faz um POST em <code className="text-slate-400">{inboxUrl}</code> com <code className="text-slate-400">title</code>, <code className="text-slate-400">body</code>, <code className="text-slate-400">tags</code>, <code className="text-slate-400">link</code>, <code className="text-slate-400">kind</code> (NOTE/TASK/REMINDER/IDEA), <code className="text-slate-400">dueAt</code>. Vira item no bloquinho e mensagem no seu grupo. <code className="text-slate-400">onlyNotify: true</code> só avisa, sem guardar.
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-          {!freshToken && tokenState.has && (
-            <div className="text-[11px] text-slate-500 space-y-1">
-              <div>Com o token você conecta o Claude (MCP) e também recebe avisos de rotinas externas:</div>
-              <div>• MCP: <code className="text-slate-400">POST /api/mcp</code> (header Bearer, Claude Code) ou <code className="text-slate-400">/api/mcp/t/&lt;token&gt;</code> (claude.ai, sem auth) — ferramentas do assistente, incl. <code className="text-slate-400">avisar_no_whatsapp</code>.</div>
-              <div>• Webhook: <code className="text-slate-400">POST /api/assistente/inbox</code> — <code className="text-slate-400">{"{ title, body?, tags?, link?, kind?, dueAt? }"}</code> → bloquinho + WhatsApp.</div>
-              <div>Perdeu o token? Gere um novo (o antigo deixa de valer).</div>
-            </div>
-          )}
-        </div>
-      </section>
+      <McpAccessCard />
 
       <IPhoneRemindersCard />
     </>
@@ -297,6 +190,162 @@ function IPhoneRemindersCard() {
               <li>Abra o app Lembretes: a lista <b>GoHub</b> aparece em alguns segundos.</li>
             </ol>
           </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+type McpKey = { id: string; name: string; createdAt: string | null; lastUsedAt: string | null };
+type McpApp = { id: string; name: string; authorizedAt: string; lastUsedAt: string | null };
+
+const fmtDate = (d: string | null) => (d ? new Date(d).toLocaleDateString("pt-BR") : "—");
+const fmtUse = (d: string | null) => (d ? `usada ${new Date(d).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}` : "nunca usada");
+
+/**
+ * Acessos ao MCP do GoHub. Cada app (Claude Code, MUSE…) ganha a sua chave, e
+ * cada chave ou app autorizado se bloqueia sozinho, sem derrubar os outros.
+ */
+function McpAccessCard() {
+  const [data, setData] = useState<{ mcpUrl: string; keys: McpKey[]; apps: McpApp[] } | null>(null);
+  const [loadErr, setLoadErr] = useState<string | null>(null);
+  const [name, setName] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const [fresh, setFresh] = useState<{ token: string; mcpUrl: string; name: string } | null>(null);
+  const [copied, setCopied] = useState<string | null>(null);
+
+  async function load() {
+    const r = await fetch("/api/assistente/mcp-token");
+    if (!r.ok) { setLoadErr((await r.json().catch(() => ({}))).error ?? `Erro ${r.status}`); return; }
+    setData(await r.json());
+  }
+  useEffect(() => { load().catch(() => setLoadErr("Não consegui carregar os acessos")); }, []);
+
+  async function criar() {
+    const n = name.trim();
+    if (!n) { setErr("Dê um nome pra chave (ex.: MUSE)"); return; }
+    setBusy(true); setErr(null);
+    try {
+      const r = await fetch("/api/assistente/mcp-token", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: n }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error ?? `Erro ${r.status}`);
+      setFresh({ token: j.token, mcpUrl: j.mcpUrl, name: j.key.name });
+      setName("");
+      await load();
+    } catch (e) { setErr(e instanceof Error ? e.message : String(e)); } finally { setBusy(false); }
+  }
+  async function bloquear(kind: "key" | "app", id: string, label: string) {
+    const msg = kind === "key"
+      ? `Bloquear a chave "${label}"? Quem usa essa chave perde o acesso ao GoHub na hora. As outras continuam funcionando.`
+      : `Bloquear "${label}"? Esse app perde o acesso ao GoHub e só volta se você autorizar de novo.`;
+    if (!confirm(msg)) return;
+    setBusy(true);
+    await fetch(`/api/assistente/mcp-token?${kind}=${encodeURIComponent(id)}`, { method: "DELETE" });
+    await load();
+    setBusy(false);
+  }
+  function copy(text: string, key: string) {
+    navigator.clipboard?.writeText(text).then(() => { setCopied(key); setTimeout(() => setCopied(null), 1500); });
+  }
+  const codeRow = (label: string, value: string, k: string) => (
+    <div>
+      <div className="text-slate-400 text-[10px] uppercase tracking-wide font-semibold mb-1">{label}</div>
+      <div className="flex gap-2">
+        <code className="flex-1 bg-[#161f30] border border-[#1e2d45] rounded-lg px-3 py-2 text-[11px] text-slate-200 font-mono break-all">{value}</code>
+        <button onClick={() => copy(value, k)} className="text-xs px-2 rounded bg-[#1a2535] border border-[#253449] text-slate-300 hover:text-white">{copied === k ? "Copiado!" : "Copiar"}</button>
+      </div>
+    </div>
+  );
+
+  const mcpUrl = data?.mcpUrl ?? "";
+  const inboxUrl = mcpUrl.replace(/\/api\/mcp$/, "/api/assistente/inbox");
+
+  return (
+    <section className="bg-[#0f1623] border border-[#1e2d45] rounded-xl overflow-hidden">
+      <div className="px-5 py-4 border-b border-[#1e2d45]">
+        <h2 className="text-white font-bold text-sm">🔌 Conectar IAs ao GoHub (MCP)</h2>
+        <p className="text-slate-500 text-xs mt-0.5">
+          Claude, MUSE ou qualquer app que aceite MCP pode criar tarefas, chamados, anotações e consultar clientes no GoHub, em seu nome.
+          Crie <b>uma chave para cada app</b>: assim você bloqueia um sem derrubar os outros.
+        </p>
+      </div>
+      <div className="p-5 space-y-5">
+        {loadErr && <div className="text-xs px-3 py-2 rounded-lg border text-red-400 bg-red-500/10 border-red-500/20">❌ {loadErr}</div>}
+
+        {/* Chaves */}
+        <div className="space-y-2">
+          <div className="text-slate-300 text-xs font-semibold">Chaves</div>
+          {data && data.keys.length === 0 && <div className="text-[11px] text-slate-500">Nenhuma chave criada.</div>}
+          {data?.keys.map((k) => (
+            <div key={k.id} className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg border border-[#1e2d45] bg-[#0b111c]">
+              <div className="min-w-0">
+                <div className="text-white text-xs font-medium truncate">🔑 {k.name}</div>
+                <div className="text-slate-500 text-[11px]">criada {fmtDate(k.createdAt)} · {fmtUse(k.lastUsedAt)}</div>
+              </div>
+              <button onClick={() => bloquear("key", k.id, k.name)} disabled={busy} className="shrink-0 text-xs px-3 py-1.5 rounded-lg border border-[#1e2d45] text-slate-400 hover:text-red-300 hover:border-red-500/40 disabled:opacity-40">Bloquear</button>
+            </div>
+          ))}
+          <div className="flex gap-2 pt-1">
+            <input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "Enter") criar(); }}
+              placeholder="Nome do app (ex.: MUSE)"
+              maxLength={60}
+              className="flex-1 bg-[#161f30] border border-[#1e2d45] rounded-lg px-3 py-1.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500/50"
+            />
+            <button onClick={criar} disabled={busy} className="text-xs px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-40">{busy ? "Criando…" : "Criar chave"}</button>
+          </div>
+          {err && <div className="text-xs px-3 py-2 rounded-lg border text-red-400 bg-red-500/10 border-red-500/20">❌ {err}</div>}
+        </div>
+
+        {fresh && (
+          <div className="space-y-3 rounded-lg border border-indigo-500/30 bg-indigo-500/5 p-3">
+            <div className="px-3 py-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 text-[11px] text-amber-200">
+              Chave <b>{fresh.name}</b> criada. Copie agora: ela não aparece de novo. Trate como senha.
+            </div>
+            {codeRow("Chave", fresh.token, "tok")}
+            {codeRow("App que pede só a URL (a chave vai dentro dela)", `${fresh.mcpUrl}/t/${fresh.token}`, "url")}
+            {codeRow("App que pede URL + cabeçalho", fresh.mcpUrl, "base")}
+            <div className="text-[11px] text-slate-500 -mt-1">
+              Cabeçalho: <code className="text-slate-400">Authorization: Bearer &lt;chave&gt;</code> · transporte HTTP (Streamable HTTP).
+            </div>
+            {codeRow("Claude Code (terminal)", `claude mcp add --transport http gohub ${fresh.mcpUrl} --header "Authorization: Bearer ${fresh.token}"`, "cmd")}
+            {codeRow("App que só aceita comando local (ponte)", `npx -y mcp-remote ${fresh.mcpUrl} --header "Authorization: Bearer ${fresh.token}"`, "npx")}
+            <button onClick={() => setFresh(null)} className="text-[11px] text-slate-500 underline hover:text-slate-300">Já copiei, esconder</button>
+          </div>
+        )}
+
+        {/* Apps autorizados */}
+        <div className="space-y-2">
+          <div className="text-slate-300 text-xs font-semibold">Apps autorizados</div>
+          <div className="text-[11px] text-slate-500">
+            Apps que entraram pelo botão <b>Autorizar</b>, sem chave (ex.: claude.ai). Pra conectar um: no app, adicione um conector personalizado com a URL{" "}
+            <code className="text-slate-400 break-all">{mcpUrl || "…/api/mcp"}</code>
+            {mcpUrl && <button onClick={() => copy(mcpUrl, "ai")} className="ml-1 underline hover:text-slate-300">{copied === "ai" ? "copiado!" : "copiar"}</button>}
+            {" "}e clique em Autorizar quando o GoHub abrir.
+          </div>
+          {data && data.apps.length === 0 && <div className="text-[11px] text-slate-500">Nenhum app autorizado.</div>}
+          {data?.apps.map((a) => (
+            <div key={a.id} className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg border border-[#1e2d45] bg-[#0b111c]">
+              <div className="min-w-0">
+                <div className="text-white text-xs font-medium truncate">🤝 {a.name}</div>
+                <div className="text-slate-500 text-[11px]">autorizado {fmtDate(a.authorizedAt)} · {fmtUse(a.lastUsedAt)}</div>
+              </div>
+              <button onClick={() => bloquear("app", a.id, a.name)} disabled={busy} className="shrink-0 text-xs px-3 py-1.5 rounded-lg border border-[#1e2d45] text-slate-400 hover:text-red-300 hover:border-red-500/40 disabled:opacity-40">Bloquear</button>
+            </div>
+          ))}
+        </div>
+
+        {mcpUrl && (
+          <details className="text-[11px] text-slate-500">
+            <summary className="cursor-pointer hover:text-slate-300">Rotinas externas → bloquinho + WhatsApp (webhook)</summary>
+            <div className="mt-2 space-y-1">
+              <div>Qualquer chave também serve pra rotinas (Claude agendado, n8n, cron): <code className="text-slate-400">POST {inboxUrl}</code> com header <code className="text-slate-400">Authorization: Bearer &lt;chave&gt;</code>.</div>
+              <div>Corpo: <code className="text-slate-400">{"{ title, body?, tags?, link?, kind? (NOTE/TASK/REMINDER/IDEA), dueAt? }"}</code>. Vira item no bloquinho e mensagem no seu grupo. <code className="text-slate-400">onlyNotify: true</code> só avisa, sem guardar.</div>
+            </div>
+          </details>
         )}
       </div>
     </section>

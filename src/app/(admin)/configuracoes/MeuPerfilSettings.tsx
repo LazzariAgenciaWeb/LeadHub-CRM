@@ -90,8 +90,6 @@ export default function MeuPerfilSettings({
         initialLinked={!!initialUser.assistantGroupJid}
         assistantInstance={assistantInstance ?? null}
         instances={instances ?? []}
-        hasMcpToken={!!initialUser.mcpTokenCreatedAt}
-        mcpTokenCreatedAt={initialUser.mcpTokenCreatedAt ? new Date(initialUser.mcpTokenCreatedAt).toISOString() : null}
       />
 
       {/* Dados básicos (read-only) */}

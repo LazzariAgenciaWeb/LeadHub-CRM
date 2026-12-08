@@ -103,6 +103,7 @@ model User {
   caldavProps         Json?
   mcpTokenCreatedAt   DateTime?
   mcpTokenLastUsedAt  DateTime?
+  mcpAccessKeys       McpAccessKey[]
   assistantNotes      AssistantNote[]
   assistantTurns      AssistantTurn[]
   assistantPending    AssistantPendingAction[]
@@ -5322,6 +5323,21 @@ model McpOAuthCode {
   scope         String?
   expiresAt     DateTime
   createdAt     DateTime       @default(now())
+}
+
+/// Chaves de acesso ao MCP com nome (uma por app: Claude Code, MUSE…), cada
+/// uma revogável sozinha. A chave antiga em User.mcpTokenHash continua valendo
+/// e aparece na lista como "Chave principal". Só o hash sha256 fica no banco.
+model McpAccessKey {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  tokenHash  String    @unique
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+
+  @@index([userId])
 }
 
 model McpOAuthToken {

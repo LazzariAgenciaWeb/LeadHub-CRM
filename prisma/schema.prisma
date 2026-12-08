@@ -103,6 +103,7 @@ model User {
   caldavProps         Json?
   mcpTokenCreatedAt   DateTime?
   mcpTokenLastUsedAt  DateTime?
+  mcpAccessKeys       McpAccessKey[]
   assistantNotes      AssistantNote[]
   assistantTurns      AssistantTurn[]
   assistantPending    AssistantPendingAction[]
@@ -4524,15 +4525,15 @@ model Service {
   // Faixa de preço — uso interno do gestor. NÃO entra no prompt do SDR.
   priceRange          String?
 
-  isActive         Boolean   @default(true)
+  isActive           Boolean   @default(true)
   // Aparece na área do cliente ("Disponível para você"). Independente de isActive
   // (que controla o uso pela IA). Um serviço pode servir só à IA, só ao cliente, ambos.
-  showInClientArea Boolean   @default(false)
-  order            Int       @default(0)
+  showInClientArea   Boolean   @default(false)
+  order              Int       @default(0)
   // Fluxo de status padrão das etapas deste serviço (ex.: Gestão de Mídias →
   // "Fluxo de Mídias"). A etapa pode trocar. null = 4 status padrão.
-  taskFlowId       String?
-  taskFlow         TaskFlow? @relation("TaskFlowServices", fields: [taskFlowId], references: [id], onDelete: SetNull)
+  taskFlowId         String?
+  taskFlow           TaskFlow? @relation("TaskFlowServices", fields: [taskFlowId], references: [id], onDelete: SetNull)
   // Dias úteis somados ao prazo da tarefa por arte/texto que o cliente pede
   // pra alterar. null = padrão (2). 0 = não mexe no prazo.
   adjustDaysPerPiece Int?
@@ -5322,6 +5323,21 @@ model McpOAuthCode {
   scope         String?
   expiresAt     DateTime
   createdAt     DateTime       @default(now())
+}
+
+/// Chaves de acesso ao MCP com nome (uma por app: Claude Code, MUSE…), cada
+/// uma revogável sozinha. A chave antiga em User.mcpTokenHash continua valendo
+/// e aparece na lista como "Chave principal". Só o hash sha256 fica no banco.
+model McpAccessKey {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  tokenHash  String    @unique
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+
+  @@index([userId])
 }
 
 model McpOAuthToken {

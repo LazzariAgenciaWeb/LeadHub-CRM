@@ -2342,6 +2342,15 @@ exports.Prisma.McpOAuthCodeScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.McpAccessKeyScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  tokenHash: 'tokenHash',
+  createdAt: 'createdAt',
+  lastUsedAt: 'lastUsedAt'
+};
+
 exports.Prisma.McpOAuthTokenScalarFieldEnum = {
   id: 'id',
   tokenHash: 'tokenHash',
@@ -3205,6 +3214,7 @@ exports.Prisma.ModelName = {
   ClientDocument: 'ClientDocument',
   McpOAuthClient: 'McpOAuthClient',
   McpOAuthCode: 'McpOAuthCode',
+  McpAccessKey: 'McpAccessKey',
   McpOAuthToken: 'McpOAuthToken',
   InternalIp: 'InternalIp',
   AssistantRule: 'AssistantRule',

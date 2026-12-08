@@ -706,6 +706,13 @@ export type McpOAuthClient = $Result.DefaultSelection<Prisma.$McpOAuthClientPayl
  */
 export type McpOAuthCode = $Result.DefaultSelection<Prisma.$McpOAuthCodePayload>
 /**
+ * Model McpAccessKey
+ * Chaves de acesso ao MCP com nome (uma por app: Claude Code, MUSE…), cada
+ * uma revogável sozinha. A chave antiga em User.mcpTokenHash continua valendo
+ * e aparece na lista como "Chave principal". Só o hash sha256 fica no banco.
+ */
+export type McpAccessKey = $Result.DefaultSelection<Prisma.$McpAccessKeyPayload>
+/**
  * Model McpOAuthToken
  * 
  */
@@ -3189,6 +3196,16 @@ export class PrismaClient<
   get mcpOAuthCode(): Prisma.McpOAuthCodeDelegate<ExtArgs>;
 
   /**
+   * `prisma.mcpAccessKey`: Exposes CRUD operations for the **McpAccessKey** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more McpAccessKeys
+    * const mcpAccessKeys = await prisma.mcpAccessKey.findMany()
+    * ```
+    */
+  get mcpAccessKey(): Prisma.McpAccessKeyDelegate<ExtArgs>;
+
+  /**
    * `prisma.mcpOAuthToken`: Exposes CRUD operations for the **McpOAuthToken** model.
     * Example usage:
     * ```ts
@@ -3905,6 +3922,7 @@ export namespace Prisma {
     ClientDocument: 'ClientDocument',
     McpOAuthClient: 'McpOAuthClient',
     McpOAuthCode: 'McpOAuthCode',
+    McpAccessKey: 'McpAccessKey',
     McpOAuthToken: 'McpOAuthToken',
     InternalIp: 'InternalIp',
     AssistantRule: 'AssistantRule',
@@ -3934,7 +3952,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "user" | "assistantNote" | "assistantDigestItem" | "assistantNoteEvent" | "assistantTurn" | "assistantPendingAction" | "quickReply" | "vaultEmailChallenge" | "vaultTrustedSession" | "userGoogleConnection" | "company" | "campaign" | "trackingLink" | "clickEvent" | "lead" | "tag" | "leadTag" | "customFieldDef" | "leadCustomValue" | "companyCustomFieldDef" | "companyCustomValue" | "task" | "leadComment" | "pipelineStageConfig" | "companyContact" | "whatsappInstance" | "message" | "keywordRule" | "setting" | "whatsappQuota" | "conversation" | "conversationNote" | "activity" | "ticket" | "ticketMessage" | "setor" | "setorEmailAccount" | "setorClickupList" | "projectTask" | "projectTaskAdjustment" | "projectService" | "projectTaskEvent" | "ticketAccessUser" | "projectAccessUser" | "projectTaskState" | "projectActivity" | "projectMember" | "projectMaterial" | "setorUser" | "setorInstance" | "companyAsset" | "companyCredential" | "credentialAccessLog" | "companySecureNote" | "secureNoteAccessLog" | "marketingIntegration" | "blingIntegration" | "cpanelIntegration" | "metaConversionConfig" | "metaConversionLog" | "instagramAccount" | "igAutomation" | "igAutomationRun" | "igAiReply" | "igConversation" | "igMessage" | "facebookPage" | "analyticsSnapshot" | "analyticsTopPage" | "analyticsTrafficSource" | "analyticsGeoData" | "analyticsEventDaily" | "analyticsEventParamDaily" | "marketingEventConfig" | "searchConsoleQuery" | "gbpInsight" | "gbpReview" | "gbpSearchKeyword" | "gbpProfileSnapshot" | "adCampaignDaily" | "adSearchTermDaily" | "adCreative" | "adCreativeDaily" | "subscription" | "businessHoursConfig" | "businessHoursInterval" | "reward" | "rewardRedemption" | "userScore" | "userBadge" | "scoreEvent" | "scoreRuleConfig" | "pushSubscription" | "userNotifPreferences" | "companyEmailConfig" | "emailTemplate" | "emailCampaign" | "emailRecipient" | "emailEvent" | "emailUnsubscribe" | "emailAccount" | "inboxEmail" | "emailDraft" | "inboxSenderRule" | "inboxEmailAttachment" | "inboxEmailTag" | "billingEvent" | "subscriptionAddon" | "coupon" | "couponRedemption" | "adminAuditLog" | "assistant" | "scheduledMessage" | "assistantRoute" | "aiUsageLog" | "service" | "clientService" | "billingSkip" | "financeLog" | "clientInvoice" | "sale" | "bonusClosure" | "bonus" | "monthlyTarget" | "videoCategory" | "videoCategoryRelease" | "video" | "timePunch" | "workScheduleDay" | "timeOffEntry" | "punchAdjustRequest" | "timesheetSignature" | "storageObject" | "clientLibraryItem" | "clientDocument" | "mcpOAuthClient" | "mcpOAuthCode" | "mcpOAuthToken" | "internalIp" | "assistantRule" | "caldavRequestLog" | "bioPage" | "bioBlock" | "bioQuestion" | "bioSubmission" | "bioProgress" | "bioEvent" | "bioDomain" | "loginHandoff" | "workTimeEstimate" | "taskFlow"
+      modelProps: "user" | "assistantNote" | "assistantDigestItem" | "assistantNoteEvent" | "assistantTurn" | "assistantPendingAction" | "quickReply" | "vaultEmailChallenge" | "vaultTrustedSession" | "userGoogleConnection" | "company" | "campaign" | "trackingLink" | "clickEvent" | "lead" | "tag" | "leadTag" | "customFieldDef" | "leadCustomValue" | "companyCustomFieldDef" | "companyCustomValue" | "task" | "leadComment" | "pipelineStageConfig" | "companyContact" | "whatsappInstance" | "message" | "keywordRule" | "setting" | "whatsappQuota" | "conversation" | "conversationNote" | "activity" | "ticket" | "ticketMessage" | "setor" | "setorEmailAccount" | "setorClickupList" | "projectTask" | "projectTaskAdjustment" | "projectService" | "projectTaskEvent" | "ticketAccessUser" | "projectAccessUser" | "projectTaskState" | "projectActivity" | "projectMember" | "projectMaterial" | "setorUser" | "setorInstance" | "companyAsset" | "companyCredential" | "credentialAccessLog" | "companySecureNote" | "secureNoteAccessLog" | "marketingIntegration" | "blingIntegration" | "cpanelIntegration" | "metaConversionConfig" | "metaConversionLog" | "instagramAccount" | "igAutomation" | "igAutomationRun" | "igAiReply" | "igConversation" | "igMessage" | "facebookPage" | "analyticsSnapshot" | "analyticsTopPage" | "analyticsTrafficSource" | "analyticsGeoData" | "analyticsEventDaily" | "analyticsEventParamDaily" | "marketingEventConfig" | "searchConsoleQuery" | "gbpInsight" | "gbpReview" | "gbpSearchKeyword" | "gbpProfileSnapshot" | "adCampaignDaily" | "adSearchTermDaily" | "adCreative" | "adCreativeDaily" | "subscription" | "businessHoursConfig" | "businessHoursInterval" | "reward" | "rewardRedemption" | "userScore" | "userBadge" | "scoreEvent" | "scoreRuleConfig" | "pushSubscription" | "userNotifPreferences" | "companyEmailConfig" | "emailTemplate" | "emailCampaign" | "emailRecipient" | "emailEvent" | "emailUnsubscribe" | "emailAccount" | "inboxEmail" | "emailDraft" | "inboxSenderRule" | "inboxEmailAttachment" | "inboxEmailTag" | "billingEvent" | "subscriptionAddon" | "coupon" | "couponRedemption" | "adminAuditLog" | "assistant" | "scheduledMessage" | "assistantRoute" | "aiUsageLog" | "service" | "clientService" | "billingSkip" | "financeLog" | "clientInvoice" | "sale" | "bonusClosure" | "bonus" | "monthlyTarget" | "videoCategory" | "videoCategoryRelease" | "video" | "timePunch" | "workScheduleDay" | "timeOffEntry" | "punchAdjustRequest" | "timesheetSignature" | "storageObject" | "clientLibraryItem" | "clientDocument" | "mcpOAuthClient" | "mcpOAuthCode" | "mcpAccessKey" | "mcpOAuthToken" | "internalIp" | "assistantRule" | "caldavRequestLog" | "bioPage" | "bioBlock" | "bioQuestion" | "bioSubmission" | "bioProgress" | "bioEvent" | "bioDomain" | "loginHandoff" | "workTimeEstimate" | "taskFlow"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -13528,6 +13546,76 @@ export namespace Prisma {
           }
         }
       }
+      McpAccessKey: {
+        payload: Prisma.$McpAccessKeyPayload<ExtArgs>
+        fields: Prisma.McpAccessKeyFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.McpAccessKeyFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$McpAccessKeyPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.McpAccessKeyFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$McpAccessKeyPayload>
+          }
+          findFirst: {
+            args: Prisma.McpAccessKeyFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$McpAccessKeyPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.McpAccessKeyFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$McpAccessKeyPayload>
+          }
+          findMany: {
+            args: Prisma.McpAccessKeyFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$McpAccessKeyPayload>[]
+          }
+          create: {
+            args: Prisma.McpAccessKeyCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$McpAccessKeyPayload>
+          }
+          createMany: {
+            args: Prisma.McpAccessKeyCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.McpAccessKeyCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$McpAccessKeyPayload>[]
+          }
+          delete: {
+            args: Prisma.McpAccessKeyDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$McpAccessKeyPayload>
+          }
+          update: {
+            args: Prisma.McpAccessKeyUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$McpAccessKeyPayload>
+          }
+          deleteMany: {
+            args: Prisma.McpAccessKeyDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.McpAccessKeyUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.McpAccessKeyUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$McpAccessKeyPayload>
+          }
+          aggregate: {
+            args: Prisma.McpAccessKeyAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMcpAccessKey>
+          }
+          groupBy: {
+            args: Prisma.McpAccessKeyGroupByArgs<ExtArgs>
+            result: $Utils.Optional<McpAccessKeyGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.McpAccessKeyCountArgs<ExtArgs>
+            result: $Utils.Optional<McpAccessKeyCountAggregateOutputType> | number
+          }
+        }
+      }
       McpOAuthToken: {
         payload: Prisma.$McpOAuthTokenPayload<ExtArgs>
         fields: Prisma.McpOAuthTokenFieldRefs
@@ -14703,6 +14791,7 @@ export namespace Prisma {
     timesheetSignatures: number
     ownedInstances: number
     uploadedFiles: number
+    mcpAccessKeys: number
     assistantNotes: number
     assistantTurns: number
     assistantPending: number
@@ -14744,6 +14833,7 @@ export namespace Prisma {
     timesheetSignatures?: boolean | UserCountOutputTypeCountTimesheetSignaturesArgs
     ownedInstances?: boolean | UserCountOutputTypeCountOwnedInstancesArgs
     uploadedFiles?: boolean | UserCountOutputTypeCountUploadedFilesArgs
+    mcpAccessKeys?: boolean | UserCountOutputTypeCountMcpAccessKeysArgs
     assistantNotes?: boolean | UserCountOutputTypeCountAssistantNotesArgs
     assistantTurns?: boolean | UserCountOutputTypeCountAssistantTurnsArgs
     assistantPending?: boolean | UserCountOutputTypeCountAssistantPendingArgs
@@ -14997,6 +15087,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountUploadedFilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: StorageObjectWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountMcpAccessKeysArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: McpAccessKeyWhereInput
   }
 
   /**
@@ -18031,6 +18128,7 @@ export namespace Prisma {
     timesheetSignatures?: boolean | User$timesheetSignaturesArgs<ExtArgs>
     ownedInstances?: boolean | User$ownedInstancesArgs<ExtArgs>
     uploadedFiles?: boolean | User$uploadedFilesArgs<ExtArgs>
+    mcpAccessKeys?: boolean | User$mcpAccessKeysArgs<ExtArgs>
     assistantNotes?: boolean | User$assistantNotesArgs<ExtArgs>
     assistantTurns?: boolean | User$assistantTurnsArgs<ExtArgs>
     assistantPending?: boolean | User$assistantPendingArgs<ExtArgs>
@@ -18129,6 +18227,7 @@ export namespace Prisma {
     timesheetSignatures?: boolean | User$timesheetSignaturesArgs<ExtArgs>
     ownedInstances?: boolean | User$ownedInstancesArgs<ExtArgs>
     uploadedFiles?: boolean | User$uploadedFilesArgs<ExtArgs>
+    mcpAccessKeys?: boolean | User$mcpAccessKeysArgs<ExtArgs>
     assistantNotes?: boolean | User$assistantNotesArgs<ExtArgs>
     assistantTurns?: boolean | User$assistantTurnsArgs<ExtArgs>
     assistantPending?: boolean | User$assistantPendingArgs<ExtArgs>
@@ -18179,6 +18278,7 @@ export namespace Prisma {
       timesheetSignatures: Prisma.$TimesheetSignaturePayload<ExtArgs>[]
       ownedInstances: Prisma.$WhatsappInstancePayload<ExtArgs>[]
       uploadedFiles: Prisma.$StorageObjectPayload<ExtArgs>[]
+      mcpAccessKeys: Prisma.$McpAccessKeyPayload<ExtArgs>[]
       assistantNotes: Prisma.$AssistantNotePayload<ExtArgs>[]
       assistantTurns: Prisma.$AssistantTurnPayload<ExtArgs>[]
       assistantPending: Prisma.$AssistantPendingActionPayload<ExtArgs>[]
@@ -18609,6 +18709,7 @@ export namespace Prisma {
     timesheetSignatures<T extends User$timesheetSignaturesArgs<ExtArgs> = {}>(args?: Subset<T, User$timesheetSignaturesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimesheetSignaturePayload<ExtArgs>, T, "findMany"> | Null>
     ownedInstances<T extends User$ownedInstancesArgs<ExtArgs> = {}>(args?: Subset<T, User$ownedInstancesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WhatsappInstancePayload<ExtArgs>, T, "findMany"> | Null>
     uploadedFiles<T extends User$uploadedFilesArgs<ExtArgs> = {}>(args?: Subset<T, User$uploadedFilesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StorageObjectPayload<ExtArgs>, T, "findMany"> | Null>
+    mcpAccessKeys<T extends User$mcpAccessKeysArgs<ExtArgs> = {}>(args?: Subset<T, User$mcpAccessKeysArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$McpAccessKeyPayload<ExtArgs>, T, "findMany"> | Null>
     assistantNotes<T extends User$assistantNotesArgs<ExtArgs> = {}>(args?: Subset<T, User$assistantNotesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssistantNotePayload<ExtArgs>, T, "findMany"> | Null>
     assistantTurns<T extends User$assistantTurnsArgs<ExtArgs> = {}>(args?: Subset<T, User$assistantTurnsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssistantTurnPayload<ExtArgs>, T, "findMany"> | Null>
     assistantPending<T extends User$assistantPendingArgs<ExtArgs> = {}>(args?: Subset<T, User$assistantPendingArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssistantPendingActionPayload<ExtArgs>, T, "findMany"> | Null>
@@ -19705,6 +19806,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: StorageObjectScalarFieldEnum | StorageObjectScalarFieldEnum[]
+  }
+
+  /**
+   * User.mcpAccessKeys
+   */
+  export type User$mcpAccessKeysArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the McpAccessKey
+     */
+    select?: McpAccessKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: McpAccessKeyInclude<ExtArgs> | null
+    where?: McpAccessKeyWhereInput
+    orderBy?: McpAccessKeyOrderByWithRelationInput | McpAccessKeyOrderByWithRelationInput[]
+    cursor?: McpAccessKeyWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: McpAccessKeyScalarFieldEnum | McpAccessKeyScalarFieldEnum[]
   }
 
   /**
@@ -168898,6 +169019,951 @@ export namespace Prisma {
 
 
   /**
+   * Model McpAccessKey
+   */
+
+  export type AggregateMcpAccessKey = {
+    _count: McpAccessKeyCountAggregateOutputType | null
+    _min: McpAccessKeyMinAggregateOutputType | null
+    _max: McpAccessKeyMaxAggregateOutputType | null
+  }
+
+  export type McpAccessKeyMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    name: string | null
+    tokenHash: string | null
+    createdAt: Date | null
+    lastUsedAt: Date | null
+  }
+
+  export type McpAccessKeyMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    name: string | null
+    tokenHash: string | null
+    createdAt: Date | null
+    lastUsedAt: Date | null
+  }
+
+  export type McpAccessKeyCountAggregateOutputType = {
+    id: number
+    userId: number
+    name: number
+    tokenHash: number
+    createdAt: number
+    lastUsedAt: number
+    _all: number
+  }
+
+
+  export type McpAccessKeyMinAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    tokenHash?: true
+    createdAt?: true
+    lastUsedAt?: true
+  }
+
+  export type McpAccessKeyMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    tokenHash?: true
+    createdAt?: true
+    lastUsedAt?: true
+  }
+
+  export type McpAccessKeyCountAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    tokenHash?: true
+    createdAt?: true
+    lastUsedAt?: true
+    _all?: true
+  }
+
+  export type McpAccessKeyAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which McpAccessKey to aggregate.
+     */
+    where?: McpAccessKeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of McpAccessKeys to fetch.
+     */
+    orderBy?: McpAccessKeyOrderByWithRelationInput | McpAccessKeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: McpAccessKeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` McpAccessKeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` McpAccessKeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned McpAccessKeys
+    **/
+    _count?: true | McpAccessKeyCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: McpAccessKeyMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: McpAccessKeyMaxAggregateInputType
+  }
+
+  export type GetMcpAccessKeyAggregateType<T extends McpAccessKeyAggregateArgs> = {
+        [P in keyof T & keyof AggregateMcpAccessKey]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMcpAccessKey[P]>
+      : GetScalarType<T[P], AggregateMcpAccessKey[P]>
+  }
+
+
+
+
+  export type McpAccessKeyGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: McpAccessKeyWhereInput
+    orderBy?: McpAccessKeyOrderByWithAggregationInput | McpAccessKeyOrderByWithAggregationInput[]
+    by: McpAccessKeyScalarFieldEnum[] | McpAccessKeyScalarFieldEnum
+    having?: McpAccessKeyScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: McpAccessKeyCountAggregateInputType | true
+    _min?: McpAccessKeyMinAggregateInputType
+    _max?: McpAccessKeyMaxAggregateInputType
+  }
+
+  export type McpAccessKeyGroupByOutputType = {
+    id: string
+    userId: string
+    name: string
+    tokenHash: string
+    createdAt: Date
+    lastUsedAt: Date | null
+    _count: McpAccessKeyCountAggregateOutputType | null
+    _min: McpAccessKeyMinAggregateOutputType | null
+    _max: McpAccessKeyMaxAggregateOutputType | null
+  }
+
+  type GetMcpAccessKeyGroupByPayload<T extends McpAccessKeyGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<McpAccessKeyGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof McpAccessKeyGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], McpAccessKeyGroupByOutputType[P]>
+            : GetScalarType<T[P], McpAccessKeyGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type McpAccessKeySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    tokenHash?: boolean
+    createdAt?: boolean
+    lastUsedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mcpAccessKey"]>
+
+  export type McpAccessKeySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    tokenHash?: boolean
+    createdAt?: boolean
+    lastUsedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mcpAccessKey"]>
+
+  export type McpAccessKeySelectScalar = {
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    tokenHash?: boolean
+    createdAt?: boolean
+    lastUsedAt?: boolean
+  }
+
+  export type McpAccessKeyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type McpAccessKeyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $McpAccessKeyPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "McpAccessKey"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      name: string
+      tokenHash: string
+      createdAt: Date
+      lastUsedAt: Date | null
+    }, ExtArgs["result"]["mcpAccessKey"]>
+    composites: {}
+  }
+
+  type McpAccessKeyGetPayload<S extends boolean | null | undefined | McpAccessKeyDefaultArgs> = $Result.GetResult<Prisma.$McpAccessKeyPayload, S>
+
+  type McpAccessKeyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<McpAccessKeyFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: McpAccessKeyCountAggregateInputType | true
+    }
+
+  export interface McpAccessKeyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['McpAccessKey'], meta: { name: 'McpAccessKey' } }
+    /**
+     * Find zero or one McpAccessKey that matches the filter.
+     * @param {McpAccessKeyFindUniqueArgs} args - Arguments to find a McpAccessKey
+     * @example
+     * // Get one McpAccessKey
+     * const mcpAccessKey = await prisma.mcpAccessKey.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends McpAccessKeyFindUniqueArgs>(args: SelectSubset<T, McpAccessKeyFindUniqueArgs<ExtArgs>>): Prisma__McpAccessKeyClient<$Result.GetResult<Prisma.$McpAccessKeyPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one McpAccessKey that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {McpAccessKeyFindUniqueOrThrowArgs} args - Arguments to find a McpAccessKey
+     * @example
+     * // Get one McpAccessKey
+     * const mcpAccessKey = await prisma.mcpAccessKey.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends McpAccessKeyFindUniqueOrThrowArgs>(args: SelectSubset<T, McpAccessKeyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__McpAccessKeyClient<$Result.GetResult<Prisma.$McpAccessKeyPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first McpAccessKey that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {McpAccessKeyFindFirstArgs} args - Arguments to find a McpAccessKey
+     * @example
+     * // Get one McpAccessKey
+     * const mcpAccessKey = await prisma.mcpAccessKey.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends McpAccessKeyFindFirstArgs>(args?: SelectSubset<T, McpAccessKeyFindFirstArgs<ExtArgs>>): Prisma__McpAccessKeyClient<$Result.GetResult<Prisma.$McpAccessKeyPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first McpAccessKey that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {McpAccessKeyFindFirstOrThrowArgs} args - Arguments to find a McpAccessKey
+     * @example
+     * // Get one McpAccessKey
+     * const mcpAccessKey = await prisma.mcpAccessKey.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends McpAccessKeyFindFirstOrThrowArgs>(args?: SelectSubset<T, McpAccessKeyFindFirstOrThrowArgs<ExtArgs>>): Prisma__McpAccessKeyClient<$Result.GetResult<Prisma.$McpAccessKeyPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more McpAccessKeys that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {McpAccessKeyFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all McpAccessKeys
+     * const mcpAccessKeys = await prisma.mcpAccessKey.findMany()
+     * 
+     * // Get first 10 McpAccessKeys
+     * const mcpAccessKeys = await prisma.mcpAccessKey.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const mcpAccessKeyWithIdOnly = await prisma.mcpAccessKey.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends McpAccessKeyFindManyArgs>(args?: SelectSubset<T, McpAccessKeyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$McpAccessKeyPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a McpAccessKey.
+     * @param {McpAccessKeyCreateArgs} args - Arguments to create a McpAccessKey.
+     * @example
+     * // Create one McpAccessKey
+     * const McpAccessKey = await prisma.mcpAccessKey.create({
+     *   data: {
+     *     // ... data to create a McpAccessKey
+     *   }
+     * })
+     * 
+     */
+    create<T extends McpAccessKeyCreateArgs>(args: SelectSubset<T, McpAccessKeyCreateArgs<ExtArgs>>): Prisma__McpAccessKeyClient<$Result.GetResult<Prisma.$McpAccessKeyPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many McpAccessKeys.
+     * @param {McpAccessKeyCreateManyArgs} args - Arguments to create many McpAccessKeys.
+     * @example
+     * // Create many McpAccessKeys
+     * const mcpAccessKey = await prisma.mcpAccessKey.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends McpAccessKeyCreateManyArgs>(args?: SelectSubset<T, McpAccessKeyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many McpAccessKeys and returns the data saved in the database.
+     * @param {McpAccessKeyCreateManyAndReturnArgs} args - Arguments to create many McpAccessKeys.
+     * @example
+     * // Create many McpAccessKeys
+     * const mcpAccessKey = await prisma.mcpAccessKey.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many McpAccessKeys and only return the `id`
+     * const mcpAccessKeyWithIdOnly = await prisma.mcpAccessKey.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends McpAccessKeyCreateManyAndReturnArgs>(args?: SelectSubset<T, McpAccessKeyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$McpAccessKeyPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a McpAccessKey.
+     * @param {McpAccessKeyDeleteArgs} args - Arguments to delete one McpAccessKey.
+     * @example
+     * // Delete one McpAccessKey
+     * const McpAccessKey = await prisma.mcpAccessKey.delete({
+     *   where: {
+     *     // ... filter to delete one McpAccessKey
+     *   }
+     * })
+     * 
+     */
+    delete<T extends McpAccessKeyDeleteArgs>(args: SelectSubset<T, McpAccessKeyDeleteArgs<ExtArgs>>): Prisma__McpAccessKeyClient<$Result.GetResult<Prisma.$McpAccessKeyPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one McpAccessKey.
+     * @param {McpAccessKeyUpdateArgs} args - Arguments to update one McpAccessKey.
+     * @example
+     * // Update one McpAccessKey
+     * const mcpAccessKey = await prisma.mcpAccessKey.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends McpAccessKeyUpdateArgs>(args: SelectSubset<T, McpAccessKeyUpdateArgs<ExtArgs>>): Prisma__McpAccessKeyClient<$Result.GetResult<Prisma.$McpAccessKeyPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more McpAccessKeys.
+     * @param {McpAccessKeyDeleteManyArgs} args - Arguments to filter McpAccessKeys to delete.
+     * @example
+     * // Delete a few McpAccessKeys
+     * const { count } = await prisma.mcpAccessKey.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends McpAccessKeyDeleteManyArgs>(args?: SelectSubset<T, McpAccessKeyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more McpAccessKeys.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {McpAccessKeyUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many McpAccessKeys
+     * const mcpAccessKey = await prisma.mcpAccessKey.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends McpAccessKeyUpdateManyArgs>(args: SelectSubset<T, McpAccessKeyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one McpAccessKey.
+     * @param {McpAccessKeyUpsertArgs} args - Arguments to update or create a McpAccessKey.
+     * @example
+     * // Update or create a McpAccessKey
+     * const mcpAccessKey = await prisma.mcpAccessKey.upsert({
+     *   create: {
+     *     // ... data to create a McpAccessKey
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the McpAccessKey we want to update
+     *   }
+     * })
+     */
+    upsert<T extends McpAccessKeyUpsertArgs>(args: SelectSubset<T, McpAccessKeyUpsertArgs<ExtArgs>>): Prisma__McpAccessKeyClient<$Result.GetResult<Prisma.$McpAccessKeyPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of McpAccessKeys.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {McpAccessKeyCountArgs} args - Arguments to filter McpAccessKeys to count.
+     * @example
+     * // Count the number of McpAccessKeys
+     * const count = await prisma.mcpAccessKey.count({
+     *   where: {
+     *     // ... the filter for the McpAccessKeys we want to count
+     *   }
+     * })
+    **/
+    count<T extends McpAccessKeyCountArgs>(
+      args?: Subset<T, McpAccessKeyCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], McpAccessKeyCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a McpAccessKey.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {McpAccessKeyAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends McpAccessKeyAggregateArgs>(args: Subset<T, McpAccessKeyAggregateArgs>): Prisma.PrismaPromise<GetMcpAccessKeyAggregateType<T>>
+
+    /**
+     * Group by McpAccessKey.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {McpAccessKeyGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends McpAccessKeyGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: McpAccessKeyGroupByArgs['orderBy'] }
+        : { orderBy?: McpAccessKeyGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, McpAccessKeyGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMcpAccessKeyGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the McpAccessKey model
+   */
+  readonly fields: McpAccessKeyFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for McpAccessKey.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__McpAccessKeyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the McpAccessKey model
+   */ 
+  interface McpAccessKeyFieldRefs {
+    readonly id: FieldRef<"McpAccessKey", 'String'>
+    readonly userId: FieldRef<"McpAccessKey", 'String'>
+    readonly name: FieldRef<"McpAccessKey", 'String'>
+    readonly tokenHash: FieldRef<"McpAccessKey", 'String'>
+    readonly createdAt: FieldRef<"McpAccessKey", 'DateTime'>
+    readonly lastUsedAt: FieldRef<"McpAccessKey", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * McpAccessKey findUnique
+   */
+  export type McpAccessKeyFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the McpAccessKey
+     */
+    select?: McpAccessKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: McpAccessKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which McpAccessKey to fetch.
+     */
+    where: McpAccessKeyWhereUniqueInput
+  }
+
+  /**
+   * McpAccessKey findUniqueOrThrow
+   */
+  export type McpAccessKeyFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the McpAccessKey
+     */
+    select?: McpAccessKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: McpAccessKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which McpAccessKey to fetch.
+     */
+    where: McpAccessKeyWhereUniqueInput
+  }
+
+  /**
+   * McpAccessKey findFirst
+   */
+  export type McpAccessKeyFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the McpAccessKey
+     */
+    select?: McpAccessKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: McpAccessKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which McpAccessKey to fetch.
+     */
+    where?: McpAccessKeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of McpAccessKeys to fetch.
+     */
+    orderBy?: McpAccessKeyOrderByWithRelationInput | McpAccessKeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for McpAccessKeys.
+     */
+    cursor?: McpAccessKeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` McpAccessKeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` McpAccessKeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of McpAccessKeys.
+     */
+    distinct?: McpAccessKeyScalarFieldEnum | McpAccessKeyScalarFieldEnum[]
+  }
+
+  /**
+   * McpAccessKey findFirstOrThrow
+   */
+  export type McpAccessKeyFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the McpAccessKey
+     */
+    select?: McpAccessKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: McpAccessKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which McpAccessKey to fetch.
+     */
+    where?: McpAccessKeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of McpAccessKeys to fetch.
+     */
+    orderBy?: McpAccessKeyOrderByWithRelationInput | McpAccessKeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for McpAccessKeys.
+     */
+    cursor?: McpAccessKeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` McpAccessKeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` McpAccessKeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of McpAccessKeys.
+     */
+    distinct?: McpAccessKeyScalarFieldEnum | McpAccessKeyScalarFieldEnum[]
+  }
+
+  /**
+   * McpAccessKey findMany
+   */
+  export type McpAccessKeyFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the McpAccessKey
+     */
+    select?: McpAccessKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: McpAccessKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which McpAccessKeys to fetch.
+     */
+    where?: McpAccessKeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of McpAccessKeys to fetch.
+     */
+    orderBy?: McpAccessKeyOrderByWithRelationInput | McpAccessKeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing McpAccessKeys.
+     */
+    cursor?: McpAccessKeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` McpAccessKeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` McpAccessKeys.
+     */
+    skip?: number
+    distinct?: McpAccessKeyScalarFieldEnum | McpAccessKeyScalarFieldEnum[]
+  }
+
+  /**
+   * McpAccessKey create
+   */
+  export type McpAccessKeyCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the McpAccessKey
+     */
+    select?: McpAccessKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: McpAccessKeyInclude<ExtArgs> | null
+    /**
+     * The data needed to create a McpAccessKey.
+     */
+    data: XOR<McpAccessKeyCreateInput, McpAccessKeyUncheckedCreateInput>
+  }
+
+  /**
+   * McpAccessKey createMany
+   */
+  export type McpAccessKeyCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many McpAccessKeys.
+     */
+    data: McpAccessKeyCreateManyInput | McpAccessKeyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * McpAccessKey createManyAndReturn
+   */
+  export type McpAccessKeyCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the McpAccessKey
+     */
+    select?: McpAccessKeySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many McpAccessKeys.
+     */
+    data: McpAccessKeyCreateManyInput | McpAccessKeyCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: McpAccessKeyIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * McpAccessKey update
+   */
+  export type McpAccessKeyUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the McpAccessKey
+     */
+    select?: McpAccessKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: McpAccessKeyInclude<ExtArgs> | null
+    /**
+     * The data needed to update a McpAccessKey.
+     */
+    data: XOR<McpAccessKeyUpdateInput, McpAccessKeyUncheckedUpdateInput>
+    /**
+     * Choose, which McpAccessKey to update.
+     */
+    where: McpAccessKeyWhereUniqueInput
+  }
+
+  /**
+   * McpAccessKey updateMany
+   */
+  export type McpAccessKeyUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update McpAccessKeys.
+     */
+    data: XOR<McpAccessKeyUpdateManyMutationInput, McpAccessKeyUncheckedUpdateManyInput>
+    /**
+     * Filter which McpAccessKeys to update
+     */
+    where?: McpAccessKeyWhereInput
+  }
+
+  /**
+   * McpAccessKey upsert
+   */
+  export type McpAccessKeyUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the McpAccessKey
+     */
+    select?: McpAccessKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: McpAccessKeyInclude<ExtArgs> | null
+    /**
+     * The filter to search for the McpAccessKey to update in case it exists.
+     */
+    where: McpAccessKeyWhereUniqueInput
+    /**
+     * In case the McpAccessKey found by the `where` argument doesn't exist, create a new McpAccessKey with this data.
+     */
+    create: XOR<McpAccessKeyCreateInput, McpAccessKeyUncheckedCreateInput>
+    /**
+     * In case the McpAccessKey was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<McpAccessKeyUpdateInput, McpAccessKeyUncheckedUpdateInput>
+  }
+
+  /**
+   * McpAccessKey delete
+   */
+  export type McpAccessKeyDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the McpAccessKey
+     */
+    select?: McpAccessKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: McpAccessKeyInclude<ExtArgs> | null
+    /**
+     * Filter which McpAccessKey to delete.
+     */
+    where: McpAccessKeyWhereUniqueInput
+  }
+
+  /**
+   * McpAccessKey deleteMany
+   */
+  export type McpAccessKeyDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which McpAccessKeys to delete
+     */
+    where?: McpAccessKeyWhereInput
+  }
+
+  /**
+   * McpAccessKey without action
+   */
+  export type McpAccessKeyDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the McpAccessKey
+     */
+    select?: McpAccessKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: McpAccessKeyInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model McpOAuthToken
    */
 
@@ -185978,6 +187044,18 @@ export namespace Prisma {
   export type McpOAuthCodeScalarFieldEnum = (typeof McpOAuthCodeScalarFieldEnum)[keyof typeof McpOAuthCodeScalarFieldEnum]
 
 
+  export const McpAccessKeyScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    name: 'name',
+    tokenHash: 'tokenHash',
+    createdAt: 'createdAt',
+    lastUsedAt: 'lastUsedAt'
+  };
+
+  export type McpAccessKeyScalarFieldEnum = (typeof McpAccessKeyScalarFieldEnum)[keyof typeof McpAccessKeyScalarFieldEnum]
+
+
   export const McpOAuthTokenScalarFieldEnum: {
     id: 'id',
     tokenHash: 'tokenHash',
@@ -187281,6 +188359,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureListRelationFilter
     ownedInstances?: WhatsappInstanceListRelationFilter
     uploadedFiles?: StorageObjectListRelationFilter
+    mcpAccessKeys?: McpAccessKeyListRelationFilter
     assistantNotes?: AssistantNoteListRelationFilter
     assistantTurns?: AssistantTurnListRelationFilter
     assistantPending?: AssistantPendingActionListRelationFilter
@@ -187348,6 +188427,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureOrderByRelationAggregateInput
     ownedInstances?: WhatsappInstanceOrderByRelationAggregateInput
     uploadedFiles?: StorageObjectOrderByRelationAggregateInput
+    mcpAccessKeys?: McpAccessKeyOrderByRelationAggregateInput
     assistantNotes?: AssistantNoteOrderByRelationAggregateInput
     assistantTurns?: AssistantTurnOrderByRelationAggregateInput
     assistantPending?: AssistantPendingActionOrderByRelationAggregateInput
@@ -187418,6 +188498,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureListRelationFilter
     ownedInstances?: WhatsappInstanceListRelationFilter
     uploadedFiles?: StorageObjectListRelationFilter
+    mcpAccessKeys?: McpAccessKeyListRelationFilter
     assistantNotes?: AssistantNoteListRelationFilter
     assistantTurns?: AssistantTurnListRelationFilter
     assistantPending?: AssistantPendingActionListRelationFilter
@@ -201575,6 +202656,66 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"McpOAuthCode"> | Date | string
   }
 
+  export type McpAccessKeyWhereInput = {
+    AND?: McpAccessKeyWhereInput | McpAccessKeyWhereInput[]
+    OR?: McpAccessKeyWhereInput[]
+    NOT?: McpAccessKeyWhereInput | McpAccessKeyWhereInput[]
+    id?: StringFilter<"McpAccessKey"> | string
+    userId?: StringFilter<"McpAccessKey"> | string
+    name?: StringFilter<"McpAccessKey"> | string
+    tokenHash?: StringFilter<"McpAccessKey"> | string
+    createdAt?: DateTimeFilter<"McpAccessKey"> | Date | string
+    lastUsedAt?: DateTimeNullableFilter<"McpAccessKey"> | Date | string | null
+    user?: XOR<UserRelationFilter, UserWhereInput>
+  }
+
+  export type McpAccessKeyOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    tokenHash?: SortOrder
+    createdAt?: SortOrder
+    lastUsedAt?: SortOrderInput | SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type McpAccessKeyWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tokenHash?: string
+    AND?: McpAccessKeyWhereInput | McpAccessKeyWhereInput[]
+    OR?: McpAccessKeyWhereInput[]
+    NOT?: McpAccessKeyWhereInput | McpAccessKeyWhereInput[]
+    userId?: StringFilter<"McpAccessKey"> | string
+    name?: StringFilter<"McpAccessKey"> | string
+    createdAt?: DateTimeFilter<"McpAccessKey"> | Date | string
+    lastUsedAt?: DateTimeNullableFilter<"McpAccessKey"> | Date | string | null
+    user?: XOR<UserRelationFilter, UserWhereInput>
+  }, "id" | "tokenHash">
+
+  export type McpAccessKeyOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    tokenHash?: SortOrder
+    createdAt?: SortOrder
+    lastUsedAt?: SortOrderInput | SortOrder
+    _count?: McpAccessKeyCountOrderByAggregateInput
+    _max?: McpAccessKeyMaxOrderByAggregateInput
+    _min?: McpAccessKeyMinOrderByAggregateInput
+  }
+
+  export type McpAccessKeyScalarWhereWithAggregatesInput = {
+    AND?: McpAccessKeyScalarWhereWithAggregatesInput | McpAccessKeyScalarWhereWithAggregatesInput[]
+    OR?: McpAccessKeyScalarWhereWithAggregatesInput[]
+    NOT?: McpAccessKeyScalarWhereWithAggregatesInput | McpAccessKeyScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"McpAccessKey"> | string
+    userId?: StringWithAggregatesFilter<"McpAccessKey"> | string
+    name?: StringWithAggregatesFilter<"McpAccessKey"> | string
+    tokenHash?: StringWithAggregatesFilter<"McpAccessKey"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"McpAccessKey"> | Date | string
+    lastUsedAt?: DateTimeNullableWithAggregatesFilter<"McpAccessKey"> | Date | string | null
+  }
+
   export type McpOAuthTokenWhereInput = {
     AND?: McpOAuthTokenWhereInput | McpOAuthTokenWhereInput[]
     OR?: McpOAuthTokenWhereInput[]
@@ -202903,6 +204044,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -202969,6 +204111,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -203035,6 +204178,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -203101,6 +204245,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -219110,6 +220255,68 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type McpAccessKeyCreateInput = {
+    id?: string
+    name: string
+    tokenHash: string
+    createdAt?: Date | string
+    lastUsedAt?: Date | string | null
+    user: UserCreateNestedOneWithoutMcpAccessKeysInput
+  }
+
+  export type McpAccessKeyUncheckedCreateInput = {
+    id?: string
+    userId: string
+    name: string
+    tokenHash: string
+    createdAt?: Date | string
+    lastUsedAt?: Date | string | null
+  }
+
+  export type McpAccessKeyUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    user?: UserUpdateOneRequiredWithoutMcpAccessKeysNestedInput
+  }
+
+  export type McpAccessKeyUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type McpAccessKeyCreateManyInput = {
+    id?: string
+    userId: string
+    name: string
+    tokenHash: string
+    createdAt?: Date | string
+    lastUsedAt?: Date | string | null
+  }
+
+  export type McpAccessKeyUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type McpAccessKeyUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
   export type McpOAuthTokenCreateInput = {
     id?: string
     tokenHash: string
@@ -220841,6 +222048,12 @@ export namespace Prisma {
     none?: StorageObjectWhereInput
   }
 
+  export type McpAccessKeyListRelationFilter = {
+    every?: McpAccessKeyWhereInput
+    some?: McpAccessKeyWhereInput
+    none?: McpAccessKeyWhereInput
+  }
+
   export type AssistantNoteListRelationFilter = {
     every?: AssistantNoteWhereInput
     some?: AssistantNoteWhereInput
@@ -220979,6 +222192,10 @@ export namespace Prisma {
   }
 
   export type StorageObjectOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type McpAccessKeyOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -231254,6 +232471,33 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type McpAccessKeyCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    tokenHash?: SortOrder
+    createdAt?: SortOrder
+    lastUsedAt?: SortOrder
+  }
+
+  export type McpAccessKeyMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    tokenHash?: SortOrder
+    createdAt?: SortOrder
+    lastUsedAt?: SortOrder
+  }
+
+  export type McpAccessKeyMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    tokenHash?: SortOrder
+    createdAt?: SortOrder
+    lastUsedAt?: SortOrder
+  }
+
   export type McpOAuthTokenCountOrderByAggregateInput = {
     id?: SortOrder
     tokenHash?: SortOrder
@@ -232307,6 +233551,13 @@ export namespace Prisma {
     connect?: StorageObjectWhereUniqueInput | StorageObjectWhereUniqueInput[]
   }
 
+  export type McpAccessKeyCreateNestedManyWithoutUserInput = {
+    create?: XOR<McpAccessKeyCreateWithoutUserInput, McpAccessKeyUncheckedCreateWithoutUserInput> | McpAccessKeyCreateWithoutUserInput[] | McpAccessKeyUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: McpAccessKeyCreateOrConnectWithoutUserInput | McpAccessKeyCreateOrConnectWithoutUserInput[]
+    createMany?: McpAccessKeyCreateManyUserInputEnvelope
+    connect?: McpAccessKeyWhereUniqueInput | McpAccessKeyWhereUniqueInput[]
+  }
+
   export type AssistantNoteCreateNestedManyWithoutUserInput = {
     create?: XOR<AssistantNoteCreateWithoutUserInput, AssistantNoteUncheckedCreateWithoutUserInput> | AssistantNoteCreateWithoutUserInput[] | AssistantNoteUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AssistantNoteCreateOrConnectWithoutUserInput | AssistantNoteCreateOrConnectWithoutUserInput[]
@@ -232583,6 +233834,13 @@ export namespace Prisma {
     connectOrCreate?: StorageObjectCreateOrConnectWithoutUploadedByInput | StorageObjectCreateOrConnectWithoutUploadedByInput[]
     createMany?: StorageObjectCreateManyUploadedByInputEnvelope
     connect?: StorageObjectWhereUniqueInput | StorageObjectWhereUniqueInput[]
+  }
+
+  export type McpAccessKeyUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<McpAccessKeyCreateWithoutUserInput, McpAccessKeyUncheckedCreateWithoutUserInput> | McpAccessKeyCreateWithoutUserInput[] | McpAccessKeyUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: McpAccessKeyCreateOrConnectWithoutUserInput | McpAccessKeyCreateOrConnectWithoutUserInput[]
+    createMany?: McpAccessKeyCreateManyUserInputEnvelope
+    connect?: McpAccessKeyWhereUniqueInput | McpAccessKeyWhereUniqueInput[]
   }
 
   export type AssistantNoteUncheckedCreateNestedManyWithoutUserInput = {
@@ -233152,6 +234410,20 @@ export namespace Prisma {
     deleteMany?: StorageObjectScalarWhereInput | StorageObjectScalarWhereInput[]
   }
 
+  export type McpAccessKeyUpdateManyWithoutUserNestedInput = {
+    create?: XOR<McpAccessKeyCreateWithoutUserInput, McpAccessKeyUncheckedCreateWithoutUserInput> | McpAccessKeyCreateWithoutUserInput[] | McpAccessKeyUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: McpAccessKeyCreateOrConnectWithoutUserInput | McpAccessKeyCreateOrConnectWithoutUserInput[]
+    upsert?: McpAccessKeyUpsertWithWhereUniqueWithoutUserInput | McpAccessKeyUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: McpAccessKeyCreateManyUserInputEnvelope
+    set?: McpAccessKeyWhereUniqueInput | McpAccessKeyWhereUniqueInput[]
+    disconnect?: McpAccessKeyWhereUniqueInput | McpAccessKeyWhereUniqueInput[]
+    delete?: McpAccessKeyWhereUniqueInput | McpAccessKeyWhereUniqueInput[]
+    connect?: McpAccessKeyWhereUniqueInput | McpAccessKeyWhereUniqueInput[]
+    update?: McpAccessKeyUpdateWithWhereUniqueWithoutUserInput | McpAccessKeyUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: McpAccessKeyUpdateManyWithWhereWithoutUserInput | McpAccessKeyUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: McpAccessKeyScalarWhereInput | McpAccessKeyScalarWhereInput[]
+  }
+
   export type AssistantNoteUpdateManyWithoutUserNestedInput = {
     create?: XOR<AssistantNoteCreateWithoutUserInput, AssistantNoteUncheckedCreateWithoutUserInput> | AssistantNoteCreateWithoutUserInput[] | AssistantNoteUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AssistantNoteCreateOrConnectWithoutUserInput | AssistantNoteCreateOrConnectWithoutUserInput[]
@@ -233702,6 +234974,20 @@ export namespace Prisma {
     update?: StorageObjectUpdateWithWhereUniqueWithoutUploadedByInput | StorageObjectUpdateWithWhereUniqueWithoutUploadedByInput[]
     updateMany?: StorageObjectUpdateManyWithWhereWithoutUploadedByInput | StorageObjectUpdateManyWithWhereWithoutUploadedByInput[]
     deleteMany?: StorageObjectScalarWhereInput | StorageObjectScalarWhereInput[]
+  }
+
+  export type McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<McpAccessKeyCreateWithoutUserInput, McpAccessKeyUncheckedCreateWithoutUserInput> | McpAccessKeyCreateWithoutUserInput[] | McpAccessKeyUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: McpAccessKeyCreateOrConnectWithoutUserInput | McpAccessKeyCreateOrConnectWithoutUserInput[]
+    upsert?: McpAccessKeyUpsertWithWhereUniqueWithoutUserInput | McpAccessKeyUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: McpAccessKeyCreateManyUserInputEnvelope
+    set?: McpAccessKeyWhereUniqueInput | McpAccessKeyWhereUniqueInput[]
+    disconnect?: McpAccessKeyWhereUniqueInput | McpAccessKeyWhereUniqueInput[]
+    delete?: McpAccessKeyWhereUniqueInput | McpAccessKeyWhereUniqueInput[]
+    connect?: McpAccessKeyWhereUniqueInput | McpAccessKeyWhereUniqueInput[]
+    update?: McpAccessKeyUpdateWithWhereUniqueWithoutUserInput | McpAccessKeyUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: McpAccessKeyUpdateManyWithWhereWithoutUserInput | McpAccessKeyUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: McpAccessKeyScalarWhereInput | McpAccessKeyScalarWhereInput[]
   }
 
   export type AssistantNoteUncheckedUpdateManyWithoutUserNestedInput = {
@@ -245843,6 +247129,20 @@ export namespace Prisma {
     update?: XOR<XOR<McpOAuthClientUpdateToOneWithWhereWithoutCodesInput, McpOAuthClientUpdateWithoutCodesInput>, McpOAuthClientUncheckedUpdateWithoutCodesInput>
   }
 
+  export type UserCreateNestedOneWithoutMcpAccessKeysInput = {
+    create?: XOR<UserCreateWithoutMcpAccessKeysInput, UserUncheckedCreateWithoutMcpAccessKeysInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMcpAccessKeysInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutMcpAccessKeysNestedInput = {
+    create?: XOR<UserCreateWithoutMcpAccessKeysInput, UserUncheckedCreateWithoutMcpAccessKeysInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMcpAccessKeysInput
+    upsert?: UserUpsertWithoutMcpAccessKeysInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMcpAccessKeysInput, UserUpdateWithoutMcpAccessKeysInput>, UserUncheckedUpdateWithoutMcpAccessKeysInput>
+  }
+
   export type McpOAuthClientCreateNestedOneWithoutTokensInput = {
     create?: XOR<McpOAuthClientCreateWithoutTokensInput, McpOAuthClientUncheckedCreateWithoutTokensInput>
     connectOrCreate?: McpOAuthClientCreateOrConnectWithoutTokensInput
@@ -249912,6 +251212,32 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type McpAccessKeyCreateWithoutUserInput = {
+    id?: string
+    name: string
+    tokenHash: string
+    createdAt?: Date | string
+    lastUsedAt?: Date | string | null
+  }
+
+  export type McpAccessKeyUncheckedCreateWithoutUserInput = {
+    id?: string
+    name: string
+    tokenHash: string
+    createdAt?: Date | string
+    lastUsedAt?: Date | string | null
+  }
+
+  export type McpAccessKeyCreateOrConnectWithoutUserInput = {
+    where: McpAccessKeyWhereUniqueInput
+    create: XOR<McpAccessKeyCreateWithoutUserInput, McpAccessKeyUncheckedCreateWithoutUserInput>
+  }
+
+  export type McpAccessKeyCreateManyUserInputEnvelope = {
+    data: McpAccessKeyCreateManyUserInput | McpAccessKeyCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AssistantNoteCreateWithoutUserInput = {
     id?: string
     companyId?: string | null
@@ -251565,6 +252891,34 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"StorageObject"> | Date | string
   }
 
+  export type McpAccessKeyUpsertWithWhereUniqueWithoutUserInput = {
+    where: McpAccessKeyWhereUniqueInput
+    update: XOR<McpAccessKeyUpdateWithoutUserInput, McpAccessKeyUncheckedUpdateWithoutUserInput>
+    create: XOR<McpAccessKeyCreateWithoutUserInput, McpAccessKeyUncheckedCreateWithoutUserInput>
+  }
+
+  export type McpAccessKeyUpdateWithWhereUniqueWithoutUserInput = {
+    where: McpAccessKeyWhereUniqueInput
+    data: XOR<McpAccessKeyUpdateWithoutUserInput, McpAccessKeyUncheckedUpdateWithoutUserInput>
+  }
+
+  export type McpAccessKeyUpdateManyWithWhereWithoutUserInput = {
+    where: McpAccessKeyScalarWhereInput
+    data: XOR<McpAccessKeyUpdateManyMutationInput, McpAccessKeyUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type McpAccessKeyScalarWhereInput = {
+    AND?: McpAccessKeyScalarWhereInput | McpAccessKeyScalarWhereInput[]
+    OR?: McpAccessKeyScalarWhereInput[]
+    NOT?: McpAccessKeyScalarWhereInput | McpAccessKeyScalarWhereInput[]
+    id?: StringFilter<"McpAccessKey"> | string
+    userId?: StringFilter<"McpAccessKey"> | string
+    name?: StringFilter<"McpAccessKey"> | string
+    tokenHash?: StringFilter<"McpAccessKey"> | string
+    createdAt?: DateTimeFilter<"McpAccessKey"> | Date | string
+    lastUsedAt?: DateTimeNullableFilter<"McpAccessKey"> | Date | string | null
+  }
+
   export type AssistantNoteUpsertWithWhereUniqueWithoutUserInput = {
     where: AssistantNoteWhereUniqueInput
     update: XOR<AssistantNoteUpdateWithoutUserInput, AssistantNoteUncheckedUpdateWithoutUserInput>
@@ -251768,6 +253122,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
     assistantRules?: AssistantRuleCreateNestedManyWithoutUserInput
@@ -251833,6 +253188,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
     assistantRules?: AssistantRuleUncheckedCreateNestedManyWithoutUserInput
@@ -251940,6 +253296,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
     assistantRules?: AssistantRuleUpdateManyWithoutUserNestedInput
@@ -252005,6 +253362,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
     assistantRules?: AssistantRuleUncheckedUpdateManyWithoutUserNestedInput
@@ -252234,6 +253592,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
     assistantRules?: AssistantRuleCreateNestedManyWithoutUserInput
@@ -252299,6 +253658,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
     assistantRules?: AssistantRuleUncheckedCreateNestedManyWithoutUserInput
@@ -252380,6 +253740,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
     assistantRules?: AssistantRuleUpdateManyWithoutUserNestedInput
@@ -252445,6 +253806,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
     assistantRules?: AssistantRuleUncheckedUpdateManyWithoutUserNestedInput
@@ -252510,6 +253872,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantRules?: AssistantRuleCreateNestedManyWithoutUserInput
@@ -252575,6 +253938,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantRules?: AssistantRuleUncheckedCreateNestedManyWithoutUserInput
@@ -252656,6 +254020,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantRules?: AssistantRuleUpdateManyWithoutUserNestedInput
@@ -252721,6 +254086,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantRules?: AssistantRuleUncheckedUpdateManyWithoutUserNestedInput
@@ -253094,6 +254460,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -253159,6 +254526,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -253555,6 +254923,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -253620,6 +254989,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -253685,6 +255055,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -253750,6 +255121,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -253831,6 +255203,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -253896,6 +255269,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -253961,6 +255335,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -254026,6 +255401,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -254107,6 +255483,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -254172,6 +255549,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -254237,6 +255615,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -254302,6 +255681,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -254383,6 +255763,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -254448,6 +255829,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -255270,6 +256652,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -255335,6 +256718,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -271158,6 +272542,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -271223,6 +272608,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -271293,6 +272679,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -271358,6 +272745,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -271899,6 +273287,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -271964,6 +273353,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -272040,6 +273430,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -272105,6 +273496,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -273387,6 +274779,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -273452,6 +274845,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -273848,6 +275242,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -273913,6 +275308,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -273978,6 +275374,7 @@ export namespace Prisma {
     punchAdjustsReviewed?: PunchAdjustRequestCreateNestedManyWithoutReviewedByInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -274043,6 +275440,7 @@ export namespace Prisma {
     punchAdjustsReviewed?: PunchAdjustRequestUncheckedCreateNestedManyWithoutReviewedByInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -274751,6 +276149,7 @@ export namespace Prisma {
     punchAdjustsReviewed?: PunchAdjustRequestUpdateManyWithoutReviewedByNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -274816,6 +276215,7 @@ export namespace Prisma {
     punchAdjustsReviewed?: PunchAdjustRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -275901,6 +277301,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -275966,6 +277367,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -276694,6 +278096,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -276759,6 +278162,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -277536,6 +278940,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -277601,6 +279006,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -278387,6 +279793,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -278452,6 +279859,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -280768,6 +282176,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -280833,6 +282242,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -281212,6 +282622,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -281277,6 +282688,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -282108,6 +283520,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -282173,6 +283586,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -282564,6 +283978,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -282629,6 +284044,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -286529,6 +287945,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -286594,6 +288011,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -286664,6 +288082,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -286729,6 +288148,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -287124,6 +288544,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -287189,6 +288610,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -287265,6 +288687,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -287330,6 +288753,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -288774,6 +290198,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -288839,6 +290264,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -289007,6 +290433,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -289072,6 +290499,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -289224,6 +290652,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -289289,6 +290718,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -289463,6 +290893,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -289528,6 +290959,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -290040,6 +291472,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -290105,6 +291538,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -290279,6 +291713,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -290344,6 +291779,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -290890,6 +292326,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -290955,6 +292392,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -291115,6 +292553,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -291180,6 +292619,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -314987,6 +316427,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -315052,6 +316493,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -315473,6 +316915,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -315538,6 +316981,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -315955,6 +317399,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -316020,6 +317465,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -316410,6 +317856,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -316475,6 +317922,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -316855,6 +318303,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -316920,6 +318369,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -317310,6 +318760,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -317375,6 +318826,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -317755,6 +319207,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -317820,6 +319273,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -318210,6 +319664,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -318275,6 +319730,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -319279,6 +320735,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -319344,6 +320801,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -319425,6 +320883,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -319490,6 +320949,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -319555,6 +321015,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -319620,6 +321081,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -319701,6 +321163,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -319766,6 +321229,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -321493,6 +322957,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -321558,6 +323023,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -322177,6 +323643,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -322242,6 +323709,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -330678,6 +332146,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -330743,6 +332212,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -330973,6 +332443,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -331038,6 +332509,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -331434,6 +332906,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -331499,6 +332972,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -331713,6 +333187,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -331778,6 +333253,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -339940,6 +341416,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -340005,6 +341482,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -340575,6 +342053,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -340640,6 +342119,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -343153,6 +344633,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -343218,6 +344699,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -343614,6 +345096,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -343679,6 +345162,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -344053,6 +345537,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -344118,6 +345603,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -344514,6 +346000,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -344579,6 +346066,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -344953,6 +346441,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -345018,6 +346507,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -345088,6 +346578,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -345153,6 +346644,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -345549,6 +347041,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -345614,6 +347107,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -345690,6 +347184,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -345755,6 +347250,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -346129,6 +347625,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -346194,6 +347691,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -346264,6 +347762,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -346329,6 +347828,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -346725,6 +348225,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -346790,6 +348291,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -346866,6 +348368,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -346931,6 +348434,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -347305,6 +348809,7 @@ export namespace Prisma {
     punchAdjustsReviewed?: PunchAdjustRequestCreateNestedManyWithoutReviewedByInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -347370,6 +348875,7 @@ export namespace Prisma {
     punchAdjustsReviewed?: PunchAdjustRequestUncheckedCreateNestedManyWithoutReviewedByInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -347766,6 +349272,7 @@ export namespace Prisma {
     punchAdjustsReviewed?: PunchAdjustRequestUpdateManyWithoutReviewedByNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -347831,6 +349338,7 @@ export namespace Prisma {
     punchAdjustsReviewed?: PunchAdjustRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -348504,6 +350012,7 @@ export namespace Prisma {
     punchAdjustsReviewed?: PunchAdjustRequestCreateNestedManyWithoutReviewedByInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -348569,6 +350078,7 @@ export namespace Prisma {
     punchAdjustsReviewed?: PunchAdjustRequestUncheckedCreateNestedManyWithoutReviewedByInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -349294,6 +350804,7 @@ export namespace Prisma {
     punchAdjustsReviewed?: PunchAdjustRequestUpdateManyWithoutReviewedByNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -349359,6 +350870,7 @@ export namespace Prisma {
     punchAdjustsReviewed?: PunchAdjustRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -351330,6 +352842,286 @@ export namespace Prisma {
     tokens?: McpOAuthTokenUncheckedUpdateManyWithoutClientNestedInput
   }
 
+  export type UserCreateWithoutMcpAccessKeysInput = {
+    id?: string
+    name: string
+    email: string
+    password: string
+    role?: $Enums.UserRole
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    whatsappSignature?: string | null
+    whatsappSignatureDefault?: boolean
+    hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
+    linkedSuperAdminId?: string | null
+    rankingCategory?: $Enums.RankingCategory
+    lastBadgeSeenAt?: Date | string | null
+    assistantGroupJid?: string | null
+    assistantInstanceId?: string | null
+    mcpTokenHash?: string | null
+    caldavPasswordHash?: string | null
+    caldavProps?: NullableJsonNullValueInput | InputJsonValue
+    mcpTokenCreatedAt?: Date | string | null
+    mcpTokenLastUsedAt?: Date | string | null
+    company?: CompanyCreateNestedOneWithoutUsersInput
+    ticketsCreated?: TicketCreateNestedManyWithoutCreatedByInput
+    ticketsAssigned?: TicketCreateNestedManyWithoutAssigneeInput
+    companyContact?: CompanyContactCreateNestedOneWithoutUserInput
+    setores?: SetorUserCreateNestedManyWithoutUserInput
+    conversationsAssigned?: ConversationCreateNestedManyWithoutAssigneeInput
+    googleConnections?: UserGoogleConnectionCreateNestedManyWithoutUserInput
+    vaultChallenges?: VaultEmailChallengeCreateNestedManyWithoutUserInput
+    vaultTrustedSessions?: VaultTrustedSessionCreateNestedManyWithoutUserInput
+    userScores?: UserScoreCreateNestedManyWithoutUserInput
+    userBadges?: UserBadgeCreateNestedManyWithoutUserInput
+    scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
+    bonuses?: BonusCreateNestedManyWithoutUserInput
+    projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
+    messagesSent?: MessageCreateNestedManyWithoutSentByInput
+    tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
+    tasksCreated?: TaskCreateNestedManyWithoutCreatedByInput
+    projectTasksAssigned?: ProjectTaskCreateNestedManyWithoutAssigneeInput
+    projectTasksCreated?: ProjectTaskCreateNestedManyWithoutCreatedByInput
+    ticketAccess?: TicketAccessUserCreateNestedManyWithoutUserInput
+    projectAccess?: ProjectAccessUserCreateNestedManyWithoutUserInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
+    notifPreferences?: UserNotifPreferencesCreateNestedOneWithoutUserInput
+    emailCampaignsCreated?: EmailCampaignCreateNestedManyWithoutCreatedByInput
+    assistantsCreated?: AssistantCreateNestedManyWithoutCreatedByInput
+    assistantCalendars?: AssistantCreateNestedManyWithoutCalendarUserInput
+    quickReplies?: QuickReplyCreateNestedManyWithoutUserInput
+    timePunches?: TimePunchCreateNestedManyWithoutUserInput
+    workScheduleDays?: WorkScheduleDayCreateNestedManyWithoutUserInput
+    timeOffEntries?: TimeOffEntryCreateNestedManyWithoutUserInput
+    timeOffsCreated?: TimeOffEntryCreateNestedManyWithoutCreatedByInput
+    punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutUserInput
+    punchAdjustsReviewed?: PunchAdjustRequestCreateNestedManyWithoutReviewedByInput
+    timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
+    ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
+    uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
+    assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
+    assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
+    assistantRules?: AssistantRuleCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutMcpAccessKeysInput = {
+    id?: string
+    name: string
+    email: string
+    password: string
+    role?: $Enums.UserRole
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    whatsappSignature?: string | null
+    whatsappSignatureDefault?: boolean
+    companyId?: string | null
+    hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
+    linkedSuperAdminId?: string | null
+    rankingCategory?: $Enums.RankingCategory
+    lastBadgeSeenAt?: Date | string | null
+    assistantGroupJid?: string | null
+    assistantInstanceId?: string | null
+    mcpTokenHash?: string | null
+    caldavPasswordHash?: string | null
+    caldavProps?: NullableJsonNullValueInput | InputJsonValue
+    mcpTokenCreatedAt?: Date | string | null
+    mcpTokenLastUsedAt?: Date | string | null
+    ticketsCreated?: TicketUncheckedCreateNestedManyWithoutCreatedByInput
+    ticketsAssigned?: TicketUncheckedCreateNestedManyWithoutAssigneeInput
+    companyContact?: CompanyContactUncheckedCreateNestedOneWithoutUserInput
+    setores?: SetorUserUncheckedCreateNestedManyWithoutUserInput
+    conversationsAssigned?: ConversationUncheckedCreateNestedManyWithoutAssigneeInput
+    googleConnections?: UserGoogleConnectionUncheckedCreateNestedManyWithoutUserInput
+    vaultChallenges?: VaultEmailChallengeUncheckedCreateNestedManyWithoutUserInput
+    vaultTrustedSessions?: VaultTrustedSessionUncheckedCreateNestedManyWithoutUserInput
+    userScores?: UserScoreUncheckedCreateNestedManyWithoutUserInput
+    userBadges?: UserBadgeUncheckedCreateNestedManyWithoutUserInput
+    scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
+    bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
+    projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
+    messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
+    tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
+    tasksCreated?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
+    projectTasksAssigned?: ProjectTaskUncheckedCreateNestedManyWithoutAssigneeInput
+    projectTasksCreated?: ProjectTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    ticketAccess?: TicketAccessUserUncheckedCreateNestedManyWithoutUserInput
+    projectAccess?: ProjectAccessUserUncheckedCreateNestedManyWithoutUserInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+    notifPreferences?: UserNotifPreferencesUncheckedCreateNestedOneWithoutUserInput
+    emailCampaignsCreated?: EmailCampaignUncheckedCreateNestedManyWithoutCreatedByInput
+    assistantsCreated?: AssistantUncheckedCreateNestedManyWithoutCreatedByInput
+    assistantCalendars?: AssistantUncheckedCreateNestedManyWithoutCalendarUserInput
+    quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutUserInput
+    timePunches?: TimePunchUncheckedCreateNestedManyWithoutUserInput
+    workScheduleDays?: WorkScheduleDayUncheckedCreateNestedManyWithoutUserInput
+    timeOffEntries?: TimeOffEntryUncheckedCreateNestedManyWithoutUserInput
+    timeOffsCreated?: TimeOffEntryUncheckedCreateNestedManyWithoutCreatedByInput
+    punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutUserInput
+    punchAdjustsReviewed?: PunchAdjustRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
+    ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
+    uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
+    assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
+    assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
+    assistantRules?: AssistantRuleUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutMcpAccessKeysInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutMcpAccessKeysInput, UserUncheckedCreateWithoutMcpAccessKeysInput>
+  }
+
+  export type UserUpsertWithoutMcpAccessKeysInput = {
+    update: XOR<UserUpdateWithoutMcpAccessKeysInput, UserUncheckedUpdateWithoutMcpAccessKeysInput>
+    create: XOR<UserCreateWithoutMcpAccessKeysInput, UserUncheckedCreateWithoutMcpAccessKeysInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutMcpAccessKeysInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutMcpAccessKeysInput, UserUncheckedUpdateWithoutMcpAccessKeysInput>
+  }
+
+  export type UserUpdateWithoutMcpAccessKeysInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
+    hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
+    linkedSuperAdminId?: NullableStringFieldUpdateOperationsInput | string | null
+    rankingCategory?: EnumRankingCategoryFieldUpdateOperationsInput | $Enums.RankingCategory
+    lastBadgeSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assistantGroupJid?: NullableStringFieldUpdateOperationsInput | string | null
+    assistantInstanceId?: NullableStringFieldUpdateOperationsInput | string | null
+    mcpTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
+    caldavPasswordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    caldavProps?: NullableJsonNullValueInput | InputJsonValue
+    mcpTokenCreatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    mcpTokenLastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    company?: CompanyUpdateOneWithoutUsersNestedInput
+    ticketsCreated?: TicketUpdateManyWithoutCreatedByNestedInput
+    ticketsAssigned?: TicketUpdateManyWithoutAssigneeNestedInput
+    companyContact?: CompanyContactUpdateOneWithoutUserNestedInput
+    setores?: SetorUserUpdateManyWithoutUserNestedInput
+    conversationsAssigned?: ConversationUpdateManyWithoutAssigneeNestedInput
+    googleConnections?: UserGoogleConnectionUpdateManyWithoutUserNestedInput
+    vaultChallenges?: VaultEmailChallengeUpdateManyWithoutUserNestedInput
+    vaultTrustedSessions?: VaultTrustedSessionUpdateManyWithoutUserNestedInput
+    userScores?: UserScoreUpdateManyWithoutUserNestedInput
+    userBadges?: UserBadgeUpdateManyWithoutUserNestedInput
+    scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
+    bonuses?: BonusUpdateManyWithoutUserNestedInput
+    projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
+    messagesSent?: MessageUpdateManyWithoutSentByNestedInput
+    tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
+    tasksCreated?: TaskUpdateManyWithoutCreatedByNestedInput
+    projectTasksAssigned?: ProjectTaskUpdateManyWithoutAssigneeNestedInput
+    projectTasksCreated?: ProjectTaskUpdateManyWithoutCreatedByNestedInput
+    ticketAccess?: TicketAccessUserUpdateManyWithoutUserNestedInput
+    projectAccess?: ProjectAccessUserUpdateManyWithoutUserNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
+    notifPreferences?: UserNotifPreferencesUpdateOneWithoutUserNestedInput
+    emailCampaignsCreated?: EmailCampaignUpdateManyWithoutCreatedByNestedInput
+    assistantsCreated?: AssistantUpdateManyWithoutCreatedByNestedInput
+    assistantCalendars?: AssistantUpdateManyWithoutCalendarUserNestedInput
+    quickReplies?: QuickReplyUpdateManyWithoutUserNestedInput
+    timePunches?: TimePunchUpdateManyWithoutUserNestedInput
+    workScheduleDays?: WorkScheduleDayUpdateManyWithoutUserNestedInput
+    timeOffEntries?: TimeOffEntryUpdateManyWithoutUserNestedInput
+    timeOffsCreated?: TimeOffEntryUpdateManyWithoutCreatedByNestedInput
+    punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutUserNestedInput
+    punchAdjustsReviewed?: PunchAdjustRequestUpdateManyWithoutReviewedByNestedInput
+    timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
+    ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
+    uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
+    assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
+    assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
+    assistantRules?: AssistantRuleUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutMcpAccessKeysInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
+    linkedSuperAdminId?: NullableStringFieldUpdateOperationsInput | string | null
+    rankingCategory?: EnumRankingCategoryFieldUpdateOperationsInput | $Enums.RankingCategory
+    lastBadgeSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assistantGroupJid?: NullableStringFieldUpdateOperationsInput | string | null
+    assistantInstanceId?: NullableStringFieldUpdateOperationsInput | string | null
+    mcpTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
+    caldavPasswordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    caldavProps?: NullableJsonNullValueInput | InputJsonValue
+    mcpTokenCreatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    mcpTokenLastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ticketsCreated?: TicketUncheckedUpdateManyWithoutCreatedByNestedInput
+    ticketsAssigned?: TicketUncheckedUpdateManyWithoutAssigneeNestedInput
+    companyContact?: CompanyContactUncheckedUpdateOneWithoutUserNestedInput
+    setores?: SetorUserUncheckedUpdateManyWithoutUserNestedInput
+    conversationsAssigned?: ConversationUncheckedUpdateManyWithoutAssigneeNestedInput
+    googleConnections?: UserGoogleConnectionUncheckedUpdateManyWithoutUserNestedInput
+    vaultChallenges?: VaultEmailChallengeUncheckedUpdateManyWithoutUserNestedInput
+    vaultTrustedSessions?: VaultTrustedSessionUncheckedUpdateManyWithoutUserNestedInput
+    userScores?: UserScoreUncheckedUpdateManyWithoutUserNestedInput
+    userBadges?: UserBadgeUncheckedUpdateManyWithoutUserNestedInput
+    scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
+    bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
+    projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
+    messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
+    tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    tasksCreated?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    projectTasksAssigned?: ProjectTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    projectTasksCreated?: ProjectTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    ticketAccess?: TicketAccessUserUncheckedUpdateManyWithoutUserNestedInput
+    projectAccess?: ProjectAccessUserUncheckedUpdateManyWithoutUserNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+    notifPreferences?: UserNotifPreferencesUncheckedUpdateOneWithoutUserNestedInput
+    emailCampaignsCreated?: EmailCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
+    assistantsCreated?: AssistantUncheckedUpdateManyWithoutCreatedByNestedInput
+    assistantCalendars?: AssistantUncheckedUpdateManyWithoutCalendarUserNestedInput
+    quickReplies?: QuickReplyUncheckedUpdateManyWithoutUserNestedInput
+    timePunches?: TimePunchUncheckedUpdateManyWithoutUserNestedInput
+    workScheduleDays?: WorkScheduleDayUncheckedUpdateManyWithoutUserNestedInput
+    timeOffEntries?: TimeOffEntryUncheckedUpdateManyWithoutUserNestedInput
+    timeOffsCreated?: TimeOffEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+    punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutUserNestedInput
+    punchAdjustsReviewed?: PunchAdjustRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
+    ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
+    uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
+    assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
+    assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
+    assistantRules?: AssistantRuleUncheckedUpdateManyWithoutUserNestedInput
+  }
+
   export type McpOAuthClientCreateWithoutTokensInput = {
     id: string
     name?: string | null
@@ -351438,6 +353230,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
@@ -351503,6 +353296,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
     ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
     uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
     assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
     assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
     assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
@@ -351584,6 +353378,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -351649,6 +353444,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -356401,6 +358197,14 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type McpAccessKeyCreateManyUserInput = {
+    id?: string
+    name: string
+    tokenHash: string
+    createdAt?: Date | string
+    lastUsedAt?: Date | string | null
+  }
+
   export type AssistantNoteCreateManyUserInput = {
     id?: string
     companyId?: string | null
@@ -358380,6 +360184,30 @@ export namespace Prisma {
     driveLinked?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type McpAccessKeyUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type McpAccessKeyUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type McpAccessKeyUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type AssistantNoteUpdateWithoutUserInput = {
@@ -360813,6 +362641,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
@@ -360878,6 +362707,7 @@ export namespace Prisma {
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
     ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
     uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
     assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
     assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
     assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
@@ -374981,6 +376811,10 @@ export namespace Prisma {
      * @deprecated Use McpOAuthCodeDefaultArgs instead
      */
     export type McpOAuthCodeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = McpOAuthCodeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use McpAccessKeyDefaultArgs instead
+     */
+    export type McpAccessKeyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = McpAccessKeyDefaultArgs<ExtArgs>
     /**
      * @deprecated Use McpOAuthTokenDefaultArgs instead
      */
