@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { presignDownload } from "@/lib/storage/s3";
 import { fileVisibleToClient } from "@/lib/client-task-files";
 import { imageVariant, parseVariant, variantResponse } from "@/lib/storage/thumb";
+import { driveLinkedResponse, isDriveLinked } from "@/lib/storage/drive-linked";
 
 // Mesma lista do /api/storage/[id]: só abre no navegador o que é seguro.
 const INLINE_OK = /^(image\/(png|jpe?g|gif|webp|avif)|application\/pdf|video\/(mp4|webm|quicktime)|audio\/[\w.+-]+|text\/plain)$/i;
@@ -29,7 +30,7 @@ export async function GET(
 
   const obj = await prisma.storageObject.findUnique({
     where:  { id: fileId },
-    select: { key: true, fileName: true, mimeType: true, status: true, projectTaskId: true },
+    select: { key: true, fileName: true, mimeType: true, status: true, projectTaskId: true, driveFileId: true, driveLinked: true },
   });
   if (!obj || obj.status !== "READY" || !obj.projectTaskId) {
     return new NextResponse("Não encontrado", { status: 404 });
@@ -65,6 +66,9 @@ export async function GET(
   }
 
   const variant = req.nextUrl.searchParams.get("download") === "1" ? null : parseVariant(req.nextUrl.searchParams.get("v"));
+  if (isDriveLinked(obj)) {
+    return driveLinkedResponse(req, obj, { download: req.nextUrl.searchParams.get("download") === "1", variant });
+  }
   if (variant) {
     const buf = await imageVariant(obj, variant);
     if (buf) return variantResponse(buf);

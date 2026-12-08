@@ -4,12 +4,14 @@ import { Prisma } from "@/generated/prisma";
 import { readComments, sanitizeComments, DRIVE_IMPORT_PREFIX, type TaskCommentAttachment } from "./checklist";
 import { putObject, storageEnabled, S3_BUCKET, MAX_FILE_BYTES } from "./storage/s3";
 import { safeKeyName } from "./storage/access";
-import { driveDownload, driveVersionOf, type DriveFile } from "./google-drive";
+import { driveDownload, driveThumbnail, driveVersionOf, type DriveFile } from "./google-drive";
 
 /**
- * Artes do Drive → anexos da tarefa (cópia no MinIO, igual ao "Trazer do
- * ClickUp"). A partir daí é tudo o mesmo caminho: carrossel, link de
- * aprovação, Antes/Agora.
+ * Artes do Drive → anexos da tarefa. No MinIO fica só a PRÉVIA leve (imagem
+ * até 1600 px, capa do vídeo/PDF) — o original continua no Drive e "Baixar",
+ * "Abrir" e tocar o vídeo buscam de lá (StorageObject.driveLinked; ver
+ * lib/storage/drive-linked). A partir daí é tudo o mesmo caminho: carrossel,
+ * link de aprovação, Antes/Agora. Sem limite de tamanho do original.
  *
  * Arquivo que já veio e mudou no Drive entra como NOVA VERSÃO ligada à cópia
  * anterior (rep) — o ajuste pedido nele fica feito e a linha do tempo registra.
@@ -33,6 +35,30 @@ export async function importedCopies(projectId: string, driveFileIds: string[]) 
 export function importState(f: DriveFile, copy: { version: string | null } | undefined): DriveImportState {
   if (!copy) return "new";
   return copy.version === driveVersionOf(f) ? "imported" : "changed";
+}
+
+const PREVIEW_PX = 1600;
+
+/**
+ * Prévia leve do arquivo: miniatura do próprio Drive em 1600 px (não baixa o
+ * original). Imagem sem miniatura (recém-subida) → baixa e reduz aqui.
+ */
+async function previewOf(f: DriveFile): Promise<{ buf: Buffer; type: string } | null> {
+  const t = await driveThumbnail(f, PREVIEW_PX).catch(() => null);
+  if (t && t.buf.length > 0) return t;
+  if (!/^image\/(png|jpe?g|webp|avif|gif)$/i.test(f.mimeType) || (f.size ?? 0) > MAX_FILE_BYTES) return null;
+  try {
+    const src = await driveDownload(f.id, MAX_FILE_BYTES);
+    const sharp = (await import("sharp")).default;
+    const out = await sharp(src, { limitInputPixels: 100_000_000 })
+      .rotate()
+      .resize({ width: PREVIEW_PX, height: PREVIEW_PX, fit: "inside", withoutEnlargement: true })
+      .webp({ quality: 82 })
+      .toBuffer();
+    return { buf: out, type: "image/webp" };
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -70,18 +96,19 @@ export async function importDriveFiles(
     const version = driveVersionOf(f);
     if (before && before.driveVersion === version) { skipped++; continue; }
     try {
-      if (f.size && f.size > MAX_FILE_BYTES) throw new Error(`acima de ${Math.round(MAX_FILE_BYTES / 1024 / 1024)} MB`);
-      const buf = await driveDownload(f.id, MAX_FILE_BYTES);
-      const key = `companies/${agencyId}/project-tasks/${taskId}/${randomUUID()}/${safeKeyName(f.name)}`;
-      await putObject(key, buf, f.mimeType || "application/octet-stream");
+      const key = `companies/${agencyId}/project-tasks/${taskId}/${randomUUID()}/${safeKeyName(f.name)}.previa`;
+      const prev = await previewOf(f);
+      if (prev) await putObject(key, prev.buf, prev.type);
+      else if (/^image\//.test(f.mimeType)) throw new Error("não consegui gerar a prévia");
+      const size = f.size ?? 0;
       const obj = await prisma.storageObject.create({
         data: {
           companyId: agencyId, bucket: S3_BUCKET, key, fileName: f.name, mimeType: f.mimeType || "application/octet-stream",
-          size: buf.length, status: "READY", projectTaskId: taskId, driveFileId: f.id, driveVersion: version,
+          size, status: "READY", projectTaskId: taskId, driveFileId: f.id, driveVersion: version, driveLinked: true,
           uploadedById: uploaderId,
         },
       });
-      snaps.push({ id: obj.id, fileName: f.name, mimeType: obj.mimeType, size: buf.length, ...(before ? { rep: before.id } : {}) });
+      snaps.push({ id: obj.id, fileName: f.name, mimeType: obj.mimeType, size, ...(before ? { rep: before.id } : {}) });
     } catch (e) {
       errors.push(`${f.name}: ${(e as Error)?.message ?? e}`);
     }

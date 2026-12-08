@@ -2285,6 +2285,7 @@ exports.Prisma.StorageObjectScalarFieldEnum = {
   clickupAttachmentId: 'clickupAttachmentId',
   driveFileId: 'driveFileId',
   driveVersion: 'driveVersion',
+  driveLinked: 'driveLinked',
   uploadedById: 'uploadedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

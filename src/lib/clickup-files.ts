@@ -123,9 +123,10 @@ export async function pushFileToClickup(storageObjectId: string): Promise<void> 
   try {
     const obj = await prisma.storageObject.findUnique({
       where:  { id: storageObjectId },
-      select: { id: true, key: true, fileName: true, mimeType: true, size: true, status: true, projectTaskId: true, clickupAttachmentId: true },
+      select: { id: true, key: true, fileName: true, mimeType: true, size: true, status: true, projectTaskId: true, clickupAttachmentId: true, driveLinked: true },
     });
-    if (!obj?.projectTaskId || obj.clickupAttachmentId || obj.status !== "READY") return;
+    // Ligado ao Drive: no MinIO só tem a prévia — não vai pro ClickUp.
+    if (!obj?.projectTaskId || obj.clickupAttachmentId || obj.status !== "READY" || obj.driveLinked) return;
     if (obj.size > MAX_FILE_BYTES) return;
     const task = await loadTask(obj.projectTaskId);
     if (!task?.clickupTaskId) return;

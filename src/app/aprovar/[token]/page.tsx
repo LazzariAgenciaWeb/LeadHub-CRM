@@ -49,7 +49,7 @@ async function load(token: string) {
   const objs = ids.length
     ? await prisma.storageObject.findMany({
         where:  { id: { in: ids }, projectTaskId: task.id, status: "READY" },
-        select: { id: true, fileName: true, mimeType: true, key: true, size: true },
+        select: { id: true, fileName: true, mimeType: true, key: true, size: true, driveLinked: true },
       })
     : [];
   const byId = new Map(objs.map((o) => [o.id, o]));
@@ -71,13 +71,16 @@ async function load(token: string) {
       // Vídeo: o player recebe o endereço FINAL e fixo. Pela rota com redirect,
       // cada pedaço buscado (ao arrastar a barra de tempo) ganhava um link novo
       // e o Chrome parava de tocar. 3 h de validade cobrem a sessão.
-      if (/^(video|audio)\//i.test(o.mimeType)) {
+      // Original no Drive: toca pela rota do link (repassa do Drive, com Range).
+      if (o.driveLinked && /^(video|audio)\//i.test(o.mimeType)) {
+        f.src = `/api/aprovar/${token}/arquivo/${o.id}`;
+      } else if (/^(video|audio)\//i.test(o.mimeType)) {
         try { f.src = await presignDownload(o.key, o.fileName, { ttlSec: MEDIA_TTL_SEC }); } catch { /* cai na rota */ }
       }
       // Matéria de blog / texto (.md, .txt): lê o conteúdo INTEIRO pra ler no
       // próprio link, sem baixar.
       const kind = textKindOf(o.fileName, o.mimeType);
-      if (kind && (o.size ?? 0) <= MAX_TEXT_BYTES) {
+      if (kind && !o.driveLinked && (o.size ?? 0) <= MAX_TEXT_BYTES) {
         try {
           const buf = await getObjectBuffer(o.key);
           if (buf.length <= MAX_TEXT_BYTES) {

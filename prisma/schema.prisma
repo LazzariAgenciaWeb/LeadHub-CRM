@@ -5219,6 +5219,9 @@ model StorageObject {
   // no Drive = arte nova → entra ligada à anterior (Antes/Agora).
   driveFileId  String?
   driveVersion String?
+  // true = no MinIO fica só a PRÉVIA leve (imagem 1600 px / capa do vídeo ou
+  // PDF); o original mora no Drive e "Baixar"/"Abrir"/tocar busca de lá.
+  driveLinked  Boolean @default(false)
 
   uploadedById String?
   uploadedBy   User?   @relation("StorageObjectUploader", fields: [uploadedById], references: [id], onDelete: SetNull)

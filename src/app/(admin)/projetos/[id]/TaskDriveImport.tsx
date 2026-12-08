@@ -88,7 +88,7 @@ export default function TaskDriveImport({ projectId, taskId, onImported, refresh
       </form>
       {msg && <div className={`text-[11px] mt-2 ${msg.ok ? "text-emerald-200" : "text-amber-300"}`}>{msg.text}</div>}
       <p className="text-[10px] text-slate-600 mt-2">
-        Pasta traz todas as imagens, vídeos e PDFs (até 50 MB cada). Alterou a arte no Drive? Substitua o arquivo lá e toque em
+        Pasta traz todas as imagens, vídeos e PDFs. O GoHub guarda só uma prévia leve pra aprovar; baixar entrega o original do Drive. Alterou a arte no Drive? Substitua o arquivo lá e toque em
         “Buscar versões novas” — o cliente vê Antes/Agora. A pasta precisa estar dentro de Mídias Digitais
         {info.serviceEmail ? ` (ou compartilhada com ${info.serviceEmail})` : ""}.
       </p>

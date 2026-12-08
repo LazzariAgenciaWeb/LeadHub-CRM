@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getEffectiveSession } from "@/lib/effective-session";
 import { prisma } from "@/lib/prisma";
 import { presignDownload, deleteObject, MEDIA_TTL_SEC } from "@/lib/storage/s3";
+import { driveLinkedResponse, isDriveLinked } from "@/lib/storage/drive-linked";
 import { authorizeTarget, targetOf, isManager } from "@/lib/storage/access";
 import { imageVariant, parseVariant, variantResponse, deleteImageVariants } from "@/lib/storage/thumb";
 
@@ -70,6 +71,7 @@ export async function GET(
   if (token) {
     const obj = await loadByTicketToken(id, token);
     if (obj) {
+      if (isDriveLinked(obj)) return driveLinkedResponse(req, obj, { download, variant });
       if (variant) {
         const buf = await imageVariant(obj, variant);
         if (buf) return variantResponse(buf);
@@ -87,6 +89,7 @@ export async function GET(
   const r = await load(session, id);
   if ("error" in r) return NextResponse.json({ error: r.error }, { status: r.status });
 
+  if (isDriveLinked(r.obj) && r.obj.status === "READY") return driveLinkedResponse(req, r.obj, { download, variant });
   if (variant && r.obj.status === "READY") {
     const buf = await imageVariant(r.obj, variant);
     if (buf) return variantResponse(buf);
