@@ -753,7 +753,9 @@ export default function AprovarClient(p: Props) {
                       <button type="button" className={before[f.id] ? "" : "on"} onClick={() => setBefore((m) => ({ ...m, [f.id]: false }))}>Agora</button>
                     </div>
                   )}
-                  {f.embed
+                  {f.stream && !streamFail[f.id]
+                    ? <a className="dl" href={`${f.stream}?download=1`} download aria-label={`Baixar ${f.fileName}`}>⬇ Baixar</a>
+                    : f.embed
                     ? <a className="dl" href={f.href} target="_blank" rel="noopener noreferrer">Abrir ↗</a>
                     : <a className="dl" href={`${fileUrl(f.id)}?download=1`} download={f.fileName} aria-label={`Baixar ${f.fileName}`}>⬇ Baixar</a>}
                   {/* Nome sobreposto no rodapé: bom na imagem, mas no vídeo cobre

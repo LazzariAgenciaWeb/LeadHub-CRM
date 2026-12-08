@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { pieceLinks } from "@/lib/approval";
-import { driveEnabled, driveMedia, parseDriveId } from "@/lib/google-drive";
+import { driveEnabled, driveGet, driveMedia, parseDriveId } from "@/lib/google-drive";
 
 // GET /api/aprovar/[token]/drive/[driveId]
 //
 // Vídeo do Google Drive tocado pela conta do GoHub — o cliente assiste sem
 // precisar de acesso ao arquivo no Drive. O token só abre vídeos que estão
 // NA PEÇA desta tarefa (link colado pela equipe), nada mais do Drive.
+// ?download=1 → baixa o arquivo original com o nome do Drive.
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ token: string; driveId: string }> },
@@ -33,6 +34,10 @@ export async function GET(
     "Cache-Control": "private, max-age=300",
     "X-Content-Type-Options": "nosniff",
   });
+  if (req.nextUrl.searchParams.get("download") === "1") {
+    const name = (await driveGet(driveId).catch(() => null))?.name || "video.mp4";
+    headers.set("Content-Disposition", `attachment; filename="${name.replace(/[^\w.\- ]+/g, "_")}"; filename*=UTF-8''${encodeURIComponent(name)}`);
+  }
   for (const h of ["content-length", "content-range"]) {
     const v = res.headers.get(h);
     if (v) headers.set(h, v);
