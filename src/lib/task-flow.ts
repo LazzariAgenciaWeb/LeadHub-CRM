@@ -1,10 +1,10 @@
 import { prisma } from "@/lib/prisma";
-import { readFlow, foldStatusName, flowEventTarget, effectiveFlowStatus, type Flow, type FlowEvent, type FlowStatus, type Phase } from "@/lib/task-flow-shared";
+import { DEFAULT_FLOW, readFlow, foldStatusName, flowEventTarget, effectiveFlowStatus, type Flow, type FlowEvent, type FlowStatus, type Phase } from "@/lib/task-flow-shared";
 import { updateClickupTask, getClickupSettings } from "@/lib/clickup";
 
 /**
  * Fluxo de status (servidor). Vale o da ETAPA quando ela escolheu um; senão o
- * do serviço da etapa; senão nenhum (4 status padrão).
+ * do serviço da etapa; senão o padrão (DEFAULT_FLOW: … Aprovado → Concluído).
  */
 
 export const FLOW_SELECT = {
@@ -17,28 +17,28 @@ const STEP_FLOW_SELECT = {
 } as const;
 
 // Cache curto: o sync do ClickUp passa por dezenas de tarefas da mesma etapa.
-const cache = new Map<string, { at: number; flow: Flow | null }>();
+const cache = new Map<string, { at: number; flow: Flow }>();
 const TTL = 30_000;
 
-export async function flowForStep(stepId: string | null | undefined, opts: { cached?: boolean } = {}): Promise<Flow | null> {
-  if (!stepId) return null;
+export async function flowForStep(stepId: string | null | undefined, opts: { cached?: boolean } = {}): Promise<Flow> {
+  if (!stepId) return DEFAULT_FLOW;
   if (opts.cached) {
     const hit = cache.get(stepId);
     if (hit && Date.now() - hit.at < TTL) return hit.flow;
   }
   const s = await prisma.projectService.findUnique({ where: { id: stepId }, select: STEP_FLOW_SELECT });
   const row = s?.taskFlow ?? s?.service?.taskFlow ?? null;
-  const flow = row ? readFlow(row) : null;
+  const flow = row ? readFlow(row) : DEFAULT_FLOW;
   cache.set(stepId, { at: Date.now(), flow });
   return flow;
 }
 
-export async function flowForTask(taskId: string): Promise<Flow | null> {
+export async function flowForTask(taskId: string): Promise<Flow> {
   const t = await prisma.projectTask.findUnique({ where: { id: taskId }, select: { projectServiceId: true } });
   return flowForStep(t?.projectServiceId ?? null);
 }
 
-/** Fluxo de cada etapa (lista de tarefas, MCP). Etapa sem fluxo fica fora do mapa. */
+/** Fluxo de cada etapa (lista de tarefas, MCP). Etapa sem fluxo leva o padrão. */
 export async function flowsForSteps(stepIds: string[]): Promise<Map<string, Flow>> {
   const out = new Map<string, Flow>();
   const ids = [...new Set(stepIds.filter(Boolean))];
@@ -46,7 +46,7 @@ export async function flowsForSteps(stepIds: string[]): Promise<Map<string, Flow
   const steps = await prisma.projectService.findMany({ where: { id: { in: ids } }, select: { id: true, ...STEP_FLOW_SELECT } });
   for (const s of steps) {
     const row = s.taskFlow ?? s.service?.taskFlow ?? null;
-    if (row) out.set(s.id, readFlow(row));
+    out.set(s.id, row ? readFlow(row) : DEFAULT_FLOW);
   }
   return out;
 }

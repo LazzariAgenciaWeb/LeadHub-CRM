@@ -28,7 +28,7 @@ export type TaskApproval = {
   approvedBy: string | null;
 };
 
-type ApprovalTask = { id: string; title: string; status: string; approval: TaskApproval | null };
+type ApprovalTask = { id: string; title: string; status: string; dueDate?: string | null; approval: TaskApproval | null };
 
 const fmt = (iso: string) =>
   new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
@@ -130,9 +130,15 @@ export function ApprovalCard({
   }
 
   const waiting = tasks.filter((t) => t.status === "AGUARDANDO_CLIENTE" && t.approval?.sentAt);
+  // Aprovadas pelo cliente que o fluxo ainda não concluiu (ex.: "Aprovada →
+  // agendar"): falta agendar/publicar. Por data de publicação, a mais próxima antes.
+  const [now] = useState(() => Date.now());
+  const toPublish = tasks
+    .filter((t) => t.approval?.approvedAt && t.status !== "AGUARDANDO_CLIENTE" && t.status !== "APROVADO")
+    .sort((a, b) => (a.dueDate ?? "9999") < (b.dueDate ?? "9999") ? -1 : 1);
   const approved = tasks
-    // Aprovada = fase concluída OU aprovada pelo link e seguindo o fluxo (ex.: "Aprovada → agendar").
-    .filter((t) => t.approval?.approvedAt && t.status !== "AGUARDANDO_CLIENTE")
+    // Aprovadas e já concluídas (publicadas).
+    .filter((t) => t.approval?.approvedAt && t.status === "APROVADO")
     .sort((a, b) => (b.approval!.approvedAt! > a.approval!.approvedAt! ? 1 : -1))
     .slice(0, 5);
 
@@ -253,9 +259,33 @@ export function ApprovalCard({
         )
       )}
 
+      {toPublish.length > 0 && (
+        <div>
+          <div className="text-[11px] uppercase tracking-wider text-emerald-400 mb-1.5">✅ Aprovadas · falta publicar ({toPublish.length})</div>
+          <div className="space-y-1">
+            {toPublish.map((t) => {
+              const due = t.dueDate ? new Date(t.dueDate) : null;
+              const late = due && due.getTime() < now - 12 * 3600_000;
+              return (
+                <a key={t.id} href={`?tarefa=${t.id}`} className="flex items-center gap-2 text-xs text-slate-400 rounded px-1 -mx-1 py-0.5 hover:bg-white/5">
+                  <Check className="w-3 h-3 text-emerald-400 shrink-0" />
+                  <span className="truncate text-slate-200">{t.title}</span>
+                  {due && (
+                    <span className={`shrink-0 ${late ? "text-rose-300" : "text-slate-400"}`}>
+                      · publicar {due.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo" })}{late ? " (passou)" : ""}
+                    </span>
+                  )}
+                  <span className="shrink-0 text-slate-500">· aprovada {fmt(t.approval!.approvedAt!)}</span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {approved.length > 0 && (
         <div>
-          <div className="text-[11px] uppercase tracking-wider text-slate-500 mb-1.5">Aprovadas recentemente</div>
+          <div className="text-[11px] uppercase tracking-wider text-slate-500 mb-1.5">Aprovadas e concluídas</div>
           <div className="space-y-1">
             {approved.map((t) => (
               <div key={t.id} className="flex items-center gap-2 text-xs text-slate-400">

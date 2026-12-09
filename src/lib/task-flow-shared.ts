@@ -156,6 +156,26 @@ export function phaseFields(phase: Phase, opts: { keepCompletedAt?: boolean } = 
   };
 }
 
+/**
+ * Fluxo de quem não escolheu nenhum: os 4 de sempre + "Aprovado" antes do
+ * fim. Cliente aprovou ≠ terminou — ainda falta uma ação da equipe (publicar,
+ * agendar, subir o site); "Concluído" é sempre o último.
+ */
+export const DEFAULT_FLOW: Flow = {
+  id: "padrao",
+  name: "Padrão",
+  statuses: [
+    { id: "afazer",   name: "A fazer",       phase: "NOVA",               color: "slate" },
+    { id: "producao", name: "Em produção",   phase: "EM_PRODUCAO",        color: "blue" },
+    { id: "cliente",  name: "Com o cliente", phase: "AGUARDANDO_CLIENTE", color: "amber" },
+    { id: "aprovado", name: "Aprovado",      phase: "EM_PRODUCAO",        color: "teal" },
+    { id: "concluido", name: "Concluído",    phase: "APROVADO",           color: "emerald" },
+  ],
+  onSendId: "cliente",
+  onApproveId: "aprovado",
+  onAdjustId: "producao",
+};
+
 /** Modelo pronto: o fluxo de gestão de mídias que a AZZ usa no ClickUp. */
 export function midiasTemplate(): { name: string; statuses: FlowStatus[]; onSendId: string; onApproveId: string; onAdjustId: string } {
   const s: FlowStatus[] = [

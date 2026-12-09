@@ -30,7 +30,7 @@ import { DescricaoEditor } from "@/components/DescricaoRich";
 import { RichMessageBody } from "@/components/RichMessageBody";
 import { CLAUDE_ASSIGNEE, CLAUDE_LABEL } from "@/lib/project-ai";
 import { normalizeTags, sameTag, tagTone, TAG_MAX } from "@/lib/task-tags";
-import { effectiveFlowStatus, colorCls, type Flow } from "@/lib/task-flow-shared";
+import { effectiveFlowStatus, colorCls, DEFAULT_FLOW, type Flow } from "@/lib/task-flow-shared";
 import { taskCode } from "@/lib/drive-match";
 import DriveArtes from "./DriveArtes";
 
@@ -505,7 +505,7 @@ export default function ProjectDetail({
           <div id="sec-aprovacao" className="scroll-mt-4 empty:hidden">
           <ApprovalCard
             project={project}
-            tasks={internalTasks.filter((t) => !t.ignored).map((t) => ({ id: t.id, title: t.title, status: t.status, approval: t.approval }))}
+            tasks={internalTasks.filter((t) => !t.ignored).map((t) => ({ id: t.id, title: t.title, status: t.status, dueDate: t.dueDate, approval: t.approval }))}
           />
           </div>
 
@@ -1447,7 +1447,7 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
   const [taskStatus, setTaskStatus] = useState(task.status);
   const [flowStatus, setFlowStatus] = useState<string | null>(task.flowStatus);
   // Fluxo de status da etapa escolhida (do serviço ou trocado na etapa).
-  const editorFlow = serviceSteps.find((s) => s.id === svcId)?.flow ?? null;
+  const editorFlow = serviceSteps.find((s) => s.id === svcId)?.flow ?? DEFAULT_FLOW;
   const flowAtual = effectiveFlowStatus(editorFlow, flowStatus, taskStatus);
   const [assigneeId, setAssigneeId] = useState(task.assigneeId ?? "");
   const [tags, setTags] = useState<string[]>(task.tags);
@@ -3396,7 +3396,7 @@ function ProjectTasksCard({
                 {/* Status — troca sem abrir a tarefa */}
                 {(() => {
                   // Etapa com fluxo personalizado: o select lista os passos do fluxo.
-                  const fl = t.projectServiceId ? serviceSteps.find((x) => x.id === t.projectServiceId)?.flow : null;
+                  const fl = (t.projectServiceId ? serviceSteps.find((x) => x.id === t.projectServiceId)?.flow : null) ?? DEFAULT_FLOW;
                   const eff = effectiveFlowStatus(fl, t.flowStatus, t.status);
                   if (fl && eff) return (
                     <select

@@ -99,7 +99,9 @@ export async function pullClickupIntoTask(apiToken: string, lt: LinkedTask, src:
   let statusChange: Record<string, unknown> = doneChange;
   if (src.statusName && lt.projectServiceId) {
     const flow = await flowForStep(lt.projectServiceId, { cached: true }).catch(() => null);
-    const st = flow ? findStatusByName(flow, src.statusName) : null;
+    // Fluxo padrão não casa por nome ("A fazer" do ClickUp reabriria tarefa
+    // concluída aqui): fica o concluir/reabrir de sempre.
+    const st = flow && flow.id !== "padrao" ? findStatusByName(flow, src.statusName) : null;
     if (st) {
       statusChange = st.id !== lt.flowStatus && (remoteWins || !lt.flowStatus)
         ? { ...phaseFields(st.phase, { keepCompletedAt: lt.done }), flowStatus: st.id }
