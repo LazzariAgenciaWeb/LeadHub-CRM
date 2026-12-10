@@ -1207,6 +1207,7 @@ function CommentAttachmentCard({
   editable = true,
   libraryClientId = null,
   onNewVersion,
+  driveVersion,
   replacesName = null,
 }: {
   a: { id: string; fileName: string; mimeType: string; size?: number; status?: AttachStatus; note?: string; rep?: string };
@@ -1216,6 +1217,8 @@ function CommentAttachmentCard({
   libraryClientId?: string | null;
   /** Sobe o arquivo que SUBSTITUI este (voltou com ajuste) — liga as versões. */
   onNewVersion?: (file: File) => Promise<void>;
+  /** Nova versão vinda do Google Drive: lista os arquivos com o ID da tarefa / link colado. */
+  driveVersion?: DriveVersionApi;
   /** Nome do arquivo que este substitui (versão nova). */
   replacesName?: string | null;
 }) {
@@ -1232,6 +1235,31 @@ function CommentAttachmentCard({
   const menuRef = useRef<HTMLDivElement>(null);
   const versionInputRef = useRef<HTMLInputElement>(null);
   const [versionBusy, setVersionBusy] = useState<string | null>(null);
+  // Nova versão: menu (computador / Drive) e o painel do Drive.
+  const [versionMenu, setVersionMenu] = useState(false);
+  const [drivePanel, setDrivePanel] = useState<null | { loading: boolean; code: string; found: DriveFoundFile[]; err: string | null }>(null);
+  const [driveUrl, setDriveUrl] = useState("");
+
+  async function openDrivePanel() {
+    if (!driveVersion) return;
+    setVersionMenu(false);
+    setDrivePanel({ loading: true, code: "", found: [], err: null });
+    const r = await driveVersion.load().catch(() => null);
+    setDrivePanel(r ? { loading: false, code: r.code, found: r.found, err: r.searchError ?? null } : { loading: false, code: "", found: [], err: "Não consegui ler o Drive." });
+  }
+  async function pickDrive(p: { id?: string; url?: string }) {
+    if (!driveVersion) return;
+    setVersionBusy("Trazendo…");
+    try {
+      await driveVersion.pick(p);
+      setVersionBusy(null);
+      setDrivePanel(null);
+      setDriveUrl("");
+    } catch (err) {
+      setVersionBusy(null);
+      setDrivePanel((d) => (d ? { ...d, err: err instanceof Error ? err.message : "Falhou" } : d));
+    }
+  }
 
   useEffect(() => { setNoteDraft(a.note ?? ""); }, [a.note]);
   useEffect(() => {
@@ -1363,15 +1391,23 @@ function CommentAttachmentCard({
                     catch (err) { setVersionBusy(err instanceof Error ? err.message : "Falhou"); }
                   }}
                 />
-                <button
-                  type="button"
-                  onClick={() => versionInputRef.current?.click()}
-                  disabled={versionBusy === "Subindo…"}
-                  className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-600/80 hover:bg-emerald-500 text-white disabled:opacity-60"
-                  title="Sobe o arquivo corrigido no lugar deste — o cliente vê Antes/Agora e o ajuste fica feito"
-                >
-                  {versionBusy ?? "⇪ Subir nova versão"}
-                </button>
+                <span className="relative">
+                  <button
+                    type="button"
+                    onClick={() => (driveVersion ? setVersionMenu((v) => !v) : versionInputRef.current?.click())}
+                    disabled={!!versionBusy && versionBusy.endsWith("…")}
+                    className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-600/80 hover:bg-emerald-500 text-white disabled:opacity-60"
+                    title="Põe o arquivo corrigido no lugar deste — o cliente vê Antes/Agora e o ajuste fica feito"
+                  >
+                    {versionBusy ?? "⇪ Subir nova versão"}{driveVersion && !versionBusy ? " ▾" : ""}
+                  </button>
+                  {versionMenu && (
+                    <div className="absolute z-30 left-0 top-full mt-1 w-48 rounded-lg border border-[#1e2d45] bg-[#0d1424] p-1 shadow-xl">
+                      <button type="button" onClick={() => { setVersionMenu(false); versionInputRef.current?.click(); }} className="w-full text-left text-[11px] px-2 py-1.5 rounded hover:bg-white/5 text-slate-200">💻 Do computador</button>
+                      <button type="button" onClick={() => void openDrivePanel()} className="w-full text-left text-[11px] px-2 py-1.5 rounded hover:bg-white/5 text-slate-200">📁 Do Google Drive</button>
+                    </div>
+                  )}
+                </span>
               </>
             )}
             {replacesName && (
@@ -1416,11 +1452,60 @@ function CommentAttachmentCard({
               &ldquo;{a.note}&rdquo;
             </p>
           ) : null}
+
+          {/* Nova versão vinda do Google Drive */}
+          {drivePanel && (
+            <div className="mt-2 rounded-md border border-emerald-500/30 bg-[#08120f] p-2 space-y-1.5">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-semibold text-emerald-200">Nova versão do Google Drive</span>
+                <button type="button" onClick={() => setDrivePanel(null)} className="text-[10px] text-slate-500 hover:text-white">fechar</button>
+              </div>
+              {drivePanel.loading && <div className="text-[11px] text-slate-400">Procurando no Drive…</div>}
+              {!drivePanel.loading && drivePanel.found.length > 0 && (
+                <div className="space-y-1">
+                  <div className="text-[10px] text-slate-500">Arquivos com o ID {drivePanel.code} no nome — clique no corrigido:</div>
+                  {drivePanel.found.map((d) => (
+                    <button
+                      key={d.id}
+                      type="button"
+                      disabled={!!versionBusy}
+                      onClick={() => void pickDrive({ id: d.id })}
+                      className="w-full text-left text-[11px] px-2 py-1 rounded border border-[#1e2d45] hover:border-emerald-500/60 text-slate-200 truncate disabled:opacity-50"
+                      title={d.name}
+                    >
+                      {d.state === "changed" ? "↻ " : "+ "}{d.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {!drivePanel.loading && drivePanel.found.length === 0 && (
+                <div className="text-[10px] text-slate-500">
+                  Nenhum arquivo novo com o ID {drivePanel.code || "da tarefa"} no nome. Cole o link do arquivo corrigido:
+                </div>
+              )}
+              <form className="flex gap-1.5" onSubmit={(e) => { e.preventDefault(); if (driveUrl.trim()) void pickDrive({ url: driveUrl.trim() }); }}>
+                <input
+                  value={driveUrl}
+                  onChange={(e) => setDriveUrl(e.target.value)}
+                  placeholder="ou cole o link do arquivo no Drive"
+                  className="flex-1 min-w-0 bg-[#0a0f1a] border border-[#1e2d45] rounded px-2 py-1 text-[11px] text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500/60"
+                />
+                <button type="submit" disabled={!!versionBusy || !driveUrl.trim()} className="text-[11px] font-semibold px-2 rounded bg-emerald-600/80 hover:bg-emerald-500 text-white disabled:opacity-50">Usar</button>
+              </form>
+              {drivePanel.err && <div className="text-[10px] text-amber-300">{drivePanel.err}</div>}
+            </div>
+          )}
         </div>
       </div>
     </div>
   );
 }
+
+type DriveFoundFile = { id: string; name: string; mimeType: string; state: "new" | "changed" };
+type DriveVersionApi = {
+  load: () => Promise<{ code: string; found: DriveFoundFile[]; searchError?: string | null }>;
+  pick: (p: { id?: string; url?: string }) => Promise<void>;
+};
 
 /**
  * Editor inline de uma tarefa: título, descrição, início/fim, e um atalho pra
@@ -1730,6 +1815,40 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
   const allAtts = (): AttRef[] => (comments as { attachments?: AttRef[] }[]).flatMap((c) => c.attachments ?? []);
   const attNameOf = (id: string) => allAtts().find((x) => x.id === id)?.fileName ?? null;
   const hasNewVersion = (id: string) => allAtts().some((x) => x.rep === id);
+
+  // Drive ligado no servidor? (sem isso o botão fica só "do computador")
+  const [driveOn, setDriveOn] = useState(false);
+  useEffect(() => {
+    let vivo = true;
+    fetch(`/api/projetos/${projectId}/tasks/${task.id}/drive`).then((r) => (r.ok ? r.json() : null)).then((d) => { if (vivo) setDriveOn(!!d?.enabled); }).catch(() => {});
+    return () => { vivo = false; };
+  }, [projectId, task.id]);
+
+  function driveVersionFor(oldId: string): DriveVersionApi {
+    const base = `/api/projetos/${projectId}/tasks/${task.id}/drive`;
+    return {
+      load: async () => {
+        const r = await fetch(base);
+        const d = await r.json().catch(() => null);
+        if (!r.ok) throw new Error(d?.error ?? "Falhou");
+        return { code: d.code, found: d.found ?? [], searchError: d.searchError };
+      },
+      pick: async (p) => {
+        const r = await fetch(base, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...(p.id ? { ids: [p.id] } : { url: p.url }), rep: oldId }),
+        });
+        const d = await r.json().catch(() => null);
+        if (!r.ok) throw new Error(d?.error ?? "Falhou");
+        if (!d.imported && !d.versions) throw new Error(d.errors?.[0] ?? "Nada foi trazido.");
+        if (Array.isArray(d.comments)) setComments(d.comments as typeof comments);
+        setAttachRefreshKey((k) => k + 1);
+        void loadEvents();
+        router.refresh();
+      },
+    };
+  }
 
   async function uploadNewVersion(oldId: string, file: File) {
     const saved = await uploadFile(file, { projectTaskId: task.id });
@@ -2491,6 +2610,7 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
                                   replacesName={a.rep ? attNameOf(a.rep) : null}
                                   // Já tem versão nova? Não oferece de novo.
                                   onNewVersion={hasNewVersion(a.id) ? undefined : (f) => uploadNewVersion(a.id, f)}
+                                  driveVersion={driveOn && !hasNewVersion(a.id) ? driveVersionFor(a.id) : undefined}
                                   onUpdate={(patch) => updateAttachment(i, a.id, patch)}
                                   onRemove={() => removeAttachmentFromComment(i, a.id)}
                                 />

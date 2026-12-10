@@ -69,6 +69,7 @@ export async function importDriveFiles(
   taskId: string,
   files: DriveFile[],
   author: { id?: string | null; name?: string | null },
+  opts: { rep?: string } = {},
 ): Promise<{ imported: number; versions: number; skipped: number; errors: string[] }> {
   if (!storageEnabled()) throw new Error("Storage (MinIO) não configurado");
   const task = await prisma.projectTask.findUnique({
@@ -94,7 +95,10 @@ export async function importDriveFiles(
   for (const f of files) {
     const before = last.get(f.id);
     const version = driveVersionOf(f);
-    if (before && before.driveVersion === version) { skipped++; continue; }
+    // `opts.rep`: versão nova de um anexo escolhido (ex.: arte reprovada que
+    // veio do computador) — vale pro 1º arquivo, mesmo já trazido antes.
+    const repId = opts.rep && snaps.length === 0 && !errors.length ? opts.rep : before?.id;
+    if (before && before.driveVersion === version && !(opts.rep && repId === opts.rep)) { skipped++; continue; }
     try {
       const key = `companies/${agencyId}/project-tasks/${taskId}/${randomUUID()}/${safeKeyName(f.name)}.previa`;
       const prev = await previewOf(f);
@@ -108,7 +112,7 @@ export async function importDriveFiles(
           uploadedById: uploaderId,
         },
       });
-      snaps.push({ id: obj.id, fileName: f.name, mimeType: obj.mimeType, size, ...(before ? { rep: before.id } : {}) });
+      snaps.push({ id: obj.id, fileName: f.name, mimeType: obj.mimeType, size, ...(repId ? { rep: repId } : {}) });
     } catch (e) {
       errors.push(`${f.name}: ${(e as Error)?.message ?? e}`);
     }
@@ -134,6 +138,7 @@ export async function importDriveFiles(
     // regra do "Subir nova versão").
     const reps = snaps.filter((s) => s.rep);
     const prevName = new Map(prev.map((p) => [p.id, p.fileName]));
+    for (const c of readComments(fresh?.comments)) for (const att of c.attachments ?? []) if (!prevName.has(att.id)) prevName.set(att.id, att.fileName);
     if (reps.length) {
       await prisma.projectTaskAdjustment.updateMany({
         where: { taskId, fileId: { in: reps.map((a) => a.rep!) }, sentAt: { not: null }, doneAt: null },

@@ -10,6 +10,7 @@ import {
 } from "@/lib/google-drive";
 import { importDriveFiles } from "@/lib/drive-files";
 import { taskCode, foldName } from "@/lib/drive-match";
+import { readComments } from "@/lib/checklist";
 
 /**
  * Google Drive direto na tarefa (sem ligar pasta na etapa).
@@ -17,6 +18,7 @@ import { taskCode, foldName } from "@/lib/drive-match";
  *          da tarefa no nome que ainda não vieram (ou mudaram)
  *   POST { url } → traz o arquivo (ou as artes da pasta) do link
  *   POST { ids } → traz esses arquivos (achados pelo ID)
+ *   + { rep } → o (1º) arquivo entra como VERSÃO NOVA desse anexo (reprovado)
  *   POST {}      → confere os arquivos que já vieram e traz o que mudou como versão nova
  */
 
@@ -111,6 +113,13 @@ export async function POST(req: NextRequest, { params }: Params) {
   if (!driveEnabled()) return NextResponse.json({ error: "Google Drive não configurado no servidor." }, { status: 503 });
   const body = await req.json().catch(() => ({}));
   const url = typeof body?.url === "string" ? body.url.trim() : "";
+  let rep: string | undefined;
+  if (typeof body?.rep === "string" && body.rep) {
+    const t = await prisma.projectTask.findUnique({ where: { id: taskId }, select: { comments: true } });
+    const ok = readComments(t?.comments).some((c) => (c.attachments ?? []).some((x) => x.id === body.rep));
+    if (!ok) return NextResponse.json({ error: "Anexo a substituir não encontrado." }, { status: 404 });
+    rep = body.rep;
+  }
 
   try {
     let files: DriveFile[] = [];
@@ -139,8 +148,11 @@ export async function POST(req: NextRequest, { params }: Params) {
       if (!ids.length) return NextResponse.json({ error: "Nenhum arquivo desta tarefa veio do Drive ainda." }, { status: 400 });
       files = (await Promise.all(ids.map((d) => driveFileMeta(d).catch(() => null)))).filter((f): f is DriveFile => !!f);
     }
-    const r = await importDriveFiles(taskId, files, a.user);
-    return NextResponse.json(r);
+    if (rep) files = files.slice(0, 1);
+    const r = await importDriveFiles(taskId, files, a.user, { rep });
+    // Andamentos atualizados: a tela troca a arte reprovada pela versão nova na hora.
+    const t = await prisma.projectTask.findUnique({ where: { id: taskId }, select: { comments: true } });
+    return NextResponse.json({ ...r, comments: readComments(t?.comments) });
   } catch (e) {
     return fail(e);
   }
