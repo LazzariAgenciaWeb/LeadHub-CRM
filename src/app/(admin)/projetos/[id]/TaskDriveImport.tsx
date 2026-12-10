@@ -12,9 +12,12 @@ import { Download, RefreshCw } from "lucide-react";
 export default function TaskDriveImport({ projectId, taskId, onImported, refreshKey = 0 }: {
   projectId: string; taskId: string; onImported: () => void; refreshKey?: number;
 }) {
-  const [info, setInfo] = useState<{ enabled: boolean; serviceEmail: string | null; linked: number } | null>(null);
+  const [info, setInfo] = useState<{
+    enabled: boolean; serviceEmail: string | null; linked: number; code: string;
+    found: { id: string; name: string; mimeType: string; state: "new" | "changed" }[]; searchError?: string | null;
+  } | null>(null);
   const [url, setUrl] = useState("");
-  const [busy, setBusy] = useState<null | "link" | "sync">(null);
+  const [busy, setBusy] = useState<null | "link" | "sync" | "found">(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   async function load() {
@@ -25,14 +28,14 @@ export default function TaskDriveImport({ projectId, taskId, onImported, refresh
   // eslint-disable-next-line react-hooks/set-state-in-effect, react-hooks/exhaustive-deps
   useEffect(() => { void load(); }, [projectId, taskId, refreshKey]);
 
-  async function bring(kind: "link" | "sync") {
+  async function bring(kind: "link" | "sync" | "found") {
     if (kind === "link" && !url.trim()) return;
     setBusy(kind);
     setMsg(null);
     const res = await fetch(`/api/projetos/${projectId}/tasks/${taskId}/drive`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(kind === "link" ? { url: url.trim() } : {}),
+      body: JSON.stringify(kind === "link" ? { url: url.trim() } : kind === "found" ? { ids: (info?.found ?? []).map((f) => f.id) } : {}),
     }).catch(() => null);
     const d = await res?.json().catch(() => null);
     setBusy(null);
@@ -68,6 +71,31 @@ export default function TaskDriveImport({ projectId, taskId, onImported, refresh
           </button>
         )}
       </div>
+      {info.found.length > 0 && (
+        <div className="mb-2 rounded-md border border-emerald-500/40 bg-emerald-500/10 p-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs text-emerald-100">
+              Achei no Drive <b>{info.found.length}</b> arquivo{info.found.length === 1 ? "" : "s"} com o ID <b>{info.code}</b>
+              {info.found.some((f) => f.state === "changed") ? " (alguns são versão nova)" : ""}
+            </span>
+            <button
+              type="button"
+              disabled={!!busy}
+              onClick={() => void bring("found")}
+              className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-500/25 border border-emerald-400/50 text-white hover:bg-emerald-500/35 disabled:opacity-50"
+            >
+              <Download className="w-3 h-3" /> {busy === "found" ? "Trazendo…" : `Trazer (${info.found.length})`}
+            </button>
+          </div>
+          <ul className="mt-1 text-[11px] text-emerald-200/80 space-y-0.5">
+            {info.found.slice(0, 8).map((f) => (
+              <li key={f.id} className="truncate">{f.state === "changed" ? "↻ " : "+ "}{f.name}</li>
+            ))}
+            {info.found.length > 8 && <li>… e mais {info.found.length - 8}</li>}
+          </ul>
+        </div>
+      )}
+      {info.searchError && <div className="mb-2 text-[11px] text-amber-300">Não consegui procurar pelo ID no Drive: {info.searchError}</div>}
       <form
         className="flex gap-2"
         onSubmit={(e) => { e.preventDefault(); void bring("link"); }}
@@ -88,7 +116,7 @@ export default function TaskDriveImport({ projectId, taskId, onImported, refresh
       </form>
       {msg && <div className={`text-[11px] mt-2 ${msg.ok ? "text-emerald-200" : "text-amber-300"}`}>{msg.text}</div>}
       <p className="text-[10px] text-slate-600 mt-2">
-        Pasta traz todas as imagens, vídeos e PDFs. O GoHub guarda só uma prévia leve pra aprovar; baixar entrega o original do Drive. Alterou a arte no Drive? Substitua o arquivo lá e toque em
+        Ponha <b className="text-slate-400 font-mono">{info.code}</b> no nome do arquivo no Drive e ele aparece aqui sozinho ao abrir a tarefa. Ou cole o link: pasta traz todas as imagens, vídeos e PDFs. O GoHub guarda só uma prévia leve pra aprovar; baixar entrega o original do Drive. Alterou a arte no Drive? Substitua o arquivo lá e toque em
         “Buscar versões novas” — o cliente vê Antes/Agora. A pasta precisa estar dentro de Mídias Digitais
         {info.serviceEmail ? ` (ou compartilhada com ${info.serviceEmail})` : ""}.
       </p>

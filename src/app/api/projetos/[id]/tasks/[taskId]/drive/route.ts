@@ -5,14 +5,18 @@ import { getEffectiveSession } from "@/lib/effective-session";
 import { getViewer, canSeeProject } from "@/lib/visibility";
 import { isClientPortalUser } from "@/lib/client-portal";
 import {
-  driveEnabled, driveServiceEmail, driveGet, driveFileMeta, parseDriveId, isFolder, isMedia, listDriveFolder, DriveError, type DriveFile,
+  driveEnabled, driveServiceEmail, driveGet, driveFileMeta, driveSearchByName, driveVersionOf, parseDriveId, isFolder, isMedia,
+  listDriveFolder, DriveError, type DriveFile,
 } from "@/lib/google-drive";
 import { importDriveFiles } from "@/lib/drive-files";
+import { taskCode, foldName } from "@/lib/drive-match";
 
 /**
  * Google Drive direto na tarefa (sem ligar pasta na etapa).
- *   GET  → Drive ligado? quantos arquivos da tarefa vieram do Drive
+ *   GET  → Drive ligado? quantos vieram de lá + arquivos no Drive com o ID
+ *          da tarefa no nome que ainda não vieram (ou mudaram)
  *   POST { url } → traz o arquivo (ou as artes da pasta) do link
+ *   POST { ids } → traz esses arquivos (achados pelo ID)
  *   POST {}      → confere os arquivos que já vieram e traz o que mudou como versão nova
  */
 
@@ -63,11 +67,41 @@ async function linkedDriveIds(taskId: string): Promise<string[]> {
   return [...new Set(rows.map((r) => r.driveFileId!))];
 }
 
+/** Arquivos do Drive com o ID da tarefa como palavra no nome ("K7Q2X - …", "…_K7Q2X_1"). */
+async function filesWithCode(taskId: string): Promise<DriveFile[]> {
+  const code = taskCode(taskId);
+  const found = await driveSearchByName(code);
+  const low = code.toLowerCase();
+  return found.filter((f) => foldName(f.name.replace(/\.[a-z0-9]{2,5}$/i, "")).split(" ").includes(low));
+}
+
 export async function GET(_req: NextRequest, { params }: Params) {
   const { id, taskId } = await params;
   const a = await authorize(id, taskId);
   if ("error" in a) return a.error;
-  return NextResponse.json({ enabled: driveEnabled(), serviceEmail: driveServiceEmail(), linked: (await linkedDriveIds(taskId)).length });
+  const base = { enabled: driveEnabled(), serviceEmail: driveServiceEmail(), code: taskCode(taskId), linked: (await linkedDriveIds(taskId)).length };
+  if (!base.enabled) return NextResponse.json({ ...base, found: [] });
+  // Achados pelo ID: só os que ainda não vieram, ou que mudaram no Drive.
+  type Found = { id: string; name: string; mimeType: string; state: "new" | "changed" };
+  let found: Found[] = [];
+  let searchError: string | null = null;
+  try {
+    const files = await filesWithCode(taskId);
+    const copies = await prisma.storageObject.findMany({
+      where:   { projectTaskId: taskId, driveFileId: { in: files.map((f) => f.id) } },
+      orderBy: { createdAt: "asc" },
+      select:  { driveFileId: true, driveVersion: true },
+    });
+    const last = new Map(copies.map((c) => [c.driveFileId!, c.driveVersion]));
+    found = files.flatMap((f): Found[] => {
+      const v = last.get(f.id);
+      if (v === undefined) return [{ id: f.id, name: f.name, mimeType: f.mimeType, state: "new" }];
+      return v === driveVersionOf(f) ? [] : [{ id: f.id, name: f.name, mimeType: f.mimeType, state: "changed" }];
+    });
+  } catch (e) {
+    searchError = (e as Error)?.message ?? "Falha ao procurar no Drive";
+  }
+  return NextResponse.json({ ...base, found, searchError });
 }
 
 export async function POST(req: NextRequest, { params }: Params) {
@@ -80,7 +114,12 @@ export async function POST(req: NextRequest, { params }: Params) {
 
   try {
     let files: DriveFile[] = [];
-    if (url) {
+    const ids = Array.isArray(body?.ids) ? body.ids.map(String).filter((x: string) => /^[\w-]{10,}$/.test(x)).slice(0, 50) : [];
+    if (ids.length) {
+      files = (await Promise.all(ids.map((d: string) => driveFileMeta(d).catch(() => null))))
+        .filter((f): f is DriveFile => !!f && isMedia(f));
+      if (!files.length) return NextResponse.json({ error: "A conta do GoHub não enxerga esses arquivos." }, { status: 404 });
+    } else if (url) {
       const driveId = parseDriveId(url);
       if (!driveId) return NextResponse.json({ error: "Isso não parece um link do Google Drive." }, { status: 400 });
       const head = await driveGet(driveId);

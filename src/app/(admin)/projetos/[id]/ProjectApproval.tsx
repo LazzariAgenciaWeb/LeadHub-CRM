@@ -49,6 +49,25 @@ function viewSummary(a: TaskApproval): string {
   return parts.join(" · ");
 }
 
+/** Na tarefa: botão claro "Copiar link do cliente" (o ID do topo é outra coisa). */
+function TaskCopyLink({ token }: { token: string }) {
+  const [ok, setOk] = useState(false);
+  return (
+    <button
+      type="button"
+      onClick={async () => {
+        await navigator.clipboard.writeText(approvalLink(token)).catch(() => {});
+        setOk(true);
+        setTimeout(() => setOk(false), 1800);
+      }}
+      className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-[#2a3a55] text-slate-200 font-semibold hover:border-slate-400"
+      title={approvalLink(token)}
+    >
+      {ok ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />} {ok ? "Link copiado" : "🔗 Copiar link do cliente"}
+    </button>
+  );
+}
+
 function approvalLink(token: string) {
   return `${window.location.origin}/aprovar/${token}`;
 }
@@ -368,7 +387,20 @@ export function TaskApprovalBar({
       )}
       {approval && !waiting && !aprovada && status !== "APROVADO" && <span className="text-slate-400">v{approval.round} voltou pra ajuste</span>}
       <span className="ml-auto flex items-center gap-2">
-        {token && <CopyLink token={token} />}
+        {token && (
+          <>
+            <TaskCopyLink token={token} />
+            <a
+              href={`/aprovar/${token}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-sky-500/40 bg-sky-500/10 text-sky-200 font-semibold hover:bg-sky-500/20"
+              title="Abre a tela de aprovação como o cliente vê (sua visita não conta como visualização do cliente)"
+            >
+              Ver como o cliente ↗
+            </a>
+          </>
+        )}
         <button
           type="button"
           onClick={() => send(false)}

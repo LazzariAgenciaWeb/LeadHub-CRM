@@ -243,3 +243,29 @@ export async function driveFileMeta(id: string): Promise<DriveFile | null> {
     parentId: f.parents?.[0] ?? null,
   };
 }
+
+/**
+ * Arquivos (imagem/vídeo/PDF) cujo nome contém `text`, em tudo que a conta do
+ * GoHub enxerga (pastas e drives compartilhados). Usado pra achar as artes de
+ * uma tarefa pelo ID curto no nome ("K7Q2X - Reforma - 1.png").
+ */
+export async function driveSearchByName(text: string, max = 50): Promise<DriveFile[]> {
+  const safe = text.replace(/['\\]/g, "");
+  if (safe.length < 4) return [];
+  const res = await driveFetch("/files", {
+    q: `name contains '${safe}' and trashed = false`,
+    fields: "files(id,name,mimeType,modifiedTime,size,md5Checksum,thumbnailLink,parents)",
+    pageSize: String(Math.min(max, 100)),
+    includeItemsFromAllDrives: "true",
+    corpora: "allDrives",
+  });
+  if (!res.ok) throw new DriveError(`Google Drive respondeu ${res.status}.`, 502);
+  const data = await res.json();
+  return (data.files ?? [])
+    .map((f: Record<string, unknown> & { parents?: string[] }) => ({
+      id: String(f.id), name: String(f.name ?? ""), mimeType: String(f.mimeType ?? ""), modifiedTime: String(f.modifiedTime ?? ""),
+      size: f.size != null ? Number(f.size) : null, md5: (f.md5Checksum as string) ?? null,
+      thumbnailLink: (f.thumbnailLink as string) ?? null, parentId: f.parents?.[0] ?? null,
+    }))
+    .filter(isMedia);
+}
