@@ -8,6 +8,7 @@ import { gruposDoCliente } from "@/lib/client-report-send";
 import Link from "next/link";
 import DeleteCompanyButton from "./DeleteCompanyButton";
 import EditCompanyButton from "./EditCompanyButton";
+import { formatDocument } from "@/lib/client-document";
 import ReportLinkButton from "./ReportLinkButton";
 import CompanyDetailTabs from "./CompanyDetailTabs";
 import CompanyCustomFields from "./CompanyCustomFields";
@@ -346,6 +347,15 @@ export default async function EmpresaDetailPage({
       <div className="flex items-start justify-between mb-6 flex-wrap gap-3">
         <div>
           <h1 className="text-white font-bold text-xl">{company.name}</h1>
+          {(company.tradeName || company.document) && (
+            <p className="text-slate-400 text-sm mt-0.5">
+              {company.tradeName && <span>{company.tradeName}</span>}
+              {company.tradeName && company.document && " • "}
+              {company.document && (
+                <span className="font-mono">{company.document.replace(/\D/g, "").length > 11 ? "CNPJ" : "CPF"} {formatDocument(company.document)}</span>
+              )}
+            </p>
+          )}
           <p className="text-slate-500 text-sm mt-0.5">
             {company.segment ?? "Sem segmento"} •{" "}
             <span className={company.status === "ACTIVE" ? "text-green-400" : "text-slate-500"}>

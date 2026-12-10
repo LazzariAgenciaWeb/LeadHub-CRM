@@ -19,6 +19,8 @@ export default function NovaEmpresaForm({ isSuperAdmin }: Props) {
   const [error, setError] = useState("");
   const [form, setForm] = useState({
     name: "",
+    tradeName: "",
+    document: "",
     segment: "",
     phone: "",
     email: "",
@@ -43,6 +45,8 @@ export default function NovaEmpresaForm({ isSuperAdmin }: Props) {
 
     const payload: any = {
       name: form.name.trim(),
+      tradeName: form.tradeName.trim() || null,
+      document: form.document.trim() || null,
       segment: form.segment || null,
       phone: form.phone || null,
       email: form.email || null,
@@ -118,6 +122,31 @@ export default function NovaEmpresaForm({ isSuperAdmin }: Props) {
             placeholder={isSuperAdmin ? "Ex: Refriar Engenharia" : "Ex: Clínica Bella Vida"}
             className="w-full bg-[#161f30] border border-[#1e2d45] rounded-lg px-3 py-2.5 text-white text-sm outline-none focus:border-indigo-500 transition-colors placeholder:text-slate-600"
           />
+        </div>
+
+        {/* Nome fantasia + CNPJ */}
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="text-slate-400 text-xs font-semibold uppercase tracking-wide mb-1.5 block">Nome fantasia</label>
+            <input
+              type="text"
+              value={form.tradeName}
+              onChange={(e) => set("tradeName", e.target.value)}
+              placeholder="Como o cliente é chamado"
+              className="w-full bg-[#161f30] border border-[#1e2d45] rounded-lg px-3 py-2.5 text-white text-sm outline-none focus:border-indigo-500 transition-colors placeholder:text-slate-600"
+            />
+          </div>
+          <div>
+            <label className="text-slate-400 text-xs font-semibold uppercase tracking-wide mb-1.5 block">CNPJ / CPF</label>
+            <input
+              type="text"
+              inputMode="numeric"
+              value={form.document}
+              onChange={(e) => set("document", e.target.value)}
+              placeholder="00.000.000/0000-00"
+              className="w-full bg-[#161f30] border border-[#1e2d45] rounded-lg px-3 py-2.5 text-white text-sm outline-none focus:border-indigo-500 transition-colors placeholder:text-slate-600"
+            />
+          </div>
         </div>
 
         {/* Segmento */}

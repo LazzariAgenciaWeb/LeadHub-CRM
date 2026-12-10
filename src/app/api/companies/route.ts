@@ -76,6 +76,8 @@ export async function POST(request: NextRequest) {
   const body = await request.json();
   const {
     name,
+    tradeName,
+    document,
     segment,
     phone,
     email,
@@ -119,6 +121,9 @@ export async function POST(request: NextRequest) {
     phone: phone || null,
     email: email || null,
     website: website || null,
+    tradeName: typeof tradeName === "string" && tradeName.trim() ? tradeName.trim() : null,
+    // Só dígitos, igual à edição: é a chave de casamento com o Bling.
+    document: document ? String(document).replace(/\D/g, "").slice(0, 14) || null : null,
   };
 
   if (isSuperAdmin(session)) {
