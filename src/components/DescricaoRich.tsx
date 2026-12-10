@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { RichMessageBody } from "./RichMessageBody";
+import { FormatToolbar, formatKeyDown } from "./FormatToolbar";
 
 /**
  * Descritivo de tarefa com imagens/prints INLINE de forma SEGURA.
@@ -47,15 +49,20 @@ export function hasInlineImages(text: string | null | undefined): boolean {
   return !!text && /\[\[img:[a-zA-Z0-9_-]+\]\]/.test(text);
 }
 
-/** Renderiza o descritivo: segmentos de texto + imagens (do endpoint de mídia). */
+/**
+ * Renderiza o descritivo: segmentos de texto (com títulos, listas e negrito —
+ * ver RichMessageBody) + imagens (do endpoint de mídia).
+ */
 export function DescricaoView({
   text,
   mediaUrl,
   className = "text-sm text-slate-200 leading-relaxed",
+  linkClassName = "text-indigo-300 hover:text-indigo-200 underline decoration-indigo-400/40 break-all",
 }: {
   text: string | null | undefined;
   mediaUrl: (materialId: string) => string;
   className?: string;
+  linkClassName?: string;
 }) {
   if (!text) return null;
   const parts: React.ReactNode[] = [];
@@ -65,7 +72,7 @@ export function DescricaoView({
   TOKEN_RE.lastIndex = 0;
   while ((m = TOKEN_RE.exec(text)) !== null) {
     if (m.index > last) {
-      parts.push(<span key={key++} className="whitespace-pre-wrap"><Linkified text={text.slice(last, m.index)} /></span>);
+      parts.push(<RichMessageBody key={key++} text={text.slice(last, m.index)} linkMode="short" linkClassName={linkClassName} />);
     }
     // eslint-disable-next-line @next/next/no-img-element
     parts.push(
@@ -80,7 +87,7 @@ export function DescricaoView({
     last = m.index + m[0].length;
   }
   if (last < text.length) {
-    parts.push(<span key={key++} className="whitespace-pre-wrap"><Linkified text={text.slice(last)} /></span>);
+    parts.push(<RichMessageBody key={key++} text={text.slice(last)} linkMode="short" linkClassName={linkClassName} />);
   }
   return <div className={className}>{parts}</div>;
 }
@@ -152,12 +159,15 @@ export function DescricaoEditor({
 
   return (
     <div>
+      {editing && <FormatToolbar textareaRef={ref} value={value} onChange={onChange} className="mb-1" />}
       {editing ? (
         <textarea
           ref={ref}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          onBlur={() => { onBlur?.(); if (value.trim()) setEditing(false); }}
+          // Clicar na barra de formatação não pode fechar o editor.
+          onBlur={(e) => { if ((e.relatedTarget as HTMLElement | null)?.closest("[data-format-toolbar]")) return; onBlur?.(); if (value.trim()) setEditing(false); }}
+          onKeyDown={(e) => formatKeyDown(e, value, onChange, { listOnEnter: true })}
           onPaste={handlePaste}
           rows={rows}
           placeholder={placeholder}
@@ -171,7 +181,7 @@ export function DescricaoEditor({
           onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) setEditing(true); }}
           onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); setEditing(true); } }}
           style={{ minHeight: `${rows * 1.5}em` }}
-          className={`${className ?? ""} cursor-text whitespace-pre-wrap break-words`}
+          className={`${className ?? ""} cursor-text break-words`}
         >
           <DescricaoView text={value} mediaUrl={mediaUrl} className="" />
         </div>
@@ -186,7 +196,7 @@ export function DescricaoEditor({
         {uploading && <span className="text-[10px] text-amber-400">enviando…</span>}
         {err && <span className="text-[10px] text-red-400">{err}</span>}
       </div>
-      {editing && hasInlineImages(value) && (
+      {editing && (hasInlineImages(value) || /^\s*(#{1,3}|[-*•]|\d+[.)])\s|\*\*[^*\n]+\*\*/m.test(value)) && (
         <div className="mt-2 p-3 rounded-lg border border-[#1e2d45] bg-[#0a0f1a]">
           <p className="text-[10px] text-slate-500 mb-1 uppercase tracking-wide">Prévia (como o cliente vê)</p>
           <DescricaoView text={value} mediaUrl={mediaUrl} />

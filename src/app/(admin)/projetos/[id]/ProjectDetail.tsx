@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ExternalLink, Trash2, RefreshCw, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Pencil, Plus, Link2, X, Check, Lock, Eye, EyeOff, RotateCcw, Clock, MessageSquare, ArrowUp, Flag, Megaphone, BarChart3, ListChecks, Paperclip, LifeBuoy, History, FileText, Settings } from "lucide-react";
+import { ArrowLeft, ExternalLink, Trash2, RefreshCw, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Pencil, Plus, Link2, X, Check, Lock, Eye, EyeOff, RotateCcw, Clock, MessageSquare, ArrowUp, Flag, Megaphone, BarChart3, ListChecks, Paperclip, LifeBuoy, History, FileText, Settings, Pin } from "lucide-react";
 import { ProjectStatus } from "@/generated/prisma";
 import { formatBrazilDateTime, formatBrazilDate, toDateInputValue, fromDateInputValue } from "@/lib/datetime";
 import IncidentReporter from "./IncidentReporter";
@@ -28,6 +28,7 @@ import SaveToLibraryButton from "@/components/attachments/SaveToLibraryButton";
 import { ATTACH_STATUSES, type AttachStatus } from "@/lib/checklist";
 import { DescricaoEditor } from "@/components/DescricaoRich";
 import { RichMessageBody } from "@/components/RichMessageBody";
+import { FormatToolbar, formatKeyDown } from "@/components/FormatToolbar";
 import { CLAUDE_ASSIGNEE, CLAUDE_LABEL } from "@/lib/project-ai";
 import { normalizeTags, sameTag, tagTone, TAG_MAX } from "@/lib/task-tags";
 import { effectiveFlowStatus, colorCls, DEFAULT_FLOW, type Flow } from "@/lib/task-flow-shared";
@@ -1730,6 +1731,8 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
 
   // Edição de comentário publicado (só os da equipe).
   const [editCm, setEditCm] = useState<{ i: number; text: string } | null>(null);
+  const editCmRef = useRef<HTMLTextAreaElement>(null);
+  const composerRef = useRef<HTMLTextAreaElement>(null);
   async function saveEditedComment() {
     if (!editCm) return;
     const text = editCm.text.trim();
@@ -2520,55 +2523,38 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
                     const fromClient = (c as any).by === "client";
                     const internal = (c as any).vis === false;
                     const destacada = !fromClient && (c as any).hl === true;
+                    const kind: CommentKind = fromClient ? "cliente" : destacada ? "aprovar" : internal ? "interno" : "visivel";
+                    const K = COMMENT_KIND[kind];
+                    const meta = c as unknown as { hs?: AttachStatus; au?: string };
+                    const setCm = (patch: Record<string, unknown>) => persistComments(comments.map((x, idx) => (idx === i ? { ...x, ...patch } : x)));
                     return (
-                      <div key={i} className={`group/cm rounded-lg border px-3 py-2 ${fromClient ? "border-amber-500/30 bg-amber-500/5" : destacada ? "border-indigo-400/50 bg-indigo-500/[0.07]" : internal ? "border-slate-700 bg-[#0b0f18]" : "border-[#1e2d45] bg-[#0f1729]"}`}>
-                        <div className="flex items-center justify-between gap-2 mb-1">
-                          <span className={`text-[11px] font-bold ${fromClient ? "text-amber-300" : internal ? "text-slate-400" : "text-indigo-300"}`}>{fromClient ? "Cliente" : "Equipe"}{internal && !fromClient ? " · 🔒 interno" : ""}{destacada ? " · 📌 em destaque" : ""}</span>
-                          <div className="flex items-center gap-2">
-                            {!fromClient && !!c.text?.trim() && (
-                              <button
-                                onClick={() => persistComments(comments.map((x, idx) => (idx === i ? { ...x, hl: !destacada } : x)))}
-                                className={`text-[10px] font-semibold ${destacada ? "text-indigo-300 hover:text-white" : "text-slate-500 hover:text-indigo-300 opacity-0 group-hover/cm:opacity-100"}`}
-                                title={destacada ? "Tirar do destaque" : "Destacar em “Para aprovar” (legenda, texto a aprovar) — aqui e no link do cliente"}
-                              >
-                                {destacada ? "📌 tirar destaque" : "📌 destacar"}
-                              </button>
-                            )}
-                            {!fromClient && (
-                              <button onClick={() => persistComments(comments.map((x, idx) => (idx === i ? { ...x, vis: internal ? true : false } : x)))} className="text-[10px] font-semibold text-slate-500 hover:text-emerald-300 opacity-0 group-hover/cm:opacity-100" title={internal ? "Mostrar pro cliente" : "Deixar só interno"}>{internal ? "mostrar" : "ocultar"}</button>
-                            )}
-                            {!fromClient && editCm?.i !== i && (
-                              <button
-                                onClick={() => setEditCm({ i, text: c.text ?? "" })}
-                                className="text-slate-500 hover:text-white opacity-0 group-hover/cm:opacity-100"
-                                title="Editar o texto"
-                                aria-label="Editar comentário"
-                              >
-                                <Pencil className="w-3 h-3" />
-                              </button>
-                            )}
-                            <span className="text-[10px] text-slate-500 tabular-nums" title={c.ed ? `Editado em ${formatBrazilDateTime(c.ed)}` : undefined}>
-                              {formatBrazilDateTime(c.at)}{c.ed ? " · editado" : ""}
+                      <div key={i} className={`flex rounded-lg border border-l-[3px] ${K.box}`}>
+                        <div className="flex-1 min-w-0 px-3 py-2">
+                        <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+                          <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full border text-[10px] font-bold ${K.chip}`}>{K.label}</span>
+                          {destacada && meta.hs && meta.hs !== "nova" && (
+                            <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full border text-[10px] font-semibold ${ATTACH_STATUS_META[meta.hs]?.cls ?? ""}`}>
+                              <span className={`w-1.5 h-1.5 rounded-full ${ATTACH_STATUS_META[meta.hs]?.dot ?? ""}`} />
+                              {ATTACH_STATUS_META[meta.hs]?.label}
                             </span>
-                            <button
-                              onClick={() => { if (confirm("Apagar este comentário?" + (c.cid ? " Ele sai do ClickUp também." : ""))) void persistComments(comments.filter((_, idx) => idx !== i)); }}
-                              className="text-slate-600 hover:text-red-400 opacity-0 group-hover/cm:opacity-100"
-                              title="Apagar"
-                              aria-label="Apagar comentário"
-                            >
-                              <Trash2 className="w-3 h-3" />
-                            </button>
-                          </div>
+                          )}
+                          {!fromClient && meta.au && <span className="text-[11px] text-slate-400 truncate">{meta.au}</span>}
+                          <span className="ml-auto text-[10px] text-slate-500 tabular-nums" title={c.ed ? `Editado em ${formatBrazilDateTime(c.ed)}` : undefined}>
+                            {formatBrazilDateTime(c.at)}{c.ed ? " · editado" : ""}
+                          </span>
                         </div>
                         {editCm?.i === i ? (
                           <div>
+                            <FormatToolbar textareaRef={editCmRef} value={editCm.text} onChange={(v) => setEditCm({ i, text: v })} className="mb-1" />
                             <textarea
+                              ref={editCmRef}
                               autoFocus
                               value={editCm.text}
                               onChange={(e) => setEditCm({ i, text: e.target.value })}
                               onKeyDown={(e) => {
-                                if (e.key === "Escape") { e.preventDefault(); setEditCm(null); }
-                                if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); void saveEditedComment(); }
+                                if (e.key === "Escape") { e.preventDefault(); setEditCm(null); return; }
+                                if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); void saveEditedComment(); return; }
+                                formatKeyDown(e, editCm.text, (v) => setEditCm({ i, text: v }), { listOnEnter: true });
                               }}
                               rows={Math.min(12, Math.max(3, editCm.text.split("\n").length + 1))}
                               aria-label="Texto do comentário"
@@ -2584,13 +2570,7 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
                           <RichMessageBody
                             text={c.text}
                             className="text-[13px] text-slate-200 leading-relaxed"
-                            linkClassName={
-                              fromClient
-                                ? "text-amber-200 hover:text-amber-100 underline decoration-amber-400/40 break-all"
-                                : internal
-                                  ? "text-slate-300 hover:text-white underline decoration-slate-500 break-all"
-                                  : "text-indigo-300 hover:text-indigo-200 underline decoration-indigo-400/40 break-all"
-                            }
+                            linkClassName={K.link}
                           />
                         )}
                         {/* Anexos do comentário (snapshot no JSON — binário no MinIO).
@@ -2643,6 +2623,39 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
                             ))}
                           </div>
                         )}
+                        </div>
+                        {/* Trilho de ações: sempre à vista, com o que cada botão FAZ agora. */}
+                        <div className="flex flex-col items-stretch gap-0.5 p-1 border-l border-white/5 shrink-0 w-[52px]">
+                          {!fromClient && (
+                            <RailBtn
+                              icon={internal ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                              label={internal ? "mostrar" : "ocultar"}
+                              title={internal ? "Mostrar ao cliente (hoje só a equipe vê)" : "Deixar só pra equipe (o cliente para de ver)"}
+                              tone={internal ? "emerald" : "slate"}
+                              onClick={() => setCm({ vis: internal ? true : false, ...(internal ? {} : { hl: false }) })}
+                            />
+                          )}
+                          {!fromClient && !!c.text?.trim() && (
+                            <RailBtn
+                              icon={<Pin className="w-3.5 h-3.5" />}
+                              label={destacada ? "tirar" : "aprovar"}
+                              title={destacada ? "Tirar de “Para aprovar”" : "Pedir aprovação deste texto (legenda, roteiro…) — vai pro “Para aprovar” e pro link do cliente"}
+                              tone="indigo"
+                              active={destacada}
+                              onClick={() => setCm(destacada ? { hl: false } : { hl: true, vis: true })}
+                            />
+                          )}
+                          {!fromClient && editCm?.i !== i && (
+                            <RailBtn icon={<Pencil className="w-3.5 h-3.5" />} label="editar" title="Editar o texto" tone="slate" onClick={() => setEditCm({ i, text: c.text ?? "" })} />
+                          )}
+                          <RailBtn
+                            icon={<Trash2 className="w-3.5 h-3.5" />}
+                            label="apagar"
+                            title="Apagar este comentário"
+                            tone="rose"
+                            onClick={() => { if (confirm("Apagar este comentário?" + (c.cid ? " Ele sai do ClickUp também." : ""))) void persistComments(comments.filter((_, idx) => idx !== i)); }}
+                          />
+                        </div>
                       </div>
                     );
                   })}
@@ -2726,17 +2739,44 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
               </div>
             )}
 
+            {/* Quem vai ver + formatação, antes de escrever. */}
+            <div className="flex items-center justify-between gap-2 mb-1 flex-wrap">
+              <div className="inline-flex rounded-md border border-[#1e2d45] bg-[#0a0f1a] p-0.5" role="radiogroup" aria-label="Quem vê este andamento">
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={!commentInternal}
+                  onClick={() => setCommentInternal(false)}
+                  className={`px-2 py-0.5 rounded text-[11px] font-semibold ${!commentInternal ? "bg-emerald-500/15 text-emerald-300" : "text-slate-500 hover:text-slate-300"}`}
+                >
+                  👁 Cliente vê
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={commentInternal}
+                  onClick={() => setCommentInternal(true)}
+                  className={`px-2 py-0.5 rounded text-[11px] font-semibold ${commentInternal ? "bg-slate-500/20 text-slate-200" : "text-slate-500 hover:text-slate-300"}`}
+                >
+                  🔒 Só a equipe
+                </button>
+              </div>
+              <FormatToolbar textareaRef={composerRef} value={newComment} onChange={setNewComment} compact />
+            </div>
             <div className="flex gap-1.5">
               <textarea
+                ref={composerRef}
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
                 onKeyDown={(e) => {
+                  // Shift+Enter numa linha de lista continua a lista; ⌘/Ctrl+B negrito.
+                  if (formatKeyDown(e, newComment, setNewComment, { listOnEnter: false })) return;
                   // Enter envia; Shift+Enter quebra linha (padrão WhatsApp/Slack).
                   if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); addComment(); }
                 }}
                 rows={2}
                 placeholder={commentInternal ? "Nota interna (o cliente não vê)…" : "O que avançou? Ex.: Artes enviadas pra aprovação…"}
-                className={inCls + " flex-1 resize-y min-h-[2.25rem]"}
+                className={`${inCls} flex-1 resize-y min-h-[2.25rem] border-l-[3px] ${commentInternal ? "!border-l-slate-500" : "!border-l-emerald-500/70"}`}
               />
               <div className="flex flex-col gap-1 self-stretch">
                 <button
@@ -2768,15 +2808,8 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
               />
             </div>
             <div className="flex items-center justify-between gap-2 mt-1.5 flex-wrap">
-              <label className="flex items-center gap-1.5 text-[11px] text-slate-500 cursor-pointer select-none">
-                <input type="checkbox" checked={commentInternal} onChange={(e) => setCommentInternal(e.target.checked)} className="accent-slate-500 w-3.5 h-3.5" />
-                🔒 Só interno
-              </label>
-              <span
-                className="text-slate-700 text-[10px] hidden md:inline"
-                title="Formatação estilo WhatsApp — renderiza ao publicar. Shift+Enter quebra linha."
-              >
-                Shift+Enter quebra linha · <span className="font-semibold text-slate-500">**negrito**</span> · <span className="text-slate-500">* item</span> · <span className="text-slate-500">1. lista</span>
+              <span className="text-slate-600 text-[10px] hidden md:inline">
+                Enter publica · Shift+Enter quebra linha
               </span>
               <div className="flex gap-2">
                 <button onClick={save} disabled={saving} className="px-3 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white text-xs font-medium">{saving ? "Salvando…" : "Salvar e fechar"}</button>
@@ -2787,6 +2820,64 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
         </div>
       </div>
     </div>
+  );
+}
+
+// Tipo do bloco no andamento — a borda da esquerda diz de longe quem vê e o
+// que falta: âmbar = cliente escreveu, índigo = pede aprovação do cliente,
+// verde = cliente vê, cinza tracejado = só a equipe.
+type CommentKind = "cliente" | "aprovar" | "visivel" | "interno";
+const COMMENT_KIND: Record<CommentKind, { box: string; chip: string; label: string; link: string }> = {
+  cliente: {
+    box:   "border-amber-500/30 border-l-amber-400 bg-amber-500/[0.06]",
+    chip:  "bg-amber-500/15 text-amber-200 border-amber-500/30",
+    label: "💬 Cliente escreveu",
+    link:  "text-amber-200 hover:text-amber-100 underline decoration-amber-400/40 break-all",
+  },
+  aprovar: {
+    box:   "border-indigo-400/40 border-l-indigo-400 bg-indigo-500/[0.07]",
+    chip:  "bg-indigo-500/15 text-indigo-200 border-indigo-400/40",
+    label: "📌 Pede aprovação do cliente",
+    link:  "text-indigo-300 hover:text-indigo-200 underline decoration-indigo-400/40 break-all",
+  },
+  visivel: {
+    box:   "border-[#1e2d45] border-l-emerald-500/70 bg-[#0f1729]",
+    chip:  "bg-emerald-500/10 text-emerald-300 border-emerald-500/30",
+    label: "👁 Cliente vê",
+    link:  "text-indigo-300 hover:text-indigo-200 underline decoration-indigo-400/40 break-all",
+  },
+  interno: {
+    box:   "border-slate-700/80 border-l-slate-500 bg-[#0b0f18]",
+    chip:  "bg-slate-500/10 text-slate-300 border-slate-600",
+    label: "🔒 Só a equipe vê",
+    link:  "text-slate-300 hover:text-white underline decoration-slate-500 break-all",
+  },
+};
+
+const RAIL_TONE: Record<"slate" | "emerald" | "indigo" | "rose", { idle: string; active: string }> = {
+  slate:   { idle: "text-slate-400 hover:text-white hover:bg-white/5",           active: "text-white bg-white/10" },
+  emerald: { idle: "text-emerald-300/80 hover:text-emerald-200 hover:bg-emerald-500/10", active: "text-emerald-200 bg-emerald-500/15" },
+  indigo:  { idle: "text-slate-400 hover:text-indigo-200 hover:bg-indigo-500/10", active: "text-indigo-100 bg-indigo-500/25" },
+  rose:    { idle: "text-slate-500 hover:text-rose-300 hover:bg-rose-500/10",     active: "text-rose-200 bg-rose-500/15" },
+};
+
+/** Botão do trilho de ações do comentário: ícone + o que ele faz, legível. */
+function RailBtn({ icon, label, title, tone, active = false, onClick }: {
+  icon: React.ReactNode; label: string; title: string; tone: keyof typeof RAIL_TONE; active?: boolean; onClick: () => void;
+}) {
+  const t = RAIL_TONE[tone];
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      title={title}
+      aria-label={title}
+      aria-pressed={active || undefined}
+      className={`flex flex-col items-center justify-center gap-0.5 rounded-md py-1 transition-colors ${active ? t.active : t.idle}`}
+    >
+      {icon}
+      <span className="text-[9px] font-semibold leading-none">{label}</span>
+    </button>
   );
 }
 

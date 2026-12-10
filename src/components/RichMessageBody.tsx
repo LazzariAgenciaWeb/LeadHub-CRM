@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 
 // Formatação leve estilo WhatsApp/Markdown pra corpo de mensagem em chamados:
+//   # Título / ## Subtítulo  → título em destaque (linha própria)
 //   **negrito**             → <strong>
 //   linha "- " / "* " / "• " → <ul><li>
 //   linha "1." / "1) "       → <ol><li>
@@ -20,17 +21,25 @@ const URL_RE = /(https?:\/\/[^\s<>"'()]+[^\s<>"'.,;:!?()]|www\.[^\s<>"'()]+[^\s<
 const BOLD_RE = /\*\*([^*\n]+)\*\*/g;
 
 type Block =
+  | { type: "h1"; text: string }
+  | { type: "h2"; text: string }
   | { type: "p";  lines: string[] }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] };
 
 const BULLET_RE   = /^\s*[*\-•]\s+/;
 const NUMBERED_RE = /^\s*\d+[.)]\s+/;
+const H1_RE = /^\s*#\s+/;
+const H2_RE = /^\s*#{2,3}\s+/;
 
 function toBlocks(text: string): Block[] {
   const blocks: Block[] = [];
   for (const raw of text.split("\n")) {
-    if (BULLET_RE.test(raw)) {
+    if (H2_RE.test(raw)) {
+      blocks.push({ type: "h2", text: raw.replace(H2_RE, "") });
+    } else if (H1_RE.test(raw)) {
+      blocks.push({ type: "h1", text: raw.replace(H1_RE, "") });
+    } else if (BULLET_RE.test(raw)) {
       const item = raw.replace(BULLET_RE, "");
       const last = blocks[blocks.length - 1];
       if (last?.type === "ul") last.items.push(item);
@@ -53,29 +62,46 @@ export function RichMessageBody({
   text,
   className,
   linkClassName,
+  linkMode = "chip",
 }: {
   text: string | null | undefined;
   className?: string;
   // Classe do <a>. Default é indigo; sobrescreva quando o balão é colorido
   // (mensagem do admin em bg indigo, nota interna em amber, etc.).
   linkClassName?: string;
+  /** "chip" (padrão) = link com botões abrir/copiar; "short" = só o link, encurtado (páginas do cliente). */
+  linkMode?: "chip" | "short";
 }) {
   if (!text) return null;
-  const blocks = toBlocks(text);
+  // Linha em branco antes/depois de título ou lista não vira parágrafo vazio.
+  const blocks = toBlocks(text).filter((b) => b.type !== "p" || b.lines.some((l) => l.trim()));
+  const inline = (t: string) => renderInline(t, linkClassName, linkMode);
   return (
     <div className={className}>
       {blocks.map((b, i) => {
+        if (b.type === "h1" || b.type === "h2") {
+          return (
+            <p
+              key={i}
+              role="heading"
+              aria-level={b.type === "h1" ? 3 : 4}
+              className={`font-bold tracking-tight break-words ${b.type === "h1" ? "text-[1.15em]" : "text-[1.02em]"} ${i > 0 ? "mt-3" : ""} mb-0.5`}
+            >
+              {inline(b.text)}
+            </p>
+          );
+        }
         if (b.type === "ul") {
           return (
             <ul key={i} className="list-disc list-outside pl-5 my-1 space-y-0.5">
-              {b.items.map((it, j) => <li key={j}>{renderInline(it, linkClassName)}</li>)}
+              {b.items.map((it, j) => <li key={j}>{inline(it)}</li>)}
             </ul>
           );
         }
         if (b.type === "ol") {
           return (
             <ol key={i} className="list-decimal list-outside pl-5 my-1 space-y-0.5">
-              {b.items.map((it, j) => <li key={j}>{renderInline(it, linkClassName)}</li>)}
+              {b.items.map((it, j) => <li key={j}>{inline(it)}</li>)}
             </ol>
           );
         }
@@ -83,7 +109,7 @@ export function RichMessageBody({
         // Blocos consecutivos ganham margin top pra separar de listas.
         return (
           <p key={i} className={`whitespace-pre-wrap break-words ${i > 0 ? "mt-2" : ""}`}>
-            {renderInline(b.lines.join("\n"), linkClassName)}
+            {inline(trimBlank(b.lines).join("\n"))}
           </p>
         );
       })}
@@ -91,7 +117,18 @@ export function RichMessageBody({
   );
 }
 
-function renderInline(text: string, linkClassName?: string): ReactNode[] {
+/** Tira as linhas em branco das pontas do parágrafo (o espaço entre blocos já vem do mt-2). */
+function trimBlank(lines: string[]): string[] {
+  let a = 0;
+  let b = lines.length;
+  while (a < b && !lines[a].trim()) a++;
+  while (b > a && !lines[b - 1].trim()) b--;
+  return lines.slice(a, b);
+}
+
+const shortUrl = (u: string) => { const b = u.replace(/^https?:\/\/(www\.)?/i, ""); return b.length > 48 ? `${b.slice(0, 46)}…` : b; };
+
+function renderInline(text: string, linkClassName?: string, linkMode: "chip" | "short" = "chip"): ReactNode[] {
   const out: ReactNode[] = [];
   let lastIdx = 0;
   let key = 0;
@@ -103,7 +140,9 @@ function renderInline(text: string, linkClassName?: string): ReactNode[] {
     }
     const raw = m[0];
     const href = raw.startsWith("www.") ? `https://${raw}` : raw;
-    out.push(<LinkChip key={`u${key++}`} href={href} label={raw} linkClassName={linkClassName} />);
+    out.push(linkMode === "short"
+      ? <a key={`u${key++}`} href={href} target="_blank" rel="noopener noreferrer" title={raw} className={linkClassName ?? "underline break-all"}>{shortUrl(raw)}</a>
+      : <LinkChip key={`u${key++}`} href={href} label={raw} linkClassName={linkClassName} />);
     lastIdx = m.index + raw.length;
   }
   if (lastIdx < text.length) {

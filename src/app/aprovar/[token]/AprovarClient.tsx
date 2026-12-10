@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { MarkdownDoc } from "@/components/MarkdownDoc";
-import { Linkified } from "@/components/DescricaoRich";
+import { RichMessageBody } from "@/components/RichMessageBody";
 import ClientePendencias, { PortalAcesso, type ItemPendente } from "@/components/ClientePendencias";
 import type { AdjustmentView } from "@/lib/approval-adjustments";
 import { SHELL_CSS, BrandBar, brandVars } from "@/components/ClientePublicShell";
@@ -139,6 +139,7 @@ const STYLE = `
 .prevrow .pd small{display:block;font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prevrow .pd div{font-size:14px;color:var(--ink);white-space:pre-wrap;word-break:break-word;margin-top:2px}
 .card.texto .pre{font-size:15.5px;line-height:1.65;color:var(--ink)}
+.acc{color:var(--accent);text-decoration:underline;text-decoration-color:color-mix(in srgb, var(--accent) 45%, transparent);word-break:break-all}
 .hist{display:flex;flex-direction:column;gap:8px}
 .msg{padding:9px 12px;border-radius:12px;font-size:13px;white-space:pre-wrap;word-break:break-word;max-width:92%}
 .msg.me{align-self:flex-end;background:rgba(110,134,255,.14);border:1px solid rgba(110,134,255,.3)}
@@ -272,7 +273,7 @@ a.open{color:var(--accent);font-size:13px;font-weight:600}
 `;
 
 // Descritivo como o cliente vê: texto puro + prints colados ([[img:id]]),
-// com os endereços clicáveis (abrem em nova aba).
+// com títulos, listas e negrito (## / - / 1. / **) e os endereços clicáveis.
 // Nada de HTML vindo do banco — a página é pública.
 function TextoPeca({ text, mediaBase }: { text: string; mediaBase: string }) {
   const clean = text.replace(/<[^>]+>/g, "");
@@ -283,7 +284,7 @@ function TextoPeca({ text, mediaBase }: { text: string; mediaBase: string }) {
         i % 2 === 1
           // eslint-disable-next-line @next/next/no-img-element
           ? <img key={i} src={mediaBase.replace("__ID__", part)} alt="" loading="lazy" />
-          : part ? <span key={i}><Linkified text={part} linkStyle={{ color: "var(--accent)", textDecorationColor: "color-mix(in srgb, var(--accent) 45%, transparent)" }} /></span> : null,
+          : part ? <RichMessageBody key={i} text={part} linkMode="short" linkClassName="acc" /> : null,
       )}
     </div>
   );
@@ -647,7 +648,7 @@ export default function AprovarClient(p: Props) {
           {n > 0 && <span className="hs alt">✎ {n}</span>}
         </div>
         {h.status === "alteracao" && h.note && <div className="hln">Você pediu: {h.note}</div>}
-        <div className="pre" style={{ color: "var(--ink)" }}>{h.text}</div>
+        <div className="pre" style={{ color: "var(--ink)" }}><RichMessageBody text={h.text} linkMode="short" linkClassName="acc" /></div>
         {pending && !closed && h.label && (itemActs(h.id, () => startNote(undefined, h.id), "este texto") ?? (
           <button type="button" className="hlbtn" onClick={() => startNote(undefined, h.id)}>✎ Pedir ajuste neste texto</button>
         ))}
@@ -963,7 +964,7 @@ export default function AprovarClient(p: Props) {
                   <div key={h.id} className="hlitem">
                     <div className="hlh"><b>{h.label}</b></div>
                     <div className="hln">Você pediu: {h.note}</div>
-                    <div className="pre" style={{ color: "var(--ink)" }}>{h.text}</div>
+                    <div className="pre" style={{ color: "var(--ink)" }}><RichMessageBody text={h.text} linkMode="short" linkClassName="acc" /></div>
                   </div>
                 ))}
               </div>

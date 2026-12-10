@@ -1,5 +1,6 @@
 "use client";
 
+import { RichMessageBody } from "@/components/RichMessageBody";
 import { useState } from "react";
 import Link from "next/link";
 
@@ -128,7 +129,7 @@ export default function ProjetosServicos({ projects }: { projects: Project[] }) 
               {(t.startDate || t.dueDate) && (
                 <div className="ps-ddate">📅 {t.startDate ? fmtDM(t.startDate) : "?"}{t.dueDate ? ` – ${fmtDM(t.dueDate)}` : ""}</div>
               )}
-              {desc && (<><div className="ps-dh">O que será feito</div><div className="ps-ddesc">{desc}</div></>)}
+              {desc && (<><div className="ps-dh">O que será feito</div><RichMessageBody text={desc} className="ps-ddesc" linkMode="short" linkClassName="underline break-all" /></>)}
               <div className="ps-dh">O que já foi feito</div>
               {t.updates.length === 0
                 ? <div className="ps-dempty">Ainda não há atualizações nesta etapa.</div>
@@ -137,7 +138,7 @@ export default function ProjetosServicos({ projects }: { projects: Project[] }) 
                     {t.updates.map((u, i) => (
                       <div key={i} className="ps-up">
                         <div className="ps-uh"><span className="ps-uby">{u.client ? "Você" : "Equipe"}</span><span className="ps-uat">{fmtDM(u.at)}</span></div>
-                        <div className="ps-utx">{u.text}</div>
+                        <RichMessageBody text={u.text} className="ps-utx" linkMode="short" linkClassName="underline break-all" />
                       </div>
                     ))}
                   </div>

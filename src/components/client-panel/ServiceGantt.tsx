@@ -1,5 +1,6 @@
 "use client";
 
+import { RichMessageBody } from "@/components/RichMessageBody";
 import { useEffect, useState } from "react";
 import type { PanelTask, PanelMat, PanelStep } from "./ClientProjectPanel";
 import TaskRespond from "./TaskRespond";
@@ -422,7 +423,7 @@ export default function ServiceGantt({ tasks, materials, serviceSteps = [], proj
                             <b className="fauthor">{c.by === "client" ? "Você" : "Equipe Azz"}</b>
                             <span className="fdate">{fmtDataHora(c.at)}</span>
                           </div>
-                          {c.text && <div className="ftext">{c.text}</div>}
+                          {c.text && <RichMessageBody text={c.text} className="ftext" linkMode="short" linkClassName="underline break-all" />}
                           {!!c.attachments?.length && (
                             <div className="cfiles">
                               {c.attachments.map((a) => <ClientFileCard key={a.id} a={a} url={fileUrl(a.id)} dl={fileUrl(a.id, true)} />)}

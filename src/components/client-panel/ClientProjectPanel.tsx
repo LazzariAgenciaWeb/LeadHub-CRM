@@ -1,3 +1,4 @@
+import { RichMessageBody } from "@/components/RichMessageBody";
 import type { ChecklistItem } from "@/lib/checklist";
 import ServiceGantt from "./ServiceGantt";
 
@@ -68,6 +69,7 @@ const STYLE = `
 .hero h1{position:relative;z-index:1;margin:14px 0 8px;font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:1.12;text-wrap:balance;
   background:linear-gradient(180deg,#FFFFFF,#C7CEE0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{position:relative;z-index:1;margin:0;font-size:14.5px;color:var(--ink2);max-width:44ch}
+.hero .hdesc{position:relative;z-index:1;font-size:14.5px;color:var(--ink2);max-width:52ch;line-height:1.5}
 .hring{position:relative;z-index:1;width:104px;height:104px;flex:none;display:grid;place-items:center}
 .hring svg{position:absolute;inset:0;filter:drop-shadow(0 6px 16px rgba(110,134,255,.35))}
 .hrc{display:grid;place-items:center;text-align:center}
@@ -468,7 +470,7 @@ export default function ClientProjectPanel({
           <div className="hmain">
             <div className="hbadge"><span className="dt" />{clientName ?? "Cliente"}</div>
             <h1>{name}</h1>
-            {description && <p>{description}</p>}
+            {description && <RichMessageBody text={description} className="hdesc" linkMode="short" linkClassName="underline break-all" />}
           </div>
           {tasks.length > 0 && (
             <div className="hring">
