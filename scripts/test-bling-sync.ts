@@ -337,6 +337,34 @@ const check = (name: string, cond: boolean, extra?: any) => {
   check("boleto repetido no mês não divide duas vezes", split(2013) === CHEIO && split(2014) === "" && r.revisar.some((x) => x.blingId === "2014" && /repetida/.test(x.motivo)), r.revisar);
   check("soma dos itens = valor da cobrança no fim de tudo", somaOk());
 
+  // ── Parcelas de uma venda que viraram mensalidade com vários serviços (cliente H) ──
+  companies.push({ id: "H", name: "Móveis H", tradeName: null, parentCompanyId: "azz", document: "555", blingContactId: "h1" });
+  contatos.push({ id: "h1", nome: "MOVEIS H", numeroDocumento: "555", situacao: "A" });
+  const h = (o: Row) => svc({ clientCompanyId: "H", billingGroup: "Boleto único", ...o });
+  services.push(
+    h({ id: "hcons", label: "Consultoria", amountCents: 40000, startedAt: D("2027-01-01") }),
+    h({ id: "hmkt", label: "Marketing", amountCents: 110000, startedAt: D("2027-01-01") }),
+    svc({ id: "hhosp", clientCompanyId: "H", label: "Hospedagem", amountCents: 7000 }),
+  );
+  invoices.push(
+    inv({ id: "hv4", clientCompanyId: "H", description: "Venda H (4/12)", amountCents: 150000, dueDate: D("2027-01-15"), referenceMonth: "2027-01", saleId: "v1" }),
+    inv({ id: "hv5", clientCompanyId: "H", description: "Venda H (5/12)", amountCents: 150000, dueDate: D("2027-02-15"), referenceMonth: "2027-02", saleId: "v1" }),
+    inv({ id: "hpont", clientCompanyId: "H", description: "Venda avulsa", amountCents: 7000, dueDate: D("2027-01-20"), referenceMonth: "2027-01", saleId: "v2" }),
+  );
+  contas.push(
+    { id: 3001, situacao: 1, vencimento: "2027-01-15", valor: 1500, contato: { id: "h1" }, historico: "jan" },
+    { id: 3002, situacao: 1, vencimento: "2027-02-15", valor: 1500, contato: { id: "h1" }, historico: "fev" },
+    { id: 3003, situacao: 1, vencimento: "2027-01-20", valor: 70, contato: { id: "h1" }, historico: "avulsa" },
+  );
+  const antesH = invoices.length;
+  r = await run();
+  check("parcela de venda é ligada (não duplica) e dividida", invoices.length === antesH && byExt(3001).id === "hv4" && split(3001) === "hcons:40000 hmkt:110000" && split(3002) === "hcons:40000 hmkt:110000", [split(3001), split(3002)]);
+  check("parcela continua sendo da venda", byExt(3001).saleId === "v1");
+  check("venda avulsa com valor de um serviço não é ligada a ele", byExt(3003).id === "hpont" && byExt(3003).clientServiceId === null && split(3003) === "");
+  const hh = JSON.stringify([invoices, items]);
+  await run();
+  check("repetir não muda a venda dividida", JSON.stringify([invoices, items]) === hh && somaOk());
+
   console.log(fails ? `\n${fails} FALHA(S)` : "\nTudo certo.");
   process.exit(fails ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

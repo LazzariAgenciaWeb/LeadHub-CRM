@@ -810,27 +810,28 @@ async function planFinanceiro(companyId: string, cutoff: Date, withSample: boole
     // Serviço(s) que a cobrança paga. Depois de definida, a divisão fica
     // congelada; só é refeita se o valor da cobrança mudou no Bling. Cobrança
     // aberta ligada a um serviço que depois foi repartido num grupo também é
-    // refeita (a paga fica como está: é histórico). Venda da esteira tem dono.
-    if (!inv.saleId) {
-      const month = invoiceMonth(inv);
-      const linked = inv.clientServiceId ? services.find((s) => s.id === inv!.clientServiceId) : undefined;
-      const temItens = inv.items.length > 0;
-      const refazer =
-        (!temItens && !inv.clientServiceId) ||
-        (temItens && finalCents !== inv.amountCents) ||
-        (!temItens && !!linked?.billingGroup && linked.amountCents !== finalCents && inv.status === "ABERTO" && gotReceived === 0);
-      if (refazer) {
-        const unit = matchUnit(unitsOf(client.id, month), finalCents, coveredServices(client.id, month, inv.id));
-        if (unit) {
-          setCover(client.id, month, inv.id, unit.serviceIds);
-          plan.actions.push({
-            kind: "DIVIDIR", invoiceId: inv.id, blingId, clientName: cName, description: inv.description, amountCents: finalCents,
-            servico: unit.items.map((i) => i.label).join(" + "), ...unitToInvoiceData(unit),
-          });
-        } else {
-          if (temItens) setCover(client.id, month, inv.id, []);
-          semServico.push({ blingId, clientId: client.id, month, valorCents: finalCents, venc });
-        }
+    // refeita (a paga fica como está: é histórico). Parcela de venda da esteira
+    // só é dividida por um grupo de serviços: o valor de um serviço sozinho pode
+    // ser coincidência, e a venda já diz do que se trata.
+    const month = invoiceMonth(inv);
+    const linked = inv.clientServiceId ? services.find((s) => s.id === inv!.clientServiceId) : undefined;
+    const temItens = inv.items.length > 0;
+    const refazer =
+      (!temItens && !inv.clientServiceId) ||
+      (temItens && finalCents !== inv.amountCents) ||
+      (!temItens && !!linked?.billingGroup && linked.amountCents !== finalCents && inv.status === "ABERTO" && gotReceived === 0);
+    if (refazer) {
+      const match = matchUnit(unitsOf(client.id, month), finalCents, coveredServices(client.id, month, inv.id));
+      const unit = inv.saleId && match?.serviceIds.length === 1 ? null : match;
+      if (unit) {
+        setCover(client.id, month, inv.id, unit.serviceIds);
+        plan.actions.push({
+          kind: "DIVIDIR", invoiceId: inv.id, blingId, clientName: cName, description: inv.description, amountCents: finalCents,
+          servico: unit.items.map((i) => i.label).join(" + "), ...unitToInvoiceData(unit),
+        });
+      } else {
+        if (temItens) setCover(client.id, month, inv.id, []);
+        semServico.push({ blingId, clientId: client.id, month, valorCents: finalCents, venc });
       }
     }
 
