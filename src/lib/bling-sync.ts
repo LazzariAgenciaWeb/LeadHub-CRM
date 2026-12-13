@@ -57,6 +57,8 @@ import {
 } from "./invoice-split";
 import {
   BLING_SITUACAO,
+  blingUrl,
+  nfseValida,
   createContato,
   getBordero,
   getContaReceber,
@@ -138,7 +140,11 @@ function situacaoNum(s: number | string | undefined): number | null {
   return null;
 }
 
+const SITUACOES_TRATADAS: number[] = Object.values(BLING_SITUACAO);
+
 const SITUACAO_LABEL: Record<number, string> = {
+  6: "devolvida em parte",
+  7: "confirmada",
   1: "em aberto",
   2: "recebida",
   3: "parcialmente recebida",
@@ -675,6 +681,11 @@ async function planFinanceiro(companyId: string, cutoff: Date, withSample: boole
       if (plan.amostra && !plan.amostra.contaDetalhe) plan.amostra.contaDetalhe = det;
     }
 
+    if (sit != null && !SITUACOES_TRATADAS.includes(sit)) {
+      review({ blingId, cliente: cName, motivo: `Conta com situação "${SITUACAO_LABEL[sit] ?? sit}" no Bling — o espelho não trata esse caso. Conferir à mão.` });
+      continue;
+    }
+
     const valorCents = toCents(conta.valor);
     const venc = parseBlingDate(conta.vencimento);
     if (valorCents == null || !venc) {
@@ -682,7 +693,7 @@ async function planFinanceiro(companyId: string, cutoff: Date, withSample: boole
       continue;
     }
     const description = (conta.historico ?? "").trim() || `Cobrança Bling #${blingId}`;
-    const boleto = conta.linkBoleto || null;
+    const boleto = blingUrl(conta.linkBoleto);
 
     // ── Casar com cobrança existente ──
     if (!inv) {
@@ -878,7 +889,7 @@ async function planFinanceiro(companyId: string, cutoff: Date, withSample: boole
     const usedInv = new Set<string>();
     const semNota = invoices.filter((i) => !i.invoiceUrl && i.status !== "CANCELADO");
     for (const nf of notas) {
-      if (/cancel/i.test(String(nf.situacao ?? ""))) continue;
+      if (!nfseValida(nf.situacao)) continue;
       const cid = nf.contato?.id != null ? String(nf.contato.id) : null;
       const client = cid ? clientByBling.get(cid) : undefined;
       const valor = toCents(nf.valor);
@@ -893,10 +904,10 @@ async function planFinanceiro(companyId: string, cutoff: Date, withSample: boole
           i.dueDate.getTime() <= emissao.getTime() + 60 * 86_400_000
       );
       if (cands.length !== 1) continue;
-      let url = nf.linkPDF || nf.link || nf.linkNFSe || null;
+      let url = blingUrl(nf.linkPDF || nf.link || nf.linkNFSe);
       if (!url) {
         const det = await throttled(() => getNfse(companyId, nf.id));
-        url = det?.linkPDF || det?.link || det?.linkNFSe || null;
+        url = blingUrl(det?.linkPDF || det?.link || det?.linkNFSe);
       }
       if (!url) continue;
       usedInv.add(cands[0].id);

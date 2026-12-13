@@ -105,6 +105,11 @@ const model = (rows: Row[]) => ({
     hit.forEach((x) => Object.assign(x, data));
     return { count: hit.length };
   },
+  upsert: async ({ where, update }: any) => {
+    const r = rows.find((x) => Object.entries(where).every(([k, v]) => x[k] === v));
+    if (!r) throw new Error("upsert sem linha no teste");
+    return Object.assign(r, update);
+  },
   create: async ({ data }: any) => {
     const { items: nested, ...plain } = data;
     const r: Row = { id: `new${++seq}`, ...plain };
@@ -145,6 +150,7 @@ const borderos: Record<string, Row> = {
   "78": { id: 78, data: "2026-12-08", pagamentos: [{ contato: { id: "b1" }, valorPago: 250 }] },
 };
 const contatos: Row[] = [
+  { id: "a0", nome: "CLIENTE A (EXCLUÍDO)", numeroDocumento: "111", situacao: "E" }, // não pode virar conflito com a1
   { id: "a1", nome: "CLIENTE A LTDA", numeroDocumento: "111", situacao: "A" },
   { id: "b1", nome: "CLIENTE B LTDA", numeroDocumento: "222", situacao: "A" },
   { id: "c1", nome: "CLIENTE C", numeroDocumento: "333", situacao: "A" },
@@ -152,19 +158,29 @@ const contatos: Row[] = [
   { id: "f1", nome: "FORNECEDOR", numeroDocumento: "888", situacao: "A" },
 ];
 const calls: string[] = [];
-(globalThis as any).fetch = async (url: string) => {
+const reqHeaders: Record<string, string>[] = [];
+(globalThis as any).fetch = async (url: string, init?: any) => {
   const u = new URL(url);
+  reqHeaders.push({ path: u.pathname, ...(init?.headers ?? {}) });
+  // Como o Bling de verdade: a API só atende em api.bling.com.br.
+  if (u.hostname !== "api.bling.com.br") return new Response(JSON.stringify({ error: { type: "FORBIDDEN" } }), { status: 403 });
+  if (u.pathname.endsWith("/oauth/token"))
+    return new Response(JSON.stringify({ access_token: "a.b.c", refresh_token: "r2", expires_in: 21600 }), { status: 200 });
   const p = u.pathname.replace("/Api/v3", "");
   calls.push(p + u.search);
   const ok = (data: any) => new Response(JSON.stringify({ data }), { status: 200 });
   if (p === "/contatos/tipos") return ok([{ id: 10, descricao: "Cliente" }, { id: 11, descricao: "Fornecedor" }]);
+  if (p === "/contatos" && u.searchParams.get("criterio") !== "1") return ok(contatos.slice(0, 1)); // sem critério = só os últimos
   if (p === "/contatos") return ok(u.searchParams.get("idTipoContato") === "10" ? contatos.filter((c) => c.id !== "f1") : contatos);
   if (p === "/contas/receber") return ok(contas); // devolve tudo, inclusive antes do corte (filtro defensivo)
   let m = /^\/contas\/receber\/(\d+)$/.exec(p);
   if (m) return ok(contas.find((c) => String(c.id) === m![1]));
   m = /^\/borderos\/(\d+)$/.exec(p);
   if (m) return ok(borderos[m[1]]);
-  if (p === "/nfse") return ok([{ id: 5, numero: "1100", valor: 500, dataEmissao: "2026-12-01", contato: { id: "b1" }, linkPDF: "https://nfse/1100.pdf" }]);
+  if (p === "/nfse") return ok([
+    { id: 3, numero: "1098", situacao: 3, valor: 500, dataEmissao: "2026-12-01", contato: { id: "b1" }, linkPDF: "https://nfse/1098.pdf" }, // cancelada
+    { id: 4, numero: "1099", situacao: 0, valor: 500, dataEmissao: "2026-12-01", contato: { id: "b1" }, linkPDF: "https://nfse/1099.pdf" }, // pendente
+    { id: 5, situacao: 1, numero: "1100", valor: 500, dataEmissao: "2026-12-01", contato: { id: "b1" }, linkPDF: "https://nfse/1100.pdf" }]);
   return new Response(JSON.stringify({ error: "nope" }), { status: 404 });
 };
 
@@ -364,6 +380,25 @@ const check = (name: string, cond: boolean, extra?: any) => {
   const hh = JSON.stringify([invoices, items]);
   await run();
   check("repetir não muda a venda dividida", JSON.stringify([invoices, items]) === hh && somaOk());
+
+  // ── Endereço, token e formatos da API (doc oficial, dez/2026) ──
+  const { blingUrl } = await import("../src/lib/bling");
+  check("todas as leituras saíram sem cabeçalho JWT com token antigo", reqHeaders.length > 0 && reqHeaders.every((x) => !x["enable-jwt"]));
+  integ.tokenExpiresAt = new Date(0);
+  reqHeaders.length = 0;
+  companies.push({ id: "I", name: "Cliente I", tradeName: null, parentCompanyId: "azz", document: "666", blingContactId: "i1" });
+  contatos.push({ id: "i1", nome: "CLIENTE I", numeroDocumento: "666", situacao: "A" });
+  contas.push(
+    { id: 4001, situacao: 1, vencimento: "2027-01-15", valor: 60, contato: { id: "i1" }, linkBoleto: "doc.view.php?id=abc" },
+    { id: 4002, situacao: 7, vencimento: "2027-01-16", valor: 61, contato: { id: "i1" } },
+  );
+  const pj = (await previewBling("azz")).financeiro!;
+  check("renovação pede token JWT e as leituras passam a usá-lo",
+    reqHeaders[0].path.endsWith("/oauth/token") && reqHeaders.every((x) => x["enable-jwt"] === "1") && reqHeaders[1].Authorization === "Bearer a.b.c", reqHeaders.slice(0, 2));
+  check("boleto com link relativo vira endereço completo",
+    (pj.actions.find((a: any) => a.blingId === "4001") as any)?.boletoUrl === "https://www.bling.com.br/doc.view.php?id=abc");
+  check("link com esquema estranho é descartado", blingUrl("javascript:alert(1)") === null && blingUrl("https://x/y") === "https://x/y" && blingUrl("") === null);
+  check("situação não tratada vai pra revisão e não cria", pj.review.some((x) => x.blingId === "4002") && !pj.actions.some((a: any) => a.blingId === "4002"));
 
   console.log(fails ? `\n${fails} FALHA(S)` : "\nTudo certo.");
   process.exit(fails ? 1 : 0);

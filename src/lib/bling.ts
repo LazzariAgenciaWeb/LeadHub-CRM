@@ -30,9 +30,11 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
 
 export const BLING_REDIRECT_URI = `${BASE_URL.replace(/\/$/, "")}/api/integrations/bling/callback`;
 
-const API_BASE = "https://www.bling.com.br/Api/v3";
+// A API só responde em api.bling.com.br (o www devolve 403 desde 2026). A tela
+// de autorização, aberta no navegador, continua no www.
+const API_BASE = "https://api.bling.com.br/Api/v3";
 const AUTH_URL = "https://www.bling.com.br/Api/v3/oauth/authorize";
-const TOKEN_URL = "https://www.bling.com.br/Api/v3/oauth/token";
+const TOKEN_URL = `${API_BASE}/oauth/token`;
 
 // Margem de segurança: renova se faltar menos de 2 min pra expirar.
 const EXPIRY_MARGIN_MS = 2 * 60 * 1000;
@@ -90,6 +92,7 @@ export async function exchangeCodeForTokens(code: string): Promise<BlingTokenRes
       Authorization: basicAuthHeader(),
       "Content-Type": "application/x-www-form-urlencoded",
       Accept: "application/json",
+      "enable-jwt": "1", // token opaco foi descontinuado pelo Bling
     },
     body,
   });
@@ -115,6 +118,7 @@ export async function refreshBlingToken(refreshToken: string): Promise<BlingToke
       Authorization: basicAuthHeader(),
       "Content-Type": "application/x-www-form-urlencoded",
       Accept: "application/json",
+      "enable-jwt": "1", // token opaco foi descontinuado pelo Bling
     },
     body,
   });
@@ -221,6 +225,8 @@ export async function blingFetch<T = any>(
       Authorization: `Bearer ${token}`,
       Accept: "application/json",
       "Content-Type": "application/json",
+      // Só com token JWT: conexão antiga (opaca) segue valendo até renovar.
+      ...(token.split(".").length === 3 ? { "enable-jwt": "1" } : {}),
       ...(init?.headers ?? {}),
     },
   });
@@ -261,6 +267,7 @@ export interface BlingContato {
 /**
  * Situação da conta a receber no Bling v3:
  *   1 = Em aberto · 2 = Recebido · 3 = Parcialmente recebido · 4 = Devolvido · 5 = Cancelado
+ *   6 = Devolvido parcial · 7 = Confirmado (sem regra no espelho → vão pra revisão)
  */
 export const BLING_SITUACAO = { ABERTO: 1, RECEBIDO: 2, PARCIAL: 3, DEVOLVIDO: 4, CANCELADO: 5 } as const;
 
@@ -315,6 +322,20 @@ export interface BlingNfse {
   contato?: { id?: number; nome?: string; numeroDocumento?: string };
 }
 
+/** Situação da NFS-e: 0 pendente · 1 emitida · 2 disponível · 3 cancelada. */
+export function nfseValida(situacao: number | string | undefined): boolean {
+  const t = String(situacao ?? "").trim();
+  return !/^(0|3)$/.test(t) && !/cancel|penden/i.test(t);
+}
+
+/** Link do Bling pode vir relativo ("doc.view.php?id=…"): completa o endereço. */
+export function blingUrl(link: string | null | undefined): string | null {
+  const l = (link ?? "").trim();
+  if (!l) return null;
+  if (/^https?:\/\//i.test(l)) return l;
+  return /^[a-z][a-z0-9+.-]*:/i.test(l) ? null : `https://www.bling.com.br/${l.replace(/^\/+/, "")}`;
+}
+
 /** Só dígitos de um CPF/CNPJ (chave de casamento). */
 export function onlyDigits(doc: string | null | undefined): string {
   return (doc ?? "").replace(/\D/g, "");
@@ -356,7 +377,7 @@ export function ymd(d: Date): string {
 
 /** Lista todos os contatos do Bling (clientes, fornecedores, funcionários…). */
 export function listContatos(companyId: string): Promise<BlingContato[]> {
-  return listAll<BlingContato>(companyId, "/contatos");
+  return listContatosAtivos(companyId, {});
 }
 
 /**
@@ -375,7 +396,14 @@ export async function getTipoClienteId(companyId: string): Promise<string | null
 
 /** Contatos de um tipo (ex.: só "Cliente"). */
 export function listContatosDoTipo(companyId: string, idTipoContato: string): Promise<BlingContato[]> {
-  return listAll<BlingContato>(companyId, "/contatos", { idTipoContato });
+  return listContatosAtivos(companyId, { idTipoContato });
+}
+
+// Sem `criterio` o Bling lista só os "últimos incluídos"; 1 = todos. Vêm também
+// os excluídos (situação E), que não podem ser vinculados a ninguém.
+async function listContatosAtivos(companyId: string, filtro: Record<string, string>): Promise<BlingContato[]> {
+  const todos = await listAll<BlingContato>(companyId, "/contatos", { criterio: "1", ...filtro });
+  return todos.filter((c) => String(c.situacao ?? "").toUpperCase() !== "E");
 }
 
 /** Contas a receber com VENCIMENTO a partir de `desde` (data de corte). */

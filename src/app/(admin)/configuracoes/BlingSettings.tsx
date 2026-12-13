@@ -291,7 +291,7 @@ export default function BlingSettings({
         </div>
         <p className="text-slate-500 text-[11px]">
           No Bling: Central de Extensões → Área do Integrador → criar aplicativo. Cole este link como
-          redirecionamento, marque as permissões de Contatos, Contas a Receber, Borderôs, Formas de Pagamento e
+          redirecionamento, marque as permissões de Contatos, Contas a Receber, Borderôs e
           Notas Fiscais de Serviço, e copie o Client ID / Client Secret pro servidor.
         </p>
       </div>
