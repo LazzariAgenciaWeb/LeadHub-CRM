@@ -544,7 +544,7 @@ async function blingPayment(
 
 async function planFinanceiro(companyId: string, cutoff: Date, withSample: boolean): Promise<FinancePlan> {
   const plan: FinancePlan = {
-    cutoff: ymd(cutoff),
+    cutoff: cutoff.toISOString().slice(0, 10), // gravado em UTC: no fuso daqui viraria a véspera
     contasLidas: 0,
     actions: [],
     review: [],
@@ -1098,7 +1098,13 @@ export function previewBling(companyId: string): Promise<BlingPreview> {
     // O financeiro casa pelo vínculo de cliente. Na pré-visualização os
     // vínculos por CNPJ ainda não foram gravados, então as contas desses
     // clientes aparecem como "sem cliente" até o 1º sync.
-    const financeiro = await planFinanceiro(companyId, cutoff, true);
+    let financeiro: FinancePlan;
+    try {
+      financeiro = await planFinanceiro(companyId, cutoff, true);
+    } catch (e: any) {
+      // Não perde a parte dos clientes, que já foi lida.
+      return { clientes, financeiro: null, financeiroAviso: `Financeiro não lido: ${e?.message ?? "erro"}` };
+    }
     return {
       clientes,
       financeiro,

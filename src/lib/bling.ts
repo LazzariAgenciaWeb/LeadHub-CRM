@@ -406,13 +406,45 @@ async function listContatosAtivos(companyId: string, filtro: Record<string, stri
   return todos.filter((c) => String(c.situacao ?? "").toUpperCase() !== "E");
 }
 
+const DAY_MS = 86_400_000;
+const JANELA_DIAS = 365; // o Bling recusa (400) filtro de data com mais de 366 dias
+const ANOS_A_FRENTE = 5; // parcelamento mais longo que isso não existe na carteira
+
+/** Divide [desde, ate] em janelas que o Bling aceita, sem dia repetido. */
+export function janelasDeData(desde: Date, ate: Date): Array<{ de: string; ate: string }> {
+  const dia = (t: number) => new Date(t).toISOString().slice(0, 10);
+  const out: Array<{ de: string; ate: string }> = [];
+  const fim = Math.max(ate.getTime(), desde.getTime());
+  for (let t = desde.getTime(); t <= fim; t += JANELA_DIAS * DAY_MS) {
+    out.push({ de: dia(t), ate: dia(Math.min(t + (JANELA_DIAS - 1) * DAY_MS, fim)) });
+  }
+  return out;
+}
+
+/** Lista um período longo, uma janela por vez, sem repetir registro. */
+async function listPorPeriodo<T extends { id: number }>(
+  companyId: string,
+  path: string,
+  desde: Date,
+  ate: Date,
+  query: (de: string, ate: string) => Record<string, string>
+): Promise<T[]> {
+  const porId = new Map<string, T>();
+  for (const [n, j] of janelasDeData(desde, ate).entries()) {
+    if (n > 0) await sleep(350); // ~3 req/s
+    for (const row of await listAll<T>(companyId, path, query(j.de, j.ate))) porId.set(String(row.id), row);
+  }
+  return [...porId.values()];
+}
+
 /** Contas a receber com VENCIMENTO a partir de `desde` (data de corte). */
 export function listContasReceber(companyId: string, desde: Date): Promise<BlingContaReceber[]> {
-  return listAll<BlingContaReceber>(companyId, "/contas/receber", {
+  const ate = new Date(Math.max(Date.now(), desde.getTime()) + ANOS_A_FRENTE * 365 * DAY_MS);
+  return listPorPeriodo<BlingContaReceber>(companyId, "/contas/receber", desde, ate, (de, fim) => ({
     tipoFiltroData: "V",
-    dataInicial: ymd(desde),
-    dataFinal: "2099-12-31",
-  });
+    dataInicial: de,
+    dataFinal: fim,
+  }));
 }
 
 /** Detalhe de uma conta a receber (histórico, nº documento, boleto, borderôs). */
@@ -429,10 +461,11 @@ export async function getBordero(companyId: string, id: number | string): Promis
 
 /** NFS-e (nota de SERVIÇO — é o que a AZZ emite) a partir de `desde`. */
 export function listNfse(companyId: string, desde: Date): Promise<BlingNfse[]> {
-  return listAll<BlingNfse>(companyId, "/nfse", {
-    dataEmissaoInicial: ymd(desde),
-    dataEmissaoFinal: "2099-12-31",
-  });
+  // Nota não tem emissão futura: vai até amanhã (folga de fuso).
+  return listPorPeriodo<BlingNfse>(companyId, "/nfse", desde, new Date(Date.now() + DAY_MS), (de, fim) => ({
+    dataEmissaoInicial: de,
+    dataEmissaoFinal: fim,
+  }));
 }
 
 /** Detalhe da NFS-e (links do PDF/da nota). */

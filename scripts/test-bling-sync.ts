@@ -158,6 +158,7 @@ const contatos: Row[] = [
   { id: "f1", nome: "FORNECEDOR", numeroDocumento: "888", situacao: "A" },
 ];
 const calls: string[] = [];
+let contasFora = false; // simula o Bling recusando a listagem de contas
 const reqHeaders: Record<string, string>[] = [];
 (globalThis as any).fetch = async (url: string, init?: any) => {
   const u = new URL(url);
@@ -172,6 +173,13 @@ const reqHeaders: Record<string, string>[] = [];
   if (p === "/contatos/tipos") return ok([{ id: 10, descricao: "Cliente" }, { id: 11, descricao: "Fornecedor" }]);
   if (p === "/contatos" && u.searchParams.get("criterio") !== "1") return ok(contatos.slice(0, 1)); // sem critério = só os últimos
   if (p === "/contatos") return ok(u.searchParams.get("idTipoContato") === "10" ? contatos.filter((c) => c.id !== "f1") : contatos);
+  // Filtro de data com mais de 366 dias: 400, como o Bling de verdade.
+  for (const [a, b] of [["dataInicial", "dataFinal"], ["dataEmissaoInicial", "dataEmissaoFinal"]]) {
+    const de = u.searchParams.get(a), ate = u.searchParams.get(b);
+    if (de && ate && (Date.parse(ate) - Date.parse(de)) / 86_400_000 > 366)
+      return new Response(JSON.stringify({ error: { type: "BAD_REQUEST", message: "Período do filtro é maior que o permitido." } }), { status: 400 });
+  }
+  if (p === "/contas/receber" && contasFora) return new Response("{}", { status: 400 });
   if (p === "/contas/receber") return ok(contas); // devolve tudo, inclusive antes do corte (filtro defensivo)
   let m = /^\/contas\/receber\/(\d+)$/.exec(p);
   if (m) return ok(contas.find((c) => String(c.id) === m![1]));
@@ -212,6 +220,16 @@ const check = (name: string, cond: boolean, extra?: any) => {
   console.log("  ações:", fp.actions.map((a: any) => `${a.kind}:${a.blingId ?? a.invoiceId}`).join(" "));
   console.log("  revisar:", fp.review.map((r) => r.motivo.slice(0, 70)));
   check("conta antes do corte ignorada", fp.contasLidas === 9, fp.contasLidas);
+  check("corte aparece no dia certo (não na véspera)", fp.cutoff === "2026-12-01", fp.cutoff);
+  const janelas = calls.filter((c) => c.startsWith("/contas/receber?")).map((c) => new URLSearchParams(c.split("?")[1]));
+  check("contas lidas em janelas, a 1ª começa no corte", janelas.length >= 5 && janelas[0].get("dataInicial") === "2026-12-01", janelas.map(String));
+  check("janelas emendam sem buraco nem dia repetido", janelas.every((j, n) =>
+    n === 0 || Date.parse(j.get("dataInicial")!) - Date.parse(janelas[n - 1].get("dataFinal")!) === 86_400_000), janelas.map(String));
+  contasFora = true;
+  const semFin = await previewBling("azz");
+  contasFora = false;
+  check("financeiro falhou: prévia ainda traz os clientes e o motivo",
+    semFin.financeiro === null && semFin.clientes.toLinkHere.length === 1 && /400/.test(semFin.financeiroAviso ?? ""), semFin.financeiroAviso);
   check("1001 liga em inv1 por valor+vencimento", k("VINCULAR").some((a) => a.blingId === "1001" && a.invoiceId === "inv1" && a.por === "VALOR_VENCIMENTO"));
   check("1001 ajusta vencimento + boleto", k("ATUALIZAR").some((a) => a.invoiceId === "inv1" && a.dueDate === "2026-12-12" && a.boletoUrl));
   check("1002 liga em inv2 pelo ULTRA:931", k("VINCULAR").some((a) => a.blingId === "1002" && a.invoiceId === "inv2" && a.por === "ULTRA_DOC"));
