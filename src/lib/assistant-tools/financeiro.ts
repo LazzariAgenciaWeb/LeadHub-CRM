@@ -6,6 +6,7 @@ import {
   registerInvoicePayment, resolveInvoiceId, reverseInvoicePayment, updateInvoice, withExternalIdLock,
   agencyInvoiceScope, type PaymentResult,
 } from "@/lib/invoice-ops";
+import { billedServiceIds, invoiceParts } from "@/lib/invoice-split";
 import { clientIdsByDocument, formatDocument } from "@/lib/client-document";
 import { type ToolDef, type ToolContext, type ToolResult, ok, fail, appUrl, parseDate, fmtDate, brl } from "./types";
 
@@ -131,7 +132,7 @@ function startOf(v: string | undefined): Date | null {
 export const listarCobrancas: ToolDef<ListInput> = {
   name: "listar_cobrancas",
   description:
-    "Lista COMPLETA e paginada das cobranças da carteira, com filtros combináveis: status (ABERTO, ATRASADO = aberta e vencida, PARCIAL = aberta com pagamento parcial, PAGO, CANCELADO; omitido = todas), cliente (clientCompanyId, trecho do nome em `cliente` ou CNPJ/CPF em `documento`), competência (mes 'YYYY-MM'), vencimento (vencimentoDe/vencimentoAte), data de pagamento (pagamentoDe/pagamentoAte — só as quitadas) e ID externo (ULTRA:931). Datas 'YYYY-MM-DD'. Devolve id, cliente, CNPJ/CPF, valor, recebido, saldo, vencimento, status, forma/conta do pagamento, motivo do cancelamento e o ID externo, mais os totais de TODO o filtro (não só da página). porPagina padrão 50, máx. 200; use pagina pra seguir.",
+    "Lista COMPLETA e paginada das cobranças da carteira, com filtros combináveis: status (ABERTO, ATRASADO = aberta e vencida, PARCIAL = aberta com pagamento parcial, PAGO, CANCELADO; omitido = todas), cliente (clientCompanyId, trecho do nome em `cliente` ou CNPJ/CPF em `documento`), competência (mes 'YYYY-MM'), vencimento (vencimentoDe/vencimentoAte), data de pagamento (pagamentoDe/pagamentoAte — só as quitadas) e ID externo (ULTRA:931). Datas 'YYYY-MM-DD'. Devolve id, cliente, CNPJ/CPF, valor, recebido, saldo, vencimento, status, forma/conta do pagamento, motivo do cancelamento e o ID externo, a divisão por serviço (`servicos`, quando a cobrança está ligada a um ou mais serviços), mais os totais de TODO o filtro (não só da página). porPagina padrão 50, máx. 200; use pagina pra seguir.",
   input_schema: {
     type: "object",
     properties: {
@@ -202,6 +203,8 @@ export const listarCobrancas: ToolDef<ListInput> = {
           paidAt: true, paidCents: true, lastPaymentAt: true, paymentMethod: true, paymentAccount: true,
           externalId: true, cancelReason: true, canceledAt: true, canceledBy: true, provider: true,
           clientCompany: { select: { id: true, name: true, tradeName: true, document: true } },
+          clientServiceId: true, clientService: { select: { label: true, service: { select: { name: true } } } },
+          items: { select: { clientServiceId: true, label: true, serviceName: true, amountCents: true }, orderBy: { order: "asc" } },
         },
       }),
       prisma.clientInvoice.aggregate({ where: { AND: [...and, { status: { not: "CANCELADO" } }] }, _sum: { amountCents: true } }),
@@ -244,6 +247,10 @@ export const listarCobrancas: ToolDef<ListInput> = {
         canceladaEm: r.canceledAt?.toISOString() ?? null,
         canceladaPor: r.canceledBy,
         origem: r.provider,
+        // Boleto com vários serviços: quanto é (e quanto já entrou) de cada um.
+        servicos: r.clientServiceId || r.items.length
+          ? invoiceParts(r).parts.map((p) => ({ servico: p.label, catalogo: p.serviceName, valorCents: p.amountCents, recebidoCents: p.receivedCents }))
+          : [],
       };
     });
 
@@ -511,14 +518,14 @@ export const filaCobranca: ToolDef<Record<string, never>> = {
         select: { id: true, label: true, amountCents: true, status: true, isRecurring: true, billingCycle: true, renewsAt: true, startedAt: true, endedAt: true, clientCompany: { select: { name: true } } },
       }),
       prisma.clientInvoice.findMany({
-        where: { referenceMonth: month, status: { not: "CANCELADO" }, clientServiceId: { not: null } },
-        select: { clientServiceId: true },
+        where: { referenceMonth: month, status: { not: "CANCELADO" }, clientCompany: { parentCompanyId: ctx.companyId } },
+        select: { clientServiceId: true, items: { select: { clientServiceId: true } } },
       }),
       prisma.billingSkip.findMany({ where: { month }, select: { clientServiceId: true } }),
     ]);
 
     const { dueInMonth } = await import("@/app/(admin)/financeiro/lib");
-    const billedSet = new Set(billed.map((b) => b.clientServiceId));
+    const billedSet = billedServiceIds(billed);
     const skipSet = new Set(skips.map((s) => s.clientServiceId));
     const pendentes = services.filter((s) => dueInMonth(s as any, month) && !billedSet.has(s.id) && !skipSet.has(s.id));
 

@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { signOut } from "next-auth/react";
 import { LogOut, LayoutGrid } from "lucide-react";
-import { PORTAL_FINANCEIRO_ATIVO } from "@/lib/portal-flags";
 
 /**
  * Casca da ÁREA DO CLIENTE — usada quando o usuário logado é de uma empresa
  * cliente (sub-company). Sem o menu da agência: só o espaço dele.
  */
 export default function ClientShell({
-  children, clientName, agencyName, banner, fullSystemAccess = false, showMarketing = false, showEmails = false,
+  children, clientName, agencyName, banner, fullSystemAccess = false, showMarketing = false, showEmails = false, showFinanceiro = false,
 }: {
   children: React.ReactNode;
   clientName: string;
@@ -21,6 +20,8 @@ export default function ClientShell({
   showMarketing?: boolean;
   /** Agência liberou o cliente cuidar dos e-mails da hospedagem (cPanel). */
   showEmails?: boolean;
+  /** Boletos e notas (liga com o espelho do Bling — ver lib/portal-flags.ts). */
+  showFinanceiro?: boolean;
 }) {
   return (
     <div className="csh">
@@ -33,7 +34,7 @@ export default function ClientShell({
         </Link>
         <nav className="cshnav">
           <Link href="/meu-espaco" className="cshlink">Meu espaço</Link>
-          {PORTAL_FINANCEIRO_ATIVO && (
+          {showFinanceiro && (
             <Link href="/meu-espaco/financeiro" className="cshlink">Financeiro</Link>
           )}
           <Link href="/meu-espaco/relatorios" className="cshlink">Relatório do mês</Link>

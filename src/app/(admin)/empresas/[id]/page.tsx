@@ -3,6 +3,7 @@ import { getEffectiveSession, isImpersonating } from "@/lib/effective-session";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { can, clientRecordAccess } from "@/lib/permissions";
+import { invoiceParts } from "@/lib/invoice-split";
 import { prisma } from "@/lib/prisma";
 import { gruposDoCliente } from "@/lib/client-report-send";
 import Link from "next/link";
@@ -119,7 +120,7 @@ export default async function EmpresaDetailPage({
     !access.financeiro ? [] : prisma.clientInvoice.findMany({
       where:   { clientCompanyId: id },
       orderBy: [{ status: "asc" }, { dueDate: "desc" }],
-      include: { clientService: { select: { id: true, label: true } } },
+      include: { clientService: { select: { id: true, label: true } }, items: { orderBy: { order: "asc" } } },
     }),
     // Trilha de auditoria do financeiro deste cliente (quem/quando/por quê).
     !access.financeiro ? [] : prisma.financeLog.findMany({
@@ -136,7 +137,7 @@ export default async function EmpresaDetailPage({
     // Sem isto o form abria sempre com "Gera bonificação" marcado e um simples
     // salvar reativava, em silêncio, o serviço que estava fora do fechamento.
     bonusEligible: c.bonusEligible,
-    billingCycle: c.billingCycle, billingDay: c.billingDay,
+    billingCycle: c.billingCycle, billingDay: c.billingDay, billingGroup: c.billingGroup,
     startedAt: c.startedAt?.toISOString() ?? null, endedAt: c.endedAt?.toISOString() ?? null,
   }));
   const invoices = invoicesRaw.map((v) => ({
@@ -144,6 +145,7 @@ export default async function EmpresaDetailPage({
     description: v.description, referenceMonth: v.referenceMonth, amountCents: v.amountCents,
     dueDate: v.dueDate.toISOString(), status: v.status, paidAt: v.paidAt?.toISOString() ?? null,
     boletoUrl: v.boletoUrl, invoiceUrl: v.invoiceUrl, externalId: v.externalId, notes: v.notes,
+    parts: v.items.length > 0 ? invoiceParts(v).parts.map((p) => ({ label: p.label, amountCents: p.amountCents, receivedCents: p.receivedCents })) : [],
   }));
 
   // Plano da empresa — pro widget dedicado no topo (super admin real, mesmo

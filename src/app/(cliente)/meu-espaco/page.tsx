@@ -6,7 +6,7 @@ import MeuEspacoInteracoes from "./MeuEspacoInteracoes";
 import ProjetosServicos from "./ProjetosServicos";
 import { clientComments } from "@/lib/checklist";
 import { hasModule } from "@/lib/permissions";
-import { PORTAL_FINANCEIRO_ATIVO } from "@/lib/portal-flags";
+import { portalFinanceiroAtivo } from "@/lib/portal-flags";
 import { assertModule } from "@/lib/billing";
 import { visibleCategoriesWhere } from "@/lib/videos";
 import { startOfMonth } from "@/lib/bio-page-stats";
@@ -45,6 +45,7 @@ export default async function MeuEspacoPage() {
     select: { name: true, parentCompanyId: true, moduleRelatorioMarketing: true, fullSystemAccess: true },
   });
   if (!company?.parentCompanyId) redirect("/dashboard");
+  const showFinanceiro = await portalFinanceiroAtivo(companyId);
 
   // Central de vídeos: só destaca o card quando o módulo está ligado E há
   // vídeo liberado pra este cliente (evita mandar pra uma tela vazia).
@@ -141,7 +142,7 @@ export default async function MeuEspacoPage() {
       where:   { clientCompanyId: companyId, status: { not: "CANCELADO" } },
       orderBy: [{ status: "asc" }, { dueDate: "asc" }],
       take:    24,
-      select:  { id: true, description: true, amountCents: true, dueDate: true, status: true, paidAt: true, boletoUrl: true, invoiceUrl: true },
+      select:  { id: true, description: true, amountCents: true, dueDate: true, status: true, paidAt: true, paidCents: true, boletoUrl: true, invoiceUrl: true },
     }),
     prisma.ticket.groupBy({
       by: ["status"],
@@ -334,8 +335,9 @@ export default async function MeuEspacoPage() {
               </div>
             </Link>
           )}
-          {PORTAL_FINANCEIRO_ATIVO && (() => {
-            const openTotal = invoicesRaw.filter((v) => v.status === "ABERTO").reduce((s, v) => s + v.amountCents, 0);
+          {showFinanceiro && (() => {
+            // Saldo, não o valor cheio: pagamento parcial já abate.
+            const openTotal = invoicesRaw.filter((v) => v.status === "ABERTO").reduce((s, v) => s + Math.max(0, v.amountCents - (v.paidCents ?? 0)), 0);
             return (
               <Link href="/meu-espaco/financeiro" className="prod">
                 <span className="pic" style={{ background: "linear-gradient(135deg,#10B981,#0D9488)" }}>$</span>

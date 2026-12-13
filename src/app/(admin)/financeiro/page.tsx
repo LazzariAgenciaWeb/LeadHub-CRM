@@ -3,6 +3,7 @@ import { getEffectiveSession } from "@/lib/effective-session";
 import { isClientPortalUser } from "@/lib/client-portal";
 import { prisma } from "@/lib/prisma";
 import { can } from "@/lib/permissions";
+import { billedServiceIds } from "@/lib/invoice-split";
 import FinanceiroVisaoGeral, { type VisaoGeralData } from "./FinanceiroVisaoGeral";
 import { dueInMonth, monthKey, monthlyEquivalentCents, monthRange, nomeCliente, shiftMonth } from "./lib";
 
@@ -63,7 +64,7 @@ export default async function FinanceiroPage({
       // Faturas da competência (o que já foi lançado pro mês).
       prisma.clientInvoice.findMany({
         where: { clientCompanyId: { in: clientIds }, referenceMonth: month, status: { not: "CANCELADO" } },
-        select: { id: true, amountCents: true, clientServiceId: true, status: true },
+        select: { id: true, amountCents: true, clientServiceId: true, status: true, items: { select: { clientServiceId: true } } },
       }),
       prisma.clientInvoice.aggregate({
         where: { clientCompanyId: { in: clientIds }, status: "PAGO", paidAt: { gte: from, lt: to } },
@@ -117,9 +118,7 @@ export default async function FinanceiroPage({
   );
   const mrrCents = ativos.reduce((s, c) => s + monthlyEquivalentCents(c), 0);
 
-  const faturadoPorContrato = new Set(
-    invoicesOfMonth.map((i) => i.clientServiceId).filter(Boolean) as string[]
-  );
+  const faturadoPorContrato = billedServiceIds(invoicesOfMonth);
   // Ignorados nesta competência — decisão registrada de NÃO faturar no mês
   // (cortesia, combinado à parte). Saem da fila e da previsão, com motivo.
   const skips = await prisma.billingSkip.findMany({

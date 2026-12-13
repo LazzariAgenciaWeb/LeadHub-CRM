@@ -3,6 +3,8 @@ import { getEffectiveSession } from "@/lib/effective-session";
 import { isClientPortalUser } from "@/lib/client-portal";
 import { prisma } from "@/lib/prisma";
 import { can } from "@/lib/permissions";
+import { billedServiceIds, cleanBillingGroup } from "@/lib/invoice-split";
+import { blingBilledClients, comesFromBling } from "@/lib/bling-billing-lock";
 import LancamentosPanel, { type LancamentosData } from "./LancamentosPanel";
 import { dueInMonth, monthKey, monthRange, nomeCliente, shiftMonth } from "../lib";
 
@@ -67,12 +69,12 @@ export default async function LancamentosPage({
       select: {
         id: true, label: true, status: true, amountCents: true, billingCycle: true,
         renewsAt: true, clientCompanyId: true, isRecurring: true, billingDay: true,
-        startedAt: true, endedAt: true,
+        startedAt: true, endedAt: true, billingGroup: true,
       },
     }),
     prisma.clientInvoice.findMany({
       where: { clientCompanyId: { in: clientIds }, referenceMonth: month, status: { not: "CANCELADO" } },
-      select: { amountCents: true, clientServiceId: true },
+      select: { amountCents: true, clientServiceId: true, items: { select: { clientServiceId: true } } },
     }),
     prisma.billingSkip.findMany({
       where: { month, clientService: { clientCompanyId: { in: clientIds } } },
@@ -109,6 +111,7 @@ export default async function LancamentosPage({
         installment: true, installments: true, clientCompanyId: true,
         sale: { select: { id: true, title: true } },
         clientService: { select: { label: true } },
+        items: { select: { id: true } },
       },
     }),
     // Venda fechada antes desta competência e ainda sem cobrança — a TECNURBE
@@ -136,9 +139,7 @@ export default async function LancamentosPage({
     }),
   ]);
 
-  const faturadoPorContrato = new Set(
-    invoicesOfMonth.map((i) => i.clientServiceId).filter(Boolean) as string[]
-  );
+  const faturadoPorContrato = billedServiceIds(invoicesOfMonth);
   const ignoradosIds = new Set(skips.map((s) => s.clientService.id));
   // Encerramento no passado tira da carteira mesmo com status esquecido em
   // Ativo — a data vale por si (mesma regra da Visão geral e da dueInMonth).
@@ -157,6 +158,11 @@ export default async function LancamentosPage({
     s.kind === "RECORRENTE" && !!s.clientCompanyId && clientesComContrato.has(s.clientCompanyId);
   const faltaContrato = (s: { kind: string; clientCompanyId: string | null }) =>
     s.kind === "RECORRENTE" && !!s.clientCompanyId && !clientesComContrato.has(s.clientCompanyId);
+
+  // Cliente cobrado pelo Bling fica na fila só pra acompanhar — não se fatura aqui.
+  const locks = await blingBilledClients(clientIds);
+  const [ano, mes] = month.split("-").map(Number);
+  const ultimoDia = new Date(Date.UTC(ano, mes, 0)).getUTCDate();
 
   const data: LancamentosData = {
     month,
@@ -177,6 +183,9 @@ export default async function LancamentosPage({
         amountCents: c.amountCents ?? 0,
         cycle: c.billingCycle ?? "MENSAL",
         billingDay: c.billingDay ?? null,
+        grupo: cleanBillingGroup(c.billingGroup),
+        // Mesmo vencimento que o "Faturar" usaria: dia do contrato ou o padrão 10.
+        doBling: comesFromBling(locks, c.clientCompanyId, new Date(Date.UTC(ano, mes - 1, Math.min(c.billingDay ?? 10, ultimoDia), 12))),
         obs: clientNotes.get(c.clientCompanyId) ?? null,
         site: clientSite.get(c.clientCompanyId) ?? null,
         whatsapp: clientPhone.get(c.clientCompanyId)?.phone.replace(/\D/g, "") ?? null,
@@ -217,7 +226,7 @@ export default async function LancamentosPage({
       // "2/12" dito de forma explícita: é o que faz lembrar que existem 10
       // parcelas depois desta.
       parcela: i.installment && i.installments ? `${i.installment}/${i.installments}` : null,
-      origem: i.sale ? ("venda" as const) : i.clientService ? ("contrato" as const) : ("avulsa" as const),
+      origem: i.sale ? ("venda" as const) : i.clientService || i.items.length > 0 ? ("contrato" as const) : ("avulsa" as const),
       whatsapp: clientPhone.get(i.clientCompanyId)?.phone.replace(/\D/g, "") ?? null,
       vencida: i.dueDate < from,
     })),

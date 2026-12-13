@@ -1,0 +1,342 @@
+/**
+ * Testa o sync Bling → GoHub (src/lib/bling-sync.ts) com banco falso em memória
+ * e respostas falsas da API do Bling. Não toca banco nem Bling.
+ *
+ * Executar:
+ *   npm run test:bling
+ */
+process.env.ENCRYPTION_KEY = "a".repeat(64);
+process.env.BLING_CLIENT_ID = "test";
+process.env.BLING_CLIENT_SECRET = "test";
+(process.env as Record<string, string>).NODE_ENV = "test";
+
+type Row = Record<string, any>;
+const D = (s: string) => new Date(s + "T12:00:00Z");
+
+const companies: Row[] = [
+  { id: "azz", name: "AZZ", tradeName: null, parentCompanyId: null, document: null, blingContactId: null, slug: "azz" },
+  { id: "A", name: "Cliente A Ltda", tradeName: "Cliente A", parentCompanyId: "azz", document: "111", blingContactId: null },
+  { id: "B", name: "Cliente B Ltda", tradeName: "Cliente B", parentCompanyId: "azz", document: "222", blingContactId: "b1" },
+  { id: "C1", name: "Cliente C", tradeName: null, parentCompanyId: "azz", document: "333", blingContactId: null },
+  { id: "C2", name: "Cliente C dup", tradeName: null, parentCompanyId: "azz", document: "333", blingContactId: null },
+  { id: "D", name: "Cliente D", tradeName: null, parentCompanyId: "azz", document: null, blingContactId: null },
+];
+const inv = (o: Row): Row => ({
+  status: "ABERTO", paidCents: null, paidAt: null, lastPaymentAt: null, paymentMethod: null, paymentAccount: null,
+  externalId: null, boletoUrl: null, invoiceUrl: null, notes: null, canceledAt: null, cancelReason: null, canceledBy: null,
+  referenceMonth: null, provider: "manual", clientServiceId: null, saleId: null, ...o,
+});
+const invoices: Row[] = [
+  inv({ id: "inv1", clientCompanyId: "B", description: "Mensal B", amountCents: 50000, dueDate: D("2026-12-10") }),
+  inv({ id: "inv2", clientCompanyId: "B", description: "Fatura Ultra 931", amountCents: 30000, dueDate: D("2026-12-20"), externalId: "ULTRA:931" }),
+  inv({ id: "inv3", clientCompanyId: "B", description: "Hospedagem", amountCents: 10000, dueDate: D("2026-12-05"), externalId: "BLING:1003" }),
+  inv({ id: "inv4", clientCompanyId: "B", description: "Site extra", amountCents: 20000, dueDate: D("2026-12-15"), externalId: "BLING:1004" }),
+  inv({ id: "inv5", clientCompanyId: "B", description: "Pago no PIX", amountCents: 15000, dueDate: D("2026-12-12"), externalId: "BLING:1005", status: "PAGO", paidCents: 15000, paidAt: D("2026-12-03") }),
+  inv({ id: "inv6", clientCompanyId: "B", description: "Sumiu do Bling", amountCents: 5000, dueDate: D("2026-12-25"), externalId: "BLING:1999" }),
+  inv({ id: "inv7", clientCompanyId: "B", description: "Dup 1", amountCents: 90000, dueDate: D("2026-12-10") }),
+  inv({ id: "inv8", clientCompanyId: "B", description: "Dup 2", amountCents: 90000, dueDate: D("2026-12-11") }),
+];
+const svc = (o: Row): Row => ({
+  isRecurring: true, status: "ATIVO", billingCycle: "MENSAL", renewsAt: null, startedAt: null, endedAt: null, billingGroup: null,
+  label: o.id, service: null, ...o,
+});
+const services: Row[] = [svc({ id: "svc1", clientCompanyId: "B", amountCents: 70000 })];
+const items: Row[] = [];
+const skips: Row[] = [];
+const logs: Row[] = [];
+const integ: Row = {
+  id: "i1", companyId: "azz", status: "ACTIVE", autoSync: false, financeCutoff: new Date(Date.UTC(2026, 11, 1)),
+  accessTokenEnc: null, refreshTokenEnc: null, tokenExpiresAt: new Date(Date.now() + 3600_000),
+};
+
+const scopeOk = (r: Row) => companies.find((c) => c.id === r.clientCompanyId)?.parentCompanyId === "azz";
+function matchWhere(r: Row, w: any): boolean {
+  if (!w) return true;
+  for (const [k, v] of Object.entries(w)) {
+    if (k === "AND") { if (!(v as any[]).every((x) => matchWhere(r, x))) return false; continue; }
+    if (k === "OR") {
+      // escopo da agência ou filtros simples
+      const ok = (v as any[]).some((x) => (x.clientCompany ? scopeOk(r) : matchWhere(r, x)));
+      if (!ok) return false; continue;
+    }
+    if (k === "clientCompany") { if (!scopeOk(r)) return false; continue; }
+    if (v && typeof v === "object" && !(v instanceof Date)) {
+      const o = v as any;
+      if ("not" in o && r[k] === o.not) return false;
+      if ("in" in o && !o.in.includes(r[k])) return false;
+      if ("startsWith" in o && !(String(r[k] ?? "").startsWith(o.startsWith))) return false;
+      if ("gte" in o && !(r[k] >= o.gte)) return false;
+      continue;
+    }
+    if (r[k] !== v) return false;
+  }
+  return true;
+}
+let seq = 0;
+const itemsOf = (invoiceId: string) => items.filter((i) => i.invoiceId === invoiceId).sort((a, b) => a.order - b.order);
+const model = (rows: Row[]) => ({
+  findMany: async ({ where }: any = {}) =>
+    rows.filter((r) => matchWhere(r, where)).map((r) => ({ ...r, ...(rows === invoices ? { items: itemsOf(r.id) } : {}) })),
+  createMany: async ({ data }: any) => { for (const d of data) rows.push({ id: `it${++seq}`, ...d }); return { count: data.length }; },
+  deleteMany: async ({ where }: any) => {
+    const keep = rows.filter((r) => !matchWhere(r, where));
+    const count = rows.length - keep.length;
+    rows.splice(0, rows.length, ...keep);
+    return { count };
+  },
+  findFirst: async ({ where, include }: any = {}) => {
+    const r = rows.find((x) => matchWhere(x, where));
+    if (!r) return null;
+    const c = companies.find((x) => x.id === r.clientCompanyId);
+    return { ...r, ...(include || true ? { clientCompany: { name: c?.name } } : {}) };
+  },
+  findUnique: async ({ where }: any) => {
+    const r = rows.find((x) => Object.entries(where).every(([k, v]) => x[k] === v));
+    return r ? { ...r } : null;
+  },
+  update: async ({ where, data }: any) => {
+    const r = rows.find((x) => Object.entries(where).every(([k, v]) => x[k] === v));
+    if (!r) throw new Error("not found " + JSON.stringify(where));
+    Object.assign(r, data);
+    return { ...r };
+  },
+  updateMany: async ({ where, data }: any) => {
+    const hit = rows.filter((x) => matchWhere(x, where));
+    hit.forEach((x) => Object.assign(x, data));
+    return { count: hit.length };
+  },
+  create: async ({ data }: any) => {
+    const { items: nested, ...plain } = data;
+    const r: Row = { id: `new${++seq}`, ...plain };
+    if (rows === invoices) Object.assign(r, inv(r), plain, { id: r.id });
+    for (const it of nested?.create ?? []) items.push({ id: `it${++seq}`, invoiceId: r.id, ...it });
+    rows.push(r);
+    return { ...r };
+  },
+});
+const fake: any = {
+  company: model(companies),
+  clientInvoice: model(invoices),
+  clientInvoiceItem: model(items),
+  clientService: model(services),
+  billingSkip: model(skips),
+  financeLog: { create: async ({ data }: any) => { logs.push(data); return data; } },
+  blingIntegration: model([integ]),
+  $executeRaw: async () => 0,
+  $transaction: async (fn: any) => fn(fake),
+};
+(globalThis as any).prisma = fake;
+
+// ── Bling falso ──
+const contas: Row[] = [
+  { id: 1001, situacao: 1, vencimento: "2026-12-12", valor: 500, contato: { id: "b1" }, historico: "Mensal B dez", linkBoleto: "https://boleto/1001" },
+  { id: 1002, situacao: 1, vencimento: "2026-12-20", valor: 320, contato: { id: "b1" }, numeroDocumento: "931", historico: "Ultra 931" },
+  { id: 1003, situacao: 2, vencimento: "2026-12-05", valor: 100, contato: { id: "b1" }, borderos: [77] },
+  { id: 1004, situacao: 5, vencimento: "2026-12-15", valor: 200, contato: { id: "b1" } },
+  { id: 1005, situacao: 1, vencimento: "2026-12-12", valor: 150, contato: { id: "b1" }, linkBoleto: "https://boleto/1005" },
+  { id: 1006, situacao: 1, vencimento: "2026-12-15", valor: 700, contato: { id: "b1" }, historico: "Gestão de mídias dez" },
+  { id: 1007, situacao: 1, vencimento: "2026-12-15", valor: 80, contato: { id: "x1", nome: "Novo X" } },
+  { id: 1008, situacao: 3, vencimento: "2026-12-18", valor: 400, saldo: 150, contato: { id: "b1" }, historico: "Parcelado", borderos: [{ id: 78 }] },
+  { id: 1009, situacao: 1, vencimento: "2026-12-10", valor: 900, contato: { id: "b1" } },
+  { id: 1010, situacao: 1, vencimento: "2026-11-20", valor: 999, contato: { id: "b1" } }, // antes do corte
+];
+const borderos: Record<string, Row> = {
+  "77": { id: 77, data: "2026-12-06", portador: { descricao: "Sicoob" }, pagamentos: [{ contato: { id: "b1" }, valorPago: 100 }] },
+  "78": { id: 78, data: "2026-12-08", pagamentos: [{ contato: { id: "b1" }, valorPago: 250 }] },
+};
+const contatos: Row[] = [
+  { id: "a1", nome: "CLIENTE A LTDA", numeroDocumento: "111", situacao: "A" },
+  { id: "b1", nome: "CLIENTE B LTDA", numeroDocumento: "222", situacao: "A" },
+  { id: "c1", nome: "CLIENTE C", numeroDocumento: "333", situacao: "A" },
+  { id: "x1", nome: "NOVO X LTDA", fantasia: "Novo X", numeroDocumento: "999", situacao: "A" },
+  { id: "f1", nome: "FORNECEDOR", numeroDocumento: "888", situacao: "A" },
+];
+const calls: string[] = [];
+(globalThis as any).fetch = async (url: string) => {
+  const u = new URL(url);
+  const p = u.pathname.replace("/Api/v3", "");
+  calls.push(p + u.search);
+  const ok = (data: any) => new Response(JSON.stringify({ data }), { status: 200 });
+  if (p === "/contatos/tipos") return ok([{ id: 10, descricao: "Cliente" }, { id: 11, descricao: "Fornecedor" }]);
+  if (p === "/contatos") return ok(u.searchParams.get("idTipoContato") === "10" ? contatos.filter((c) => c.id !== "f1") : contatos);
+  if (p === "/contas/receber") return ok(contas); // devolve tudo, inclusive antes do corte (filtro defensivo)
+  let m = /^\/contas\/receber\/(\d+)$/.exec(p);
+  if (m) return ok(contas.find((c) => String(c.id) === m![1]));
+  m = /^\/borderos\/(\d+)$/.exec(p);
+  if (m) return ok(borderos[m[1]]);
+  if (p === "/nfse") return ok([{ id: 5, numero: "1100", valor: 500, dataEmissao: "2026-12-01", contato: { id: "b1" }, linkPDF: "https://nfse/1100.pdf" }]);
+  return new Response(JSON.stringify({ error: "nope" }), { status: 404 });
+};
+
+let fails = 0;
+const check = (name: string, cond: boolean, extra?: any) => {
+  if (!cond) fails++;
+  console.log(`${cond ? "✔" : "✘"} ${name}${!cond && extra !== undefined ? " → " + JSON.stringify(extra) : ""}`);
+};
+
+(async () => {
+  const { encryptSecret } = await import("../src/lib/crypto");
+  integ.accessTokenEnc = encryptSecret("tok");
+  integ.refreshTokenEnc = encryptSecret("ref");
+  const { previewBling, runBlingSync } = await import("../src/lib/bling-sync");
+
+  // ── Pré-visualização ──
+  const snapshot = JSON.stringify({ companies, invoices });
+  const pv = await previewBling("azz");
+  const cp = pv.clientes;
+  check("preview não grava nada", JSON.stringify({ companies, invoices }) === snapshot);
+  check("vincula A↔a1 por CNPJ", cp.toLinkHere.length === 1 && cp.toLinkHere[0].companyId === "A", cp.toLinkHere);
+  check("conflito CNPJ 333 repetido no GoHub", cp.conflicts.some((c) => c.tipo === "CNPJ_REPETIDO_GOHUB" && c.doc === "333"), cp.conflicts);
+  check("candidato a criar aqui = só Novo X (fornecedor fora)", cp.candidatesCreateHere.map((c) => c.blingId).join() === "x1", cp.candidatesCreateHere);
+  check("nenhum candidato a criar no Bling", cp.candidatesCreateInBling.length === 0, cp.candidatesCreateInBling);
+  check("D sem CNPJ listado", cp.skippedNoDoc.some((s) => s.companyId === "D"));
+
+  const fp = pv.financeiro!;
+  const k = (kind: string) => fp.actions.filter((a) => a.kind === kind) as any[];
+  console.log("  ações:", fp.actions.map((a: any) => `${a.kind}:${a.blingId ?? a.invoiceId}`).join(" "));
+  console.log("  revisar:", fp.review.map((r) => r.motivo.slice(0, 70)));
+  check("conta antes do corte ignorada", fp.contasLidas === 9, fp.contasLidas);
+  check("1001 liga em inv1 por valor+vencimento", k("VINCULAR").some((a) => a.blingId === "1001" && a.invoiceId === "inv1" && a.por === "VALOR_VENCIMENTO"));
+  check("1001 ajusta vencimento + boleto", k("ATUALIZAR").some((a) => a.invoiceId === "inv1" && a.dueDate === "2026-12-12" && a.boletoUrl));
+  check("1002 liga em inv2 pelo ULTRA:931", k("VINCULAR").some((a) => a.blingId === "1002" && a.invoiceId === "inv2" && a.por === "ULTRA_DOC"));
+  check("1002 ajusta valor 300→320", k("ATUALIZAR").some((a) => a.invoiceId === "inv2" && a.amountCents === 32000));
+  check("1003 baixa 100 em 06/12 Sicoob", k("BAIXAR").some((a) => a.invoiceId === "inv3" && a.pay.amountCents === 10000 && a.pay.paidAt.startsWith("2026-12-06") && a.pay.account === "Sicoob"));
+  check("1004 cancela inv4", k("CANCELAR").some((a) => a.invoiceId === "inv4"));
+  check("1005 pago no GoHub e aberto no Bling → revisar (sem estorno)", fp.review.some((r) => r.blingId === "1005") && !fp.actions.some((a: any) => a.invoiceId === "inv5" && a.kind !== "ATUALIZAR"));
+  check("1006 cria com contrato svc1", k("CRIAR").some((a) => a.blingId === "1006" && a.clientServiceId === "svc1" && a.thenPay === null));
+  check("1007 sem cliente (x1)", fp.semCliente.some((s) => s.blingContatoId === "x1" && s.contas === 1));
+  check("1008 cria + baixa parcial 250", k("CRIAR").some((a) => a.blingId === "1008" && a.thenPay?.amountCents === 25000));
+  check("1009 duas candidatas → revisar, não liga", fp.review.some((r) => r.blingId === "1009") && !fp.actions.some((a: any) => a.blingId === "1009"));
+  check("inv6 ligada a BLING:1999 que sumiu → revisar", fp.review.some((r) => r.blingId === "1999"));
+  check("NFS-e 1100 anexa em inv1", k("NOTA").some((a) => a.invoiceId === "inv1" && a.url.includes("1100")));
+  check("amostra crua preenchida", !!fp.amostra?.contaLista && !!fp.amostra?.contaDetalhe);
+
+  // ── Sync de verdade ──
+  const rep = await runBlingSync("azz", "manual");
+  const I = (id: string) => invoices.find((i) => i.id === id)!;
+  console.log("  resultado:", JSON.stringify(rep.financeiro));
+  check("sem erros", (rep.financeiro?.erros.length ?? 1) === 0, rep.financeiro?.erros);
+  check("A vinculado", companies.find((c) => c.id === "A")!.blingContactId === "a1");
+  check("C1/C2 não vinculados", !companies.find((c) => c.id === "C1")!.blingContactId && !companies.find((c) => c.id === "C2")!.blingContactId);
+  check("nenhuma empresa criada", companies.length === 6);
+  check("inv1 = BLING:1001, venc 12/12, boleto, NFS-e", I("inv1").externalId === "BLING:1001" && I("inv1").dueDate.toISOString().startsWith("2026-12-12") && I("inv1").boletoUrl === "https://boleto/1001" && I("inv1").invoiceUrl?.includes("1100"), I("inv1"));
+  check("inv2 = BLING:1002 e 320,00", I("inv2").externalId === "BLING:1002" && I("inv2").amountCents === 32000, I("inv2"));
+  check("inv3 PAGO em 06/12", I("inv3").status === "PAGO" && I("inv3").paidCents === 10000 && I("inv3").paidAt.toISOString().startsWith("2026-12-06"), I("inv3"));
+  check("inv4 CANCELADO com motivo", I("inv4").status === "CANCELADO" && /Bling/.test(I("inv4").cancelReason), I("inv4"));
+  check("inv5 continua PAGO", I("inv5").status === "PAGO");
+  const n1006 = invoices.find((i) => i.externalId === "BLING:1006");
+  check("1006 criada: provider bling, competência 2026-12, svc1", !!n1006 && n1006.provider === "bling" && n1006.referenceMonth === "2026-12" && n1006.clientServiceId === "svc1", n1006);
+  const n1008 = invoices.find((i) => i.externalId === "BLING:1008");
+  check("1008 criada ABERTA com 250 recebido (saldo 150)", !!n1008 && n1008.status === "ABERTO" && n1008.paidCents === 25000, n1008);
+  check("inv7/inv8 intocadas", !I("inv7").externalId && !I("inv8").externalId);
+  check("histórico gravado como Integração Bling", logs.length > 0 && logs.every((l) => l.userName === "Integração Bling"), logs.map((l) => l.userName));
+  check("relatório salvo na integração", !!integ.lastSyncReport && integ.lastSyncStatus === "ok", integ.lastSyncStatus);
+
+  // ── 2ª rodada: idempotente ──
+  const before = JSON.stringify(invoices);
+  const logsBefore = logs.length;
+  const rep2 = await runBlingSync("azz", "manual");
+  const f2 = rep2.financeiro!;
+  check("2ª rodada não muda nada", JSON.stringify(invoices) === before && logs.length === logsBefore, { f2, newLogs: logs.slice(logsBefore) });
+  check("2ª rodada: zero criadas/baixadas", f2.criadas === 0 && f2.baixadas === 0 && f2.vinculadas === 0, f2);
+
+  // ── Boleto com vários serviços (cliente G) ──
+  const { invoiceParts, billedServiceIds } = await import("../src/lib/invoice-split");
+  const { updateInvoice } = await import("../src/lib/invoice-ops");
+  companies.push({ id: "G", name: "Clínica G", tradeName: null, parentCompanyId: "azz", document: "444", blingContactId: "g1" });
+  contatos.push({ id: "g1", nome: "CLINICA G", numeroDocumento: "444", situacao: "A" });
+  const g = (o: Row) => svc({ clientCompanyId: "G", billingGroup: "Boleto único", ...o });
+  services.push(
+    g({ id: "cons", label: "Consultoria", amountCents: 149000 }),
+    g({ id: "gohub", label: "GoHub", amountCents: 34900, billingGroup: " boleto ÚNICO " }),
+    g({ id: "mkt", label: "Marketing", amountCents: 166100 }),
+    g({ id: "velho", label: "Encerrado", amountCents: 5000, endedAt: D("2026-11-30") }),
+    svc({ id: "hosp", clientCompanyId: "G", label: "Hospedagem", amountCents: 14500 }),
+  );
+  invoices.push(
+    inv({ id: "gJan", clientCompanyId: "G", description: "Já existia", amountCents: 350000, dueDate: D("2027-01-27"), referenceMonth: "2027-01" }),
+    inv({ id: "gFev", clientCompanyId: "G", description: "Ligada só na consultoria", amountCents: 350000, dueDate: D("2027-02-27"), referenceMonth: "2027-02", clientServiceId: "cons" }),
+  );
+  const conta = (id: number, venc: string, valor: number, o: Row = {}) => contas.push({ id, situacao: 1, vencimento: venc, valor, contato: { id: "g1" }, historico: `G ${id}`, ...o });
+  conta(2001, "2026-12-27", 3500);
+  conta(2002, "2026-12-20", 145);
+  conta(2003, "2026-12-22", 349); // avulsa com o valor de UM serviço do grupo
+  conta(2004, "2027-01-27", 3500);
+  conta(2005, "2027-02-27", 3500);
+  conta(2006, "2027-03-27", 3400); // não bate
+  const run = () => runBlingSync("azz", "manual");
+  const byExt = (n: number) => invoices.find((i) => i.externalId === `BLING:${n}`)!;
+  const split = (n: number) => itemsOf(byExt(n).id).map((i) => `${i.clientServiceId}:${i.amountCents}`).join(" ");
+  const CHEIO = "cons:149000 gohub:34900 mkt:166100";
+  const somaOk = () => invoices.every((i) => { const it = itemsOf(i.id); return it.length === 0 || (it.reduce((n, x) => n + x.amountCents, 0) === i.amountCents && !i.clientServiceId); });
+
+  const gp = (await previewBling("azz")).financeiro!;
+  check("preview mostra a divisão e não grava", items.length === 0 && (gp.actions.find((a: any) => a.blingId === "2001") as any)?.items.length === 3);
+  let r = await run();
+  check("sem erros com divisão", r.financeiro!.erros.length === 0, r.financeiro!.erros);
+  check("3.500 vira UMA cobrança dividida em 3", invoices.filter((i) => i.externalId === "BLING:2001").length === 1 && split(2001) === CHEIO && byExt(2001).clientServiceId === null, split(2001));
+  check("hospedagem (sem grupo) liga direto no serviço", byExt(2002).clientServiceId === "hosp" && split(2002) === "");
+  check("avulsa de 349 não vira 'GoHub'", byExt(2003).clientServiceId === null && split(2003) === "");
+  check("avulsa com boleto do mês no lugar não pede revisão", !r.revisar.some((x) => x.blingId === "2003"), r.revisar);
+  check("cobrança que já existia é ligada e dividida", byExt(2004).id === "gJan" && split(2004) === CHEIO);
+  check("aberta ligada a um serviço só é redividida", byExt(2005).id === "gFev" && split(2005) === CHEIO && byExt(2005).clientServiceId === null);
+  check("3.400 não bate: entra sem divisão e vai pra revisão", split(2006) === "" && r.revisar.some((x) => x.blingId === "2006" && /Boleto único/.test(x.motivo)), r.revisar);
+  check("fila: os 3 serviços contam como faturados em dez", ["cons", "gohub", "mkt", "hosp"].every((s) => billedServiceIds(invoices.filter((i) => i.referenceMonth === "2026-12").map((i) => ({ clientServiceId: i.clientServiceId, items: itemsOf(i.id) as any }))).has(s)));
+
+  const b4 = JSON.stringify([invoices, items]);
+  await run();
+  check("repetir o sync não muda a divisão", JSON.stringify([invoices, items]) === b4);
+
+  // Reajuste do serviço não mexe no que já foi cobrado
+  services.find((s) => s.id === "cons")!.amountCents = 160000;
+  await run();
+  check("reajuste não muda meses já cobrados", split(2001) === CHEIO && split(2004) === CHEIO);
+  // O valor da conta mudou no Bling: refaz com os valores novos
+  contas.find((c) => c.id === 2004)!.valor = 3610;
+  contas.find((c) => c.id === 2005)!.valor = 3000;
+  r = await run();
+  check("conta reajustada no Bling é redividida", byExt(2004).amountCents === 361000 && split(2004) === "cons:160000 gohub:34900 mkt:166100", split(2004));
+  check("valor novo que não bate perde a divisão e vai pra revisão", byExt(2005).amountCents === 300000 && split(2005) === "" && r.revisar.some((x) => x.blingId === "2005"), r.revisar);
+  check("soma dos itens = valor da cobrança, sempre", somaOk());
+
+  // Recebimentos
+  borderos["90"] = { id: 90, data: "2026-12-28", pagamentos: [{ contato: { id: "g1" }, valorPago: 1000 }] };
+  Object.assign(contas.find((c) => c.id === 2001)!, { situacao: 3, borderos: [90] });
+  await run();
+  const parts = (n: number) => invoiceParts({ ...(byExt(n) as any), items: itemsOf(byExt(n).id) });
+  let p = parts(2001);
+  check("parcial de 1.000 repartido sem sobrar centavo", p.parts.map((x) => x.receivedCents).join() === "42572,9971,47457" && p.parts.reduce((n, x) => n + x.receivedCents, 0) === 100000, p.parts);
+  borderos["91"] = { id: 91, data: "2026-12-30", pagamentos: [{ contato: { id: "g1" }, valorPago: 2512.34 }] };
+  Object.assign(contas.find((c) => c.id === 2001)!, { situacao: 2, borderos: [90, 91] });
+  await run();
+  p = parts(2001);
+  check("quitado com juros: cada serviço recebe o seu, juros à parte", byExt(2001).status === "PAGO" && p.parts.every((x) => x.receivedCents === x.amountCents) && p.extraCents === 1234, p);
+
+  // Desconto: recebeu 3.400 de 3.610 e a diferença foi perdoada na cobrança
+  borderos["92"] = { id: 92, data: "2027-01-27", pagamentos: [{ contato: { id: "g1" }, valorPago: 3400 }] };
+  Object.assign(contas.find((c) => c.id === 2004)!, { situacao: 2, borderos: [92] });
+  r = await run();
+  check("recebido a menos fica aberto e vai pra revisão", byExt(2004).status === "ABERTO" && r.revisar.some((x) => x.blingId === "2004"));
+  await updateInvoice({ agencyId: "azz", invoiceId: byExt(2004).id, amountCents: 340000, actor: { name: "Integração Bling" }, source: "teste" });
+  p = parts(2004);
+  check("diferença perdoada: desconto proporcional, soma 3.400", byExt(2004).status === "PAGO" && itemsOf(byExt(2004).id).length === 3 && p.parts.reduce((n, x) => n + x.receivedCents, 0) === 340000 && somaOk(), p);
+
+  // Cancelada e refeita no Bling na mesma rodada; serviço ignorado no mês
+  services.find((s) => s.id === "cons")!.amountCents = 149000;
+  conta(2010, "2027-04-27", 3500);
+  await run();
+  contas.find((c) => c.id === 2010)!.situacao = 5;
+  conta(2011, "2027-04-28", 3500);
+  skips.push({ clientServiceId: "gohub", month: "2027-05" });
+  conta(2012, "2027-05-27", 3151);
+  conta(2013, "2027-06-27", 3500);
+  conta(2014, "2027-06-28", 3500);
+  r = await run();
+  check("cancelada e refeita: a nova leva a divisão", byExt(2010).status === "CANCELADO" && split(2011) === CHEIO, split(2011));
+  check("serviço ignorado no mês sai da soma", split(2012) === "cons:149000 mkt:166100", split(2012));
+  check("boleto repetido no mês não divide duas vezes", split(2013) === CHEIO && split(2014) === "" && r.revisar.some((x) => x.blingId === "2014" && /repetida/.test(x.motivo)), r.revisar);
+  check("soma dos itens = valor da cobrança no fim de tudo", somaOk());
+
+  console.log(fails ? `\n${fails} FALHA(S)` : "\nTudo certo.");
+  process.exit(fails ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

@@ -2393,6 +2393,15 @@ model BlingIntegration {
   lastClientsSynced  Int       @default(0)
   lastInvoicesSynced Int       @default(0)
 
+  // Sync automático (cron) só roda com isto ligado. Conectar NÃO liga: o
+  // primeiro uso é sempre pela pré-visualização, conferida antes.
+  autoSync       Boolean   @default(false)
+  // Data de corte do financeiro: só contas a receber com vencimento a partir
+  // daqui entram no GoHub. Sem data, o financeiro não sincroniza.
+  financeCutoff  DateTime?
+  // Resumo do último sync (contagens + itens pra revisar), mostrado na tela.
+  lastSyncReport Json?
+
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   createdById String?
@@ -4590,6 +4599,10 @@ model ClientService {
   // não por cliente: o mesmo cliente tem hospedagem (não bonifica) e gestão de
   // mídias (bonifica). Desligado, sai das listas da aba Bonificação todo mês.
   bonusEligible Boolean @default(true)
+  // Boleto em que este serviço é cobrado. Serviços do MESMO cliente com o mesmo
+  // nome aqui saem juntos, numa cobrança só, dividida em ClientInvoiceItem.
+  // Nulo = boleto próprio. Regras em src/lib/invoice-split.ts.
+  billingGroup  String?
 
   // Origem do cadastro, mesmo padrão da ClientInvoice. Serve pra idempotência
   // da importação: reimportar a lista do ClickUp atualiza o contrato existente
@@ -4610,6 +4623,7 @@ model ClientService {
   projectId String?
 
   invoices     ClientInvoice[] // cobranças ligadas a este serviço
+  invoiceItems ClientInvoiceItem[] // partes deste serviço em boletos com vários serviços
   bonuses      Bonus[] // bonificações geradas por este contrato, por competência
   billingSkips BillingSkip[] // competências em que foi ignorado na fila
 
@@ -4725,6 +4739,10 @@ model ClientInvoice {
   installment  Int?
   installments Int?
 
+  // Divisão por serviço, quando o boleto cobra vários (nesse caso
+  // clientServiceId fica nulo). A soma dos itens é sempre igual a amountCents.
+  items ClientInvoiceItem[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -4736,6 +4754,29 @@ model ClientInvoice {
   // não dá pra expressar índice parcial no schema Prisma.
   @@index([provider, externalId])
   @@index([externalId])
+}
+
+// Parte de uma cobrança que pertence a um serviço. Só existe em boleto com
+// vários serviços (ver ClientService.billingGroup). Nome e valor ficam
+// CONGELADOS aqui: reajustar ou apagar o serviço não muda os meses passados.
+// O recebido de cada parte não é gravado — sai de invoiceParts(), em
+// src/lib/invoice-split.ts, proporcional ao que entrou na cobrança.
+model ClientInvoiceItem {
+  id              String         @id @default(cuid())
+  invoice         ClientInvoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  invoiceId       String
+  clientService   ClientService? @relation(fields: [clientServiceId], references: [id], onDelete: SetNull)
+  clientServiceId String?
+
+  label       String // rótulo do serviço na hora da cobrança
+  serviceName String? // nome no catálogo na hora da cobrança (agrupa o histórico)
+  amountCents Int
+  order       Int     @default(0)
+
+  createdAt DateTime @default(now())
+
+  @@index([invoiceId])
+  @@index([clientServiceId])
 }
 
 // Venda fechada — a ponte que faltava entre o CRM e o Financeiro.

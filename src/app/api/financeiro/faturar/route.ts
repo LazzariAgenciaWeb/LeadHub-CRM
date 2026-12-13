@@ -2,7 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { getEffectiveSession } from "@/lib/effective-session";
 import { prisma } from "@/lib/prisma";
 import { can } from "@/lib/permissions";
-import { dueInMonth, monthRange } from "@/app/(admin)/financeiro/lib";
+import { dueInMonth } from "@/app/(admin)/financeiro/lib";
+import { SPLIT_SERVICE_SELECT, billedServiceIds, billingGroupKey } from "@/lib/invoice-split";
+import { blingBilledClients, comesFromBling } from "@/lib/bling-billing-lock";
 
 /**
  * POST /api/financeiro/faturar
@@ -15,6 +17,10 @@ import { dueInMonth, monthRange } from "@/app/(admin)/financeiro/lib";
  * Sem `serviceIds`, fatura TODOS os pendentes do mês. Idempotente: contrato
  * que já tem cobrança na competência é pulado, então repetir a ação não
  * duplica nada (e serve de conferência — devolve quantos ficaram de fora).
+ *
+ * Serviços que saem no mesmo boleto (billingGroup) viram UMA cobrança com a
+ * divisão dentro; marcar um deles lança o boleto inteiro. Cliente que já é
+ * cobrado pelo Bling é pulado — a cobrança dele chega pelo sync.
  */
 export async function POST(req: NextRequest) {
   const session = await getEffectiveSession();
@@ -64,17 +70,13 @@ export async function POST(req: NextRequest) {
         clientCompanyId: { in: clientIds },
         isRecurring: true,
         status: "ATIVO",
-        ...(onlyIds ? { id: { in: onlyIds } } : {}),
       },
-      select: {
-        id: true, label: true, amountCents: true, billingCycle: true,
-        renewsAt: true, isRecurring: true, clientCompanyId: true, status: true,
-        billingDay: true, startedAt: true, endedAt: true,
-      },
+      orderBy: [{ order: "asc" }, { createdAt: "asc" }],
+      select: { ...SPLIT_SERVICE_SELECT, billingDay: true },
     }),
     prisma.clientInvoice.findMany({
       where: { clientCompanyId: { in: clientIds }, referenceMonth: month, status: { not: "CANCELADO" } },
-      select: { clientServiceId: true },
+      select: { clientServiceId: true, items: { select: { clientServiceId: true } } },
     }),
     // Ignorados desta competência: nem o "Faturar todos" passa por cima —
     // ignorar com motivo e o lote cobrar mesmo assim seria pior que não ter
@@ -85,53 +87,101 @@ export async function POST(req: NextRequest) {
     }),
   ]);
 
-  const jaFaturado = new Set(existing.map((i) => i.clientServiceId).filter(Boolean) as string[]);
+  const jaFaturado = billedServiceIds(existing);
   const ignorados = new Set(skips.map((s) => s.clientServiceId));
 
   // Mesmo filtro da tela: só contrato com valor e devido nesta competência.
-  const alvo = contracts.filter(
+  const devidos = contracts.filter(
     (c) => !!c.amountCents && dueInMonth(c, month) && !jaFaturado.has(c.id) && !ignorados.has(c.id),
   );
-  const skipped = contracts.length - alvo.length;
 
-  if (alvo.length === 0) {
-    return NextResponse.json({ created: 0, skipped, totalCents: 0 });
+  // Um boleto por serviço, ou por grupo de serviços do mesmo cliente.
+  const boletos = new Map<string, typeof devidos>();
+  for (const c of devidos) {
+    const grupo = billingGroupKey(c.billingGroup);
+    const key = grupo ? `${c.clientCompanyId}|${grupo}` : c.id;
+    boletos.set(key, [...(boletos.get(key) ?? []), c]);
   }
 
-  const result = await prisma.clientInvoice.createMany({
-    data: alvo.map((c) => ({
-      clientCompanyId: c.clientCompanyId,
-      clientServiceId: c.id,
-      description: c.label,
-      referenceMonth: month,
-      amountCents: c.amountCents ?? 0,
-      dueDate: dueDateFor(c.billingDay),
-      status: "ABERTO",
-      provider: "manual",
-    })),
-  });
+  const locks = await blingBilledClients(clientIds);
+  const pedidos = [...boletos.values()].filter((b) => !onlyIds || b.some((c) => onlyIds.includes(c.id)));
+  const alvo = pedidos
+    .map((servicos) => {
+      const dia = servicos.find((c) => c.billingDay)?.billingDay ?? null;
+      return {
+        servicos,
+        clientCompanyId: servicos[0].clientCompanyId,
+        description: servicos.map((c) => c.label).join(" + "),
+        amountCents: servicos.reduce((n, c) => n + (c.amountCents ?? 0), 0),
+        dueDate: dueDateFor(dia),
+      };
+    })
+    .filter((b) => !comesFromBling(locks, b.clientCompanyId, b.dueDate));
+  const doBling = pedidos.length - alvo.length;
+  const skipped = Math.max(0, (onlyIds ? onlyIds.length : contracts.length) - alvo.reduce((n, b) => n + b.servicos.length, 0));
 
-  // Trilha: uma linha por cobrança lançada, no cliente certo — é o que
+  if (alvo.length === 0) {
+    if (onlyIds && doBling > 0) {
+      return NextResponse.json(
+        { error: "Este cliente é cobrado pelo Bling: a cobrança aparece aqui sozinha depois de gerada lá." },
+        { status: 409 },
+      );
+    }
+    return NextResponse.json({ created: 0, skipped, doBling, totalCents: 0 });
+  }
+
+  const criadas = await prisma.$transaction(
+    alvo.map((b) =>
+      prisma.clientInvoice.create({
+        data: {
+          clientCompanyId: b.clientCompanyId,
+          clientServiceId: b.servicos.length === 1 ? b.servicos[0].id : null,
+          description: b.description,
+          referenceMonth: month,
+          amountCents: b.amountCents,
+          dueDate: b.dueDate,
+          status: "ABERTO",
+          provider: "manual",
+          ...(b.servicos.length > 1 && {
+            items: {
+              create: b.servicos.map((c, order) => ({
+                clientServiceId: c.id, label: c.label, serviceName: c.service?.name ?? null, amountCents: c.amountCents ?? 0, order,
+              })),
+            },
+          }),
+        },
+        select: { id: true },
+      }),
+    ),
+  );
+
+  // Trilha: uma linha por contrato lançado, no cliente certo — é o que
   // responde "quem faturou isso e quando" na conferência.
   const userName = (session.user as any)?.name ?? (session.user as any)?.email ?? null;
   await prisma.financeLog
     .createMany({
-      data: alvo.map((c) => ({
-        companyId: agencyId ?? "GLOBAL",
-        clientCompanyId: c.clientCompanyId,
-        entity: "COBRANCA",
-        entityId: c.id,
-        action: "FATURADO",
-        description: `Lote de ${month}`,
-        meta: { contrato: c.label, competencia: month, valorCents: c.amountCents ?? 0 },
-        userName,
-      })),
+      data: alvo.flatMap((b) =>
+        b.servicos.map((c) => ({
+          companyId: agencyId ?? "GLOBAL",
+          clientCompanyId: c.clientCompanyId,
+          entity: "COBRANCA",
+          entityId: c.id,
+          action: "FATURADO",
+          description: `Lote de ${month}`,
+          meta: {
+            contrato: c.label, competencia: month, valorCents: c.amountCents ?? 0,
+            ...(b.servicos.length > 1 && { boleto: b.description, boletoCents: b.amountCents }),
+          },
+          userName,
+        })),
+      ),
     })
     .catch((e) => console.error("[finance-log lote]", e));
 
   return NextResponse.json({
-    created: result.count,
+    created: criadas.length,
     skipped,
-    totalCents: alvo.reduce((n, c) => n + (c.amountCents ?? 0), 0),
+    doBling,
+    totalCents: alvo.reduce((n, b) => n + b.amountCents, 0),
   });
 }

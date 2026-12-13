@@ -8,6 +8,7 @@ import {
   ChevronLeft, ChevronRight, Check, ArrowRight, Info, Wallet,
 } from "lucide-react";
 import FinanceiroTabs from "../FinanceiroTabs";
+import { billingGroupKey } from "@/lib/invoice-split";
 import { brlFromCents, CYCLE_LABEL, monthLabel, type Cycle } from "../lib";
 
 export interface LancamentosData {
@@ -21,6 +22,10 @@ export interface LancamentosData {
     amountCents: number; cycle: string;
     /** Dia do vencimento combinado no contrato. Null = usa o dia do lote. */
     billingDay: number | null;
+    /** Boleto que este serviço divide com outros do mesmo cliente. */
+    grupo: string | null;
+    /** Cobrado pelo Bling: aparece pra acompanhar, mas não se fatura aqui. */
+    doBling: boolean;
     /** Particularidades da cobrança deste cliente (NF no mês, Pix, avisar…). */
     obs: string | null;
     /** Telefone (só dígitos) do contato financeiro — atalho pro WhatsApp. */
@@ -147,7 +152,7 @@ export default function LancamentosPanel({ data }: { data: LancamentosData }) {
     try {
       const raw = localStorage.getItem(storageKey);
       const ids = raw ? (JSON.parse(raw) as string[]) : [];
-      const validos = new Set(data.pendentes.map((p) => p.id));
+      const validos = new Set(data.pendentes.filter((p) => !p.doBling).map((p) => p.id));
       setSelecionados(new Set(ids.filter((id) => validos.has(id))));
     } catch {
       setSelecionados(new Set());
@@ -162,13 +167,20 @@ export default function LancamentosPanel({ data }: { data: LancamentosData }) {
       // navegador sem storage (aba privada restrita) — segue só em memória
     }
   }, [selecionados, storageKey]);
-  const toggle = (id: string) =>
+  // Boleto com vários serviços é lançado inteiro: marcar um marca os outros.
+  const toggle = (id: string) => {
+    const alvo = data.pendentes.find((p) => p.id === id);
+    const grupo = billingGroupKey(alvo?.grupo);
+    const ids = grupo
+      ? data.pendentes.filter((p) => p.clienteId === alvo!.clienteId && billingGroupKey(p.grupo) === grupo).map((p) => p.id)
+      : [id];
     setSelecionados((prev) => {
       const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
+      const marcar = !prev.has(id);
+      ids.forEach((x) => (marcar ? next.add(x) : next.delete(x)));
       return next;
     });
+  };
   const marcados = data.pendentes.filter((p) => selecionados.has(p.id));
   const totalMarcadoCents = marcados.reduce((n, p) => n + p.amountCents, 0);
   // "Selecionar todos" opera sobre o VISÍVEL — buscar "clínica" e selecionar
@@ -182,8 +194,11 @@ export default function LancamentosPanel({ data }: { data: LancamentosData }) {
         .toLowerCase()
         .includes(busca.trim().toLowerCase()),
   );
+  const faturaveis = data.pendentes.filter((p) => !p.doBling);
+  const doBlingQtd = data.pendentes.length - faturaveis.length;
+  const selecionaveis = pendentesVisiveis.filter((p) => !p.doBling);
   const todosMarcados =
-    pendentesVisiveis.length > 0 && pendentesVisiveis.every((p) => selecionados.has(p.id));
+    selecionaveis.length > 0 && selecionaveis.every((p) => selecionados.has(p.id));
 
   /**
    * `competencia` permite lançar numa competência ANTERIOR — é assim que se
@@ -434,7 +449,12 @@ export default function LancamentosPanel({ data }: { data: LancamentosData }) {
 
         {/* Fechamento do mês: lança tudo de uma vez e depois confere o que
             sobrou na própria lista. Idempotente — repetir não duplica. */}
-        {data.pendentes.length > 0 && (
+        {doBlingQtd > 0 && (
+          <p className="text-xs text-indigo-300/90 mb-3">
+            {doBlingQtd} serviço(s) são cobrados pelo Bling: a cobrança aparece aqui sozinha depois de gerada lá.
+          </p>
+        )}
+        {faturaveis.length > 0 && (
           <div className="mb-3 flex flex-wrap items-end gap-2 pb-3 border-b border-[#1e2d45]">
             <label className="flex flex-col gap-1">
               <span className="text-[11px] text-slate-500">Vencimento (dia)</span>
@@ -457,7 +477,7 @@ export default function LancamentosPanel({ data }: { data: LancamentosData }) {
                 ? "Lançando…"
                 : marcados.length > 0
                   ? `Faturar selecionados (${marcados.length}) · ${brlFromCents(totalMarcadoCents)}`
-                  : `Faturar todos (${data.pendentes.length})`}
+                  : `Faturar todos (${faturaveis.length})`}
             </button>
             <label className="flex items-center gap-1.5 text-[11px] text-slate-500 cursor-pointer select-none">
               <input
@@ -466,8 +486,8 @@ export default function LancamentosPanel({ data }: { data: LancamentosData }) {
                 onChange={() =>
                   setSelecionados((prev) => {
                     const next = new Set(prev);
-                    if (todosMarcados) pendentesVisiveis.forEach((p) => next.delete(p.id));
-                    else pendentesVisiveis.forEach((p) => next.add(p.id));
+                    if (todosMarcados) selecionaveis.forEach((p) => next.delete(p.id));
+                    else selecionaveis.forEach((p) => next.add(p.id));
                     return next;
                   })
                 }
@@ -520,6 +540,7 @@ export default function LancamentosPanel({ data }: { data: LancamentosData }) {
                   type="checkbox"
                   checked={selecionados.has(p.id)}
                   onChange={() => toggle(p.id)}
+                  disabled={p.doBling}
                   className="accent-amber-500 w-3.5 h-3.5 flex-shrink-0"
                   aria-label={`Selecionar ${p.cliente} — ${p.label}`}
                 />
@@ -534,6 +555,7 @@ export default function LancamentosPanel({ data }: { data: LancamentosData }) {
                       {" · vence dia "}{p.billingDay ?? (dueDay || "10")}
                       {!p.billingDay && " (padrão)"}
                     </span>
+                    {p.grupo && <span className="text-indigo-300/80"> · boleto: {p.grupo}</span>}
                     {p.site && (
                       <span className="text-indigo-400/60">
                         {" · "}{p.site.replace(/^https?:\/\//, "").replace(/\/$/, "")}
@@ -590,14 +612,20 @@ export default function LancamentosPanel({ data }: { data: LancamentosData }) {
                       </Link>
                     )}
                     {/* Lançar só este contrato — quando o mês não fecha em bloco. */}
-                    <button
-                      onClick={() => faturar([p.id])}
-                      disabled={faturando}
-                      title="Lançar a cobrança deste contrato"
-                      className="px-2 py-1 rounded-md text-[11px] font-medium bg-white/5 text-slate-400 hover:bg-amber-500/15 hover:text-amber-300 disabled:opacity-40 transition-colors"
-                    >
-                      Faturar
-                    </button>
+                    {p.doBling ? (
+                      <span className="px-2 py-1 text-[11px] text-indigo-300/80" title="Este cliente é cobrado pelo Bling. A cobrança chega aqui pela sincronização.">
+                        vem do Bling
+                      </span>
+                    ) : (
+                      <button
+                        onClick={() => faturar([p.id])}
+                        disabled={faturando}
+                        title={p.grupo ? `Lançar o boleto "${p.grupo}" inteiro` : "Lançar a cobrança deste contrato"}
+                        className="px-2 py-1 rounded-md text-[11px] font-medium bg-white/5 text-slate-400 hover:bg-amber-500/15 hover:text-amber-300 disabled:opacity-40 transition-colors"
+                      >
+                        Faturar
+                      </button>
+                    )}
                     <button
                       onClick={() => { setIgnorando(p.id); setMotivoIgnorar(""); }}
                       disabled={faturando}

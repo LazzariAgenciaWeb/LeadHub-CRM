@@ -27,6 +27,7 @@ export async function POST(req: NextRequest) {
     where: { companyId },
     data: {
       status: "DISCONNECTED",
+      autoSync: false, // reconectar não volta a sincronizar sozinho
       accessTokenEnc: null,
       refreshTokenEnc: null,
       tokenExpiresAt: null,

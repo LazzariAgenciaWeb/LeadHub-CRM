@@ -621,6 +621,11 @@ export type FinanceLog = $Result.DefaultSelection<Prisma.$FinanceLogPayload>
  */
 export type ClientInvoice = $Result.DefaultSelection<Prisma.$ClientInvoicePayload>
 /**
+ * Model ClientInvoiceItem
+ * 
+ */
+export type ClientInvoiceItem = $Result.DefaultSelection<Prisma.$ClientInvoiceItemPayload>
+/**
  * Model Sale
  * 
  */
@@ -3026,6 +3031,16 @@ export class PrismaClient<
   get clientInvoice(): Prisma.ClientInvoiceDelegate<ExtArgs>;
 
   /**
+   * `prisma.clientInvoiceItem`: Exposes CRUD operations for the **ClientInvoiceItem** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ClientInvoiceItems
+    * const clientInvoiceItems = await prisma.clientInvoiceItem.findMany()
+    * ```
+    */
+  get clientInvoiceItem(): Prisma.ClientInvoiceItemDelegate<ExtArgs>;
+
+  /**
    * `prisma.sale`: Exposes CRUD operations for the **Sale** model.
     * Example usage:
     * ```ts
@@ -3905,6 +3920,7 @@ export namespace Prisma {
     BillingSkip: 'BillingSkip',
     FinanceLog: 'FinanceLog',
     ClientInvoice: 'ClientInvoice',
+    ClientInvoiceItem: 'ClientInvoiceItem',
     Sale: 'Sale',
     BonusClosure: 'BonusClosure',
     Bonus: 'Bonus',
@@ -3952,7 +3968,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "user" | "assistantNote" | "assistantDigestItem" | "assistantNoteEvent" | "assistantTurn" | "assistantPendingAction" | "quickReply" | "vaultEmailChallenge" | "vaultTrustedSession" | "userGoogleConnection" | "company" | "campaign" | "trackingLink" | "clickEvent" | "lead" | "tag" | "leadTag" | "customFieldDef" | "leadCustomValue" | "companyCustomFieldDef" | "companyCustomValue" | "task" | "leadComment" | "pipelineStageConfig" | "companyContact" | "whatsappInstance" | "message" | "keywordRule" | "setting" | "whatsappQuota" | "conversation" | "conversationNote" | "activity" | "ticket" | "ticketMessage" | "setor" | "setorEmailAccount" | "setorClickupList" | "projectTask" | "projectTaskAdjustment" | "projectService" | "projectTaskEvent" | "ticketAccessUser" | "projectAccessUser" | "projectTaskState" | "projectActivity" | "projectMember" | "projectMaterial" | "setorUser" | "setorInstance" | "companyAsset" | "companyCredential" | "credentialAccessLog" | "companySecureNote" | "secureNoteAccessLog" | "marketingIntegration" | "blingIntegration" | "cpanelIntegration" | "metaConversionConfig" | "metaConversionLog" | "instagramAccount" | "igAutomation" | "igAutomationRun" | "igAiReply" | "igConversation" | "igMessage" | "facebookPage" | "analyticsSnapshot" | "analyticsTopPage" | "analyticsTrafficSource" | "analyticsGeoData" | "analyticsEventDaily" | "analyticsEventParamDaily" | "marketingEventConfig" | "searchConsoleQuery" | "gbpInsight" | "gbpReview" | "gbpSearchKeyword" | "gbpProfileSnapshot" | "adCampaignDaily" | "adSearchTermDaily" | "adCreative" | "adCreativeDaily" | "subscription" | "businessHoursConfig" | "businessHoursInterval" | "reward" | "rewardRedemption" | "userScore" | "userBadge" | "scoreEvent" | "scoreRuleConfig" | "pushSubscription" | "userNotifPreferences" | "companyEmailConfig" | "emailTemplate" | "emailCampaign" | "emailRecipient" | "emailEvent" | "emailUnsubscribe" | "emailAccount" | "inboxEmail" | "emailDraft" | "inboxSenderRule" | "inboxEmailAttachment" | "inboxEmailTag" | "billingEvent" | "subscriptionAddon" | "coupon" | "couponRedemption" | "adminAuditLog" | "assistant" | "scheduledMessage" | "assistantRoute" | "aiUsageLog" | "service" | "clientService" | "billingSkip" | "financeLog" | "clientInvoice" | "sale" | "bonusClosure" | "bonus" | "monthlyTarget" | "videoCategory" | "videoCategoryRelease" | "video" | "timePunch" | "workScheduleDay" | "timeOffEntry" | "punchAdjustRequest" | "timesheetSignature" | "storageObject" | "clientLibraryItem" | "clientDocument" | "mcpOAuthClient" | "mcpOAuthCode" | "mcpAccessKey" | "mcpOAuthToken" | "internalIp" | "assistantRule" | "caldavRequestLog" | "bioPage" | "bioBlock" | "bioQuestion" | "bioSubmission" | "bioProgress" | "bioEvent" | "bioDomain" | "loginHandoff" | "workTimeEstimate" | "taskFlow"
+      modelProps: "user" | "assistantNote" | "assistantDigestItem" | "assistantNoteEvent" | "assistantTurn" | "assistantPendingAction" | "quickReply" | "vaultEmailChallenge" | "vaultTrustedSession" | "userGoogleConnection" | "company" | "campaign" | "trackingLink" | "clickEvent" | "lead" | "tag" | "leadTag" | "customFieldDef" | "leadCustomValue" | "companyCustomFieldDef" | "companyCustomValue" | "task" | "leadComment" | "pipelineStageConfig" | "companyContact" | "whatsappInstance" | "message" | "keywordRule" | "setting" | "whatsappQuota" | "conversation" | "conversationNote" | "activity" | "ticket" | "ticketMessage" | "setor" | "setorEmailAccount" | "setorClickupList" | "projectTask" | "projectTaskAdjustment" | "projectService" | "projectTaskEvent" | "ticketAccessUser" | "projectAccessUser" | "projectTaskState" | "projectActivity" | "projectMember" | "projectMaterial" | "setorUser" | "setorInstance" | "companyAsset" | "companyCredential" | "credentialAccessLog" | "companySecureNote" | "secureNoteAccessLog" | "marketingIntegration" | "blingIntegration" | "cpanelIntegration" | "metaConversionConfig" | "metaConversionLog" | "instagramAccount" | "igAutomation" | "igAutomationRun" | "igAiReply" | "igConversation" | "igMessage" | "facebookPage" | "analyticsSnapshot" | "analyticsTopPage" | "analyticsTrafficSource" | "analyticsGeoData" | "analyticsEventDaily" | "analyticsEventParamDaily" | "marketingEventConfig" | "searchConsoleQuery" | "gbpInsight" | "gbpReview" | "gbpSearchKeyword" | "gbpProfileSnapshot" | "adCampaignDaily" | "adSearchTermDaily" | "adCreative" | "adCreativeDaily" | "subscription" | "businessHoursConfig" | "businessHoursInterval" | "reward" | "rewardRedemption" | "userScore" | "userBadge" | "scoreEvent" | "scoreRuleConfig" | "pushSubscription" | "userNotifPreferences" | "companyEmailConfig" | "emailTemplate" | "emailCampaign" | "emailRecipient" | "emailEvent" | "emailUnsubscribe" | "emailAccount" | "inboxEmail" | "emailDraft" | "inboxSenderRule" | "inboxEmailAttachment" | "inboxEmailTag" | "billingEvent" | "subscriptionAddon" | "coupon" | "couponRedemption" | "adminAuditLog" | "assistant" | "scheduledMessage" | "assistantRoute" | "aiUsageLog" | "service" | "clientService" | "billingSkip" | "financeLog" | "clientInvoice" | "clientInvoiceItem" | "sale" | "bonusClosure" | "bonus" | "monthlyTarget" | "videoCategory" | "videoCategoryRelease" | "video" | "timePunch" | "workScheduleDay" | "timeOffEntry" | "punchAdjustRequest" | "timesheetSignature" | "storageObject" | "clientLibraryItem" | "clientDocument" | "mcpOAuthClient" | "mcpOAuthCode" | "mcpAccessKey" | "mcpOAuthToken" | "internalIp" | "assistantRule" | "caldavRequestLog" | "bioPage" | "bioBlock" | "bioQuestion" | "bioSubmission" | "bioProgress" | "bioEvent" | "bioDomain" | "loginHandoff" | "workTimeEstimate" | "taskFlow"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -12356,6 +12372,76 @@ export namespace Prisma {
           }
         }
       }
+      ClientInvoiceItem: {
+        payload: Prisma.$ClientInvoiceItemPayload<ExtArgs>
+        fields: Prisma.ClientInvoiceItemFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ClientInvoiceItemFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientInvoiceItemPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ClientInvoiceItemFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientInvoiceItemPayload>
+          }
+          findFirst: {
+            args: Prisma.ClientInvoiceItemFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientInvoiceItemPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ClientInvoiceItemFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientInvoiceItemPayload>
+          }
+          findMany: {
+            args: Prisma.ClientInvoiceItemFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientInvoiceItemPayload>[]
+          }
+          create: {
+            args: Prisma.ClientInvoiceItemCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientInvoiceItemPayload>
+          }
+          createMany: {
+            args: Prisma.ClientInvoiceItemCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ClientInvoiceItemCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientInvoiceItemPayload>[]
+          }
+          delete: {
+            args: Prisma.ClientInvoiceItemDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientInvoiceItemPayload>
+          }
+          update: {
+            args: Prisma.ClientInvoiceItemUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientInvoiceItemPayload>
+          }
+          deleteMany: {
+            args: Prisma.ClientInvoiceItemDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ClientInvoiceItemUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ClientInvoiceItemUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientInvoiceItemPayload>
+          }
+          aggregate: {
+            args: Prisma.ClientInvoiceItemAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateClientInvoiceItem>
+          }
+          groupBy: {
+            args: Prisma.ClientInvoiceItemGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ClientInvoiceItemGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ClientInvoiceItemCountArgs<ExtArgs>
+            result: $Utils.Optional<ClientInvoiceItemCountAggregateOutputType> | number
+          }
+        }
+      }
       Sale: {
         payload: Prisma.$SalePayload<ExtArgs>
         fields: Prisma.SaleFieldRefs
@@ -17468,12 +17554,14 @@ export namespace Prisma {
 
   export type ClientServiceCountOutputType = {
     invoices: number
+    invoiceItems: number
     bonuses: number
     billingSkips: number
   }
 
   export type ClientServiceCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     invoices?: boolean | ClientServiceCountOutputTypeCountInvoicesArgs
+    invoiceItems?: boolean | ClientServiceCountOutputTypeCountInvoiceItemsArgs
     bonuses?: boolean | ClientServiceCountOutputTypeCountBonusesArgs
     billingSkips?: boolean | ClientServiceCountOutputTypeCountBillingSkipsArgs
   }
@@ -17499,6 +17587,13 @@ export namespace Prisma {
   /**
    * ClientServiceCountOutputType without action
    */
+  export type ClientServiceCountOutputTypeCountInvoiceItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ClientInvoiceItemWhereInput
+  }
+
+  /**
+   * ClientServiceCountOutputType without action
+   */
   export type ClientServiceCountOutputTypeCountBonusesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: BonusWhereInput
   }
@@ -17508,6 +17603,37 @@ export namespace Prisma {
    */
   export type ClientServiceCountOutputTypeCountBillingSkipsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: BillingSkipWhereInput
+  }
+
+
+  /**
+   * Count Type ClientInvoiceCountOutputType
+   */
+
+  export type ClientInvoiceCountOutputType = {
+    items: number
+  }
+
+  export type ClientInvoiceCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    items?: boolean | ClientInvoiceCountOutputTypeCountItemsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ClientInvoiceCountOutputType without action
+   */
+  export type ClientInvoiceCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientInvoiceCountOutputType
+     */
+    select?: ClientInvoiceCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ClientInvoiceCountOutputType without action
+   */
+  export type ClientInvoiceCountOutputTypeCountItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ClientInvoiceItemWhereInput
   }
 
 
@@ -82035,6 +82161,8 @@ export namespace Prisma {
     lastError: string | null
     lastClientsSynced: number | null
     lastInvoicesSynced: number | null
+    autoSync: boolean | null
+    financeCutoff: Date | null
     createdAt: Date | null
     updatedAt: Date | null
     createdById: string | null
@@ -82052,6 +82180,8 @@ export namespace Prisma {
     lastError: string | null
     lastClientsSynced: number | null
     lastInvoicesSynced: number | null
+    autoSync: boolean | null
+    financeCutoff: Date | null
     createdAt: Date | null
     updatedAt: Date | null
     createdById: string | null
@@ -82069,6 +82199,9 @@ export namespace Prisma {
     lastError: number
     lastClientsSynced: number
     lastInvoicesSynced: number
+    autoSync: number
+    financeCutoff: number
+    lastSyncReport: number
     createdAt: number
     updatedAt: number
     createdById: number
@@ -82098,6 +82231,8 @@ export namespace Prisma {
     lastError?: true
     lastClientsSynced?: true
     lastInvoicesSynced?: true
+    autoSync?: true
+    financeCutoff?: true
     createdAt?: true
     updatedAt?: true
     createdById?: true
@@ -82115,6 +82250,8 @@ export namespace Prisma {
     lastError?: true
     lastClientsSynced?: true
     lastInvoicesSynced?: true
+    autoSync?: true
+    financeCutoff?: true
     createdAt?: true
     updatedAt?: true
     createdById?: true
@@ -82132,6 +82269,9 @@ export namespace Prisma {
     lastError?: true
     lastClientsSynced?: true
     lastInvoicesSynced?: true
+    autoSync?: true
+    financeCutoff?: true
+    lastSyncReport?: true
     createdAt?: true
     updatedAt?: true
     createdById?: true
@@ -82236,6 +82376,9 @@ export namespace Prisma {
     lastError: string | null
     lastClientsSynced: number
     lastInvoicesSynced: number
+    autoSync: boolean
+    financeCutoff: Date | null
+    lastSyncReport: JsonValue | null
     createdAt: Date
     updatedAt: Date
     createdById: string | null
@@ -82272,6 +82415,9 @@ export namespace Prisma {
     lastError?: boolean
     lastClientsSynced?: boolean
     lastInvoicesSynced?: boolean
+    autoSync?: boolean
+    financeCutoff?: boolean
+    lastSyncReport?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     createdById?: boolean
@@ -82290,6 +82436,9 @@ export namespace Prisma {
     lastError?: boolean
     lastClientsSynced?: boolean
     lastInvoicesSynced?: boolean
+    autoSync?: boolean
+    financeCutoff?: boolean
+    lastSyncReport?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     createdById?: boolean
@@ -82308,6 +82457,9 @@ export namespace Prisma {
     lastError?: boolean
     lastClientsSynced?: boolean
     lastInvoicesSynced?: boolean
+    autoSync?: boolean
+    financeCutoff?: boolean
+    lastSyncReport?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     createdById?: boolean
@@ -82337,6 +82489,9 @@ export namespace Prisma {
       lastError: string | null
       lastClientsSynced: number
       lastInvoicesSynced: number
+      autoSync: boolean
+      financeCutoff: Date | null
+      lastSyncReport: Prisma.JsonValue | null
       createdAt: Date
       updatedAt: Date
       createdById: string | null
@@ -82745,6 +82900,9 @@ export namespace Prisma {
     readonly lastError: FieldRef<"BlingIntegration", 'String'>
     readonly lastClientsSynced: FieldRef<"BlingIntegration", 'Int'>
     readonly lastInvoicesSynced: FieldRef<"BlingIntegration", 'Int'>
+    readonly autoSync: FieldRef<"BlingIntegration", 'Boolean'>
+    readonly financeCutoff: FieldRef<"BlingIntegration", 'DateTime'>
+    readonly lastSyncReport: FieldRef<"BlingIntegration", 'Json'>
     readonly createdAt: FieldRef<"BlingIntegration", 'DateTime'>
     readonly updatedAt: FieldRef<"BlingIntegration", 'DateTime'>
     readonly createdById: FieldRef<"BlingIntegration", 'String'>
@@ -146388,6 +146546,7 @@ export namespace Prisma {
     billingCycle: string | null
     billingDay: number | null
     bonusEligible: boolean | null
+    billingGroup: string | null
     externalId: string | null
     provider: string | null
     externalClientName: string | null
@@ -146413,6 +146572,7 @@ export namespace Prisma {
     billingCycle: string | null
     billingDay: number | null
     bonusEligible: boolean | null
+    billingGroup: string | null
     externalId: string | null
     provider: string | null
     externalClientName: string | null
@@ -146439,6 +146599,7 @@ export namespace Prisma {
     billingCycle: number
     billingDay: number
     bonusEligible: number
+    billingGroup: number
     externalId: number
     provider: number
     externalClientName: number
@@ -146478,6 +146639,7 @@ export namespace Prisma {
     billingCycle?: true
     billingDay?: true
     bonusEligible?: true
+    billingGroup?: true
     externalId?: true
     provider?: true
     externalClientName?: true
@@ -146503,6 +146665,7 @@ export namespace Prisma {
     billingCycle?: true
     billingDay?: true
     bonusEligible?: true
+    billingGroup?: true
     externalId?: true
     provider?: true
     externalClientName?: true
@@ -146529,6 +146692,7 @@ export namespace Prisma {
     billingCycle?: true
     billingDay?: true
     bonusEligible?: true
+    billingGroup?: true
     externalId?: true
     provider?: true
     externalClientName?: true
@@ -146642,6 +146806,7 @@ export namespace Prisma {
     billingCycle: string | null
     billingDay: number | null
     bonusEligible: boolean
+    billingGroup: string | null
     externalId: string | null
     provider: string | null
     externalClientName: string | null
@@ -146687,6 +146852,7 @@ export namespace Prisma {
     billingCycle?: boolean
     billingDay?: boolean
     bonusEligible?: boolean
+    billingGroup?: boolean
     externalId?: boolean
     provider?: boolean
     externalClientName?: boolean
@@ -146697,6 +146863,7 @@ export namespace Prisma {
     service?: boolean | ClientService$serviceArgs<ExtArgs>
     project?: boolean | ClientService$projectArgs<ExtArgs>
     invoices?: boolean | ClientService$invoicesArgs<ExtArgs>
+    invoiceItems?: boolean | ClientService$invoiceItemsArgs<ExtArgs>
     bonuses?: boolean | ClientService$bonusesArgs<ExtArgs>
     billingSkips?: boolean | ClientService$billingSkipsArgs<ExtArgs>
     _count?: boolean | ClientServiceCountOutputTypeDefaultArgs<ExtArgs>
@@ -146720,6 +146887,7 @@ export namespace Prisma {
     billingCycle?: boolean
     billingDay?: boolean
     bonusEligible?: boolean
+    billingGroup?: boolean
     externalId?: boolean
     provider?: boolean
     externalClientName?: boolean
@@ -146749,6 +146917,7 @@ export namespace Prisma {
     billingCycle?: boolean
     billingDay?: boolean
     bonusEligible?: boolean
+    billingGroup?: boolean
     externalId?: boolean
     provider?: boolean
     externalClientName?: boolean
@@ -146762,6 +146931,7 @@ export namespace Prisma {
     service?: boolean | ClientService$serviceArgs<ExtArgs>
     project?: boolean | ClientService$projectArgs<ExtArgs>
     invoices?: boolean | ClientService$invoicesArgs<ExtArgs>
+    invoiceItems?: boolean | ClientService$invoiceItemsArgs<ExtArgs>
     bonuses?: boolean | ClientService$bonusesArgs<ExtArgs>
     billingSkips?: boolean | ClientService$billingSkipsArgs<ExtArgs>
     _count?: boolean | ClientServiceCountOutputTypeDefaultArgs<ExtArgs>
@@ -146779,6 +146949,7 @@ export namespace Prisma {
       service: Prisma.$ServicePayload<ExtArgs> | null
       project: Prisma.$SetorClickupListPayload<ExtArgs> | null
       invoices: Prisma.$ClientInvoicePayload<ExtArgs>[]
+      invoiceItems: Prisma.$ClientInvoiceItemPayload<ExtArgs>[]
       bonuses: Prisma.$BonusPayload<ExtArgs>[]
       billingSkips: Prisma.$BillingSkipPayload<ExtArgs>[]
     }
@@ -146800,6 +146971,7 @@ export namespace Prisma {
       billingCycle: string | null
       billingDay: number | null
       bonusEligible: boolean
+      billingGroup: string | null
       externalId: string | null
       provider: string | null
       externalClientName: string | null
@@ -147174,6 +147346,7 @@ export namespace Prisma {
     service<T extends ClientService$serviceArgs<ExtArgs> = {}>(args?: Subset<T, ClientService$serviceArgs<ExtArgs>>): Prisma__ServiceClient<$Result.GetResult<Prisma.$ServicePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     project<T extends ClientService$projectArgs<ExtArgs> = {}>(args?: Subset<T, ClientService$projectArgs<ExtArgs>>): Prisma__SetorClickupListClient<$Result.GetResult<Prisma.$SetorClickupListPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     invoices<T extends ClientService$invoicesArgs<ExtArgs> = {}>(args?: Subset<T, ClientService$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientInvoicePayload<ExtArgs>, T, "findMany"> | Null>
+    invoiceItems<T extends ClientService$invoiceItemsArgs<ExtArgs> = {}>(args?: Subset<T, ClientService$invoiceItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientInvoiceItemPayload<ExtArgs>, T, "findMany"> | Null>
     bonuses<T extends ClientService$bonusesArgs<ExtArgs> = {}>(args?: Subset<T, ClientService$bonusesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BonusPayload<ExtArgs>, T, "findMany"> | Null>
     billingSkips<T extends ClientService$billingSkipsArgs<ExtArgs> = {}>(args?: Subset<T, ClientService$billingSkipsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BillingSkipPayload<ExtArgs>, T, "findMany"> | Null>
     /**
@@ -147222,6 +147395,7 @@ export namespace Prisma {
     readonly billingCycle: FieldRef<"ClientService", 'String'>
     readonly billingDay: FieldRef<"ClientService", 'Int'>
     readonly bonusEligible: FieldRef<"ClientService", 'Boolean'>
+    readonly billingGroup: FieldRef<"ClientService", 'String'>
     readonly externalId: FieldRef<"ClientService", 'String'>
     readonly provider: FieldRef<"ClientService", 'String'>
     readonly externalClientName: FieldRef<"ClientService", 'String'>
@@ -147593,6 +147767,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ClientInvoiceScalarFieldEnum | ClientInvoiceScalarFieldEnum[]
+  }
+
+  /**
+   * ClientService.invoiceItems
+   */
+  export type ClientService$invoiceItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientInvoiceItem
+     */
+    select?: ClientInvoiceItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientInvoiceItemInclude<ExtArgs> | null
+    where?: ClientInvoiceItemWhereInput
+    orderBy?: ClientInvoiceItemOrderByWithRelationInput | ClientInvoiceItemOrderByWithRelationInput[]
+    cursor?: ClientInvoiceItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ClientInvoiceItemScalarFieldEnum | ClientInvoiceItemScalarFieldEnum[]
   }
 
   /**
@@ -149910,6 +150104,8 @@ export namespace Prisma {
     clientCompany?: boolean | CompanyDefaultArgs<ExtArgs>
     clientService?: boolean | ClientInvoice$clientServiceArgs<ExtArgs>
     sale?: boolean | ClientInvoice$saleArgs<ExtArgs>
+    items?: boolean | ClientInvoice$itemsArgs<ExtArgs>
+    _count?: boolean | ClientInvoiceCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clientInvoice"]>
 
   export type ClientInvoiceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -149977,6 +150173,8 @@ export namespace Prisma {
     clientCompany?: boolean | CompanyDefaultArgs<ExtArgs>
     clientService?: boolean | ClientInvoice$clientServiceArgs<ExtArgs>
     sale?: boolean | ClientInvoice$saleArgs<ExtArgs>
+    items?: boolean | ClientInvoice$itemsArgs<ExtArgs>
+    _count?: boolean | ClientInvoiceCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ClientInvoiceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     clientCompany?: boolean | CompanyDefaultArgs<ExtArgs>
@@ -149990,6 +150188,7 @@ export namespace Prisma {
       clientCompany: Prisma.$CompanyPayload<ExtArgs>
       clientService: Prisma.$ClientServicePayload<ExtArgs> | null
       sale: Prisma.$SalePayload<ExtArgs> | null
+      items: Prisma.$ClientInvoiceItemPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -150385,6 +150584,7 @@ export namespace Prisma {
     clientCompany<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     clientService<T extends ClientInvoice$clientServiceArgs<ExtArgs> = {}>(args?: Subset<T, ClientInvoice$clientServiceArgs<ExtArgs>>): Prisma__ClientServiceClient<$Result.GetResult<Prisma.$ClientServicePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     sale<T extends ClientInvoice$saleArgs<ExtArgs> = {}>(args?: Subset<T, ClientInvoice$saleArgs<ExtArgs>>): Prisma__SaleClient<$Result.GetResult<Prisma.$SalePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    items<T extends ClientInvoice$itemsArgs<ExtArgs> = {}>(args?: Subset<T, ClientInvoice$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientInvoiceItemPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -150788,6 +150988,26 @@ export namespace Prisma {
   }
 
   /**
+   * ClientInvoice.items
+   */
+  export type ClientInvoice$itemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientInvoiceItem
+     */
+    select?: ClientInvoiceItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientInvoiceItemInclude<ExtArgs> | null
+    where?: ClientInvoiceItemWhereInput
+    orderBy?: ClientInvoiceItemOrderByWithRelationInput | ClientInvoiceItemOrderByWithRelationInput[]
+    cursor?: ClientInvoiceItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ClientInvoiceItemScalarFieldEnum | ClientInvoiceItemScalarFieldEnum[]
+  }
+
+  /**
    * ClientInvoice without action
    */
   export type ClientInvoiceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -150799,6 +151019,1034 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ClientInvoiceInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ClientInvoiceItem
+   */
+
+  export type AggregateClientInvoiceItem = {
+    _count: ClientInvoiceItemCountAggregateOutputType | null
+    _avg: ClientInvoiceItemAvgAggregateOutputType | null
+    _sum: ClientInvoiceItemSumAggregateOutputType | null
+    _min: ClientInvoiceItemMinAggregateOutputType | null
+    _max: ClientInvoiceItemMaxAggregateOutputType | null
+  }
+
+  export type ClientInvoiceItemAvgAggregateOutputType = {
+    amountCents: number | null
+    order: number | null
+  }
+
+  export type ClientInvoiceItemSumAggregateOutputType = {
+    amountCents: number | null
+    order: number | null
+  }
+
+  export type ClientInvoiceItemMinAggregateOutputType = {
+    id: string | null
+    invoiceId: string | null
+    clientServiceId: string | null
+    label: string | null
+    serviceName: string | null
+    amountCents: number | null
+    order: number | null
+    createdAt: Date | null
+  }
+
+  export type ClientInvoiceItemMaxAggregateOutputType = {
+    id: string | null
+    invoiceId: string | null
+    clientServiceId: string | null
+    label: string | null
+    serviceName: string | null
+    amountCents: number | null
+    order: number | null
+    createdAt: Date | null
+  }
+
+  export type ClientInvoiceItemCountAggregateOutputType = {
+    id: number
+    invoiceId: number
+    clientServiceId: number
+    label: number
+    serviceName: number
+    amountCents: number
+    order: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ClientInvoiceItemAvgAggregateInputType = {
+    amountCents?: true
+    order?: true
+  }
+
+  export type ClientInvoiceItemSumAggregateInputType = {
+    amountCents?: true
+    order?: true
+  }
+
+  export type ClientInvoiceItemMinAggregateInputType = {
+    id?: true
+    invoiceId?: true
+    clientServiceId?: true
+    label?: true
+    serviceName?: true
+    amountCents?: true
+    order?: true
+    createdAt?: true
+  }
+
+  export type ClientInvoiceItemMaxAggregateInputType = {
+    id?: true
+    invoiceId?: true
+    clientServiceId?: true
+    label?: true
+    serviceName?: true
+    amountCents?: true
+    order?: true
+    createdAt?: true
+  }
+
+  export type ClientInvoiceItemCountAggregateInputType = {
+    id?: true
+    invoiceId?: true
+    clientServiceId?: true
+    label?: true
+    serviceName?: true
+    amountCents?: true
+    order?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ClientInvoiceItemAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ClientInvoiceItem to aggregate.
+     */
+    where?: ClientInvoiceItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ClientInvoiceItems to fetch.
+     */
+    orderBy?: ClientInvoiceItemOrderByWithRelationInput | ClientInvoiceItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ClientInvoiceItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ClientInvoiceItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ClientInvoiceItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ClientInvoiceItems
+    **/
+    _count?: true | ClientInvoiceItemCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ClientInvoiceItemAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ClientInvoiceItemSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ClientInvoiceItemMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ClientInvoiceItemMaxAggregateInputType
+  }
+
+  export type GetClientInvoiceItemAggregateType<T extends ClientInvoiceItemAggregateArgs> = {
+        [P in keyof T & keyof AggregateClientInvoiceItem]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateClientInvoiceItem[P]>
+      : GetScalarType<T[P], AggregateClientInvoiceItem[P]>
+  }
+
+
+
+
+  export type ClientInvoiceItemGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ClientInvoiceItemWhereInput
+    orderBy?: ClientInvoiceItemOrderByWithAggregationInput | ClientInvoiceItemOrderByWithAggregationInput[]
+    by: ClientInvoiceItemScalarFieldEnum[] | ClientInvoiceItemScalarFieldEnum
+    having?: ClientInvoiceItemScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ClientInvoiceItemCountAggregateInputType | true
+    _avg?: ClientInvoiceItemAvgAggregateInputType
+    _sum?: ClientInvoiceItemSumAggregateInputType
+    _min?: ClientInvoiceItemMinAggregateInputType
+    _max?: ClientInvoiceItemMaxAggregateInputType
+  }
+
+  export type ClientInvoiceItemGroupByOutputType = {
+    id: string
+    invoiceId: string
+    clientServiceId: string | null
+    label: string
+    serviceName: string | null
+    amountCents: number
+    order: number
+    createdAt: Date
+    _count: ClientInvoiceItemCountAggregateOutputType | null
+    _avg: ClientInvoiceItemAvgAggregateOutputType | null
+    _sum: ClientInvoiceItemSumAggregateOutputType | null
+    _min: ClientInvoiceItemMinAggregateOutputType | null
+    _max: ClientInvoiceItemMaxAggregateOutputType | null
+  }
+
+  type GetClientInvoiceItemGroupByPayload<T extends ClientInvoiceItemGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ClientInvoiceItemGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ClientInvoiceItemGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ClientInvoiceItemGroupByOutputType[P]>
+            : GetScalarType<T[P], ClientInvoiceItemGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ClientInvoiceItemSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    invoiceId?: boolean
+    clientServiceId?: boolean
+    label?: boolean
+    serviceName?: boolean
+    amountCents?: boolean
+    order?: boolean
+    createdAt?: boolean
+    invoice?: boolean | ClientInvoiceDefaultArgs<ExtArgs>
+    clientService?: boolean | ClientInvoiceItem$clientServiceArgs<ExtArgs>
+  }, ExtArgs["result"]["clientInvoiceItem"]>
+
+  export type ClientInvoiceItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    invoiceId?: boolean
+    clientServiceId?: boolean
+    label?: boolean
+    serviceName?: boolean
+    amountCents?: boolean
+    order?: boolean
+    createdAt?: boolean
+    invoice?: boolean | ClientInvoiceDefaultArgs<ExtArgs>
+    clientService?: boolean | ClientInvoiceItem$clientServiceArgs<ExtArgs>
+  }, ExtArgs["result"]["clientInvoiceItem"]>
+
+  export type ClientInvoiceItemSelectScalar = {
+    id?: boolean
+    invoiceId?: boolean
+    clientServiceId?: boolean
+    label?: boolean
+    serviceName?: boolean
+    amountCents?: boolean
+    order?: boolean
+    createdAt?: boolean
+  }
+
+  export type ClientInvoiceItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    invoice?: boolean | ClientInvoiceDefaultArgs<ExtArgs>
+    clientService?: boolean | ClientInvoiceItem$clientServiceArgs<ExtArgs>
+  }
+  export type ClientInvoiceItemIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    invoice?: boolean | ClientInvoiceDefaultArgs<ExtArgs>
+    clientService?: boolean | ClientInvoiceItem$clientServiceArgs<ExtArgs>
+  }
+
+  export type $ClientInvoiceItemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ClientInvoiceItem"
+    objects: {
+      invoice: Prisma.$ClientInvoicePayload<ExtArgs>
+      clientService: Prisma.$ClientServicePayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      invoiceId: string
+      clientServiceId: string | null
+      label: string
+      serviceName: string | null
+      amountCents: number
+      order: number
+      createdAt: Date
+    }, ExtArgs["result"]["clientInvoiceItem"]>
+    composites: {}
+  }
+
+  type ClientInvoiceItemGetPayload<S extends boolean | null | undefined | ClientInvoiceItemDefaultArgs> = $Result.GetResult<Prisma.$ClientInvoiceItemPayload, S>
+
+  type ClientInvoiceItemCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<ClientInvoiceItemFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: ClientInvoiceItemCountAggregateInputType | true
+    }
+
+  export interface ClientInvoiceItemDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ClientInvoiceItem'], meta: { name: 'ClientInvoiceItem' } }
+    /**
+     * Find zero or one ClientInvoiceItem that matches the filter.
+     * @param {ClientInvoiceItemFindUniqueArgs} args - Arguments to find a ClientInvoiceItem
+     * @example
+     * // Get one ClientInvoiceItem
+     * const clientInvoiceItem = await prisma.clientInvoiceItem.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ClientInvoiceItemFindUniqueArgs>(args: SelectSubset<T, ClientInvoiceItemFindUniqueArgs<ExtArgs>>): Prisma__ClientInvoiceItemClient<$Result.GetResult<Prisma.$ClientInvoiceItemPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one ClientInvoiceItem that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {ClientInvoiceItemFindUniqueOrThrowArgs} args - Arguments to find a ClientInvoiceItem
+     * @example
+     * // Get one ClientInvoiceItem
+     * const clientInvoiceItem = await prisma.clientInvoiceItem.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ClientInvoiceItemFindUniqueOrThrowArgs>(args: SelectSubset<T, ClientInvoiceItemFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ClientInvoiceItemClient<$Result.GetResult<Prisma.$ClientInvoiceItemPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first ClientInvoiceItem that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClientInvoiceItemFindFirstArgs} args - Arguments to find a ClientInvoiceItem
+     * @example
+     * // Get one ClientInvoiceItem
+     * const clientInvoiceItem = await prisma.clientInvoiceItem.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ClientInvoiceItemFindFirstArgs>(args?: SelectSubset<T, ClientInvoiceItemFindFirstArgs<ExtArgs>>): Prisma__ClientInvoiceItemClient<$Result.GetResult<Prisma.$ClientInvoiceItemPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first ClientInvoiceItem that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClientInvoiceItemFindFirstOrThrowArgs} args - Arguments to find a ClientInvoiceItem
+     * @example
+     * // Get one ClientInvoiceItem
+     * const clientInvoiceItem = await prisma.clientInvoiceItem.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ClientInvoiceItemFindFirstOrThrowArgs>(args?: SelectSubset<T, ClientInvoiceItemFindFirstOrThrowArgs<ExtArgs>>): Prisma__ClientInvoiceItemClient<$Result.GetResult<Prisma.$ClientInvoiceItemPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more ClientInvoiceItems that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClientInvoiceItemFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ClientInvoiceItems
+     * const clientInvoiceItems = await prisma.clientInvoiceItem.findMany()
+     * 
+     * // Get first 10 ClientInvoiceItems
+     * const clientInvoiceItems = await prisma.clientInvoiceItem.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const clientInvoiceItemWithIdOnly = await prisma.clientInvoiceItem.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ClientInvoiceItemFindManyArgs>(args?: SelectSubset<T, ClientInvoiceItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientInvoiceItemPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a ClientInvoiceItem.
+     * @param {ClientInvoiceItemCreateArgs} args - Arguments to create a ClientInvoiceItem.
+     * @example
+     * // Create one ClientInvoiceItem
+     * const ClientInvoiceItem = await prisma.clientInvoiceItem.create({
+     *   data: {
+     *     // ... data to create a ClientInvoiceItem
+     *   }
+     * })
+     * 
+     */
+    create<T extends ClientInvoiceItemCreateArgs>(args: SelectSubset<T, ClientInvoiceItemCreateArgs<ExtArgs>>): Prisma__ClientInvoiceItemClient<$Result.GetResult<Prisma.$ClientInvoiceItemPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many ClientInvoiceItems.
+     * @param {ClientInvoiceItemCreateManyArgs} args - Arguments to create many ClientInvoiceItems.
+     * @example
+     * // Create many ClientInvoiceItems
+     * const clientInvoiceItem = await prisma.clientInvoiceItem.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ClientInvoiceItemCreateManyArgs>(args?: SelectSubset<T, ClientInvoiceItemCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ClientInvoiceItems and returns the data saved in the database.
+     * @param {ClientInvoiceItemCreateManyAndReturnArgs} args - Arguments to create many ClientInvoiceItems.
+     * @example
+     * // Create many ClientInvoiceItems
+     * const clientInvoiceItem = await prisma.clientInvoiceItem.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ClientInvoiceItems and only return the `id`
+     * const clientInvoiceItemWithIdOnly = await prisma.clientInvoiceItem.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ClientInvoiceItemCreateManyAndReturnArgs>(args?: SelectSubset<T, ClientInvoiceItemCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientInvoiceItemPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a ClientInvoiceItem.
+     * @param {ClientInvoiceItemDeleteArgs} args - Arguments to delete one ClientInvoiceItem.
+     * @example
+     * // Delete one ClientInvoiceItem
+     * const ClientInvoiceItem = await prisma.clientInvoiceItem.delete({
+     *   where: {
+     *     // ... filter to delete one ClientInvoiceItem
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ClientInvoiceItemDeleteArgs>(args: SelectSubset<T, ClientInvoiceItemDeleteArgs<ExtArgs>>): Prisma__ClientInvoiceItemClient<$Result.GetResult<Prisma.$ClientInvoiceItemPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one ClientInvoiceItem.
+     * @param {ClientInvoiceItemUpdateArgs} args - Arguments to update one ClientInvoiceItem.
+     * @example
+     * // Update one ClientInvoiceItem
+     * const clientInvoiceItem = await prisma.clientInvoiceItem.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ClientInvoiceItemUpdateArgs>(args: SelectSubset<T, ClientInvoiceItemUpdateArgs<ExtArgs>>): Prisma__ClientInvoiceItemClient<$Result.GetResult<Prisma.$ClientInvoiceItemPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more ClientInvoiceItems.
+     * @param {ClientInvoiceItemDeleteManyArgs} args - Arguments to filter ClientInvoiceItems to delete.
+     * @example
+     * // Delete a few ClientInvoiceItems
+     * const { count } = await prisma.clientInvoiceItem.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ClientInvoiceItemDeleteManyArgs>(args?: SelectSubset<T, ClientInvoiceItemDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ClientInvoiceItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClientInvoiceItemUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ClientInvoiceItems
+     * const clientInvoiceItem = await prisma.clientInvoiceItem.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ClientInvoiceItemUpdateManyArgs>(args: SelectSubset<T, ClientInvoiceItemUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ClientInvoiceItem.
+     * @param {ClientInvoiceItemUpsertArgs} args - Arguments to update or create a ClientInvoiceItem.
+     * @example
+     * // Update or create a ClientInvoiceItem
+     * const clientInvoiceItem = await prisma.clientInvoiceItem.upsert({
+     *   create: {
+     *     // ... data to create a ClientInvoiceItem
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ClientInvoiceItem we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ClientInvoiceItemUpsertArgs>(args: SelectSubset<T, ClientInvoiceItemUpsertArgs<ExtArgs>>): Prisma__ClientInvoiceItemClient<$Result.GetResult<Prisma.$ClientInvoiceItemPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of ClientInvoiceItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClientInvoiceItemCountArgs} args - Arguments to filter ClientInvoiceItems to count.
+     * @example
+     * // Count the number of ClientInvoiceItems
+     * const count = await prisma.clientInvoiceItem.count({
+     *   where: {
+     *     // ... the filter for the ClientInvoiceItems we want to count
+     *   }
+     * })
+    **/
+    count<T extends ClientInvoiceItemCountArgs>(
+      args?: Subset<T, ClientInvoiceItemCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ClientInvoiceItemCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ClientInvoiceItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClientInvoiceItemAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ClientInvoiceItemAggregateArgs>(args: Subset<T, ClientInvoiceItemAggregateArgs>): Prisma.PrismaPromise<GetClientInvoiceItemAggregateType<T>>
+
+    /**
+     * Group by ClientInvoiceItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClientInvoiceItemGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ClientInvoiceItemGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ClientInvoiceItemGroupByArgs['orderBy'] }
+        : { orderBy?: ClientInvoiceItemGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ClientInvoiceItemGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetClientInvoiceItemGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ClientInvoiceItem model
+   */
+  readonly fields: ClientInvoiceItemFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ClientInvoiceItem.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ClientInvoiceItemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    invoice<T extends ClientInvoiceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClientInvoiceDefaultArgs<ExtArgs>>): Prisma__ClientInvoiceClient<$Result.GetResult<Prisma.$ClientInvoicePayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    clientService<T extends ClientInvoiceItem$clientServiceArgs<ExtArgs> = {}>(args?: Subset<T, ClientInvoiceItem$clientServiceArgs<ExtArgs>>): Prisma__ClientServiceClient<$Result.GetResult<Prisma.$ClientServicePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ClientInvoiceItem model
+   */ 
+  interface ClientInvoiceItemFieldRefs {
+    readonly id: FieldRef<"ClientInvoiceItem", 'String'>
+    readonly invoiceId: FieldRef<"ClientInvoiceItem", 'String'>
+    readonly clientServiceId: FieldRef<"ClientInvoiceItem", 'String'>
+    readonly label: FieldRef<"ClientInvoiceItem", 'String'>
+    readonly serviceName: FieldRef<"ClientInvoiceItem", 'String'>
+    readonly amountCents: FieldRef<"ClientInvoiceItem", 'Int'>
+    readonly order: FieldRef<"ClientInvoiceItem", 'Int'>
+    readonly createdAt: FieldRef<"ClientInvoiceItem", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ClientInvoiceItem findUnique
+   */
+  export type ClientInvoiceItemFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientInvoiceItem
+     */
+    select?: ClientInvoiceItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientInvoiceItemInclude<ExtArgs> | null
+    /**
+     * Filter, which ClientInvoiceItem to fetch.
+     */
+    where: ClientInvoiceItemWhereUniqueInput
+  }
+
+  /**
+   * ClientInvoiceItem findUniqueOrThrow
+   */
+  export type ClientInvoiceItemFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientInvoiceItem
+     */
+    select?: ClientInvoiceItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientInvoiceItemInclude<ExtArgs> | null
+    /**
+     * Filter, which ClientInvoiceItem to fetch.
+     */
+    where: ClientInvoiceItemWhereUniqueInput
+  }
+
+  /**
+   * ClientInvoiceItem findFirst
+   */
+  export type ClientInvoiceItemFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientInvoiceItem
+     */
+    select?: ClientInvoiceItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientInvoiceItemInclude<ExtArgs> | null
+    /**
+     * Filter, which ClientInvoiceItem to fetch.
+     */
+    where?: ClientInvoiceItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ClientInvoiceItems to fetch.
+     */
+    orderBy?: ClientInvoiceItemOrderByWithRelationInput | ClientInvoiceItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ClientInvoiceItems.
+     */
+    cursor?: ClientInvoiceItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ClientInvoiceItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ClientInvoiceItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ClientInvoiceItems.
+     */
+    distinct?: ClientInvoiceItemScalarFieldEnum | ClientInvoiceItemScalarFieldEnum[]
+  }
+
+  /**
+   * ClientInvoiceItem findFirstOrThrow
+   */
+  export type ClientInvoiceItemFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientInvoiceItem
+     */
+    select?: ClientInvoiceItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientInvoiceItemInclude<ExtArgs> | null
+    /**
+     * Filter, which ClientInvoiceItem to fetch.
+     */
+    where?: ClientInvoiceItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ClientInvoiceItems to fetch.
+     */
+    orderBy?: ClientInvoiceItemOrderByWithRelationInput | ClientInvoiceItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ClientInvoiceItems.
+     */
+    cursor?: ClientInvoiceItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ClientInvoiceItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ClientInvoiceItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ClientInvoiceItems.
+     */
+    distinct?: ClientInvoiceItemScalarFieldEnum | ClientInvoiceItemScalarFieldEnum[]
+  }
+
+  /**
+   * ClientInvoiceItem findMany
+   */
+  export type ClientInvoiceItemFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientInvoiceItem
+     */
+    select?: ClientInvoiceItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientInvoiceItemInclude<ExtArgs> | null
+    /**
+     * Filter, which ClientInvoiceItems to fetch.
+     */
+    where?: ClientInvoiceItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ClientInvoiceItems to fetch.
+     */
+    orderBy?: ClientInvoiceItemOrderByWithRelationInput | ClientInvoiceItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ClientInvoiceItems.
+     */
+    cursor?: ClientInvoiceItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ClientInvoiceItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ClientInvoiceItems.
+     */
+    skip?: number
+    distinct?: ClientInvoiceItemScalarFieldEnum | ClientInvoiceItemScalarFieldEnum[]
+  }
+
+  /**
+   * ClientInvoiceItem create
+   */
+  export type ClientInvoiceItemCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientInvoiceItem
+     */
+    select?: ClientInvoiceItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientInvoiceItemInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ClientInvoiceItem.
+     */
+    data: XOR<ClientInvoiceItemCreateInput, ClientInvoiceItemUncheckedCreateInput>
+  }
+
+  /**
+   * ClientInvoiceItem createMany
+   */
+  export type ClientInvoiceItemCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ClientInvoiceItems.
+     */
+    data: ClientInvoiceItemCreateManyInput | ClientInvoiceItemCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ClientInvoiceItem createManyAndReturn
+   */
+  export type ClientInvoiceItemCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientInvoiceItem
+     */
+    select?: ClientInvoiceItemSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many ClientInvoiceItems.
+     */
+    data: ClientInvoiceItemCreateManyInput | ClientInvoiceItemCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientInvoiceItemIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ClientInvoiceItem update
+   */
+  export type ClientInvoiceItemUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientInvoiceItem
+     */
+    select?: ClientInvoiceItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientInvoiceItemInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ClientInvoiceItem.
+     */
+    data: XOR<ClientInvoiceItemUpdateInput, ClientInvoiceItemUncheckedUpdateInput>
+    /**
+     * Choose, which ClientInvoiceItem to update.
+     */
+    where: ClientInvoiceItemWhereUniqueInput
+  }
+
+  /**
+   * ClientInvoiceItem updateMany
+   */
+  export type ClientInvoiceItemUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ClientInvoiceItems.
+     */
+    data: XOR<ClientInvoiceItemUpdateManyMutationInput, ClientInvoiceItemUncheckedUpdateManyInput>
+    /**
+     * Filter which ClientInvoiceItems to update
+     */
+    where?: ClientInvoiceItemWhereInput
+  }
+
+  /**
+   * ClientInvoiceItem upsert
+   */
+  export type ClientInvoiceItemUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientInvoiceItem
+     */
+    select?: ClientInvoiceItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientInvoiceItemInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ClientInvoiceItem to update in case it exists.
+     */
+    where: ClientInvoiceItemWhereUniqueInput
+    /**
+     * In case the ClientInvoiceItem found by the `where` argument doesn't exist, create a new ClientInvoiceItem with this data.
+     */
+    create: XOR<ClientInvoiceItemCreateInput, ClientInvoiceItemUncheckedCreateInput>
+    /**
+     * In case the ClientInvoiceItem was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ClientInvoiceItemUpdateInput, ClientInvoiceItemUncheckedUpdateInput>
+  }
+
+  /**
+   * ClientInvoiceItem delete
+   */
+  export type ClientInvoiceItemDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientInvoiceItem
+     */
+    select?: ClientInvoiceItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientInvoiceItemInclude<ExtArgs> | null
+    /**
+     * Filter which ClientInvoiceItem to delete.
+     */
+    where: ClientInvoiceItemWhereUniqueInput
+  }
+
+  /**
+   * ClientInvoiceItem deleteMany
+   */
+  export type ClientInvoiceItemDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ClientInvoiceItems to delete
+     */
+    where?: ClientInvoiceItemWhereInput
+  }
+
+  /**
+   * ClientInvoiceItem.clientService
+   */
+  export type ClientInvoiceItem$clientServiceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientService
+     */
+    select?: ClientServiceSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientServiceInclude<ExtArgs> | null
+    where?: ClientServiceWhereInput
+  }
+
+  /**
+   * ClientInvoiceItem without action
+   */
+  export type ClientInvoiceItemDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientInvoiceItem
+     */
+    select?: ClientInvoiceItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientInvoiceItemInclude<ExtArgs> | null
   }
 
 
@@ -185516,6 +186764,9 @@ export namespace Prisma {
     lastError: 'lastError',
     lastClientsSynced: 'lastClientsSynced',
     lastInvoicesSynced: 'lastInvoicesSynced',
+    autoSync: 'autoSync',
+    financeCutoff: 'financeCutoff',
+    lastSyncReport: 'lastSyncReport',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     createdById: 'createdById'
@@ -186668,6 +187919,7 @@ export namespace Prisma {
     billingCycle: 'billingCycle',
     billingDay: 'billingDay',
     bonusEligible: 'bonusEligible',
+    billingGroup: 'billingGroup',
     externalId: 'externalId',
     provider: 'provider',
     externalClientName: 'externalClientName',
@@ -186737,6 +187989,20 @@ export namespace Prisma {
   };
 
   export type ClientInvoiceScalarFieldEnum = (typeof ClientInvoiceScalarFieldEnum)[keyof typeof ClientInvoiceScalarFieldEnum]
+
+
+  export const ClientInvoiceItemScalarFieldEnum: {
+    id: 'id',
+    invoiceId: 'invoiceId',
+    clientServiceId: 'clientServiceId',
+    label: 'label',
+    serviceName: 'serviceName',
+    amountCents: 'amountCents',
+    order: 'order',
+    createdAt: 'createdAt'
+  };
+
+  export type ClientInvoiceItemScalarFieldEnum = (typeof ClientInvoiceItemScalarFieldEnum)[keyof typeof ClientInvoiceItemScalarFieldEnum]
 
 
   export const SaleScalarFieldEnum: {
@@ -194571,6 +195837,9 @@ export namespace Prisma {
     lastError?: StringNullableFilter<"BlingIntegration"> | string | null
     lastClientsSynced?: IntFilter<"BlingIntegration"> | number
     lastInvoicesSynced?: IntFilter<"BlingIntegration"> | number
+    autoSync?: BoolFilter<"BlingIntegration"> | boolean
+    financeCutoff?: DateTimeNullableFilter<"BlingIntegration"> | Date | string | null
+    lastSyncReport?: JsonNullableFilter<"BlingIntegration">
     createdAt?: DateTimeFilter<"BlingIntegration"> | Date | string
     updatedAt?: DateTimeFilter<"BlingIntegration"> | Date | string
     createdById?: StringNullableFilter<"BlingIntegration"> | string | null
@@ -194589,6 +195858,9 @@ export namespace Prisma {
     lastError?: SortOrderInput | SortOrder
     lastClientsSynced?: SortOrder
     lastInvoicesSynced?: SortOrder
+    autoSync?: SortOrder
+    financeCutoff?: SortOrderInput | SortOrder
+    lastSyncReport?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     createdById?: SortOrderInput | SortOrder
@@ -194610,6 +195882,9 @@ export namespace Prisma {
     lastError?: StringNullableFilter<"BlingIntegration"> | string | null
     lastClientsSynced?: IntFilter<"BlingIntegration"> | number
     lastInvoicesSynced?: IntFilter<"BlingIntegration"> | number
+    autoSync?: BoolFilter<"BlingIntegration"> | boolean
+    financeCutoff?: DateTimeNullableFilter<"BlingIntegration"> | Date | string | null
+    lastSyncReport?: JsonNullableFilter<"BlingIntegration">
     createdAt?: DateTimeFilter<"BlingIntegration"> | Date | string
     updatedAt?: DateTimeFilter<"BlingIntegration"> | Date | string
     createdById?: StringNullableFilter<"BlingIntegration"> | string | null
@@ -194628,6 +195903,9 @@ export namespace Prisma {
     lastError?: SortOrderInput | SortOrder
     lastClientsSynced?: SortOrder
     lastInvoicesSynced?: SortOrder
+    autoSync?: SortOrder
+    financeCutoff?: SortOrderInput | SortOrder
+    lastSyncReport?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     createdById?: SortOrderInput | SortOrder
@@ -194653,6 +195931,9 @@ export namespace Prisma {
     lastError?: StringNullableWithAggregatesFilter<"BlingIntegration"> | string | null
     lastClientsSynced?: IntWithAggregatesFilter<"BlingIntegration"> | number
     lastInvoicesSynced?: IntWithAggregatesFilter<"BlingIntegration"> | number
+    autoSync?: BoolWithAggregatesFilter<"BlingIntegration"> | boolean
+    financeCutoff?: DateTimeNullableWithAggregatesFilter<"BlingIntegration"> | Date | string | null
+    lastSyncReport?: JsonNullableWithAggregatesFilter<"BlingIntegration">
     createdAt?: DateTimeWithAggregatesFilter<"BlingIntegration"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"BlingIntegration"> | Date | string
     createdById?: StringNullableWithAggregatesFilter<"BlingIntegration"> | string | null
@@ -200568,6 +201849,7 @@ export namespace Prisma {
     billingCycle?: StringNullableFilter<"ClientService"> | string | null
     billingDay?: IntNullableFilter<"ClientService"> | number | null
     bonusEligible?: BoolFilter<"ClientService"> | boolean
+    billingGroup?: StringNullableFilter<"ClientService"> | string | null
     externalId?: StringNullableFilter<"ClientService"> | string | null
     provider?: StringNullableFilter<"ClientService"> | string | null
     externalClientName?: StringNullableFilter<"ClientService"> | string | null
@@ -200578,6 +201860,7 @@ export namespace Prisma {
     service?: XOR<ServiceNullableRelationFilter, ServiceWhereInput> | null
     project?: XOR<SetorClickupListNullableRelationFilter, SetorClickupListWhereInput> | null
     invoices?: ClientInvoiceListRelationFilter
+    invoiceItems?: ClientInvoiceItemListRelationFilter
     bonuses?: BonusListRelationFilter
     billingSkips?: BillingSkipListRelationFilter
   }
@@ -200600,6 +201883,7 @@ export namespace Prisma {
     billingCycle?: SortOrderInput | SortOrder
     billingDay?: SortOrderInput | SortOrder
     bonusEligible?: SortOrder
+    billingGroup?: SortOrderInput | SortOrder
     externalId?: SortOrderInput | SortOrder
     provider?: SortOrderInput | SortOrder
     externalClientName?: SortOrderInput | SortOrder
@@ -200610,6 +201894,7 @@ export namespace Prisma {
     service?: ServiceOrderByWithRelationInput
     project?: SetorClickupListOrderByWithRelationInput
     invoices?: ClientInvoiceOrderByRelationAggregateInput
+    invoiceItems?: ClientInvoiceItemOrderByRelationAggregateInput
     bonuses?: BonusOrderByRelationAggregateInput
     billingSkips?: BillingSkipOrderByRelationAggregateInput
   }
@@ -200635,6 +201920,7 @@ export namespace Prisma {
     billingCycle?: StringNullableFilter<"ClientService"> | string | null
     billingDay?: IntNullableFilter<"ClientService"> | number | null
     bonusEligible?: BoolFilter<"ClientService"> | boolean
+    billingGroup?: StringNullableFilter<"ClientService"> | string | null
     externalId?: StringNullableFilter<"ClientService"> | string | null
     provider?: StringNullableFilter<"ClientService"> | string | null
     externalClientName?: StringNullableFilter<"ClientService"> | string | null
@@ -200645,6 +201931,7 @@ export namespace Prisma {
     service?: XOR<ServiceNullableRelationFilter, ServiceWhereInput> | null
     project?: XOR<SetorClickupListNullableRelationFilter, SetorClickupListWhereInput> | null
     invoices?: ClientInvoiceListRelationFilter
+    invoiceItems?: ClientInvoiceItemListRelationFilter
     bonuses?: BonusListRelationFilter
     billingSkips?: BillingSkipListRelationFilter
   }, "id">
@@ -200667,6 +201954,7 @@ export namespace Prisma {
     billingCycle?: SortOrderInput | SortOrder
     billingDay?: SortOrderInput | SortOrder
     bonusEligible?: SortOrder
+    billingGroup?: SortOrderInput | SortOrder
     externalId?: SortOrderInput | SortOrder
     provider?: SortOrderInput | SortOrder
     externalClientName?: SortOrderInput | SortOrder
@@ -200701,6 +201989,7 @@ export namespace Prisma {
     billingCycle?: StringNullableWithAggregatesFilter<"ClientService"> | string | null
     billingDay?: IntNullableWithAggregatesFilter<"ClientService"> | number | null
     bonusEligible?: BoolWithAggregatesFilter<"ClientService"> | boolean
+    billingGroup?: StringNullableWithAggregatesFilter<"ClientService"> | string | null
     externalId?: StringNullableWithAggregatesFilter<"ClientService"> | string | null
     provider?: StringNullableWithAggregatesFilter<"ClientService"> | string | null
     externalClientName?: StringNullableWithAggregatesFilter<"ClientService"> | string | null
@@ -200880,6 +202169,7 @@ export namespace Prisma {
     clientCompany?: XOR<CompanyRelationFilter, CompanyWhereInput>
     clientService?: XOR<ClientServiceNullableRelationFilter, ClientServiceWhereInput> | null
     sale?: XOR<SaleNullableRelationFilter, SaleWhereInput> | null
+    items?: ClientInvoiceItemListRelationFilter
   }
 
   export type ClientInvoiceOrderByWithRelationInput = {
@@ -200912,6 +202202,7 @@ export namespace Prisma {
     clientCompany?: CompanyOrderByWithRelationInput
     clientService?: ClientServiceOrderByWithRelationInput
     sale?: SaleOrderByWithRelationInput
+    items?: ClientInvoiceItemOrderByRelationAggregateInput
   }
 
   export type ClientInvoiceWhereUniqueInput = Prisma.AtLeast<{
@@ -200947,6 +202238,7 @@ export namespace Prisma {
     clientCompany?: XOR<CompanyRelationFilter, CompanyWhereInput>
     clientService?: XOR<ClientServiceNullableRelationFilter, ClientServiceWhereInput> | null
     sale?: XOR<SaleNullableRelationFilter, SaleWhereInput> | null
+    items?: ClientInvoiceItemListRelationFilter
   }, "id">
 
   export type ClientInvoiceOrderByWithAggregationInput = {
@@ -201013,6 +202305,81 @@ export namespace Prisma {
     installments?: IntNullableWithAggregatesFilter<"ClientInvoice"> | number | null
     createdAt?: DateTimeWithAggregatesFilter<"ClientInvoice"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"ClientInvoice"> | Date | string
+  }
+
+  export type ClientInvoiceItemWhereInput = {
+    AND?: ClientInvoiceItemWhereInput | ClientInvoiceItemWhereInput[]
+    OR?: ClientInvoiceItemWhereInput[]
+    NOT?: ClientInvoiceItemWhereInput | ClientInvoiceItemWhereInput[]
+    id?: StringFilter<"ClientInvoiceItem"> | string
+    invoiceId?: StringFilter<"ClientInvoiceItem"> | string
+    clientServiceId?: StringNullableFilter<"ClientInvoiceItem"> | string | null
+    label?: StringFilter<"ClientInvoiceItem"> | string
+    serviceName?: StringNullableFilter<"ClientInvoiceItem"> | string | null
+    amountCents?: IntFilter<"ClientInvoiceItem"> | number
+    order?: IntFilter<"ClientInvoiceItem"> | number
+    createdAt?: DateTimeFilter<"ClientInvoiceItem"> | Date | string
+    invoice?: XOR<ClientInvoiceRelationFilter, ClientInvoiceWhereInput>
+    clientService?: XOR<ClientServiceNullableRelationFilter, ClientServiceWhereInput> | null
+  }
+
+  export type ClientInvoiceItemOrderByWithRelationInput = {
+    id?: SortOrder
+    invoiceId?: SortOrder
+    clientServiceId?: SortOrderInput | SortOrder
+    label?: SortOrder
+    serviceName?: SortOrderInput | SortOrder
+    amountCents?: SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+    invoice?: ClientInvoiceOrderByWithRelationInput
+    clientService?: ClientServiceOrderByWithRelationInput
+  }
+
+  export type ClientInvoiceItemWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ClientInvoiceItemWhereInput | ClientInvoiceItemWhereInput[]
+    OR?: ClientInvoiceItemWhereInput[]
+    NOT?: ClientInvoiceItemWhereInput | ClientInvoiceItemWhereInput[]
+    invoiceId?: StringFilter<"ClientInvoiceItem"> | string
+    clientServiceId?: StringNullableFilter<"ClientInvoiceItem"> | string | null
+    label?: StringFilter<"ClientInvoiceItem"> | string
+    serviceName?: StringNullableFilter<"ClientInvoiceItem"> | string | null
+    amountCents?: IntFilter<"ClientInvoiceItem"> | number
+    order?: IntFilter<"ClientInvoiceItem"> | number
+    createdAt?: DateTimeFilter<"ClientInvoiceItem"> | Date | string
+    invoice?: XOR<ClientInvoiceRelationFilter, ClientInvoiceWhereInput>
+    clientService?: XOR<ClientServiceNullableRelationFilter, ClientServiceWhereInput> | null
+  }, "id">
+
+  export type ClientInvoiceItemOrderByWithAggregationInput = {
+    id?: SortOrder
+    invoiceId?: SortOrder
+    clientServiceId?: SortOrderInput | SortOrder
+    label?: SortOrder
+    serviceName?: SortOrderInput | SortOrder
+    amountCents?: SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+    _count?: ClientInvoiceItemCountOrderByAggregateInput
+    _avg?: ClientInvoiceItemAvgOrderByAggregateInput
+    _max?: ClientInvoiceItemMaxOrderByAggregateInput
+    _min?: ClientInvoiceItemMinOrderByAggregateInput
+    _sum?: ClientInvoiceItemSumOrderByAggregateInput
+  }
+
+  export type ClientInvoiceItemScalarWhereWithAggregatesInput = {
+    AND?: ClientInvoiceItemScalarWhereWithAggregatesInput | ClientInvoiceItemScalarWhereWithAggregatesInput[]
+    OR?: ClientInvoiceItemScalarWhereWithAggregatesInput[]
+    NOT?: ClientInvoiceItemScalarWhereWithAggregatesInput | ClientInvoiceItemScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ClientInvoiceItem"> | string
+    invoiceId?: StringWithAggregatesFilter<"ClientInvoiceItem"> | string
+    clientServiceId?: StringNullableWithAggregatesFilter<"ClientInvoiceItem"> | string | null
+    label?: StringWithAggregatesFilter<"ClientInvoiceItem"> | string
+    serviceName?: StringNullableWithAggregatesFilter<"ClientInvoiceItem"> | string | null
+    amountCents?: IntWithAggregatesFilter<"ClientInvoiceItem"> | number
+    order?: IntWithAggregatesFilter<"ClientInvoiceItem"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"ClientInvoiceItem"> | Date | string
   }
 
   export type SaleWhereInput = {
@@ -211166,6 +212533,9 @@ export namespace Prisma {
     lastError?: string | null
     lastClientsSynced?: number
     lastInvoicesSynced?: number
+    autoSync?: boolean
+    financeCutoff?: Date | string | null
+    lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -211184,6 +212554,9 @@ export namespace Prisma {
     lastError?: string | null
     lastClientsSynced?: number
     lastInvoicesSynced?: number
+    autoSync?: boolean
+    financeCutoff?: Date | string | null
+    lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -211200,6 +212573,9 @@ export namespace Prisma {
     lastError?: NullableStringFieldUpdateOperationsInput | string | null
     lastClientsSynced?: IntFieldUpdateOperationsInput | number
     lastInvoicesSynced?: IntFieldUpdateOperationsInput | number
+    autoSync?: BoolFieldUpdateOperationsInput | boolean
+    financeCutoff?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -211218,6 +212594,9 @@ export namespace Prisma {
     lastError?: NullableStringFieldUpdateOperationsInput | string | null
     lastClientsSynced?: IntFieldUpdateOperationsInput | number
     lastInvoicesSynced?: IntFieldUpdateOperationsInput | number
+    autoSync?: BoolFieldUpdateOperationsInput | boolean
+    financeCutoff?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -211235,6 +212614,9 @@ export namespace Prisma {
     lastError?: string | null
     lastClientsSynced?: number
     lastInvoicesSynced?: number
+    autoSync?: boolean
+    financeCutoff?: Date | string | null
+    lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -211251,6 +212633,9 @@ export namespace Prisma {
     lastError?: NullableStringFieldUpdateOperationsInput | string | null
     lastClientsSynced?: IntFieldUpdateOperationsInput | number
     lastInvoicesSynced?: IntFieldUpdateOperationsInput | number
+    autoSync?: BoolFieldUpdateOperationsInput | boolean
+    financeCutoff?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -211268,6 +212653,9 @@ export namespace Prisma {
     lastError?: NullableStringFieldUpdateOperationsInput | string | null
     lastClientsSynced?: IntFieldUpdateOperationsInput | number
     lastInvoicesSynced?: IntFieldUpdateOperationsInput | number
+    autoSync?: BoolFieldUpdateOperationsInput | boolean
+    financeCutoff?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -217947,6 +219335,7 @@ export namespace Prisma {
     billingCycle?: string | null
     billingDay?: number | null
     bonusEligible?: boolean
+    billingGroup?: string | null
     externalId?: string | null
     provider?: string | null
     externalClientName?: string | null
@@ -217956,6 +219345,7 @@ export namespace Prisma {
     service?: ServiceCreateNestedOneWithoutClientInstancesInput
     project?: SetorClickupListCreateNestedOneWithoutContractsInput
     invoices?: ClientInvoiceCreateNestedManyWithoutClientServiceInput
+    invoiceItems?: ClientInvoiceItemCreateNestedManyWithoutClientServiceInput
     bonuses?: BonusCreateNestedManyWithoutClientServiceInput
     billingSkips?: BillingSkipCreateNestedManyWithoutClientServiceInput
   }
@@ -217978,6 +219368,7 @@ export namespace Prisma {
     billingCycle?: string | null
     billingDay?: number | null
     bonusEligible?: boolean
+    billingGroup?: string | null
     externalId?: string | null
     provider?: string | null
     externalClientName?: string | null
@@ -217985,6 +219376,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     invoices?: ClientInvoiceUncheckedCreateNestedManyWithoutClientServiceInput
+    invoiceItems?: ClientInvoiceItemUncheckedCreateNestedManyWithoutClientServiceInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutClientServiceInput
     billingSkips?: BillingSkipUncheckedCreateNestedManyWithoutClientServiceInput
   }
@@ -218005,6 +219397,7 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -218014,6 +219407,7 @@ export namespace Prisma {
     service?: ServiceUpdateOneWithoutClientInstancesNestedInput
     project?: SetorClickupListUpdateOneWithoutContractsNestedInput
     invoices?: ClientInvoiceUpdateManyWithoutClientServiceNestedInput
+    invoiceItems?: ClientInvoiceItemUpdateManyWithoutClientServiceNestedInput
     bonuses?: BonusUpdateManyWithoutClientServiceNestedInput
     billingSkips?: BillingSkipUpdateManyWithoutClientServiceNestedInput
   }
@@ -218036,6 +219430,7 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -218043,6 +219438,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     invoices?: ClientInvoiceUncheckedUpdateManyWithoutClientServiceNestedInput
+    invoiceItems?: ClientInvoiceItemUncheckedUpdateManyWithoutClientServiceNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutClientServiceNestedInput
     billingSkips?: BillingSkipUncheckedUpdateManyWithoutClientServiceNestedInput
   }
@@ -218065,6 +219461,7 @@ export namespace Prisma {
     billingCycle?: string | null
     billingDay?: number | null
     bonusEligible?: boolean
+    billingGroup?: string | null
     externalId?: string | null
     provider?: string | null
     externalClientName?: string | null
@@ -218089,6 +219486,7 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -218114,6 +219512,7 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -218302,6 +219701,7 @@ export namespace Prisma {
     clientCompany: CompanyCreateNestedOneWithoutClientInvoicesInput
     clientService?: ClientServiceCreateNestedOneWithoutInvoicesInput
     sale?: SaleCreateNestedOneWithoutInvoicesInput
+    items?: ClientInvoiceItemCreateNestedManyWithoutInvoiceInput
   }
 
   export type ClientInvoiceUncheckedCreateInput = {
@@ -218331,6 +219731,7 @@ export namespace Prisma {
     installments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    items?: ClientInvoiceItemUncheckedCreateNestedManyWithoutInvoiceInput
   }
 
   export type ClientInvoiceUpdateInput = {
@@ -218360,6 +219761,7 @@ export namespace Prisma {
     clientCompany?: CompanyUpdateOneRequiredWithoutClientInvoicesNestedInput
     clientService?: ClientServiceUpdateOneWithoutInvoicesNestedInput
     sale?: SaleUpdateOneWithoutInvoicesNestedInput
+    items?: ClientInvoiceItemUpdateManyWithoutInvoiceNestedInput
   }
 
   export type ClientInvoiceUncheckedUpdateInput = {
@@ -218389,6 +219791,7 @@ export namespace Prisma {
     installments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: ClientInvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput
   }
 
   export type ClientInvoiceCreateManyInput = {
@@ -218473,6 +219876,81 @@ export namespace Prisma {
     installments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClientInvoiceItemCreateInput = {
+    id?: string
+    label: string
+    serviceName?: string | null
+    amountCents: number
+    order?: number
+    createdAt?: Date | string
+    invoice: ClientInvoiceCreateNestedOneWithoutItemsInput
+    clientService?: ClientServiceCreateNestedOneWithoutInvoiceItemsInput
+  }
+
+  export type ClientInvoiceItemUncheckedCreateInput = {
+    id?: string
+    invoiceId: string
+    clientServiceId?: string | null
+    label: string
+    serviceName?: string | null
+    amountCents: number
+    order?: number
+    createdAt?: Date | string
+  }
+
+  export type ClientInvoiceItemUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    serviceName?: NullableStringFieldUpdateOperationsInput | string | null
+    amountCents?: IntFieldUpdateOperationsInput | number
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoice?: ClientInvoiceUpdateOneRequiredWithoutItemsNestedInput
+    clientService?: ClientServiceUpdateOneWithoutInvoiceItemsNestedInput
+  }
+
+  export type ClientInvoiceItemUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoiceId?: StringFieldUpdateOperationsInput | string
+    clientServiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    label?: StringFieldUpdateOperationsInput | string
+    serviceName?: NullableStringFieldUpdateOperationsInput | string | null
+    amountCents?: IntFieldUpdateOperationsInput | number
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClientInvoiceItemCreateManyInput = {
+    id?: string
+    invoiceId: string
+    clientServiceId?: string | null
+    label: string
+    serviceName?: string | null
+    amountCents: number
+    order?: number
+    createdAt?: Date | string
+  }
+
+  export type ClientInvoiceItemUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    serviceName?: NullableStringFieldUpdateOperationsInput | string | null
+    amountCents?: IntFieldUpdateOperationsInput | number
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClientInvoiceItemUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoiceId?: StringFieldUpdateOperationsInput | string
+    clientServiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    label?: StringFieldUpdateOperationsInput | string
+    serviceName?: NullableStringFieldUpdateOperationsInput | string | null
+    amountCents?: IntFieldUpdateOperationsInput | number
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SaleCreateInput = {
@@ -227048,6 +228526,9 @@ export namespace Prisma {
     lastError?: SortOrder
     lastClientsSynced?: SortOrder
     lastInvoicesSynced?: SortOrder
+    autoSync?: SortOrder
+    financeCutoff?: SortOrder
+    lastSyncReport?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     createdById?: SortOrder
@@ -227070,6 +228551,8 @@ export namespace Prisma {
     lastError?: SortOrder
     lastClientsSynced?: SortOrder
     lastInvoicesSynced?: SortOrder
+    autoSync?: SortOrder
+    financeCutoff?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     createdById?: SortOrder
@@ -227087,6 +228570,8 @@ export namespace Prisma {
     lastError?: SortOrder
     lastClientsSynced?: SortOrder
     lastInvoicesSynced?: SortOrder
+    autoSync?: SortOrder
+    financeCutoff?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     createdById?: SortOrder
@@ -231169,10 +232654,20 @@ export namespace Prisma {
     adjustDaysPerPiece?: SortOrder
   }
 
+  export type ClientInvoiceItemListRelationFilter = {
+    every?: ClientInvoiceItemWhereInput
+    some?: ClientInvoiceItemWhereInput
+    none?: ClientInvoiceItemWhereInput
+  }
+
   export type BillingSkipListRelationFilter = {
     every?: BillingSkipWhereInput
     some?: BillingSkipWhereInput
     none?: BillingSkipWhereInput
+  }
+
+  export type ClientInvoiceItemOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type BillingSkipOrderByRelationAggregateInput = {
@@ -231197,6 +232692,7 @@ export namespace Prisma {
     billingCycle?: SortOrder
     billingDay?: SortOrder
     bonusEligible?: SortOrder
+    billingGroup?: SortOrder
     externalId?: SortOrder
     provider?: SortOrder
     externalClientName?: SortOrder
@@ -231228,6 +232724,7 @@ export namespace Prisma {
     billingCycle?: SortOrder
     billingDay?: SortOrder
     bonusEligible?: SortOrder
+    billingGroup?: SortOrder
     externalId?: SortOrder
     provider?: SortOrder
     externalClientName?: SortOrder
@@ -231253,6 +232750,7 @@ export namespace Prisma {
     billingCycle?: SortOrder
     billingDay?: SortOrder
     bonusEligible?: SortOrder
+    billingGroup?: SortOrder
     externalId?: SortOrder
     provider?: SortOrder
     externalClientName?: SortOrder
@@ -231445,6 +232943,54 @@ export namespace Prisma {
     paidCents?: SortOrder
     installment?: SortOrder
     installments?: SortOrder
+  }
+
+  export type ClientInvoiceRelationFilter = {
+    is?: ClientInvoiceWhereInput
+    isNot?: ClientInvoiceWhereInput
+  }
+
+  export type ClientInvoiceItemCountOrderByAggregateInput = {
+    id?: SortOrder
+    invoiceId?: SortOrder
+    clientServiceId?: SortOrder
+    label?: SortOrder
+    serviceName?: SortOrder
+    amountCents?: SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ClientInvoiceItemAvgOrderByAggregateInput = {
+    amountCents?: SortOrder
+    order?: SortOrder
+  }
+
+  export type ClientInvoiceItemMaxOrderByAggregateInput = {
+    id?: SortOrder
+    invoiceId?: SortOrder
+    clientServiceId?: SortOrder
+    label?: SortOrder
+    serviceName?: SortOrder
+    amountCents?: SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ClientInvoiceItemMinOrderByAggregateInput = {
+    id?: SortOrder
+    invoiceId?: SortOrder
+    clientServiceId?: SortOrder
+    label?: SortOrder
+    serviceName?: SortOrder
+    amountCents?: SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ClientInvoiceItemSumOrderByAggregateInput = {
+    amountCents?: SortOrder
+    order?: SortOrder
   }
 
   export type ClientDocumentNullableRelationFilter = {
@@ -245921,6 +247467,13 @@ export namespace Prisma {
     connect?: ClientInvoiceWhereUniqueInput | ClientInvoiceWhereUniqueInput[]
   }
 
+  export type ClientInvoiceItemCreateNestedManyWithoutClientServiceInput = {
+    create?: XOR<ClientInvoiceItemCreateWithoutClientServiceInput, ClientInvoiceItemUncheckedCreateWithoutClientServiceInput> | ClientInvoiceItemCreateWithoutClientServiceInput[] | ClientInvoiceItemUncheckedCreateWithoutClientServiceInput[]
+    connectOrCreate?: ClientInvoiceItemCreateOrConnectWithoutClientServiceInput | ClientInvoiceItemCreateOrConnectWithoutClientServiceInput[]
+    createMany?: ClientInvoiceItemCreateManyClientServiceInputEnvelope
+    connect?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+  }
+
   export type BonusCreateNestedManyWithoutClientServiceInput = {
     create?: XOR<BonusCreateWithoutClientServiceInput, BonusUncheckedCreateWithoutClientServiceInput> | BonusCreateWithoutClientServiceInput[] | BonusUncheckedCreateWithoutClientServiceInput[]
     connectOrCreate?: BonusCreateOrConnectWithoutClientServiceInput | BonusCreateOrConnectWithoutClientServiceInput[]
@@ -245940,6 +247493,13 @@ export namespace Prisma {
     connectOrCreate?: ClientInvoiceCreateOrConnectWithoutClientServiceInput | ClientInvoiceCreateOrConnectWithoutClientServiceInput[]
     createMany?: ClientInvoiceCreateManyClientServiceInputEnvelope
     connect?: ClientInvoiceWhereUniqueInput | ClientInvoiceWhereUniqueInput[]
+  }
+
+  export type ClientInvoiceItemUncheckedCreateNestedManyWithoutClientServiceInput = {
+    create?: XOR<ClientInvoiceItemCreateWithoutClientServiceInput, ClientInvoiceItemUncheckedCreateWithoutClientServiceInput> | ClientInvoiceItemCreateWithoutClientServiceInput[] | ClientInvoiceItemUncheckedCreateWithoutClientServiceInput[]
+    connectOrCreate?: ClientInvoiceItemCreateOrConnectWithoutClientServiceInput | ClientInvoiceItemCreateOrConnectWithoutClientServiceInput[]
+    createMany?: ClientInvoiceItemCreateManyClientServiceInputEnvelope
+    connect?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
   }
 
   export type BonusUncheckedCreateNestedManyWithoutClientServiceInput = {
@@ -245998,6 +247558,20 @@ export namespace Prisma {
     deleteMany?: ClientInvoiceScalarWhereInput | ClientInvoiceScalarWhereInput[]
   }
 
+  export type ClientInvoiceItemUpdateManyWithoutClientServiceNestedInput = {
+    create?: XOR<ClientInvoiceItemCreateWithoutClientServiceInput, ClientInvoiceItemUncheckedCreateWithoutClientServiceInput> | ClientInvoiceItemCreateWithoutClientServiceInput[] | ClientInvoiceItemUncheckedCreateWithoutClientServiceInput[]
+    connectOrCreate?: ClientInvoiceItemCreateOrConnectWithoutClientServiceInput | ClientInvoiceItemCreateOrConnectWithoutClientServiceInput[]
+    upsert?: ClientInvoiceItemUpsertWithWhereUniqueWithoutClientServiceInput | ClientInvoiceItemUpsertWithWhereUniqueWithoutClientServiceInput[]
+    createMany?: ClientInvoiceItemCreateManyClientServiceInputEnvelope
+    set?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+    disconnect?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+    delete?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+    connect?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+    update?: ClientInvoiceItemUpdateWithWhereUniqueWithoutClientServiceInput | ClientInvoiceItemUpdateWithWhereUniqueWithoutClientServiceInput[]
+    updateMany?: ClientInvoiceItemUpdateManyWithWhereWithoutClientServiceInput | ClientInvoiceItemUpdateManyWithWhereWithoutClientServiceInput[]
+    deleteMany?: ClientInvoiceItemScalarWhereInput | ClientInvoiceItemScalarWhereInput[]
+  }
+
   export type BonusUpdateManyWithoutClientServiceNestedInput = {
     create?: XOR<BonusCreateWithoutClientServiceInput, BonusUncheckedCreateWithoutClientServiceInput> | BonusCreateWithoutClientServiceInput[] | BonusUncheckedCreateWithoutClientServiceInput[]
     connectOrCreate?: BonusCreateOrConnectWithoutClientServiceInput | BonusCreateOrConnectWithoutClientServiceInput[]
@@ -246038,6 +247612,20 @@ export namespace Prisma {
     update?: ClientInvoiceUpdateWithWhereUniqueWithoutClientServiceInput | ClientInvoiceUpdateWithWhereUniqueWithoutClientServiceInput[]
     updateMany?: ClientInvoiceUpdateManyWithWhereWithoutClientServiceInput | ClientInvoiceUpdateManyWithWhereWithoutClientServiceInput[]
     deleteMany?: ClientInvoiceScalarWhereInput | ClientInvoiceScalarWhereInput[]
+  }
+
+  export type ClientInvoiceItemUncheckedUpdateManyWithoutClientServiceNestedInput = {
+    create?: XOR<ClientInvoiceItemCreateWithoutClientServiceInput, ClientInvoiceItemUncheckedCreateWithoutClientServiceInput> | ClientInvoiceItemCreateWithoutClientServiceInput[] | ClientInvoiceItemUncheckedCreateWithoutClientServiceInput[]
+    connectOrCreate?: ClientInvoiceItemCreateOrConnectWithoutClientServiceInput | ClientInvoiceItemCreateOrConnectWithoutClientServiceInput[]
+    upsert?: ClientInvoiceItemUpsertWithWhereUniqueWithoutClientServiceInput | ClientInvoiceItemUpsertWithWhereUniqueWithoutClientServiceInput[]
+    createMany?: ClientInvoiceItemCreateManyClientServiceInputEnvelope
+    set?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+    disconnect?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+    delete?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+    connect?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+    update?: ClientInvoiceItemUpdateWithWhereUniqueWithoutClientServiceInput | ClientInvoiceItemUpdateWithWhereUniqueWithoutClientServiceInput[]
+    updateMany?: ClientInvoiceItemUpdateManyWithWhereWithoutClientServiceInput | ClientInvoiceItemUpdateManyWithWhereWithoutClientServiceInput[]
+    deleteMany?: ClientInvoiceItemScalarWhereInput | ClientInvoiceItemScalarWhereInput[]
   }
 
   export type BonusUncheckedUpdateManyWithoutClientServiceNestedInput = {
@@ -246100,6 +247688,20 @@ export namespace Prisma {
     connect?: SaleWhereUniqueInput
   }
 
+  export type ClientInvoiceItemCreateNestedManyWithoutInvoiceInput = {
+    create?: XOR<ClientInvoiceItemCreateWithoutInvoiceInput, ClientInvoiceItemUncheckedCreateWithoutInvoiceInput> | ClientInvoiceItemCreateWithoutInvoiceInput[] | ClientInvoiceItemUncheckedCreateWithoutInvoiceInput[]
+    connectOrCreate?: ClientInvoiceItemCreateOrConnectWithoutInvoiceInput | ClientInvoiceItemCreateOrConnectWithoutInvoiceInput[]
+    createMany?: ClientInvoiceItemCreateManyInvoiceInputEnvelope
+    connect?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+  }
+
+  export type ClientInvoiceItemUncheckedCreateNestedManyWithoutInvoiceInput = {
+    create?: XOR<ClientInvoiceItemCreateWithoutInvoiceInput, ClientInvoiceItemUncheckedCreateWithoutInvoiceInput> | ClientInvoiceItemCreateWithoutInvoiceInput[] | ClientInvoiceItemUncheckedCreateWithoutInvoiceInput[]
+    connectOrCreate?: ClientInvoiceItemCreateOrConnectWithoutInvoiceInput | ClientInvoiceItemCreateOrConnectWithoutInvoiceInput[]
+    createMany?: ClientInvoiceItemCreateManyInvoiceInputEnvelope
+    connect?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+  }
+
   export type CompanyUpdateOneRequiredWithoutClientInvoicesNestedInput = {
     create?: XOR<CompanyCreateWithoutClientInvoicesInput, CompanyUncheckedCreateWithoutClientInvoicesInput>
     connectOrCreate?: CompanyCreateOrConnectWithoutClientInvoicesInput
@@ -246126,6 +247728,64 @@ export namespace Prisma {
     delete?: SaleWhereInput | boolean
     connect?: SaleWhereUniqueInput
     update?: XOR<XOR<SaleUpdateToOneWithWhereWithoutInvoicesInput, SaleUpdateWithoutInvoicesInput>, SaleUncheckedUpdateWithoutInvoicesInput>
+  }
+
+  export type ClientInvoiceItemUpdateManyWithoutInvoiceNestedInput = {
+    create?: XOR<ClientInvoiceItemCreateWithoutInvoiceInput, ClientInvoiceItemUncheckedCreateWithoutInvoiceInput> | ClientInvoiceItemCreateWithoutInvoiceInput[] | ClientInvoiceItemUncheckedCreateWithoutInvoiceInput[]
+    connectOrCreate?: ClientInvoiceItemCreateOrConnectWithoutInvoiceInput | ClientInvoiceItemCreateOrConnectWithoutInvoiceInput[]
+    upsert?: ClientInvoiceItemUpsertWithWhereUniqueWithoutInvoiceInput | ClientInvoiceItemUpsertWithWhereUniqueWithoutInvoiceInput[]
+    createMany?: ClientInvoiceItemCreateManyInvoiceInputEnvelope
+    set?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+    disconnect?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+    delete?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+    connect?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+    update?: ClientInvoiceItemUpdateWithWhereUniqueWithoutInvoiceInput | ClientInvoiceItemUpdateWithWhereUniqueWithoutInvoiceInput[]
+    updateMany?: ClientInvoiceItemUpdateManyWithWhereWithoutInvoiceInput | ClientInvoiceItemUpdateManyWithWhereWithoutInvoiceInput[]
+    deleteMany?: ClientInvoiceItemScalarWhereInput | ClientInvoiceItemScalarWhereInput[]
+  }
+
+  export type ClientInvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput = {
+    create?: XOR<ClientInvoiceItemCreateWithoutInvoiceInput, ClientInvoiceItemUncheckedCreateWithoutInvoiceInput> | ClientInvoiceItemCreateWithoutInvoiceInput[] | ClientInvoiceItemUncheckedCreateWithoutInvoiceInput[]
+    connectOrCreate?: ClientInvoiceItemCreateOrConnectWithoutInvoiceInput | ClientInvoiceItemCreateOrConnectWithoutInvoiceInput[]
+    upsert?: ClientInvoiceItemUpsertWithWhereUniqueWithoutInvoiceInput | ClientInvoiceItemUpsertWithWhereUniqueWithoutInvoiceInput[]
+    createMany?: ClientInvoiceItemCreateManyInvoiceInputEnvelope
+    set?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+    disconnect?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+    delete?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+    connect?: ClientInvoiceItemWhereUniqueInput | ClientInvoiceItemWhereUniqueInput[]
+    update?: ClientInvoiceItemUpdateWithWhereUniqueWithoutInvoiceInput | ClientInvoiceItemUpdateWithWhereUniqueWithoutInvoiceInput[]
+    updateMany?: ClientInvoiceItemUpdateManyWithWhereWithoutInvoiceInput | ClientInvoiceItemUpdateManyWithWhereWithoutInvoiceInput[]
+    deleteMany?: ClientInvoiceItemScalarWhereInput | ClientInvoiceItemScalarWhereInput[]
+  }
+
+  export type ClientInvoiceCreateNestedOneWithoutItemsInput = {
+    create?: XOR<ClientInvoiceCreateWithoutItemsInput, ClientInvoiceUncheckedCreateWithoutItemsInput>
+    connectOrCreate?: ClientInvoiceCreateOrConnectWithoutItemsInput
+    connect?: ClientInvoiceWhereUniqueInput
+  }
+
+  export type ClientServiceCreateNestedOneWithoutInvoiceItemsInput = {
+    create?: XOR<ClientServiceCreateWithoutInvoiceItemsInput, ClientServiceUncheckedCreateWithoutInvoiceItemsInput>
+    connectOrCreate?: ClientServiceCreateOrConnectWithoutInvoiceItemsInput
+    connect?: ClientServiceWhereUniqueInput
+  }
+
+  export type ClientInvoiceUpdateOneRequiredWithoutItemsNestedInput = {
+    create?: XOR<ClientInvoiceCreateWithoutItemsInput, ClientInvoiceUncheckedCreateWithoutItemsInput>
+    connectOrCreate?: ClientInvoiceCreateOrConnectWithoutItemsInput
+    upsert?: ClientInvoiceUpsertWithoutItemsInput
+    connect?: ClientInvoiceWhereUniqueInput
+    update?: XOR<XOR<ClientInvoiceUpdateToOneWithWhereWithoutItemsInput, ClientInvoiceUpdateWithoutItemsInput>, ClientInvoiceUncheckedUpdateWithoutItemsInput>
+  }
+
+  export type ClientServiceUpdateOneWithoutInvoiceItemsNestedInput = {
+    create?: XOR<ClientServiceCreateWithoutInvoiceItemsInput, ClientServiceUncheckedCreateWithoutInvoiceItemsInput>
+    connectOrCreate?: ClientServiceCreateOrConnectWithoutInvoiceItemsInput
+    upsert?: ClientServiceUpsertWithoutInvoiceItemsInput
+    disconnect?: ClientServiceWhereInput | boolean
+    delete?: ClientServiceWhereInput | boolean
+    connect?: ClientServiceWhereUniqueInput
+    update?: XOR<XOR<ClientServiceUpdateToOneWithWhereWithoutInvoiceItemsInput, ClientServiceUpdateWithoutInvoiceItemsInput>, ClientServiceUncheckedUpdateWithoutInvoiceItemsInput>
   }
 
   export type CompanyCreateNestedOneWithoutSalesAsAgencyInput = {
@@ -258158,6 +259818,7 @@ export namespace Prisma {
     billingCycle?: string | null
     billingDay?: number | null
     bonusEligible?: boolean
+    billingGroup?: string | null
     externalId?: string | null
     provider?: string | null
     externalClientName?: string | null
@@ -258166,6 +259827,7 @@ export namespace Prisma {
     service?: ServiceCreateNestedOneWithoutClientInstancesInput
     project?: SetorClickupListCreateNestedOneWithoutContractsInput
     invoices?: ClientInvoiceCreateNestedManyWithoutClientServiceInput
+    invoiceItems?: ClientInvoiceItemCreateNestedManyWithoutClientServiceInput
     bonuses?: BonusCreateNestedManyWithoutClientServiceInput
     billingSkips?: BillingSkipCreateNestedManyWithoutClientServiceInput
   }
@@ -258187,6 +259849,7 @@ export namespace Prisma {
     billingCycle?: string | null
     billingDay?: number | null
     bonusEligible?: boolean
+    billingGroup?: string | null
     externalId?: string | null
     provider?: string | null
     externalClientName?: string | null
@@ -258194,6 +259857,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     invoices?: ClientInvoiceUncheckedCreateNestedManyWithoutClientServiceInput
+    invoiceItems?: ClientInvoiceItemUncheckedCreateNestedManyWithoutClientServiceInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutClientServiceInput
     billingSkips?: BillingSkipUncheckedCreateNestedManyWithoutClientServiceInput
   }
@@ -258234,6 +259898,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     clientService?: ClientServiceCreateNestedOneWithoutInvoicesInput
     sale?: SaleCreateNestedOneWithoutInvoicesInput
+    items?: ClientInvoiceItemCreateNestedManyWithoutInvoiceInput
   }
 
   export type ClientInvoiceUncheckedCreateWithoutClientCompanyInput = {
@@ -258262,6 +259927,7 @@ export namespace Prisma {
     installments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    items?: ClientInvoiceItemUncheckedCreateNestedManyWithoutInvoiceInput
   }
 
   export type ClientInvoiceCreateOrConnectWithoutClientCompanyInput = {
@@ -260904,6 +262570,9 @@ export namespace Prisma {
     lastError?: string | null
     lastClientsSynced?: number
     lastInvoicesSynced?: number
+    autoSync?: boolean
+    financeCutoff?: Date | string | null
+    lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -260920,6 +262589,9 @@ export namespace Prisma {
     lastError?: string | null
     lastClientsSynced?: number
     lastInvoicesSynced?: number
+    autoSync?: boolean
+    financeCutoff?: Date | string | null
+    lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -262458,6 +264130,7 @@ export namespace Prisma {
     billingCycle?: StringNullableFilter<"ClientService"> | string | null
     billingDay?: IntNullableFilter<"ClientService"> | number | null
     bonusEligible?: BoolFilter<"ClientService"> | boolean
+    billingGroup?: StringNullableFilter<"ClientService"> | string | null
     externalId?: StringNullableFilter<"ClientService"> | string | null
     provider?: StringNullableFilter<"ClientService"> | string | null
     externalClientName?: StringNullableFilter<"ClientService"> | string | null
@@ -264502,6 +266175,9 @@ export namespace Prisma {
     lastError?: NullableStringFieldUpdateOperationsInput | string | null
     lastClientsSynced?: IntFieldUpdateOperationsInput | number
     lastInvoicesSynced?: IntFieldUpdateOperationsInput | number
+    autoSync?: BoolFieldUpdateOperationsInput | boolean
+    financeCutoff?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -264518,6 +266194,9 @@ export namespace Prisma {
     lastError?: NullableStringFieldUpdateOperationsInput | string | null
     lastClientsSynced?: IntFieldUpdateOperationsInput | number
     lastInvoicesSynced?: IntFieldUpdateOperationsInput | number
+    autoSync?: BoolFieldUpdateOperationsInput | boolean
+    financeCutoff?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -287001,6 +288680,7 @@ export namespace Prisma {
     billingCycle?: string | null
     billingDay?: number | null
     bonusEligible?: boolean
+    billingGroup?: string | null
     externalId?: string | null
     provider?: string | null
     externalClientName?: string | null
@@ -287009,6 +288689,7 @@ export namespace Prisma {
     clientCompany: CompanyCreateNestedOneWithoutClientServicesInput
     service?: ServiceCreateNestedOneWithoutClientInstancesInput
     invoices?: ClientInvoiceCreateNestedManyWithoutClientServiceInput
+    invoiceItems?: ClientInvoiceItemCreateNestedManyWithoutClientServiceInput
     bonuses?: BonusCreateNestedManyWithoutClientServiceInput
     billingSkips?: BillingSkipCreateNestedManyWithoutClientServiceInput
   }
@@ -287031,12 +288712,14 @@ export namespace Prisma {
     billingCycle?: string | null
     billingDay?: number | null
     bonusEligible?: boolean
+    billingGroup?: string | null
     externalId?: string | null
     provider?: string | null
     externalClientName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     invoices?: ClientInvoiceUncheckedCreateNestedManyWithoutClientServiceInput
+    invoiceItems?: ClientInvoiceItemUncheckedCreateNestedManyWithoutClientServiceInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutClientServiceInput
     billingSkips?: BillingSkipUncheckedCreateNestedManyWithoutClientServiceInput
   }
@@ -335504,6 +337187,7 @@ export namespace Prisma {
     billingCycle?: string | null
     billingDay?: number | null
     bonusEligible?: boolean
+    billingGroup?: string | null
     externalId?: string | null
     provider?: string | null
     externalClientName?: string | null
@@ -335512,6 +337196,7 @@ export namespace Prisma {
     clientCompany: CompanyCreateNestedOneWithoutClientServicesInput
     project?: SetorClickupListCreateNestedOneWithoutContractsInput
     invoices?: ClientInvoiceCreateNestedManyWithoutClientServiceInput
+    invoiceItems?: ClientInvoiceItemCreateNestedManyWithoutClientServiceInput
     bonuses?: BonusCreateNestedManyWithoutClientServiceInput
     billingSkips?: BillingSkipCreateNestedManyWithoutClientServiceInput
   }
@@ -335533,6 +337218,7 @@ export namespace Prisma {
     billingCycle?: string | null
     billingDay?: number | null
     bonusEligible?: boolean
+    billingGroup?: string | null
     externalId?: string | null
     provider?: string | null
     externalClientName?: string | null
@@ -335540,6 +337226,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     invoices?: ClientInvoiceUncheckedCreateNestedManyWithoutClientServiceInput
+    invoiceItems?: ClientInvoiceItemUncheckedCreateNestedManyWithoutClientServiceInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutClientServiceInput
     billingSkips?: BillingSkipUncheckedCreateNestedManyWithoutClientServiceInput
   }
@@ -336555,6 +338242,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     clientCompany: CompanyCreateNestedOneWithoutClientInvoicesInput
     sale?: SaleCreateNestedOneWithoutInvoicesInput
+    items?: ClientInvoiceItemCreateNestedManyWithoutInvoiceInput
   }
 
   export type ClientInvoiceUncheckedCreateWithoutClientServiceInput = {
@@ -336583,6 +338271,7 @@ export namespace Prisma {
     installments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    items?: ClientInvoiceItemUncheckedCreateNestedManyWithoutInvoiceInput
   }
 
   export type ClientInvoiceCreateOrConnectWithoutClientServiceInput = {
@@ -336592,6 +338281,36 @@ export namespace Prisma {
 
   export type ClientInvoiceCreateManyClientServiceInputEnvelope = {
     data: ClientInvoiceCreateManyClientServiceInput | ClientInvoiceCreateManyClientServiceInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ClientInvoiceItemCreateWithoutClientServiceInput = {
+    id?: string
+    label: string
+    serviceName?: string | null
+    amountCents: number
+    order?: number
+    createdAt?: Date | string
+    invoice: ClientInvoiceCreateNestedOneWithoutItemsInput
+  }
+
+  export type ClientInvoiceItemUncheckedCreateWithoutClientServiceInput = {
+    id?: string
+    invoiceId: string
+    label: string
+    serviceName?: string | null
+    amountCents: number
+    order?: number
+    createdAt?: Date | string
+  }
+
+  export type ClientInvoiceItemCreateOrConnectWithoutClientServiceInput = {
+    where: ClientInvoiceItemWhereUniqueInput
+    create: XOR<ClientInvoiceItemCreateWithoutClientServiceInput, ClientInvoiceItemUncheckedCreateWithoutClientServiceInput>
+  }
+
+  export type ClientInvoiceItemCreateManyClientServiceInputEnvelope = {
+    data: ClientInvoiceItemCreateManyClientServiceInput | ClientInvoiceItemCreateManyClientServiceInput[]
     skipDuplicates?: boolean
   }
 
@@ -337136,6 +338855,36 @@ export namespace Prisma {
     data: XOR<ClientInvoiceUpdateManyMutationInput, ClientInvoiceUncheckedUpdateManyWithoutClientServiceInput>
   }
 
+  export type ClientInvoiceItemUpsertWithWhereUniqueWithoutClientServiceInput = {
+    where: ClientInvoiceItemWhereUniqueInput
+    update: XOR<ClientInvoiceItemUpdateWithoutClientServiceInput, ClientInvoiceItemUncheckedUpdateWithoutClientServiceInput>
+    create: XOR<ClientInvoiceItemCreateWithoutClientServiceInput, ClientInvoiceItemUncheckedCreateWithoutClientServiceInput>
+  }
+
+  export type ClientInvoiceItemUpdateWithWhereUniqueWithoutClientServiceInput = {
+    where: ClientInvoiceItemWhereUniqueInput
+    data: XOR<ClientInvoiceItemUpdateWithoutClientServiceInput, ClientInvoiceItemUncheckedUpdateWithoutClientServiceInput>
+  }
+
+  export type ClientInvoiceItemUpdateManyWithWhereWithoutClientServiceInput = {
+    where: ClientInvoiceItemScalarWhereInput
+    data: XOR<ClientInvoiceItemUpdateManyMutationInput, ClientInvoiceItemUncheckedUpdateManyWithoutClientServiceInput>
+  }
+
+  export type ClientInvoiceItemScalarWhereInput = {
+    AND?: ClientInvoiceItemScalarWhereInput | ClientInvoiceItemScalarWhereInput[]
+    OR?: ClientInvoiceItemScalarWhereInput[]
+    NOT?: ClientInvoiceItemScalarWhereInput | ClientInvoiceItemScalarWhereInput[]
+    id?: StringFilter<"ClientInvoiceItem"> | string
+    invoiceId?: StringFilter<"ClientInvoiceItem"> | string
+    clientServiceId?: StringNullableFilter<"ClientInvoiceItem"> | string | null
+    label?: StringFilter<"ClientInvoiceItem"> | string
+    serviceName?: StringNullableFilter<"ClientInvoiceItem"> | string | null
+    amountCents?: IntFilter<"ClientInvoiceItem"> | number
+    order?: IntFilter<"ClientInvoiceItem"> | number
+    createdAt?: DateTimeFilter<"ClientInvoiceItem"> | Date | string
+  }
+
   export type BonusUpsertWithWhereUniqueWithoutClientServiceInput = {
     where: BonusWhereUniqueInput
     update: XOR<BonusUpdateWithoutClientServiceInput, BonusUncheckedUpdateWithoutClientServiceInput>
@@ -337196,6 +338945,7 @@ export namespace Prisma {
     billingCycle?: string | null
     billingDay?: number | null
     bonusEligible?: boolean
+    billingGroup?: string | null
     externalId?: string | null
     provider?: string | null
     externalClientName?: string | null
@@ -337205,6 +338955,7 @@ export namespace Prisma {
     service?: ServiceCreateNestedOneWithoutClientInstancesInput
     project?: SetorClickupListCreateNestedOneWithoutContractsInput
     invoices?: ClientInvoiceCreateNestedManyWithoutClientServiceInput
+    invoiceItems?: ClientInvoiceItemCreateNestedManyWithoutClientServiceInput
     bonuses?: BonusCreateNestedManyWithoutClientServiceInput
   }
 
@@ -337226,6 +338977,7 @@ export namespace Prisma {
     billingCycle?: string | null
     billingDay?: number | null
     bonusEligible?: boolean
+    billingGroup?: string | null
     externalId?: string | null
     provider?: string | null
     externalClientName?: string | null
@@ -337233,6 +338985,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     invoices?: ClientInvoiceUncheckedCreateNestedManyWithoutClientServiceInput
+    invoiceItems?: ClientInvoiceItemUncheckedCreateNestedManyWithoutClientServiceInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutClientServiceInput
   }
 
@@ -337268,6 +339021,7 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -337277,6 +339031,7 @@ export namespace Prisma {
     service?: ServiceUpdateOneWithoutClientInstancesNestedInput
     project?: SetorClickupListUpdateOneWithoutContractsNestedInput
     invoices?: ClientInvoiceUpdateManyWithoutClientServiceNestedInput
+    invoiceItems?: ClientInvoiceItemUpdateManyWithoutClientServiceNestedInput
     bonuses?: BonusUpdateManyWithoutClientServiceNestedInput
   }
 
@@ -337298,6 +339053,7 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -337305,6 +339061,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     invoices?: ClientInvoiceUncheckedUpdateManyWithoutClientServiceNestedInput
+    invoiceItems?: ClientInvoiceItemUncheckedUpdateManyWithoutClientServiceNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutClientServiceNestedInput
   }
 
@@ -337633,6 +339390,7 @@ export namespace Prisma {
     billingCycle?: string | null
     billingDay?: number | null
     bonusEligible?: boolean
+    billingGroup?: string | null
     externalId?: string | null
     provider?: string | null
     externalClientName?: string | null
@@ -337641,6 +339399,7 @@ export namespace Prisma {
     clientCompany: CompanyCreateNestedOneWithoutClientServicesInput
     service?: ServiceCreateNestedOneWithoutClientInstancesInput
     project?: SetorClickupListCreateNestedOneWithoutContractsInput
+    invoiceItems?: ClientInvoiceItemCreateNestedManyWithoutClientServiceInput
     bonuses?: BonusCreateNestedManyWithoutClientServiceInput
     billingSkips?: BillingSkipCreateNestedManyWithoutClientServiceInput
   }
@@ -337663,12 +339422,14 @@ export namespace Prisma {
     billingCycle?: string | null
     billingDay?: number | null
     bonusEligible?: boolean
+    billingGroup?: string | null
     externalId?: string | null
     provider?: string | null
     externalClientName?: string | null
     projectId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    invoiceItems?: ClientInvoiceItemUncheckedCreateNestedManyWithoutClientServiceInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutClientServiceInput
     billingSkips?: BillingSkipUncheckedCreateNestedManyWithoutClientServiceInput
   }
@@ -337777,6 +339538,36 @@ export namespace Prisma {
   export type SaleCreateOrConnectWithoutInvoicesInput = {
     where: SaleWhereUniqueInput
     create: XOR<SaleCreateWithoutInvoicesInput, SaleUncheckedCreateWithoutInvoicesInput>
+  }
+
+  export type ClientInvoiceItemCreateWithoutInvoiceInput = {
+    id?: string
+    label: string
+    serviceName?: string | null
+    amountCents: number
+    order?: number
+    createdAt?: Date | string
+    clientService?: ClientServiceCreateNestedOneWithoutInvoiceItemsInput
+  }
+
+  export type ClientInvoiceItemUncheckedCreateWithoutInvoiceInput = {
+    id?: string
+    clientServiceId?: string | null
+    label: string
+    serviceName?: string | null
+    amountCents: number
+    order?: number
+    createdAt?: Date | string
+  }
+
+  export type ClientInvoiceItemCreateOrConnectWithoutInvoiceInput = {
+    where: ClientInvoiceItemWhereUniqueInput
+    create: XOR<ClientInvoiceItemCreateWithoutInvoiceInput, ClientInvoiceItemUncheckedCreateWithoutInvoiceInput>
+  }
+
+  export type ClientInvoiceItemCreateManyInvoiceInputEnvelope = {
+    data: ClientInvoiceItemCreateManyInvoiceInput | ClientInvoiceItemCreateManyInvoiceInput[]
+    skipDuplicates?: boolean
   }
 
   export type CompanyUpsertWithoutClientInvoicesInput = {
@@ -338121,6 +339912,7 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -338129,6 +339921,7 @@ export namespace Prisma {
     clientCompany?: CompanyUpdateOneRequiredWithoutClientServicesNestedInput
     service?: ServiceUpdateOneWithoutClientInstancesNestedInput
     project?: SetorClickupListUpdateOneWithoutContractsNestedInput
+    invoiceItems?: ClientInvoiceItemUpdateManyWithoutClientServiceNestedInput
     bonuses?: BonusUpdateManyWithoutClientServiceNestedInput
     billingSkips?: BillingSkipUpdateManyWithoutClientServiceNestedInput
   }
@@ -338151,12 +339944,14 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
     projectId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoiceItems?: ClientInvoiceItemUncheckedUpdateManyWithoutClientServiceNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutClientServiceNestedInput
     billingSkips?: BillingSkipUncheckedUpdateManyWithoutClientServiceNestedInput
   }
@@ -338266,6 +340061,290 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     documents?: ClientDocumentUncheckedUpdateManyWithoutSaleNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutSaleNestedInput
+  }
+
+  export type ClientInvoiceItemUpsertWithWhereUniqueWithoutInvoiceInput = {
+    where: ClientInvoiceItemWhereUniqueInput
+    update: XOR<ClientInvoiceItemUpdateWithoutInvoiceInput, ClientInvoiceItemUncheckedUpdateWithoutInvoiceInput>
+    create: XOR<ClientInvoiceItemCreateWithoutInvoiceInput, ClientInvoiceItemUncheckedCreateWithoutInvoiceInput>
+  }
+
+  export type ClientInvoiceItemUpdateWithWhereUniqueWithoutInvoiceInput = {
+    where: ClientInvoiceItemWhereUniqueInput
+    data: XOR<ClientInvoiceItemUpdateWithoutInvoiceInput, ClientInvoiceItemUncheckedUpdateWithoutInvoiceInput>
+  }
+
+  export type ClientInvoiceItemUpdateManyWithWhereWithoutInvoiceInput = {
+    where: ClientInvoiceItemScalarWhereInput
+    data: XOR<ClientInvoiceItemUpdateManyMutationInput, ClientInvoiceItemUncheckedUpdateManyWithoutInvoiceInput>
+  }
+
+  export type ClientInvoiceCreateWithoutItemsInput = {
+    id?: string
+    description: string
+    referenceMonth?: string | null
+    amountCents: number
+    dueDate: Date | string
+    status?: string
+    paidAt?: Date | string | null
+    boletoUrl?: string | null
+    invoiceUrl?: string | null
+    notes?: string | null
+    externalId?: string | null
+    provider?: string | null
+    paidCents?: number | null
+    lastPaymentAt?: Date | string | null
+    paymentMethod?: string | null
+    paymentAccount?: string | null
+    canceledAt?: Date | string | null
+    cancelReason?: string | null
+    canceledBy?: string | null
+    installment?: number | null
+    installments?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clientCompany: CompanyCreateNestedOneWithoutClientInvoicesInput
+    clientService?: ClientServiceCreateNestedOneWithoutInvoicesInput
+    sale?: SaleCreateNestedOneWithoutInvoicesInput
+  }
+
+  export type ClientInvoiceUncheckedCreateWithoutItemsInput = {
+    id?: string
+    clientCompanyId: string
+    clientServiceId?: string | null
+    description: string
+    referenceMonth?: string | null
+    amountCents: number
+    dueDate: Date | string
+    status?: string
+    paidAt?: Date | string | null
+    boletoUrl?: string | null
+    invoiceUrl?: string | null
+    notes?: string | null
+    externalId?: string | null
+    provider?: string | null
+    paidCents?: number | null
+    lastPaymentAt?: Date | string | null
+    paymentMethod?: string | null
+    paymentAccount?: string | null
+    canceledAt?: Date | string | null
+    cancelReason?: string | null
+    canceledBy?: string | null
+    saleId?: string | null
+    installment?: number | null
+    installments?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ClientInvoiceCreateOrConnectWithoutItemsInput = {
+    where: ClientInvoiceWhereUniqueInput
+    create: XOR<ClientInvoiceCreateWithoutItemsInput, ClientInvoiceUncheckedCreateWithoutItemsInput>
+  }
+
+  export type ClientServiceCreateWithoutInvoiceItemsInput = {
+    id?: string
+    label: string
+    status?: string
+    renewsAt?: Date | string | null
+    startedAt?: Date | string | null
+    endedAt?: Date | string | null
+    url?: string | null
+    notes?: string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    order?: number
+    amountCents?: number | null
+    isRecurring?: boolean
+    billingCycle?: string | null
+    billingDay?: number | null
+    bonusEligible?: boolean
+    billingGroup?: string | null
+    externalId?: string | null
+    provider?: string | null
+    externalClientName?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clientCompany: CompanyCreateNestedOneWithoutClientServicesInput
+    service?: ServiceCreateNestedOneWithoutClientInstancesInput
+    project?: SetorClickupListCreateNestedOneWithoutContractsInput
+    invoices?: ClientInvoiceCreateNestedManyWithoutClientServiceInput
+    bonuses?: BonusCreateNestedManyWithoutClientServiceInput
+    billingSkips?: BillingSkipCreateNestedManyWithoutClientServiceInput
+  }
+
+  export type ClientServiceUncheckedCreateWithoutInvoiceItemsInput = {
+    id?: string
+    clientCompanyId: string
+    serviceId?: string | null
+    label: string
+    status?: string
+    renewsAt?: Date | string | null
+    startedAt?: Date | string | null
+    endedAt?: Date | string | null
+    url?: string | null
+    notes?: string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    order?: number
+    amountCents?: number | null
+    isRecurring?: boolean
+    billingCycle?: string | null
+    billingDay?: number | null
+    bonusEligible?: boolean
+    billingGroup?: string | null
+    externalId?: string | null
+    provider?: string | null
+    externalClientName?: string | null
+    projectId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    invoices?: ClientInvoiceUncheckedCreateNestedManyWithoutClientServiceInput
+    bonuses?: BonusUncheckedCreateNestedManyWithoutClientServiceInput
+    billingSkips?: BillingSkipUncheckedCreateNestedManyWithoutClientServiceInput
+  }
+
+  export type ClientServiceCreateOrConnectWithoutInvoiceItemsInput = {
+    where: ClientServiceWhereUniqueInput
+    create: XOR<ClientServiceCreateWithoutInvoiceItemsInput, ClientServiceUncheckedCreateWithoutInvoiceItemsInput>
+  }
+
+  export type ClientInvoiceUpsertWithoutItemsInput = {
+    update: XOR<ClientInvoiceUpdateWithoutItemsInput, ClientInvoiceUncheckedUpdateWithoutItemsInput>
+    create: XOR<ClientInvoiceCreateWithoutItemsInput, ClientInvoiceUncheckedCreateWithoutItemsInput>
+    where?: ClientInvoiceWhereInput
+  }
+
+  export type ClientInvoiceUpdateToOneWithWhereWithoutItemsInput = {
+    where?: ClientInvoiceWhereInput
+    data: XOR<ClientInvoiceUpdateWithoutItemsInput, ClientInvoiceUncheckedUpdateWithoutItemsInput>
+  }
+
+  export type ClientInvoiceUpdateWithoutItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    referenceMonth?: NullableStringFieldUpdateOperationsInput | string | null
+    amountCents?: IntFieldUpdateOperationsInput | number
+    dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boletoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    externalId?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    paidCents?: NullableIntFieldUpdateOperationsInput | number | null
+    lastPaymentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    canceledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    canceledBy?: NullableStringFieldUpdateOperationsInput | string | null
+    installment?: NullableIntFieldUpdateOperationsInput | number | null
+    installments?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientCompany?: CompanyUpdateOneRequiredWithoutClientInvoicesNestedInput
+    clientService?: ClientServiceUpdateOneWithoutInvoicesNestedInput
+    sale?: SaleUpdateOneWithoutInvoicesNestedInput
+  }
+
+  export type ClientInvoiceUncheckedUpdateWithoutItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientCompanyId?: StringFieldUpdateOperationsInput | string
+    clientServiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    referenceMonth?: NullableStringFieldUpdateOperationsInput | string | null
+    amountCents?: IntFieldUpdateOperationsInput | number
+    dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boletoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    externalId?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    paidCents?: NullableIntFieldUpdateOperationsInput | number | null
+    lastPaymentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    canceledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    canceledBy?: NullableStringFieldUpdateOperationsInput | string | null
+    saleId?: NullableStringFieldUpdateOperationsInput | string | null
+    installment?: NullableIntFieldUpdateOperationsInput | number | null
+    installments?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClientServiceUpsertWithoutInvoiceItemsInput = {
+    update: XOR<ClientServiceUpdateWithoutInvoiceItemsInput, ClientServiceUncheckedUpdateWithoutInvoiceItemsInput>
+    create: XOR<ClientServiceCreateWithoutInvoiceItemsInput, ClientServiceUncheckedCreateWithoutInvoiceItemsInput>
+    where?: ClientServiceWhereInput
+  }
+
+  export type ClientServiceUpdateToOneWithWhereWithoutInvoiceItemsInput = {
+    where?: ClientServiceWhereInput
+    data: XOR<ClientServiceUpdateWithoutInvoiceItemsInput, ClientServiceUncheckedUpdateWithoutInvoiceItemsInput>
+  }
+
+  export type ClientServiceUpdateWithoutInvoiceItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    renewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    order?: IntFieldUpdateOperationsInput | number
+    amountCents?: NullableIntFieldUpdateOperationsInput | number | null
+    isRecurring?: BoolFieldUpdateOperationsInput | boolean
+    billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
+    billingDay?: NullableIntFieldUpdateOperationsInput | number | null
+    bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
+    externalId?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientCompany?: CompanyUpdateOneRequiredWithoutClientServicesNestedInput
+    service?: ServiceUpdateOneWithoutClientInstancesNestedInput
+    project?: SetorClickupListUpdateOneWithoutContractsNestedInput
+    invoices?: ClientInvoiceUpdateManyWithoutClientServiceNestedInput
+    bonuses?: BonusUpdateManyWithoutClientServiceNestedInput
+    billingSkips?: BillingSkipUpdateManyWithoutClientServiceNestedInput
+  }
+
+  export type ClientServiceUncheckedUpdateWithoutInvoiceItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientCompanyId?: StringFieldUpdateOperationsInput | string
+    serviceId?: NullableStringFieldUpdateOperationsInput | string | null
+    label?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    renewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    order?: IntFieldUpdateOperationsInput | number
+    amountCents?: NullableIntFieldUpdateOperationsInput | number | null
+    isRecurring?: BoolFieldUpdateOperationsInput | boolean
+    billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
+    billingDay?: NullableIntFieldUpdateOperationsInput | number | null
+    bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
+    externalId?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoices?: ClientInvoiceUncheckedUpdateManyWithoutClientServiceNestedInput
+    bonuses?: BonusUncheckedUpdateManyWithoutClientServiceNestedInput
+    billingSkips?: BillingSkipUncheckedUpdateManyWithoutClientServiceNestedInput
   }
 
   export type CompanyCreateWithoutSalesAsAgencyInput = {
@@ -339174,6 +341253,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     clientCompany: CompanyCreateNestedOneWithoutClientInvoicesInput
     clientService?: ClientServiceCreateNestedOneWithoutInvoicesInput
+    items?: ClientInvoiceItemCreateNestedManyWithoutInvoiceInput
   }
 
   export type ClientInvoiceUncheckedCreateWithoutSaleInput = {
@@ -339202,6 +341282,7 @@ export namespace Prisma {
     installments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    items?: ClientInvoiceItemUncheckedCreateNestedManyWithoutInvoiceInput
   }
 
   export type ClientInvoiceCreateOrConnectWithoutSaleInput = {
@@ -341312,6 +343393,7 @@ export namespace Prisma {
     billingCycle?: string | null
     billingDay?: number | null
     bonusEligible?: boolean
+    billingGroup?: string | null
     externalId?: string | null
     provider?: string | null
     externalClientName?: string | null
@@ -341321,6 +343403,7 @@ export namespace Prisma {
     service?: ServiceCreateNestedOneWithoutClientInstancesInput
     project?: SetorClickupListCreateNestedOneWithoutContractsInput
     invoices?: ClientInvoiceCreateNestedManyWithoutClientServiceInput
+    invoiceItems?: ClientInvoiceItemCreateNestedManyWithoutClientServiceInput
     billingSkips?: BillingSkipCreateNestedManyWithoutClientServiceInput
   }
 
@@ -341342,6 +343425,7 @@ export namespace Prisma {
     billingCycle?: string | null
     billingDay?: number | null
     bonusEligible?: boolean
+    billingGroup?: string | null
     externalId?: string | null
     provider?: string | null
     externalClientName?: string | null
@@ -341349,6 +343433,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     invoices?: ClientInvoiceUncheckedCreateNestedManyWithoutClientServiceInput
+    invoiceItems?: ClientInvoiceItemUncheckedCreateNestedManyWithoutClientServiceInput
     billingSkips?: BillingSkipUncheckedCreateNestedManyWithoutClientServiceInput
   }
 
@@ -341943,6 +344028,7 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -341952,6 +344038,7 @@ export namespace Prisma {
     service?: ServiceUpdateOneWithoutClientInstancesNestedInput
     project?: SetorClickupListUpdateOneWithoutContractsNestedInput
     invoices?: ClientInvoiceUpdateManyWithoutClientServiceNestedInput
+    invoiceItems?: ClientInvoiceItemUpdateManyWithoutClientServiceNestedInput
     billingSkips?: BillingSkipUpdateManyWithoutClientServiceNestedInput
   }
 
@@ -341973,6 +344060,7 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -341980,6 +344068,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     invoices?: ClientInvoiceUncheckedUpdateManyWithoutClientServiceNestedInput
+    invoiceItems?: ClientInvoiceItemUncheckedUpdateManyWithoutClientServiceNestedInput
     billingSkips?: BillingSkipUncheckedUpdateManyWithoutClientServiceNestedInput
   }
 
@@ -361073,6 +363162,7 @@ export namespace Prisma {
     billingCycle?: string | null
     billingDay?: number | null
     bonusEligible?: boolean
+    billingGroup?: string | null
     externalId?: string | null
     provider?: string | null
     externalClientName?: string | null
@@ -364333,6 +366423,7 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -364341,6 +366432,7 @@ export namespace Prisma {
     service?: ServiceUpdateOneWithoutClientInstancesNestedInput
     project?: SetorClickupListUpdateOneWithoutContractsNestedInput
     invoices?: ClientInvoiceUpdateManyWithoutClientServiceNestedInput
+    invoiceItems?: ClientInvoiceItemUpdateManyWithoutClientServiceNestedInput
     bonuses?: BonusUpdateManyWithoutClientServiceNestedInput
     billingSkips?: BillingSkipUpdateManyWithoutClientServiceNestedInput
   }
@@ -364362,6 +366454,7 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -364369,6 +366462,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     invoices?: ClientInvoiceUncheckedUpdateManyWithoutClientServiceNestedInput
+    invoiceItems?: ClientInvoiceItemUncheckedUpdateManyWithoutClientServiceNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutClientServiceNestedInput
     billingSkips?: BillingSkipUncheckedUpdateManyWithoutClientServiceNestedInput
   }
@@ -364390,6 +366484,7 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -364424,6 +366519,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientService?: ClientServiceUpdateOneWithoutInvoicesNestedInput
     sale?: SaleUpdateOneWithoutInvoicesNestedInput
+    items?: ClientInvoiceItemUpdateManyWithoutInvoiceNestedInput
   }
 
   export type ClientInvoiceUncheckedUpdateWithoutClientCompanyInput = {
@@ -364452,6 +366548,7 @@ export namespace Prisma {
     installments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: ClientInvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput
   }
 
   export type ClientInvoiceUncheckedUpdateManyWithoutClientCompanyInput = {
@@ -371162,6 +373259,7 @@ export namespace Prisma {
     billingCycle?: string | null
     billingDay?: number | null
     bonusEligible?: boolean
+    billingGroup?: string | null
     externalId?: string | null
     provider?: string | null
     externalClientName?: string | null
@@ -371834,6 +373932,7 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -371842,6 +373941,7 @@ export namespace Prisma {
     clientCompany?: CompanyUpdateOneRequiredWithoutClientServicesNestedInput
     service?: ServiceUpdateOneWithoutClientInstancesNestedInput
     invoices?: ClientInvoiceUpdateManyWithoutClientServiceNestedInput
+    invoiceItems?: ClientInvoiceItemUpdateManyWithoutClientServiceNestedInput
     bonuses?: BonusUpdateManyWithoutClientServiceNestedInput
     billingSkips?: BillingSkipUpdateManyWithoutClientServiceNestedInput
   }
@@ -371864,12 +373964,14 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     invoices?: ClientInvoiceUncheckedUpdateManyWithoutClientServiceNestedInput
+    invoiceItems?: ClientInvoiceItemUncheckedUpdateManyWithoutClientServiceNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutClientServiceNestedInput
     billingSkips?: BillingSkipUncheckedUpdateManyWithoutClientServiceNestedInput
   }
@@ -371892,6 +373994,7 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -374457,6 +376560,7 @@ export namespace Prisma {
     billingCycle?: string | null
     billingDay?: number | null
     bonusEligible?: boolean
+    billingGroup?: string | null
     externalId?: string | null
     provider?: string | null
     externalClientName?: string | null
@@ -374525,6 +376629,7 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -374533,6 +376638,7 @@ export namespace Prisma {
     clientCompany?: CompanyUpdateOneRequiredWithoutClientServicesNestedInput
     project?: SetorClickupListUpdateOneWithoutContractsNestedInput
     invoices?: ClientInvoiceUpdateManyWithoutClientServiceNestedInput
+    invoiceItems?: ClientInvoiceItemUpdateManyWithoutClientServiceNestedInput
     bonuses?: BonusUpdateManyWithoutClientServiceNestedInput
     billingSkips?: BillingSkipUpdateManyWithoutClientServiceNestedInput
   }
@@ -374554,6 +376660,7 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -374561,6 +376668,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     invoices?: ClientInvoiceUncheckedUpdateManyWithoutClientServiceNestedInput
+    invoiceItems?: ClientInvoiceItemUncheckedUpdateManyWithoutClientServiceNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutClientServiceNestedInput
     billingSkips?: BillingSkipUncheckedUpdateManyWithoutClientServiceNestedInput
   }
@@ -374582,6 +376690,7 @@ export namespace Prisma {
     billingCycle?: NullableStringFieldUpdateOperationsInput | string | null
     billingDay?: NullableIntFieldUpdateOperationsInput | number | null
     bonusEligible?: BoolFieldUpdateOperationsInput | boolean
+    billingGroup?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
     externalClientName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -374776,6 +376885,16 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type ClientInvoiceItemCreateManyClientServiceInput = {
+    id?: string
+    invoiceId: string
+    label: string
+    serviceName?: string | null
+    amountCents: number
+    order?: number
+    createdAt?: Date | string
+  }
+
   export type BonusCreateManyClientServiceInput = {
     id?: string
     companyId: string
@@ -374825,6 +376944,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientCompany?: CompanyUpdateOneRequiredWithoutClientInvoicesNestedInput
     sale?: SaleUpdateOneWithoutInvoicesNestedInput
+    items?: ClientInvoiceItemUpdateManyWithoutInvoiceNestedInput
   }
 
   export type ClientInvoiceUncheckedUpdateWithoutClientServiceInput = {
@@ -374853,6 +376973,7 @@ export namespace Prisma {
     installments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: ClientInvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput
   }
 
   export type ClientInvoiceUncheckedUpdateManyWithoutClientServiceInput = {
@@ -374881,6 +377002,36 @@ export namespace Prisma {
     installments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClientInvoiceItemUpdateWithoutClientServiceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    serviceName?: NullableStringFieldUpdateOperationsInput | string | null
+    amountCents?: IntFieldUpdateOperationsInput | number
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoice?: ClientInvoiceUpdateOneRequiredWithoutItemsNestedInput
+  }
+
+  export type ClientInvoiceItemUncheckedUpdateWithoutClientServiceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoiceId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    serviceName?: NullableStringFieldUpdateOperationsInput | string | null
+    amountCents?: IntFieldUpdateOperationsInput | number
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClientInvoiceItemUncheckedUpdateManyWithoutClientServiceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoiceId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    serviceName?: NullableStringFieldUpdateOperationsInput | string | null
+    amountCents?: IntFieldUpdateOperationsInput | number
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type BonusUpdateWithoutClientServiceInput = {
@@ -374949,6 +377100,46 @@ export namespace Prisma {
     month?: StringFieldUpdateOperationsInput | string
     reason?: NullableStringFieldUpdateOperationsInput | string | null
     userName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClientInvoiceItemCreateManyInvoiceInput = {
+    id?: string
+    clientServiceId?: string | null
+    label: string
+    serviceName?: string | null
+    amountCents: number
+    order?: number
+    createdAt?: Date | string
+  }
+
+  export type ClientInvoiceItemUpdateWithoutInvoiceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    serviceName?: NullableStringFieldUpdateOperationsInput | string | null
+    amountCents?: IntFieldUpdateOperationsInput | number
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientService?: ClientServiceUpdateOneWithoutInvoiceItemsNestedInput
+  }
+
+  export type ClientInvoiceItemUncheckedUpdateWithoutInvoiceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientServiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    label?: StringFieldUpdateOperationsInput | string
+    serviceName?: NullableStringFieldUpdateOperationsInput | string | null
+    amountCents?: IntFieldUpdateOperationsInput | number
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClientInvoiceItemUncheckedUpdateManyWithoutInvoiceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientServiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    label?: StringFieldUpdateOperationsInput | string
+    serviceName?: NullableStringFieldUpdateOperationsInput | string | null
+    amountCents?: IntFieldUpdateOperationsInput | number
+    order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -375132,6 +377323,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientCompany?: CompanyUpdateOneRequiredWithoutClientInvoicesNestedInput
     clientService?: ClientServiceUpdateOneWithoutInvoicesNestedInput
+    items?: ClientInvoiceItemUpdateManyWithoutInvoiceNestedInput
   }
 
   export type ClientInvoiceUncheckedUpdateWithoutSaleInput = {
@@ -375160,6 +377352,7 @@ export namespace Prisma {
     installments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: ClientInvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput
   }
 
   export type ClientInvoiceUncheckedUpdateManyWithoutSaleInput = {
@@ -376240,6 +378433,10 @@ export namespace Prisma {
      */
     export type ClientServiceCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ClientServiceCountOutputTypeDefaultArgs<ExtArgs>
     /**
+     * @deprecated Use ClientInvoiceCountOutputTypeDefaultArgs instead
+     */
+    export type ClientInvoiceCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ClientInvoiceCountOutputTypeDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use SaleCountOutputTypeDefaultArgs instead
      */
     export type SaleCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SaleCountOutputTypeDefaultArgs<ExtArgs>
@@ -376743,6 +378940,10 @@ export namespace Prisma {
      * @deprecated Use ClientInvoiceDefaultArgs instead
      */
     export type ClientInvoiceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ClientInvoiceDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use ClientInvoiceItemDefaultArgs instead
+     */
+    export type ClientInvoiceItemArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ClientInvoiceItemDefaultArgs<ExtArgs>
     /**
      * @deprecated Use SaleDefaultArgs instead
      */

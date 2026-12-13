@@ -5,7 +5,7 @@ import { can } from "@/lib/permissions";
 import { logFinance, agencyOf } from "@/lib/finance-log";
 import {
   InvoiceOpError, cancelInvoice, normalizeExternalId, receivedCents, registerInvoicePayment,
-  reopenCanceledInvoice, reverseInvoicePayment, withExternalIdLock,
+  reopenCanceledInvoice, reverseInvoicePayment, syncItemsToAmount, withExternalIdLock,
 } from "@/lib/invoice-ops";
 
 const STATUSES = ["ABERTO", "PAGO", "CANCELADO"];
@@ -72,7 +72,10 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 
   try {
     if (Object.keys(data).length > 0) {
-      await withExternalIdLock(agencyId, data.externalId ?? null, invId, (tx) => tx.clientInvoice.update({ where: { id: invId }, data }));
+      await withExternalIdLock(agencyId, data.externalId ?? null, invId, async (tx) => {
+        await tx.clientInvoice.update({ where: { id: invId }, data });
+        if (data.amountCents !== undefined) await syncItemsToAmount(tx, invId, data.amountCents, receivedCents(antes));
+      });
       await logFinance({
         companyId: agencyId,
         clientCompanyId: id,
@@ -119,7 +122,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 
   const updated = await prisma.clientInvoice.findUnique({
     where: { id: invId },
-    include: { clientService: { select: { id: true, label: true } } },
+    include: { clientService: { select: { id: true, label: true } }, items: { orderBy: { order: "asc" } } },
   });
   return NextResponse.json(updated);
 }

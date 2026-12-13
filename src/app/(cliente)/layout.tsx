@@ -4,6 +4,7 @@ import ImpersonationBanner from "@/components/ImpersonationBanner";
 import IconGradients from "@/components/IconGradients";
 import { getEffectiveSession, isImpersonating } from "@/lib/effective-session";
 import { prisma } from "@/lib/prisma";
+import { portalFinanceiroAtivo } from "@/lib/portal-flags";
 
 // Área do cliente logado — casca limpa (sem menu da agência). Só empresas
 // cliente (sub-company) entram aqui; agência/super-admin vão pro sistema normal.
@@ -30,6 +31,7 @@ export default async function ClienteLayout({ children }: { children: React.Reac
   // /meu-espaco/marketing mostra a Página do Negócio (grátis) e o que dá pra
   // ativar — em vez de esconder o item.
   const showMarketing = true;
+  const showFinanceiro = await portalFinanceiroAtivo(companyId);
 
   const impersonating = isImpersonating(session);
   const impersonatedCompany = (session as any)._impersonating;
@@ -41,7 +43,7 @@ export default async function ClienteLayout({ children }: { children: React.Reac
   return (
     <>
       <IconGradients />
-      <ClientShell clientName={company.name} agencyName={company.parentCompany?.name ?? "Portal"} banner={banner} fullSystemAccess={company.fullSystemAccess} showMarketing={showMarketing} showEmails={!!company.cpanelIntegration?.clientCanManageEmail || !!company.cpanelIntegration?.clientCanUpload}>
+      <ClientShell clientName={company.name} agencyName={company.parentCompany?.name ?? "Portal"} banner={banner} fullSystemAccess={company.fullSystemAccess} showMarketing={showMarketing} showFinanceiro={showFinanceiro} showEmails={!!company.cpanelIntegration?.clientCanManageEmail || !!company.cpanelIntegration?.clientCanUpload}>
         {children}
       </ClientShell>
     </>

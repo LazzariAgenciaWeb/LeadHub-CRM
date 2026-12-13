@@ -5,6 +5,7 @@ import { can } from "@/lib/permissions";
 import { Prisma } from "@/generated/prisma";
 import { cleanCobranca } from "@/lib/client-service-billing";
 import { cleanVigencia } from "@/lib/client-service-vigencia";
+import { cleanBillingGroup } from "@/lib/invoice-split";
 import { logFinance, agencyOf } from "@/lib/finance-log";
 import { syncProjectStatus } from "@/lib/project-vigencia";
 
@@ -62,6 +63,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   if (body.isRecurring !== undefined || body.amountCents !== undefined) {
     Object.assign(data, cleanCobranca(body));
   }
+  if (body.billingGroup !== undefined) data.billingGroup = cleanBillingGroup(body.billingGroup);
   // Bonificação é fechamento interno da AGÊNCIA — cliente logado na própria
   // empresa não decide se o serviço dele comissiona alguém.
   if (body.bonusEligible !== undefined) {

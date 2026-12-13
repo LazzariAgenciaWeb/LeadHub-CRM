@@ -1057,6 +1057,9 @@ exports.Prisma.BlingIntegrationScalarFieldEnum = {
   lastError: 'lastError',
   lastClientsSynced: 'lastClientsSynced',
   lastInvoicesSynced: 'lastInvoicesSynced',
+  autoSync: 'autoSync',
+  financeCutoff: 'financeCutoff',
+  lastSyncReport: 'lastSyncReport',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   createdById: 'createdById'
@@ -2029,6 +2032,7 @@ exports.Prisma.ClientServiceScalarFieldEnum = {
   billingCycle: 'billingCycle',
   billingDay: 'billingDay',
   bonusEligible: 'bonusEligible',
+  billingGroup: 'billingGroup',
   externalId: 'externalId',
   provider: 'provider',
   externalClientName: 'externalClientName',
@@ -2086,6 +2090,17 @@ exports.Prisma.ClientInvoiceScalarFieldEnum = {
   installments: 'installments',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ClientInvoiceItemScalarFieldEnum = {
+  id: 'id',
+  invoiceId: 'invoiceId',
+  clientServiceId: 'clientServiceId',
+  label: 'label',
+  serviceName: 'serviceName',
+  amountCents: 'amountCents',
+  order: 'order',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.SaleScalarFieldEnum = {
@@ -3197,6 +3212,7 @@ exports.Prisma.ModelName = {
   BillingSkip: 'BillingSkip',
   FinanceLog: 'FinanceLog',
   ClientInvoice: 'ClientInvoice',
+  ClientInvoiceItem: 'ClientInvoiceItem',
   Sale: 'Sale',
   BonusClosure: 'BonusClosure',
   Bonus: 'Bonus',

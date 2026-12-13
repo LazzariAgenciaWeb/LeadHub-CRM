@@ -1,40 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getEffectiveSession } from "@/lib/effective-session";
 import { prisma } from "@/lib/prisma";
 import { runBlingSync } from "@/lib/bling-sync";
+import { resolveBlingCompany } from "@/lib/bling-route";
 
 // POST /api/integrations/bling/sync
 //
-// Dispara o sync manual ("Sincronizar agora") pra empresa da sessão. Só
-// ADMIN/SUPER_ADMIN e só se a empresa tiver conexão Bling ativa.
+// "Sincronizar agora": vincula cadastros por CNPJ e espelha o financeiro a
+// partir da data de corte. Não depende do sync automático estar ligado.
 export async function POST(req: NextRequest) {
-  const session = await getEffectiveSession();
-  if (!session) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
+  const who = await resolveBlingCompany(req);
+  if (!who.ok) return NextResponse.json({ error: who.error }, { status: who.status });
 
-  const role = (session.user as any)?.role as string;
-  const sessionCompanyId = (session.user as any)?.companyId as string | undefined;
-  if (role !== "SUPER_ADMIN" && role !== "ADMIN") {
-    return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
-  }
-
-  // SUPER_ADMIN alveja a empresa via ?companyId=; ADMIN usa a própria.
-  const queryCompanyId = new URL(req.url).searchParams.get("companyId") || undefined;
-  const companyId = role === "SUPER_ADMIN" ? queryCompanyId : sessionCompanyId;
-  if (!companyId) {
-    return NextResponse.json({ error: "Selecione a empresa (a AZZ)." }, { status: 400 });
-  }
-
-  const integ = await prisma.blingIntegration.findUnique({
-    where: { companyId },
-    select: { id: true },
-  });
-  if (!integ) {
-    return NextResponse.json({ error: "Bling não conectado para esta empresa." }, { status: 400 });
-  }
+  const integ = await prisma.blingIntegration.findUnique({ where: { companyId: who.companyId }, select: { id: true } });
+  if (!integ) return NextResponse.json({ error: "Bling não conectado para esta empresa." }, { status: 400 });
 
   try {
-    const result = await runBlingSync(companyId);
-    return NextResponse.json({ ok: true, ...result });
+    const report = await runBlingSync(who.companyId, "manual");
+    return NextResponse.json({ ok: true, report });
   } catch (e: any) {
     return NextResponse.json({ ok: false, error: e?.message ?? "Falha no sync" }, { status: 500 });
   }

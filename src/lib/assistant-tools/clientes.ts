@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { cleanCobranca } from "@/lib/client-service-billing";
 import { cleanVigencia } from "@/lib/client-service-vigencia";
 import { logFinance } from "@/lib/finance-log";
+import { cleanBillingGroup } from "@/lib/invoice-split";
 import { syncProjectStatus } from "@/lib/project-vigencia";
 import { type ToolDef, type ToolContext, ok, fail, appUrl, brl } from "./types";
 
@@ -56,11 +57,12 @@ function podeFinanceiro(ctx: ToolContext): boolean {
 function linhaServico(s: {
   id: string; label: string; status: string; amountCents: number | null; isRecurring: boolean;
   billingCycle: string | null; billingDay: number | null; startedAt: Date | null; endedAt: Date | null; renewsAt: Date | null;
+  billingGroup: string | null;
 }): string {
   const valor = s.amountCents != null
     ? `${brl(s.amountCents)}${s.isRecurring ? `/${(s.billingCycle ?? "MENSAL").toLowerCase()}${s.billingDay ? ` (dia ${s.billingDay})` : ""}` : " (pontual)"}`
     : "sem valor";
-  return `- ${s.label} · servicoId=${s.id} · ${s.status} · ${valor} · início ${dia(s.startedAt)} · encerramento ${dia(s.endedAt)}${s.renewsAt ? ` · âncora do ciclo ${dia(s.renewsAt)}` : ""}`;
+  return `- ${s.label} · servicoId=${s.id} · ${s.status} · ${valor} · início ${dia(s.startedAt)} · encerramento ${dia(s.endedAt)}${s.renewsAt ? ` · âncora do ciclo ${dia(s.renewsAt)}` : ""}${s.billingGroup ? ` · sai no boleto "${s.billingGroup}"` : ""}`;
 }
 
 export const atualizarCliente: ToolDef<{
@@ -154,7 +156,7 @@ export const listarServicosCliente: ToolDef<{ clientCompanyId: string; incluirEn
       where: { clientCompanyId: client.id, ...(input.incluirEncerrados === false ? { status: { not: "ENCERRADO" } } : {}) },
       select: {
         id: true, label: true, status: true, amountCents: true, isRecurring: true, billingCycle: true, billingDay: true,
-        startedAt: true, endedAt: true, renewsAt: true, notes: true,
+        startedAt: true, endedAt: true, renewsAt: true, notes: true, billingGroup: true,
       },
       orderBy: [{ order: "asc" }, { createdAt: "asc" }],
     });
@@ -168,7 +170,7 @@ export const listarServicosCliente: ToolDef<{ clientCompanyId: string; incluirEn
 export const atualizarServicoCliente: ToolDef<{
   servicoId: string; label?: string; status?: string; amountCents?: number; isRecurring?: boolean;
   billingCycle?: string; billingDay?: number; startedAt?: string | null; endedAt?: string | null;
-  renewsAt?: string | null; notes?: string | null; motivo?: string;
+  renewsAt?: string | null; notes?: string | null; grupoBoleto?: string | null; motivo?: string;
 }> = {
   name: "atualizar_servico_cliente",
   description:
@@ -176,6 +178,7 @@ export const atualizarServicoCliente: ToolDef<{
     "ENCERRAMENTO: endedAt define a data de fim (ISO ou 'YYYY-MM-DD'). Data FUTURA com o status ainda ATIVO = contrato segue sendo faturado até o mês do encerramento e sai da fila depois — é assim que se programa o fim de um recorrente. " +
     "status ENCERRADO sem endedAt carimba hoje; reabrir (status ATIVO num encerrado) limpa a data; endedAt null limpa a data. " +
     "amountCents em CENTAVOS (valor de um ciclo). billingCycle: MENSAL | TRIMESTRAL | ANUAL. renewsAt NÃO é fim de contrato: é a âncora do ciclo trimestral/anual. " +
+    "grupoBoleto: serviços do mesmo cliente com o mesmo nome aqui saem num boleto só, com o valor dividido entre eles; a soma deles tem que ser o valor do boleto. null = boleto próprio. " +
     "Altera faturamento futuro: confirme com o usuário antes de chamar e passe o motivo.",
   input_schema: {
     type: "object",
@@ -191,6 +194,7 @@ export const atualizarServicoCliente: ToolDef<{
       endedAt: { type: ["string", "null"], description: "Data de encerramento. null limpa." },
       renewsAt: { type: ["string", "null"] },
       notes: { type: ["string", "null"] },
+      grupoBoleto: { type: ["string", "null"], description: "Nome do boleto em que o serviço é cobrado junto com outros. null = boleto próprio." },
       motivo: { type: "string", description: "Por que mudou — fica na trilha do financeiro." },
     },
     required: ["servicoId"],
@@ -218,6 +222,7 @@ export const atualizarServicoCliente: ToolDef<{
       data.status = input.status;
     }
     if (input.notes !== undefined) data.notes = txt(input.notes, 4000) ?? null;
+    if (input.grupoBoleto !== undefined) data.billingGroup = cleanBillingGroup(input.grupoBoleto);
 
     const inicio = vigDate(input.startedAt);
     const fim = vigDate(input.endedAt);

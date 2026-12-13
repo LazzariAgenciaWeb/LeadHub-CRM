@@ -433,6 +433,7 @@ export default async function ConfiguracoesPage({
           select: {
             status: true, lastSyncAt: true, lastSyncStatus: true, lastError: true,
             lastClientsSynced: true, lastInvoicesSynced: true,
+            autoSync: true, financeCutoff: true, lastSyncReport: true,
           },
         })
       : null;
@@ -457,6 +458,9 @@ export default async function ConfiguracoesPage({
         lastError={integ?.lastError ?? null}
         lastClientsSynced={integ?.lastClientsSynced ?? 0}
         lastInvoicesSynced={integ?.lastInvoicesSynced ?? 0}
+        autoSync={integ?.autoSync ?? false}
+        financeCutoff={integ?.financeCutoff ? integ.financeCutoff.toISOString().slice(0, 10) : null}
+        lastSyncReport={(integ?.lastSyncReport as any) ?? null}
         flash={flash}
       />
     );

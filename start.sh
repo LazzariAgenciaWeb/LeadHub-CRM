@@ -330,10 +330,11 @@ echo "📊 Cron Marketing Sync habilitado — rodará a cada ${MARKETING_SYNC_IN
   done
 ) &
 
-# Cron: Bling Sync (ERP) — espelha cadastro de clientes (mão dupla) + importa
-# boletos/NF pro financeiro, pra todas as conexões Bling ACTIVE. Roda 1x ao dia.
-# Frequência: 24h (config: BLING_SYNC_INTERVAL_SECONDS)
-BLING_SYNC_INTERVAL_SECONDS="${BLING_SYNC_INTERVAL_SECONDS:-86400}"
+# Cron: Bling Sync (ERP) — vincula cadastros por CNPJ e espelha contas a
+# receber (boletos, baixas) + NFS-e no financeiro. Só age nas conexões com o
+# sync automático LIGADO em Configurações → Bling (conectar não liga).
+# Frequência: 30 min (config: BLING_SYNC_INTERVAL_SECONDS)
+BLING_SYNC_INTERVAL_SECONDS="${BLING_SYNC_INTERVAL_SECONDS:-1800}"
 echo "🧾 Cron Bling Sync habilitado — rodará a cada ${BLING_SYNC_INTERVAL_SECONDS}s (1ª execução em ~180s)"
 (
   sleep 180

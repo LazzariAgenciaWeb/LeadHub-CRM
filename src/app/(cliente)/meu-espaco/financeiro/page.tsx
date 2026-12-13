@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { getEffectiveSession } from "@/lib/effective-session";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { PORTAL_FINANCEIRO_ATIVO } from "@/lib/portal-flags";
+import { portalFinanceiroAtivo } from "@/lib/portal-flags";
 
 export const dynamic = "force-dynamic";
 
@@ -10,32 +10,35 @@ const brl = (c: number) => (c / 100).toLocaleString("pt-BR", { style: "currency"
 const fmtD = (d: Date) => d.toLocaleDateString("pt-BR");
 
 export default async function FinanceiroPage() {
-  // Página desligada (ver portal-flags.ts): quem tiver o link salvo volta pra home do portal.
-  if (!PORTAL_FINANCEIRO_ATIVO) redirect("/meu-espaco");
   const session = await getEffectiveSession();
   const companyId = (session?.user as any)?.companyId as string | undefined;
   const role = (session?.user as any)?.role as string | undefined;
   if (!companyId || role === "SUPER_ADMIN") redirect("/dashboard");
   const company = await prisma.company.findUnique({ where: { id: companyId }, select: { parentCompanyId: true } });
   if (!company?.parentCompanyId) redirect("/dashboard");
+  // Desligada enquanto o Bling não espelha as baixas (ver portal-flags.ts):
+  // quem tiver o link salvo volta pra home do portal.
+  if (!(await portalFinanceiroAtivo(companyId))) redirect("/meu-espaco");
 
   const invoices = await prisma.clientInvoice.findMany({
     where:   { clientCompanyId: companyId, status: { not: "CANCELADO" } },
     orderBy: [{ dueDate: "asc" }],
-    select:  { id: true, description: true, amountCents: true, dueDate: true, status: true, paidAt: true, boletoUrl: true, invoiceUrl: true, referenceMonth: true },
+    select:  { id: true, description: true, amountCents: true, dueDate: true, status: true, paidAt: true, paidCents: true, lastPaymentAt: true, boletoUrl: true, invoiceUrl: true, referenceMonth: true },
   });
 
   const now = new Date();
   const abertas = invoices.filter((v) => v.status === "ABERTO");
   const pagas = invoices.filter((v) => v.status === "PAGO").sort((a, b) => (b.paidAt?.getTime() ?? 0) - (a.paidAt?.getTime() ?? 0));
-  const openTotal = abertas.reduce((s, v) => s + v.amountCents, 0);
+  // Pagamento parcial abate: o que conta é o saldo.
+  const saldo = (v: (typeof invoices)[number]) => Math.max(0, v.amountCents - (v.paidCents ?? 0));
+  const openTotal = abertas.reduce((s, v) => s + saldo(v), 0);
   const overdue = abertas.filter((v) => new Date(v.dueDate) < now);
-  const overdueTotal = overdue.reduce((s, v) => s + v.amountCents, 0);
+  const overdueTotal = overdue.reduce((s, v) => s + saldo(v), 0);
   const nextDue = abertas.map((v) => new Date(v.dueDate)).sort((a, b) => a.getTime() - b.getTime())[0] ?? null;
 
   function Row({ v }: { v: (typeof invoices)[number] }) {
     const overdueRow = v.status === "ABERTO" && new Date(v.dueDate) < now;
-    const pill = v.status === "PAGO" ? { l: "Pago", t: "ok" } : overdueRow ? { l: "Atrasado", t: "late" } : { l: "Em aberto", t: "open" };
+    const pill = v.status === "PAGO" ? { l: "Pago", t: "ok" } : overdueRow ? { l: "Atrasado", t: "late" } : (v.paidCents ?? 0) > 0 ? { l: "Pago em parte", t: "open" } : { l: "Em aberto", t: "open" };
     return (
       <div className={`frow ${pill.t}`}>
         <span className="fbar" />
@@ -43,7 +46,16 @@ export default async function FinanceiroPage() {
         <div className="fmid">
           <div className="fdesc">{v.description}</div>
           <div className="fmeta">
-            {v.status === "PAGO" && v.paidAt ? <>Liquidado em {fmtD(new Date(v.paidAt))}</> : <>Vencimento {fmtD(new Date(v.dueDate))}</>}
+            {v.status === "PAGO" && v.paidAt ? (
+              <>Recebido em {fmtD(new Date(v.paidAt))}</>
+            ) : (
+              <>
+                Vencimento {fmtD(new Date(v.dueDate))}
+                {(v.paidCents ?? 0) > 0 && (
+                  <> · recebido {brl(v.paidCents ?? 0)}{v.lastPaymentAt ? ` em ${fmtD(new Date(v.lastPaymentAt))}` : ""} · falta {brl(saldo(v))}</>
+                )}
+              </>
+            )}
           </div>
         </div>
         <span className={`fpill ${pill.t}`}>{pill.l}</span>

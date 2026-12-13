@@ -2,8 +2,8 @@
  * Bling API v3 — helper de OAuth + cliente HTTP.
  *
  * Só a AZZ conecta (1 conexão, guardada em BlingIntegration). Usado pra:
- *   - espelhar cadastro de clientes (contatos), e
- *   - trazer boletos (contas a receber) + NF pro financeiro.
+ *   - vincular o cadastro de clientes (contatos) por CNPJ, e
+ *   - espelhar contas a receber (boletos, baixas) + NFS-e no financeiro.
  * A orquestração do sync fica em src/lib/bling-sync.ts; aqui é só OAuth + fetch.
  *
  * Fluxo OAuth (Authorization Code):
@@ -176,20 +176,31 @@ export async function getBlingAccessToken(companyId: string): Promise<string> {
     return decryptSecret(integ.accessTokenEnc);
   }
 
-  // Renova
-  try {
-    const refreshToken = decryptSecret(integ.refreshTokenEnc);
-    const tokens = await refreshBlingToken(refreshToken);
-    await persistTokens(companyId, tokens);
-    return tokens.access_token;
-  } catch (e: any) {
-    await prisma.blingIntegration.update({
-      where: { companyId },
-      data: { status: "EXPIRED", lastError: e?.message?.slice(0, 500) ?? "refresh falhou" },
-    });
-    throw new Error("Bling: sessão expirada. Reconecte a conta em Configurações → Bling.");
-  }
+  // Renova — uma renovação por vez: o Bling troca o refresh_token a cada uso,
+  // então duas renovações simultâneas derrubariam a conexão.
+  const inFlight = refreshing.get(companyId);
+  if (inFlight) return inFlight;
+  const p = (async () => {
+    try {
+      const refreshToken = decryptSecret(integ.refreshTokenEnc!);
+      const tokens = await refreshBlingToken(refreshToken);
+      await persistTokens(companyId, tokens);
+      return tokens.access_token;
+    } catch (e: any) {
+      await prisma.blingIntegration.update({
+        where: { companyId },
+        data: { status: "EXPIRED", lastError: e?.message?.slice(0, 500) ?? "refresh falhou" },
+      });
+      throw new Error("Bling: sessão expirada. Reconecte a conta em Configurações → Bling.");
+    } finally {
+      refreshing.delete(companyId);
+    }
+  })();
+  refreshing.set(companyId, p);
+  return p;
 }
+
+const refreshing = new Map<string, Promise<string>>();
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -227,44 +238,80 @@ export async function blingFetch<T = any>(
 }
 
 // ── Tipos parciais das respostas (só o que usamos) ──────────────────────────
+//
+// ⚠️ Nomes conforme a doc pública do Bling v3, ainda NÃO conferidos com token
+// real (a API interna da tela do Bling usa outro formato — ex.: `cnpj` em vez
+// de `numeroDocumento` — então não serve de prova). Por isso o parsing é
+// defensivo e a pré-visualização devolve uma amostra crua (`amostra`) pra
+// conferir no 1º uso antes de ligar o sync.
 
 export interface BlingContato {
   id: number;
   nome?: string;
+  fantasia?: string;
   numeroDocumento?: string; // CPF/CNPJ
-  tipo?: string; // "F" (física) | "J" (jurídica)
+  tipo?: string; // "F" | "J" | "E"
   email?: string;
   telefone?: string;
   celular?: string;
   situacao?: string;
-  // Papel do contato (cliente/fornecedor/...). Estrutura pode variar: às vezes
-  // vem em `tiposContato: [{ descricao }]`, às vezes num id de tipo. Tratado
-  // defensivamente no sync.
   tiposContato?: Array<{ id?: number; descricao?: string }>;
 }
 
+/**
+ * Situação da conta a receber no Bling v3:
+ *   1 = Em aberto · 2 = Recebido · 3 = Parcialmente recebido · 4 = Devolvido · 5 = Cancelado
+ */
+export const BLING_SITUACAO = { ABERTO: 1, RECEBIDO: 2, PARCIAL: 3, DEVOLVIDO: 4, CANCELADO: 5 } as const;
+
 export interface BlingContaReceber {
   id: number;
+  situacao?: number | string;
   vencimento?: string; // "YYYY-MM-DD"
+  vencimentoOriginal?: string;
   valor?: number;
-  situacao?: number | string; // 1=aberto, 2=recebido, 3=parcial, ... (confirmar)
-  dataPagamento?: string;
+  saldo?: number; // quanto falta receber (detalhe)
+  dataEmissao?: string;
+  dataPagamento?: string; // nem sempre vem — ver borderos
   historico?: string;
-  numeroDocumento?: string;
-  linkBoleto?: string;
-  contato?: { id?: number; nome?: string };
+  numeroDocumento?: string; // na migração = nº da FATURA da Ultra
   competencia?: string;
+  linkBoleto?: string;
+  linkQRCodePix?: string;
+  contato?: { id?: number; nome?: string; numeroDocumento?: string };
+  formaPagamento?: { id?: number; descricao?: string };
+  portador?: { id?: number; descricao?: string };
+  // Borderôs = os recebimentos (baixas) da conta. Pode vir como ids ou objetos.
+  borderos?: Array<number | { id?: number }>;
 }
 
-export interface BlingNfe {
+export interface BlingBordero {
+  id: number;
+  data?: string; // data do recebimento
+  historico?: string;
+  portador?: { id?: number; descricao?: string };
+  pagamentos?: Array<{
+    contato?: { id?: number };
+    numeroDocumento?: string;
+    valorPago?: number;
+    juros?: number;
+    desconto?: number;
+    acrescimo?: number;
+    tarifa?: number;
+  }>;
+}
+
+export interface BlingNfse {
   id: number;
   numero?: string;
+  numeroRPS?: string;
   serie?: string;
   situacao?: number | string;
   dataEmissao?: string;
-  valorNota?: number;
-  linkDanfe?: string;
+  valor?: number;
+  link?: string;
   linkPDF?: string;
+  linkNFSe?: string;
   contato?: { id?: number; nome?: string; numeroDocumento?: string };
 }
 
@@ -278,21 +325,21 @@ const PAGE_LIMIT = 100;
 /**
  * Pagina um endpoint de listagem do Bling (`pagina`/`limite`) até esgotar.
  * Retorna o array concatenado de `data`. Respeita o rate limit com um respiro
- * entre páginas.
+ * entre páginas. `extraQuery` aceita array (vira `chave[]=a&chave[]=b`).
  */
 async function listAll<T = any>(
   companyId: string,
   path: string,
-  extraQuery: Record<string, string> = {},
+  extraQuery: Record<string, string | string[]> = {},
   maxPages = 200
 ): Promise<T[]> {
   const out: T[] = [];
   for (let pagina = 1; pagina <= maxPages; pagina++) {
-    const qs = new URLSearchParams({
-      pagina: String(pagina),
-      limite: String(PAGE_LIMIT),
-      ...extraQuery,
-    });
+    const qs = new URLSearchParams({ pagina: String(pagina), limite: String(PAGE_LIMIT) });
+    for (const [k, v] of Object.entries(extraQuery)) {
+      if (Array.isArray(v)) v.forEach((x) => qs.append(`${k}[]`, x));
+      else qs.set(k, v);
+    }
     const json = await blingFetch<{ data?: T[] }>(companyId, `${path}?${qs.toString()}`);
     const rows = json?.data ?? [];
     out.push(...rows);
@@ -302,31 +349,80 @@ async function listAll<T = any>(
   return out;
 }
 
-/** Lista todos os contatos (clientes/fornecedores) do Bling. */
+/** "YYYY-MM-DD" no fuso de Brasília. */
+export function ymd(d: Date): string {
+  return d.toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+}
+
+/** Lista todos os contatos do Bling (clientes, fornecedores, funcionários…). */
 export function listContatos(companyId: string): Promise<BlingContato[]> {
   return listAll<BlingContato>(companyId, "/contatos");
 }
 
-/** Lista todas as contas a receber (boletos). */
-export function listContasReceber(companyId: string): Promise<BlingContaReceber[]> {
-  return listAll<BlingContaReceber>(companyId, "/contas/receber");
+/**
+ * Id do tipo de contato "Cliente" no Bling (GET /contatos/tipos). Null se a
+ * conta não tiver o tipo ou a resposta vier noutro formato — aí ninguém é
+ * proposto pra criação (só vínculo por CNPJ).
+ */
+export async function getTipoClienteId(companyId: string): Promise<string | null> {
+  const json = await blingFetch<{ data?: Array<{ id?: number; descricao?: string; tipoContato?: string }> }>(
+    companyId,
+    "/contatos/tipos"
+  );
+  const t = (json?.data ?? []).find((x) => /^cliente$/i.test((x.descricao ?? x.tipoContato ?? "").trim()));
+  return t?.id != null ? String(t.id) : null;
 }
 
-/** Lista as NF-e emitidas. */
-export function listNfe(companyId: string): Promise<BlingNfe[]> {
-  return listAll<BlingNfe>(companyId, "/nfe");
+/** Contatos de um tipo (ex.: só "Cliente"). */
+export function listContatosDoTipo(companyId: string, idTipoContato: string): Promise<BlingContato[]> {
+  return listAll<BlingContato>(companyId, "/contatos", { idTipoContato });
+}
+
+/** Contas a receber com VENCIMENTO a partir de `desde` (data de corte). */
+export function listContasReceber(companyId: string, desde: Date): Promise<BlingContaReceber[]> {
+  return listAll<BlingContaReceber>(companyId, "/contas/receber", {
+    tipoFiltroData: "V",
+    dataInicial: ymd(desde),
+    dataFinal: "2099-12-31",
+  });
+}
+
+/** Detalhe de uma conta a receber (histórico, nº documento, boleto, borderôs). */
+export async function getContaReceber(companyId: string, id: number | string): Promise<BlingContaReceber | null> {
+  const json = await blingFetch<{ data?: BlingContaReceber }>(companyId, `/contas/receber/${id}`);
+  return json?.data ?? null;
+}
+
+/** Borderô = um recebimento (data + valores pagos). */
+export async function getBordero(companyId: string, id: number | string): Promise<BlingBordero | null> {
+  const json = await blingFetch<{ data?: BlingBordero }>(companyId, `/borderos/${id}`);
+  return json?.data ?? null;
+}
+
+/** NFS-e (nota de SERVIÇO — é o que a AZZ emite) a partir de `desde`. */
+export function listNfse(companyId: string, desde: Date): Promise<BlingNfse[]> {
+  return listAll<BlingNfse>(companyId, "/nfse", {
+    dataEmissaoInicial: ymd(desde),
+    dataEmissaoFinal: "2099-12-31",
+  });
+}
+
+/** Detalhe da NFS-e (links do PDF/da nota). */
+export async function getNfse(companyId: string, id: number | string): Promise<BlingNfse | null> {
+  const json = await blingFetch<{ data?: BlingNfse }>(companyId, `/nfse/${id}`);
+  return json?.data ?? null;
 }
 
 /**
- * Cria um contato no Bling a partir de uma empresa do LeadHub (sync mão dupla:
- * cliente que existe aqui e não no Bling). Retorna o id criado.
+ * Cria um contato no Bling a partir de uma empresa do GoHub. Só é chamado
+ * por pedido explícito (itens marcados na pré-visualização), nunca pelo cron.
  */
 export async function createContato(
   companyId: string,
   input: { nome: string; documento?: string; email?: string; telefone?: string }
 ): Promise<number> {
   const doc = onlyDigits(input.documento);
-  const body: Record<string, any> = { nome: input.nome };
+  const body: Record<string, any> = { nome: input.nome, situacao: "A" };
   if (doc) {
     body.numeroDocumento = doc;
     body.tipo = doc.length > 11 ? "J" : "F"; // CNPJ=14, CPF=11

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { invoiceParts } from "@/lib/invoice-split";
 import { Plus, Trash2, Pencil, CheckCircle2, RotateCcw, Wallet, FileText, ExternalLink } from "lucide-react";
 
 type Inv = {
@@ -9,6 +10,8 @@ type Inv = {
   description: string; referenceMonth: string | null; amountCents: number;
   dueDate: string; status: string; paidAt: string | null;
   boletoUrl: string | null; invoiceUrl: string | null; externalId: string | null; notes: string | null;
+  /** Divisão por serviço — só em boleto que cobra vários. */
+  parts: { label: string; amountCents: number; receivedCents: number }[];
 };
 type Svc = { id: string; label: string };
 
@@ -88,6 +91,7 @@ export default function CompanyFinanceiro({
       description: d.description, referenceMonth: d.referenceMonth ?? null, amountCents: d.amountCents,
       dueDate: d.dueDate, status: d.status, paidAt: d.paidAt ?? null,
       boletoUrl: d.boletoUrl ?? null, invoiceUrl: d.invoiceUrl ?? null, externalId: d.externalId ?? null, notes: d.notes ?? null,
+      parts: d.items?.length ? invoiceParts(d).parts : [],
     };
   }
 
@@ -218,6 +222,19 @@ export default function CompanyFinanceiro({
                     {it.serviceLabel && <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-500/10 text-slate-400">{it.serviceLabel}</span>}
                   </div>
                   <div className="text-slate-400 text-xs mt-0.5">{it.description}</div>
+                  {it.parts.length > 0 && (
+                    <ul className="mt-1.5 space-y-0.5 border-l border-[#1e2d45] pl-2">
+                      {it.parts.map((p, n) => (
+                        <li key={n} className="text-[11px] text-slate-500 flex justify-between gap-3">
+                          <span className="truncate">{p.label}</span>
+                          <span className="text-slate-400 whitespace-nowrap">
+                            {brl(p.amountCents)}
+                            {p.receivedCents > 0 && p.receivedCents < p.amountCents && <span className="text-emerald-400"> · recebido {brl(p.receivedCents)}</span>}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <div className="text-slate-500 text-[11px] mt-1 flex flex-wrap gap-x-3 gap-y-0.5 items-center">
                     <span>vence {dt(it.dueDate)}</span>
                     {it.paidAt && <span className="text-emerald-400">liquidado {dt(it.paidAt)}</span>}

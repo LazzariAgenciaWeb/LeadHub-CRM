@@ -4,9 +4,10 @@ import { runBlingSync } from "@/lib/bling-sync";
 
 // GET /api/cron/bling-sync
 //
-// Chamado pelo loop do start.sh (1x/dia). Sincroniza todas as conexões Bling
-// ACTIVE (cadastro de clientes + boletos/NF pro financeiro). Protegido por
-// CRON_SECRET se a env existir (mesmo padrão dos outros crons).
+// Chamado pelo loop do start.sh (a cada 30 min por padrão). Só sincroniza as
+// conexões com o sync automático LIGADO (Configurações → Bling) — conectar
+// não liga: o 1º uso é pela pré-visualização. Protegido por CRON_SECRET se a
+// env existir (mesmo padrão dos outros crons).
 export async function GET(req: NextRequest) {
   const secret = process.env.CRON_SECRET;
   if (secret) {
@@ -17,15 +18,21 @@ export async function GET(req: NextRequest) {
   }
 
   const integrations = await prisma.blingIntegration.findMany({
-    where: { status: "ACTIVE" },
+    // ERROR entra: uma falha passageira não pode desligar o espelho pra sempre.
+    // EXPIRED/DISCONNECTED não: precisam de reconexão.
+    where: { autoSync: true, status: { in: ["ACTIVE", "ERROR"] }, financeCutoff: { not: null } },
     select: { id: true, companyId: true },
   });
 
   const results: Array<{ companyId: string; ok: boolean; details?: any; error?: string }> = [];
   for (const integ of integrations) {
     try {
-      const r = await runBlingSync(integ.companyId);
-      results.push({ companyId: integ.companyId, ok: true, details: r });
+      const r = await runBlingSync(integ.companyId, "cron");
+      results.push({
+        companyId: integ.companyId,
+        ok: true,
+        details: { clientes: r.clientes, financeiro: r.financeiro, revisar: r.revisar.length },
+      });
     } catch (e: any) {
       results.push({ companyId: integ.companyId, ok: false, error: e?.message ?? "erro" });
     }

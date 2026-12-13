@@ -9,7 +9,7 @@ import { clientIdsByDocument, documentDigits, formatDocument, looksLikeDocument 
 export const buscarCliente: ToolDef<{ query: string }> = {
   name: "buscar_cliente",
   description:
-    "Busca empresas-cliente da carteira pelo nome (parcial, sem acento) OU pelo CNPJ/CPF (com ou sem máscara; a raiz do CNPJ acha matriz e filiais). Use antes de criar chamado/projeto/cobrança pra obter o clientCompanyId. Retorna até 8 resultados com id, nome, CNPJ/CPF, telefone e contatos.",
+    "Busca empresas-cliente da carteira pelo nome (parcial, sem acento) OU pelo CNPJ/CPF (com ou sem máscara; a raiz do CNPJ acha matriz e filiais). Use antes de criar chamado/projeto/cobrança pra obter o clientCompanyId. Retorna até 8 resultados com id, nome, CNPJ/CPF, telefone, contatos e o(s) e-mail(s) de ACESSO ao portal (login do cliente no GoHub, onde ele vê boletos e notas). Cliente pediu boleto/nota: oriente a entrar em app.azzagencia.com.br com esse e-mail e usar \"Esqueci minha senha\" se não souber a senha. Sem acesso: peça o e-mail do financeiro e avise a equipe.",
   input_schema: {
     type: "object",
     properties: { query: { type: "string", description: "Trecho do nome do cliente, ou o CNPJ/CPF" } },
@@ -32,6 +32,7 @@ export const buscarCliente: ToolDef<{ query: string }> = {
       select: {
         id: true, name: true, tradeName: true, document: true, phone: true, email: true, status: true,
         contacts: { take: 3, select: { name: true, phone: true, role: true } },
+        users: { where: { role: { not: "SUPER_ADMIN" } }, select: { email: true }, take: 5 },
       },
       take: 8,
       orderBy: { name: "asc" },
@@ -46,7 +47,8 @@ export const buscarCliente: ToolDef<{ query: string }> = {
     }
     const lines = rows.map((c) =>
       `- ${c.name}${c.tradeName ? ` (${c.tradeName})` : ""} · id=${c.id}${c.document ? ` · doc ${formatDocument(c.document)}` : " · sem CNPJ/CPF"}${c.phone ? ` · ${c.phone}` : ""}${c.status !== "ACTIVE" ? " · INATIVO" : ""}` +
-      (c.contacts.length ? ` · contatos: ${c.contacts.map((k) => `${k.name ?? "?"} ${k.phone}`).join(", ")}` : "")
+      (c.contacts.length ? ` · contatos: ${c.contacts.map((k) => `${k.name ?? "?"} ${k.phone}`).join(", ")}` : "") +
+      (c.users.length ? ` · acesso ao portal: ${c.users.map((u) => u.email).join(", ")}` : " · SEM acesso ao portal")
     );
     return ok(lines.join("\n"), { data: rows });
   },

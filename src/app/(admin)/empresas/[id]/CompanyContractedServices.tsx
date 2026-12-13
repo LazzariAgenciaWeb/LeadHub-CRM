@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2, Pencil, X, Boxes, Info } from "lucide-react";
+import { billingGroupKey } from "@/lib/invoice-split";
 
 type Detail = { label: string; value: string };
 type Item = {
@@ -12,9 +13,12 @@ type Item = {
   amountCents: number | null; isRecurring: boolean; bonusEligible?: boolean;
   startedAt: string | null; endedAt: string | null;
   billingCycle: string | null; billingDay: number | null;
+  /** Serviços com o mesmo nome aqui saem num boleto só. */
+  billingGroup: string | null;
 };
 type Catalog = { id: string; name: string };
 
+const brl = (c: number) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const CICLO_LABEL: Record<string, string> = {
   MENSAL: "mês", TRIMESTRAL: "trimestre", ANUAL: "ano",
 };
@@ -52,6 +56,7 @@ export default function CompanyContractedServices({
   const [fValor, setFValor] = useState("");
   const [fCiclo, setFCiclo] = useState("MENSAL");
   const [fDia, setFDia] = useState("");
+  const [fGrupo, setFGrupo] = useState("");
   const [fInicio, setFInicio] = useState("");
   const [fFim, setFFim] = useState("");
   // Motivo obrigatório ao encerrar/reabrir — vai pra trilha de auditoria do
@@ -63,7 +68,7 @@ export default function CompanyContractedServices({
   function openNew() {
     setEditing("new"); setErr("");
     setFServiceId(""); setFLabel(""); setFStatus("ATIVO"); setFRenews(""); setFUrl(""); setFNotes(""); setFDetails([]);
-    setFRecorrente(false); setFBonifica(true); setFValor(""); setFCiclo("MENSAL"); setFDia(""); setFInicio(""); setFFim("");
+    setFRecorrente(false); setFBonifica(true); setFValor(""); setFCiclo("MENSAL"); setFDia(""); setFGrupo(""); setFInicio(""); setFFim("");
     setFMotivo("");
   }
   function openEdit(it: Item) {
@@ -76,6 +81,7 @@ export default function CompanyContractedServices({
     setFValor(it.amountCents != null ? (it.amountCents / 100).toFixed(2).replace(".", ",") : "");
     setFCiclo(it.billingCycle ?? "MENSAL");
     setFDia(it.billingDay != null ? String(it.billingDay) : "");
+    setFGrupo(it.billingGroup ?? "");
     setFInicio(it.startedAt ? it.startedAt.slice(0, 10) : "");
     setFFim(it.endedAt ? it.endedAt.slice(0, 10) : "");
     setFMotivo("");
@@ -98,6 +104,20 @@ export default function CompanyContractedServices({
     statusOriginal !== fStatus &&
     (statusOriginal === "ENCERRADO" || fStatus === "ENCERRADO");
 
+  const gruposExistentes = [...new Set(items.map((i) => i.billingGroup).filter((g): g is string => !!g))];
+  const centsDigitados = () => {
+    const n = parseFloat(fValor.replace(/\./g, "").replace(",", "."));
+    return Number.isFinite(n) ? Math.round(n * 100) : null;
+  };
+  // Total do boleto com este serviço dentro — confere com o valor no Bling antes de salvar.
+  const grupoResumo = (() => {
+    const key = billingGroupKey(fGrupo);
+    if (!key) return null;
+    const editId = editing && editing !== "new" ? editing.id : null;
+    const outros = items.filter((i) => i.id !== editId && i.status === "ATIVO" && i.isRecurring && billingGroupKey(i.billingGroup) === key);
+    return { n: outros.length + 1, cents: outros.reduce((s, i) => s + (i.amountCents ?? 0), centsDigitados() ?? 0) };
+  })();
+
   async function save() {
     if (!fLabel.trim()) { setErr("Dê um apelido ao serviço."); return; }
     if (mudouVigencia && !fMotivo.trim()) {
@@ -110,15 +130,13 @@ export default function CompanyContractedServices({
       renewsAt: fRenews ? new Date(fRenews).toISOString() : null,
       url: fUrl.trim() || null, notes: fNotes.trim() || null,
       details: fDetails.filter((d) => d.label.trim() || d.value.trim()),
-      amountCents: (() => {
-        const n = parseFloat(fValor.replace(/\./g, "").replace(",", "."));
-        return Number.isFinite(n) ? Math.round(n * 100) : null;
-      })(),
+      amountCents: centsDigitados(),
       isRecurring: fRecorrente,
       bonusEligible: fBonifica,
       ...(fMotivo.trim() ? { motivo: fMotivo.trim() } : {}),
       billingCycle: fCiclo,
       billingDay: fDia ? parseInt(fDia, 10) : null,
+      billingGroup: fRecorrente ? fGrupo.trim() || null : null,
       startedAt: fInicio ? new Date(fInicio + "T12:00:00").toISOString() : null,
       // Só manda `endedAt` quando preenchido: vazio deixa a API carimbar
       // sozinha ao mudar pra Encerrado, em vez de gravar nulo por cima.
@@ -138,7 +156,7 @@ export default function CompanyContractedServices({
       url: data.url ?? null, notes: data.notes ?? null, details: (data.details as Detail[]) ?? null,
       amountCents: data.amountCents ?? null, isRecurring: data.isRecurring ?? false,
       bonusEligible: data.bonusEligible ?? true,
-      billingCycle: data.billingCycle ?? null, billingDay: data.billingDay ?? null,
+      billingCycle: data.billingCycle ?? null, billingDay: data.billingDay ?? null, billingGroup: data.billingGroup ?? null,
       startedAt: data.startedAt ?? null, endedAt: data.endedAt ?? null,
     };
     setItems((prev) => isNew ? [norm, ...prev] : prev.map((x) => x.id === norm.id ? norm : x));
@@ -241,6 +259,30 @@ export default function CompanyContractedServices({
                 </>
               )}
             </div>
+            {fRecorrente && (
+              <div>
+                <label className="text-slate-400 text-xs">
+                  Boleto junto com outros serviços <span className="text-slate-600">(vazio = boleto próprio)</span>
+                </label>
+                <input
+                  value={fGrupo}
+                  onChange={(e) => setFGrupo(e.target.value)}
+                  list="grupos-de-boleto"
+                  maxLength={60}
+                  placeholder="Ex.: Boleto único"
+                  className={input + " mt-1"}
+                />
+                <datalist id="grupos-de-boleto">
+                  {gruposExistentes.map((g) => <option key={g} value={g} />)}
+                </datalist>
+                <p className="text-[11px] text-slate-600 mt-1">
+                  Serviços com o mesmo nome aqui saem num boleto só, e o recebido é dividido entre eles.
+                  {grupoResumo && (
+                    <span className="text-slate-400"> {grupoResumo.n} serviço(s) neste boleto, total de {brl(grupoResumo.cents)}.</span>
+                  )}
+                </p>
+              </div>
+            )}
             {fRecorrente && fCiclo !== "MENSAL" && (
               // Trimestral e anual precisam de âncora pra saber em QUAL mês caem.
               <p className="text-xs text-amber-400/90">
@@ -393,6 +435,11 @@ export default function CompanyContractedServices({
                             {it.billingDay ? ` · dia ${it.billingDay}` : ""}
                           </span>
                         )}
+                      </span>
+                    )}
+                    {it.isRecurring && it.billingGroup && (
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300" title="Sai no mesmo boleto dos outros serviços com este nome">
+                        boleto: {it.billingGroup}
                       </span>
                     )}
                     {/* Recorrente sem valor não aparece na previsão — avisa aqui,

@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { getCalendarData, resolveContactNames } from "@/lib/calendar-data";
 import { endOfTodayInSystemTZ } from "@/lib/datetime";
+import { billedServiceIds } from "@/lib/invoice-split";
 import { type ToolDef, ok, appUrl, fmtDateTime, fmtDate } from "./types";
 import { capFila } from "./fila-cap";
 import { pedidosFinanceiroWhatsapp } from "./financeiro-whatsapp";
@@ -118,7 +119,7 @@ export async function buildFilaDoDia(params: { userId: string; companyId: string
         })
       : Promise.resolve([]),
     isManager
-      ? prisma.clientInvoice.findMany({ where: { referenceMonth: month, status: { not: "CANCELADO" }, clientServiceId: { not: null } }, select: { clientServiceId: true } })
+      ? prisma.clientInvoice.findMany({ where: { referenceMonth: month, status: { not: "CANCELADO" }, clientCompany: { parentCompanyId: companyId } }, select: { clientServiceId: true, items: { select: { clientServiceId: true } } } })
       : Promise.resolve([]),
     isManager ? prisma.billingSkip.findMany({ where: { month }, select: { clientServiceId: true } }) : Promise.resolve([]),
   ]);
@@ -192,7 +193,7 @@ export async function buildFilaDoDia(params: { userId: string; companyId: string
   }
   if (services.length) {
     const { dueInMonth } = await import("@/app/(admin)/financeiro/lib");
-    const billedSet = new Set(billed.map((b) => b.clientServiceId));
+    const billedSet = billedServiceIds(billed);
     const skipSet = new Set(skips.map((s) => s.clientServiceId));
     const pend = services.filter((s) => dueInMonth(s as any, month) && !billedSet.has(s.id) && !skipSet.has(s.id));
     if (pend.length) financeiro.push({ id: `faturar-${month}`, kind: "financeiro", title: `${pend.length} contrato(s) a faturar em ${month}`, sub: pend.slice(0, 4).map((s) => s.clientCompany.name).join(", ") + (pend.length > 4 ? "…" : ""), link: appUrl("/financeiro/lancamentos") });

@@ -3,6 +3,7 @@ import { getEffectiveSession } from "@/lib/effective-session";
 import { isClientPortalUser } from "@/lib/client-portal";
 import { prisma } from "@/lib/prisma";
 import { can } from "@/lib/permissions";
+import { billedServiceIds } from "@/lib/invoice-split";
 import { monthKey, monthRange, shiftMonth, dueInMonth, nomeCliente as fmtCliente } from "../lib";
 import BonificacaoPanel, { type BonificacaoData } from "./BonificacaoPanel";
 
@@ -54,7 +55,7 @@ export default async function BonificacaoPage({
     // está ativo, paga, entregue ou não.
     prisma.clientInvoice.findMany({
       where: { clientCompanyId: { in: clientIds }, referenceMonth: month, status: { not: "CANCELADO" } },
-      select: { clientServiceId: true },
+      select: { clientServiceId: true, items: { select: { clientServiceId: true } } },
     }),
     // Pontual: o gatilho é a ENTREGA, não o faturamento.
     prisma.sale.findMany({
@@ -82,7 +83,7 @@ export default async function BonificacaoPage({
     }),
   ]);
 
-  const faturados = new Set(faturas.map((f) => f.clientServiceId).filter(Boolean) as string[]);
+  const faturados = billedServiceIds(faturas);
 
   // Fechamento desta competência e quantos lançamentos de contrato o mês
   // anterior tem pra replicar — o botão só aparece quando há o que copiar.

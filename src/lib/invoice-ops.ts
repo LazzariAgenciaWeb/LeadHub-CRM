@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { logFinance } from "@/lib/finance-log";
+import { allocateCents, type SplitItem } from "@/lib/invoice-split";
 
 /**
  * Operações de dinheiro na cobrança (ClientInvoice): baixa (total ou parcial),
@@ -18,6 +19,8 @@ import { logFinance } from "@/lib/finance-log";
  *     passa o agencyId da sessão/token, nunca de input.
  *   - Toda transição de status é condicional ao estado lido (updateMany com o
  *     status/paidCents de antes): duas baixas simultâneas não somam duas vezes.
+ *   - Boleto com vários serviços tem itens (invoice-split.ts) e a soma deles é
+ *     sempre o valor da cobrança. Quem muda o valor chama syncItemsToAmount.
  */
 
 export const PAYMENT_METHODS = ["PIX", "BOLETO", "TRANSFERENCIA", "CARTAO", "DINHEIRO", "OUTRO"] as const;
@@ -153,6 +156,72 @@ export async function withExternalIdLock<T>(
       }
     }
     return fn(tx);
+  });
+}
+
+// ─── Divisão por serviço ────────────────────────────────────────────────────
+
+type Tx = Parameters<Parameters<typeof prisma.$transaction>[0]>[0];
+
+/**
+ * O valor da cobrança mudou: acerta os itens pra soma continuar batendo.
+ *   - Valor baixado até o que já entrou (diferença perdoada) = desconto: cada
+ *     serviço perde na mesma proporção.
+ *   - Qualquer outra mudança: não dá pra saber qual serviço mudou, então a
+ *     divisão sai e a cobrança volta pra "sem serviço definido".
+ */
+export async function syncItemsToAmount(tx: Tx, invoiceId: string, amountCents: number, received: number): Promise<void> {
+  const items = await tx.clientInvoiceItem.findMany({ where: { invoiceId }, orderBy: { order: "asc" } });
+  if (items.length === 0 || items.reduce((n, i) => n + i.amountCents, 0) === amountCents) return;
+  if (received > 0 && received >= amountCents) {
+    const parts = allocateCents(amountCents, items.map((i) => i.amountCents));
+    for (let n = 0; n < items.length; n++) {
+      await tx.clientInvoiceItem.update({ where: { id: items[n].id }, data: { amountCents: parts[n] } });
+    }
+  } else {
+    await tx.clientInvoiceItem.deleteMany({ where: { invoiceId } });
+  }
+}
+
+/**
+ * Define a que serviço(s) a cobrança pertence: um serviço (clientServiceId) ou
+ * vários (items, somando exatamente o valor da cobrança). Troca a divisão
+ * anterior inteira. Não mexe em valor, vencimento nem recebimento.
+ */
+export async function setInvoiceSplit(input: {
+  agencyId: string; invoiceId: string; clientServiceId: string | null; items: SplitItem[];
+  reason?: string | null; actor: Actor; source: string;
+}) {
+  const inv = await load(input.agencyId, input.invoiceId);
+  const sum = input.items.reduce((n, i) => n + i.amountCents, 0);
+  if (input.items.length > 0 && sum !== inv.amountCents) {
+    throw new InvoiceOpError("INVALIDO", `A divisão soma ${brl(sum)}, mas a cobrança "${inv.description}" é de ${brl(inv.amountCents)}.`);
+  }
+  await prisma.$transaction(async (tx) => {
+    const r = await tx.clientInvoice.updateMany({
+      // Condicional ao valor lido: se mudou no meio, a soma não bateria mais.
+      where: { id: inv.id, amountCents: inv.amountCents },
+      data: { clientServiceId: input.items.length > 0 ? null : input.clientServiceId },
+    });
+    if (r.count === 0) throw new InvoiceOpError("CONCORRENCIA", "A cobrança mudou no meio da operação. Consulte de novo antes de repetir.");
+    await tx.clientInvoiceItem.deleteMany({ where: { invoiceId: inv.id } });
+    if (input.items.length > 0) {
+      await tx.clientInvoiceItem.createMany({ data: input.items.map((i, order) => ({ ...i, invoiceId: inv.id, order })) });
+    }
+  });
+  await logFinance({
+    companyId: input.agencyId,
+    clientCompanyId: inv.clientCompanyId,
+    entity: "COBRANCA",
+    entityId: inv.id,
+    action: "ALTERADO",
+    description: input.reason ?? null,
+    meta: {
+      descricao: inv.description, competencia: inv.referenceMonth, valorCents: inv.amountCents, campos: ["servicos"],
+      servicos: input.items.map((i) => ({ servico: i.label, valorCents: i.amountCents })),
+      origem: input.source,
+    },
+    session: { user: { name: input.actor.name } },
   });
 }
 
@@ -449,6 +518,7 @@ export async function updateInvoice(input: UpdateInput) {
   await withExternalIdLock(input.agencyId, data.externalId !== undefined ? (data.externalId as string | null) : null, inv.id, async (tx) => {
     const r = await tx.clientInvoice.updateMany({ where: { id: inv.id, status: inv.status, paidCents: inv.paidCents }, data });
     if (r.count === 0) throw new InvoiceOpError("CONCORRENCIA", "A cobrança mudou no meio da operação. Consulte de novo antes de repetir.");
+    if (data.amountCents !== undefined) await syncItemsToAmount(tx, inv.id, newAmount, rec);
   });
 
   await logFinance({

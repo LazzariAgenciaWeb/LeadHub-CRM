@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { can } from "@/lib/permissions";
 import { cleanCobranca } from "@/lib/client-service-billing";
 import { cleanVigencia } from "@/lib/client-service-vigencia";
+import { cleanBillingGroup } from "@/lib/invoice-split";
 
 const STATUSES = ["ATIVO", "EM_IMPLANTACAO", "PAUSADO", "ENCERRADO"];
 
@@ -43,7 +44,7 @@ async function authorize(session: any, companyId: string) {
 
 // POST /api/empresas/[id]/servicos-contratados
 // Body: { serviceId?, label, status?, renewsAt?, url?, notes?, details?,
-//         amountCents?, isRecurring?, billingCycle?, billingDay? }
+//         amountCents?, isRecurring?, billingCycle?, billingDay?, billingGroup? }
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getEffectiveSession();
   if (!session) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
@@ -81,6 +82,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       // criou; a edição posterior (PATCH) é que restringe à agência.
       bonusEligible: body?.bonusEligible === undefined ? true : !!body.bonusEligible,
       ...cleanCobranca(body),
+      billingGroup: cleanBillingGroup(body?.billingGroup),
       ...cleanVigencia(body, status, "", null),
       provider: "manual",
     },

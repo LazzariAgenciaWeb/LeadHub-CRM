@@ -212,8 +212,18 @@ export const authOptions: NextAuthOptions = {
         if (credentials?.handoff && !handoffUserId) return null;
         if (!handoffUserId && (!credentials?.email || !credentials?.password)) return null;
 
+        // E-mail sem diferenciar maiúsculas: o cliente digita como lembra
+        // ("Fulano@Empresa.com.br") e alguns logins antigos foram gravados assim.
+        const typedEmail = (credentials?.email ?? "").trim();
+        const emailMatch = handoffUserId
+          ? null
+          : await prisma.user.findFirst({
+              where: { email: { equals: typedEmail, mode: "insensitive" } },
+              select: { id: true },
+            });
+        if (!handoffUserId && !emailMatch) return null;
         const user = await prisma.user.findUnique({
-          where: handoffUserId ? { id: handoffUserId } : { email: credentials!.email },
+          where: { id: handoffUserId ?? emailMatch!.id },
           include: {
             company: {
               select: {

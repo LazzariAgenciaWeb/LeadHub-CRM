@@ -1,41 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getEffectiveSession } from "@/lib/effective-session";
 import { prisma } from "@/lib/prisma";
-import { previewClientes } from "@/lib/bling-sync";
+import { previewBling } from "@/lib/bling-sync";
+import { resolveBlingCompany } from "@/lib/bling-route";
 
 // POST /api/integrations/bling/preview
 //
-// Dry-run: calcula o que a sincronização de CLIENTES faria (criar aqui, vincular
-// por CNPJ, criar no Bling, pulados) SEM gravar nada. Serve pra revisar o
-// espelho/mescla antes do 1º import. Financeiro (boletos/NF) é read-only e não
-// entra no preview.
+// Dry-run: calcula o que o sync faria (cadastro + financeiro) SEM gravar nada.
+// Devolve também uma amostra crua da API do Bling pra conferir os campos.
 export async function POST(req: NextRequest) {
-  const session = await getEffectiveSession();
-  if (!session) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
+  const who = await resolveBlingCompany(req);
+  if (!who.ok) return NextResponse.json({ error: who.error }, { status: who.status });
 
-  const role = (session.user as any)?.role as string;
-  const sessionCompanyId = (session.user as any)?.companyId as string | undefined;
-  if (role !== "SUPER_ADMIN" && role !== "ADMIN") {
-    return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
-  }
-
-  const queryCompanyId = new URL(req.url).searchParams.get("companyId") || undefined;
-  const companyId = role === "SUPER_ADMIN" ? queryCompanyId : sessionCompanyId;
-  if (!companyId) {
-    return NextResponse.json({ error: "Selecione a empresa (a AZZ)." }, { status: 400 });
-  }
-
-  const integ = await prisma.blingIntegration.findUnique({
-    where: { companyId },
-    select: { id: true },
-  });
-  if (!integ) {
-    return NextResponse.json({ error: "Bling não conectado para esta empresa." }, { status: 400 });
-  }
+  const integ = await prisma.blingIntegration.findUnique({ where: { companyId: who.companyId }, select: { id: true } });
+  if (!integ) return NextResponse.json({ error: "Bling não conectado para esta empresa." }, { status: 400 });
 
   try {
-    const plan = await previewClientes(companyId);
-    return NextResponse.json({ ok: true, plan });
+    const preview = await previewBling(who.companyId);
+    return NextResponse.json({ ok: true, preview });
   } catch (e: any) {
     return NextResponse.json({ ok: false, error: e?.message ?? "Falha ao pré-visualizar" }, { status: 500 });
   }

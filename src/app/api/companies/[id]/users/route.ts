@@ -44,6 +44,9 @@ export async function POST(
   const email = String(body.email ?? "").trim().toLowerCase();
   const userRole = String(body.role ?? "CLIENT");
   const phoneRaw = body.phone ? String(body.phone).trim() : "";
+  // false = cria o login calado: o cliente entra pelo "Esqueci minha senha"
+  // quando precisar (boleto/nota). Padrão continua mandando o e-mail de acesso.
+  const sendEmail = body.sendEmail !== false;
 
   if (!name) return NextResponse.json({ error: "Nome é obrigatório" }, { status: 400 });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -54,7 +57,7 @@ export async function POST(
     return NextResponse.json({ error: "Papel inválido" }, { status: 400 });
   }
 
-  const existing = await prisma.user.findUnique({ where: { email }, select: { id: true } });
+  const existing = await prisma.user.findFirst({ where: { email: { equals: email, mode: "insensitive" } }, select: { id: true } });
   if (existing) {
     return NextResponse.json({ error: "Já existe um usuário com esse email" }, { status: 409 });
   }
@@ -78,9 +81,11 @@ export async function POST(
 
   // Email de acesso com credenciais (+ vídeo de introdução, se configurado).
   // Se SMTP falhar, o admin ainda recebe a senha no response pra repassar.
-  void sendAccessEmail({ to: email, name, tempPassword }).catch((err) => {
-    console.warn("[Users] Falha ao enviar email de acesso:", err);
-  });
+  if (sendEmail) {
+    void sendAccessEmail({ to: email, name, tempPassword }).catch((err) => {
+      console.warn("[Users] Falha ao enviar email de acesso:", err);
+    });
+  }
 
-  return NextResponse.json({ user, tempPassword });
+  return NextResponse.json({ user, tempPassword, emailSent: sendEmail });
 }
