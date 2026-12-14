@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { portalFinanceiroAtivo } from "@/lib/portal-flags";
 import { isOverdueByDay } from "@/lib/datetime";
+import { clientInvoiceLabel } from "@/lib/invoice-client-label";
 
 export const dynamic = "force-dynamic";
 
@@ -45,7 +46,7 @@ export default async function FinanceiroPage() {
         <span className="fbar" />
         <div className="fval">{brl(v.amountCents)}</div>
         <div className="fmid">
-          <div className="fdesc">{v.description}</div>
+          <div className="fdesc">{clientInvoiceLabel(v.description)}</div>
           <div className="fmeta">
             {v.status === "PAGO" && v.paidAt ? (
               <>Recebido em {fmtD(new Date(v.paidAt))}</>
