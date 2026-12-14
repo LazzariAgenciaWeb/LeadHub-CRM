@@ -133,3 +133,11 @@ export function nomeCliente(c: { name: string; tradeName?: string | null }): str
   if (!fantasia || fantasia === c.name) return c.name;
   return `${fantasia} (${c.name})`;
 }
+
+/** Dia em Brasília, "YYYY-MM-DD". */
+export const diaBR = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+
+/** O vencimento já passou? Compara o DIA em Brasília: quem vence hoje não está vencido. */
+export function venceu(dueDate: Date, agora: Date = new Date()): boolean {
+  return diaBR(dueDate) < diaBR(agora);
+}

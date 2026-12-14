@@ -1066,7 +1066,7 @@ async function executeFinance(companyId: string, plan: FinancePlan): Promise<Fin
 // duas vezes, e o Bling invalida o refresh token antigo).
 const running = new Set<string>();
 
-async function exclusive<T>(companyId: string, fn: () => Promise<T>): Promise<T> {
+export async function exclusive<T>(companyId: string, fn: () => Promise<T>): Promise<T> {
   if (running.has(companyId)) throw new Error("Já tem uma sincronização do Bling rodando. Espere terminar.");
   running.add(companyId);
   try {

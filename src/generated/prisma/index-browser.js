@@ -1060,9 +1060,25 @@ exports.Prisma.BlingIntegrationScalarFieldEnum = {
   autoSync: 'autoSync',
   financeCutoff: 'financeCutoff',
   lastSyncReport: 'lastSyncReport',
+  panelStatus: 'panelStatus',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   createdById: 'createdById'
+};
+
+exports.Prisma.BlingTituloScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  kind: 'kind',
+  blingId: 'blingId',
+  situacao: 'situacao',
+  amountCents: 'amountCents',
+  openCents: 'openCents',
+  dueDate: 'dueDate',
+  contactId: 'contactId',
+  contactName: 'contactName',
+  description: 'description',
+  detailAt: 'detailAt'
 };
 
 exports.Prisma.CpanelIntegrationScalarFieldEnum = {
@@ -3149,6 +3165,7 @@ exports.Prisma.ModelName = {
   SecureNoteAccessLog: 'SecureNoteAccessLog',
   MarketingIntegration: 'MarketingIntegration',
   BlingIntegration: 'BlingIntegration',
+  BlingTitulo: 'BlingTitulo',
   CpanelIntegration: 'CpanelIntegration',
   MetaConversionConfig: 'MetaConversionConfig',
   MetaConversionLog: 'MetaConversionLog',

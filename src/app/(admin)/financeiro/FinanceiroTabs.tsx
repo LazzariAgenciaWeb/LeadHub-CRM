@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Wallet, ListChecks, Download, Award, Boxes, Receipt, Wrench, ChevronDown } from "lucide-react";
+import { Wallet, ListChecks, Download, Award, Boxes, Receipt, Wrench, ChevronDown, ChartColumn } from "lucide-react";
 
 const TABS = [
   { href: "/financeiro", label: "Visão geral", Icon: Wallet },
+  { href: "/financeiro/painel", label: "Painel", Icon: ChartColumn },
   { href: "/financeiro/lancamentos", label: "Lançamentos do mês", Icon: Receipt },
   { href: "/financeiro/esteira", label: "Esteira pós-venda", Icon: ListChecks },
   { href: "/financeiro/bonificacao", label: "Bonificação", Icon: Award },
@@ -36,14 +37,14 @@ export default function FinanceiroTabs() {
   const ferramentaAtiva = FERRAMENTAS.some((t) => t.href === path);
 
   return (
-    <div className="flex items-center gap-1 border-b border-[#1e2d45] -mx-6 px-6">
+    <div className="flex flex-wrap items-center gap-1 border-b border-[#1e2d45] -mx-6 px-6">
       {TABS.map((t) => {
         const active = path === t.href;
         return (
           <Link
             key={t.href}
             href={t.href}
-            className={`flex items-center gap-1.5 px-3 py-2 text-sm border-b-2 -mb-px transition-colors ${
+            className={`flex items-center gap-1.5 px-3 py-2 text-sm whitespace-nowrap border-b-2 -mb-px transition-colors ${
               active
                 ? "border-indigo-500 text-white"
                 : "border-transparent text-slate-500 hover:text-slate-300"
@@ -58,7 +59,7 @@ export default function FinanceiroTabs() {
       <div className="ml-auto relative" ref={ref}>
         <button
           onClick={() => setAberto((v) => !v)}
-          className={`flex items-center gap-1.5 px-3 py-2 text-sm border-b-2 -mb-px transition-colors ${
+          className={`flex items-center gap-1.5 px-3 py-2 text-sm whitespace-nowrap border-b-2 -mb-px transition-colors ${
             ferramentaAtiva
               ? "border-indigo-500 text-white"
               : "border-transparent text-slate-500 hover:text-slate-300"

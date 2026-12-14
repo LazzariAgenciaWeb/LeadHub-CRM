@@ -6,7 +6,7 @@ import { can } from "@/lib/permissions";
 import { billedServiceIds, cleanBillingGroup } from "@/lib/invoice-split";
 import { blingBilledClients, comesFromBling } from "@/lib/bling-billing-lock";
 import LancamentosPanel, { type LancamentosData } from "./LancamentosPanel";
-import { dueInMonth, monthKey, monthRange, nomeCliente, shiftMonth } from "../lib";
+import { dueInMonth, monthKey, monthRange, nomeCliente, shiftMonth, venceu } from "../lib";
 
 export const dynamic = "force-dynamic";
 
@@ -228,7 +228,7 @@ export default async function LancamentosPage({
       parcela: i.installment && i.installments ? `${i.installment}/${i.installments}` : null,
       origem: i.sale ? ("venda" as const) : i.clientService || i.items.length > 0 ? ("contrato" as const) : ("avulsa" as const),
       whatsapp: clientPhone.get(i.clientCompanyId)?.phone.replace(/\D/g, "") ?? null,
-      vencida: i.dueDate < from,
+      vencida: venceu(i.dueDate),
     })),
     vendasAtrasadas: vendasAtrasadas
       .filter((s) => !coberta(s))

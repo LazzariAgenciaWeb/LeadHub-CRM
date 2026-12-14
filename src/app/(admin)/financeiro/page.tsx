@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { can } from "@/lib/permissions";
 import { billedServiceIds } from "@/lib/invoice-split";
 import FinanceiroVisaoGeral, { type VisaoGeralData } from "./FinanceiroVisaoGeral";
-import { dueInMonth, monthKey, monthlyEquivalentCents, monthRange, nomeCliente, shiftMonth } from "./lib";
+import { dueInMonth, monthKey, monthlyEquivalentCents, monthRange, nomeCliente, shiftMonth, venceu } from "./lib";
 
 export const dynamic = "force-dynamic";
 
@@ -136,10 +136,10 @@ export default async function FinanceiroPage({
   const faltaFaturarCents = pendentes.reduce((s, c) => s + (c.amountCents ?? 0), 0);
   const faturadoCents = invoicesOfMonth.reduce((s, i) => s + i.amountCents, 0);
 
-  const hoje = new Date();
-  const aVencerCents = openInvoices.filter((i) => i.dueDate >= hoje).reduce((s, i) => s + i.amountCents, 0);
-  const atrasadoCents = openInvoices.filter((i) => i.dueDate < hoje).reduce((s, i) => s + i.amountCents, 0);
-  const atrasadoQtd = openInvoices.filter((i) => i.dueDate < hoje).length;
+  const vencidas = openInvoices.filter((i) => venceu(i.dueDate));
+  const atrasadoCents = vencidas.reduce((s, i) => s + i.amountCents, 0);
+  const atrasadoQtd = vencidas.length;
+  const aVencerCents = openInvoices.reduce((s, i) => s + i.amountCents, 0) - atrasadoCents;
 
   // ── Comercial ─────────────────────────────────────────────────────────────
   const abertos = leads.filter((l) => l.status !== "CLOSED" && l.status !== "LOST");

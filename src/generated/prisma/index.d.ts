@@ -299,6 +299,11 @@ export type MarketingIntegration = $Result.DefaultSelection<Prisma.$MarketingInt
  */
 export type BlingIntegration = $Result.DefaultSelection<Prisma.$BlingIntegrationPayload>
 /**
+ * Model BlingTitulo
+ * 
+ */
+export type BlingTitulo = $Result.DefaultSelection<Prisma.$BlingTituloPayload>
+/**
  * Model CpanelIntegration
  * 
  */
@@ -2401,6 +2406,16 @@ export class PrismaClient<
   get blingIntegration(): Prisma.BlingIntegrationDelegate<ExtArgs>;
 
   /**
+   * `prisma.blingTitulo`: Exposes CRUD operations for the **BlingTitulo** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BlingTitulos
+    * const blingTitulos = await prisma.blingTitulo.findMany()
+    * ```
+    */
+  get blingTitulo(): Prisma.BlingTituloDelegate<ExtArgs>;
+
+  /**
    * `prisma.cpanelIntegration`: Exposes CRUD operations for the **CpanelIntegration** model.
     * Example usage:
     * ```ts
@@ -3857,6 +3872,7 @@ export namespace Prisma {
     SecureNoteAccessLog: 'SecureNoteAccessLog',
     MarketingIntegration: 'MarketingIntegration',
     BlingIntegration: 'BlingIntegration',
+    BlingTitulo: 'BlingTitulo',
     CpanelIntegration: 'CpanelIntegration',
     MetaConversionConfig: 'MetaConversionConfig',
     MetaConversionLog: 'MetaConversionLog',
@@ -3968,7 +3984,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "user" | "assistantNote" | "assistantDigestItem" | "assistantNoteEvent" | "assistantTurn" | "assistantPendingAction" | "quickReply" | "vaultEmailChallenge" | "vaultTrustedSession" | "userGoogleConnection" | "company" | "campaign" | "trackingLink" | "clickEvent" | "lead" | "tag" | "leadTag" | "customFieldDef" | "leadCustomValue" | "companyCustomFieldDef" | "companyCustomValue" | "task" | "leadComment" | "pipelineStageConfig" | "companyContact" | "whatsappInstance" | "message" | "keywordRule" | "setting" | "whatsappQuota" | "conversation" | "conversationNote" | "activity" | "ticket" | "ticketMessage" | "setor" | "setorEmailAccount" | "setorClickupList" | "projectTask" | "projectTaskAdjustment" | "projectService" | "projectTaskEvent" | "ticketAccessUser" | "projectAccessUser" | "projectTaskState" | "projectActivity" | "projectMember" | "projectMaterial" | "setorUser" | "setorInstance" | "companyAsset" | "companyCredential" | "credentialAccessLog" | "companySecureNote" | "secureNoteAccessLog" | "marketingIntegration" | "blingIntegration" | "cpanelIntegration" | "metaConversionConfig" | "metaConversionLog" | "instagramAccount" | "igAutomation" | "igAutomationRun" | "igAiReply" | "igConversation" | "igMessage" | "facebookPage" | "analyticsSnapshot" | "analyticsTopPage" | "analyticsTrafficSource" | "analyticsGeoData" | "analyticsEventDaily" | "analyticsEventParamDaily" | "marketingEventConfig" | "searchConsoleQuery" | "gbpInsight" | "gbpReview" | "gbpSearchKeyword" | "gbpProfileSnapshot" | "adCampaignDaily" | "adSearchTermDaily" | "adCreative" | "adCreativeDaily" | "subscription" | "businessHoursConfig" | "businessHoursInterval" | "reward" | "rewardRedemption" | "userScore" | "userBadge" | "scoreEvent" | "scoreRuleConfig" | "pushSubscription" | "userNotifPreferences" | "companyEmailConfig" | "emailTemplate" | "emailCampaign" | "emailRecipient" | "emailEvent" | "emailUnsubscribe" | "emailAccount" | "inboxEmail" | "emailDraft" | "inboxSenderRule" | "inboxEmailAttachment" | "inboxEmailTag" | "billingEvent" | "subscriptionAddon" | "coupon" | "couponRedemption" | "adminAuditLog" | "assistant" | "scheduledMessage" | "assistantRoute" | "aiUsageLog" | "service" | "clientService" | "billingSkip" | "financeLog" | "clientInvoice" | "clientInvoiceItem" | "sale" | "bonusClosure" | "bonus" | "monthlyTarget" | "videoCategory" | "videoCategoryRelease" | "video" | "timePunch" | "workScheduleDay" | "timeOffEntry" | "punchAdjustRequest" | "timesheetSignature" | "storageObject" | "clientLibraryItem" | "clientDocument" | "mcpOAuthClient" | "mcpOAuthCode" | "mcpAccessKey" | "mcpOAuthToken" | "internalIp" | "assistantRule" | "caldavRequestLog" | "bioPage" | "bioBlock" | "bioQuestion" | "bioSubmission" | "bioProgress" | "bioEvent" | "bioDomain" | "loginHandoff" | "workTimeEstimate" | "taskFlow"
+      modelProps: "user" | "assistantNote" | "assistantDigestItem" | "assistantNoteEvent" | "assistantTurn" | "assistantPendingAction" | "quickReply" | "vaultEmailChallenge" | "vaultTrustedSession" | "userGoogleConnection" | "company" | "campaign" | "trackingLink" | "clickEvent" | "lead" | "tag" | "leadTag" | "customFieldDef" | "leadCustomValue" | "companyCustomFieldDef" | "companyCustomValue" | "task" | "leadComment" | "pipelineStageConfig" | "companyContact" | "whatsappInstance" | "message" | "keywordRule" | "setting" | "whatsappQuota" | "conversation" | "conversationNote" | "activity" | "ticket" | "ticketMessage" | "setor" | "setorEmailAccount" | "setorClickupList" | "projectTask" | "projectTaskAdjustment" | "projectService" | "projectTaskEvent" | "ticketAccessUser" | "projectAccessUser" | "projectTaskState" | "projectActivity" | "projectMember" | "projectMaterial" | "setorUser" | "setorInstance" | "companyAsset" | "companyCredential" | "credentialAccessLog" | "companySecureNote" | "secureNoteAccessLog" | "marketingIntegration" | "blingIntegration" | "blingTitulo" | "cpanelIntegration" | "metaConversionConfig" | "metaConversionLog" | "instagramAccount" | "igAutomation" | "igAutomationRun" | "igAiReply" | "igConversation" | "igMessage" | "facebookPage" | "analyticsSnapshot" | "analyticsTopPage" | "analyticsTrafficSource" | "analyticsGeoData" | "analyticsEventDaily" | "analyticsEventParamDaily" | "marketingEventConfig" | "searchConsoleQuery" | "gbpInsight" | "gbpReview" | "gbpSearchKeyword" | "gbpProfileSnapshot" | "adCampaignDaily" | "adSearchTermDaily" | "adCreative" | "adCreativeDaily" | "subscription" | "businessHoursConfig" | "businessHoursInterval" | "reward" | "rewardRedemption" | "userScore" | "userBadge" | "scoreEvent" | "scoreRuleConfig" | "pushSubscription" | "userNotifPreferences" | "companyEmailConfig" | "emailTemplate" | "emailCampaign" | "emailRecipient" | "emailEvent" | "emailUnsubscribe" | "emailAccount" | "inboxEmail" | "emailDraft" | "inboxSenderRule" | "inboxEmailAttachment" | "inboxEmailTag" | "billingEvent" | "subscriptionAddon" | "coupon" | "couponRedemption" | "adminAuditLog" | "assistant" | "scheduledMessage" | "assistantRoute" | "aiUsageLog" | "service" | "clientService" | "billingSkip" | "financeLog" | "clientInvoice" | "clientInvoiceItem" | "sale" | "bonusClosure" | "bonus" | "monthlyTarget" | "videoCategory" | "videoCategoryRelease" | "video" | "timePunch" | "workScheduleDay" | "timeOffEntry" | "punchAdjustRequest" | "timesheetSignature" | "storageObject" | "clientLibraryItem" | "clientDocument" | "mcpOAuthClient" | "mcpOAuthCode" | "mcpAccessKey" | "mcpOAuthToken" | "internalIp" | "assistantRule" | "caldavRequestLog" | "bioPage" | "bioBlock" | "bioQuestion" | "bioSubmission" | "bioProgress" | "bioEvent" | "bioDomain" | "loginHandoff" | "workTimeEstimate" | "taskFlow"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -7959,6 +7975,76 @@ export namespace Prisma {
           count: {
             args: Prisma.BlingIntegrationCountArgs<ExtArgs>
             result: $Utils.Optional<BlingIntegrationCountAggregateOutputType> | number
+          }
+        }
+      }
+      BlingTitulo: {
+        payload: Prisma.$BlingTituloPayload<ExtArgs>
+        fields: Prisma.BlingTituloFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BlingTituloFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BlingTituloPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BlingTituloFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BlingTituloPayload>
+          }
+          findFirst: {
+            args: Prisma.BlingTituloFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BlingTituloPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BlingTituloFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BlingTituloPayload>
+          }
+          findMany: {
+            args: Prisma.BlingTituloFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BlingTituloPayload>[]
+          }
+          create: {
+            args: Prisma.BlingTituloCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BlingTituloPayload>
+          }
+          createMany: {
+            args: Prisma.BlingTituloCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BlingTituloCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BlingTituloPayload>[]
+          }
+          delete: {
+            args: Prisma.BlingTituloDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BlingTituloPayload>
+          }
+          update: {
+            args: Prisma.BlingTituloUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BlingTituloPayload>
+          }
+          deleteMany: {
+            args: Prisma.BlingTituloDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BlingTituloUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.BlingTituloUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BlingTituloPayload>
+          }
+          aggregate: {
+            args: Prisma.BlingTituloAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBlingTitulo>
+          }
+          groupBy: {
+            args: Prisma.BlingTituloGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BlingTituloGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BlingTituloCountArgs<ExtArgs>
+            result: $Utils.Optional<BlingTituloCountAggregateOutputType> | number
           }
         }
       }
@@ -15337,6 +15423,7 @@ export namespace Prisma {
     timeOffEntries: number
     punchAdjustRequests: number
     timesheetSignatures: number
+    blingTitulos: number
     storageObjects: number
     libraryItems: number
   }
@@ -15432,6 +15519,7 @@ export namespace Prisma {
     timeOffEntries?: boolean | CompanyCountOutputTypeCountTimeOffEntriesArgs
     punchAdjustRequests?: boolean | CompanyCountOutputTypeCountPunchAdjustRequestsArgs
     timesheetSignatures?: boolean | CompanyCountOutputTypeCountTimesheetSignaturesArgs
+    blingTitulos?: boolean | CompanyCountOutputTypeCountBlingTitulosArgs
     storageObjects?: boolean | CompanyCountOutputTypeCountStorageObjectsArgs
     libraryItems?: boolean | CompanyCountOutputTypeCountLibraryItemsArgs
   }
@@ -16075,6 +16163,13 @@ export namespace Prisma {
    */
   export type CompanyCountOutputTypeCountTimesheetSignaturesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TimesheetSignatureWhereInput
+  }
+
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountBlingTitulosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BlingTituloWhereInput
   }
 
   /**
@@ -29692,6 +29787,7 @@ export namespace Prisma {
     punchAdjustRequests?: boolean | Company$punchAdjustRequestsArgs<ExtArgs>
     timesheetSignatures?: boolean | Company$timesheetSignaturesArgs<ExtArgs>
     blingIntegration?: boolean | Company$blingIntegrationArgs<ExtArgs>
+    blingTitulos?: boolean | Company$blingTitulosArgs<ExtArgs>
     cpanelIntegration?: boolean | Company$cpanelIntegrationArgs<ExtArgs>
     storageObjects?: boolean | Company$storageObjectsArgs<ExtArgs>
     libraryItems?: boolean | Company$libraryItemsArgs<ExtArgs>
@@ -29906,6 +30002,7 @@ export namespace Prisma {
     punchAdjustRequests?: boolean | Company$punchAdjustRequestsArgs<ExtArgs>
     timesheetSignatures?: boolean | Company$timesheetSignaturesArgs<ExtArgs>
     blingIntegration?: boolean | Company$blingIntegrationArgs<ExtArgs>
+    blingTitulos?: boolean | Company$blingTitulosArgs<ExtArgs>
     cpanelIntegration?: boolean | Company$cpanelIntegrationArgs<ExtArgs>
     storageObjects?: boolean | Company$storageObjectsArgs<ExtArgs>
     libraryItems?: boolean | Company$libraryItemsArgs<ExtArgs>
@@ -30014,6 +30111,7 @@ export namespace Prisma {
       punchAdjustRequests: Prisma.$PunchAdjustRequestPayload<ExtArgs>[]
       timesheetSignatures: Prisma.$TimesheetSignaturePayload<ExtArgs>[]
       blingIntegration: Prisma.$BlingIntegrationPayload<ExtArgs> | null
+      blingTitulos: Prisma.$BlingTituloPayload<ExtArgs>[]
       cpanelIntegration: Prisma.$CpanelIntegrationPayload<ExtArgs> | null
       storageObjects: Prisma.$StorageObjectPayload<ExtArgs>[]
       libraryItems: Prisma.$ClientLibraryItemPayload<ExtArgs>[]
@@ -30531,6 +30629,7 @@ export namespace Prisma {
     punchAdjustRequests<T extends Company$punchAdjustRequestsArgs<ExtArgs> = {}>(args?: Subset<T, Company$punchAdjustRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PunchAdjustRequestPayload<ExtArgs>, T, "findMany"> | Null>
     timesheetSignatures<T extends Company$timesheetSignaturesArgs<ExtArgs> = {}>(args?: Subset<T, Company$timesheetSignaturesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimesheetSignaturePayload<ExtArgs>, T, "findMany"> | Null>
     blingIntegration<T extends Company$blingIntegrationArgs<ExtArgs> = {}>(args?: Subset<T, Company$blingIntegrationArgs<ExtArgs>>): Prisma__BlingIntegrationClient<$Result.GetResult<Prisma.$BlingIntegrationPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    blingTitulos<T extends Company$blingTitulosArgs<ExtArgs> = {}>(args?: Subset<T, Company$blingTitulosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BlingTituloPayload<ExtArgs>, T, "findMany"> | Null>
     cpanelIntegration<T extends Company$cpanelIntegrationArgs<ExtArgs> = {}>(args?: Subset<T, Company$cpanelIntegrationArgs<ExtArgs>>): Prisma__CpanelIntegrationClient<$Result.GetResult<Prisma.$CpanelIntegrationPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     storageObjects<T extends Company$storageObjectsArgs<ExtArgs> = {}>(args?: Subset<T, Company$storageObjectsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StorageObjectPayload<ExtArgs>, T, "findMany"> | Null>
     libraryItems<T extends Company$libraryItemsArgs<ExtArgs> = {}>(args?: Subset<T, Company$libraryItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientLibraryItemPayload<ExtArgs>, T, "findMany"> | Null>
@@ -32820,6 +32919,26 @@ export namespace Prisma {
      */
     include?: BlingIntegrationInclude<ExtArgs> | null
     where?: BlingIntegrationWhereInput
+  }
+
+  /**
+   * Company.blingTitulos
+   */
+  export type Company$blingTitulosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BlingTitulo
+     */
+    select?: BlingTituloSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BlingTituloInclude<ExtArgs> | null
+    where?: BlingTituloWhereInput
+    orderBy?: BlingTituloOrderByWithRelationInput | BlingTituloOrderByWithRelationInput[]
+    cursor?: BlingTituloWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BlingTituloScalarFieldEnum | BlingTituloScalarFieldEnum[]
   }
 
   /**
@@ -82202,6 +82321,7 @@ export namespace Prisma {
     autoSync: number
     financeCutoff: number
     lastSyncReport: number
+    panelStatus: number
     createdAt: number
     updatedAt: number
     createdById: number
@@ -82272,6 +82392,7 @@ export namespace Prisma {
     autoSync?: true
     financeCutoff?: true
     lastSyncReport?: true
+    panelStatus?: true
     createdAt?: true
     updatedAt?: true
     createdById?: true
@@ -82379,6 +82500,7 @@ export namespace Prisma {
     autoSync: boolean
     financeCutoff: Date | null
     lastSyncReport: JsonValue | null
+    panelStatus: JsonValue | null
     createdAt: Date
     updatedAt: Date
     createdById: string | null
@@ -82418,6 +82540,7 @@ export namespace Prisma {
     autoSync?: boolean
     financeCutoff?: boolean
     lastSyncReport?: boolean
+    panelStatus?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     createdById?: boolean
@@ -82439,6 +82562,7 @@ export namespace Prisma {
     autoSync?: boolean
     financeCutoff?: boolean
     lastSyncReport?: boolean
+    panelStatus?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     createdById?: boolean
@@ -82460,6 +82584,7 @@ export namespace Prisma {
     autoSync?: boolean
     financeCutoff?: boolean
     lastSyncReport?: boolean
+    panelStatus?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     createdById?: boolean
@@ -82492,6 +82617,7 @@ export namespace Prisma {
       autoSync: boolean
       financeCutoff: Date | null
       lastSyncReport: Prisma.JsonValue | null
+      panelStatus: Prisma.JsonValue | null
       createdAt: Date
       updatedAt: Date
       createdById: string | null
@@ -82903,6 +83029,7 @@ export namespace Prisma {
     readonly autoSync: FieldRef<"BlingIntegration", 'Boolean'>
     readonly financeCutoff: FieldRef<"BlingIntegration", 'DateTime'>
     readonly lastSyncReport: FieldRef<"BlingIntegration", 'Json'>
+    readonly panelStatus: FieldRef<"BlingIntegration", 'Json'>
     readonly createdAt: FieldRef<"BlingIntegration", 'DateTime'>
     readonly updatedAt: FieldRef<"BlingIntegration", 'DateTime'>
     readonly createdById: FieldRef<"BlingIntegration", 'String'>
@@ -83235,6 +83362,1065 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: BlingIntegrationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model BlingTitulo
+   */
+
+  export type AggregateBlingTitulo = {
+    _count: BlingTituloCountAggregateOutputType | null
+    _avg: BlingTituloAvgAggregateOutputType | null
+    _sum: BlingTituloSumAggregateOutputType | null
+    _min: BlingTituloMinAggregateOutputType | null
+    _max: BlingTituloMaxAggregateOutputType | null
+  }
+
+  export type BlingTituloAvgAggregateOutputType = {
+    situacao: number | null
+    amountCents: number | null
+    openCents: number | null
+  }
+
+  export type BlingTituloSumAggregateOutputType = {
+    situacao: number | null
+    amountCents: number | null
+    openCents: number | null
+  }
+
+  export type BlingTituloMinAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    kind: string | null
+    blingId: string | null
+    situacao: number | null
+    amountCents: number | null
+    openCents: number | null
+    dueDate: Date | null
+    contactId: string | null
+    contactName: string | null
+    description: string | null
+    detailAt: Date | null
+  }
+
+  export type BlingTituloMaxAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    kind: string | null
+    blingId: string | null
+    situacao: number | null
+    amountCents: number | null
+    openCents: number | null
+    dueDate: Date | null
+    contactId: string | null
+    contactName: string | null
+    description: string | null
+    detailAt: Date | null
+  }
+
+  export type BlingTituloCountAggregateOutputType = {
+    id: number
+    companyId: number
+    kind: number
+    blingId: number
+    situacao: number
+    amountCents: number
+    openCents: number
+    dueDate: number
+    contactId: number
+    contactName: number
+    description: number
+    detailAt: number
+    _all: number
+  }
+
+
+  export type BlingTituloAvgAggregateInputType = {
+    situacao?: true
+    amountCents?: true
+    openCents?: true
+  }
+
+  export type BlingTituloSumAggregateInputType = {
+    situacao?: true
+    amountCents?: true
+    openCents?: true
+  }
+
+  export type BlingTituloMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    kind?: true
+    blingId?: true
+    situacao?: true
+    amountCents?: true
+    openCents?: true
+    dueDate?: true
+    contactId?: true
+    contactName?: true
+    description?: true
+    detailAt?: true
+  }
+
+  export type BlingTituloMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    kind?: true
+    blingId?: true
+    situacao?: true
+    amountCents?: true
+    openCents?: true
+    dueDate?: true
+    contactId?: true
+    contactName?: true
+    description?: true
+    detailAt?: true
+  }
+
+  export type BlingTituloCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    kind?: true
+    blingId?: true
+    situacao?: true
+    amountCents?: true
+    openCents?: true
+    dueDate?: true
+    contactId?: true
+    contactName?: true
+    description?: true
+    detailAt?: true
+    _all?: true
+  }
+
+  export type BlingTituloAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BlingTitulo to aggregate.
+     */
+    where?: BlingTituloWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BlingTitulos to fetch.
+     */
+    orderBy?: BlingTituloOrderByWithRelationInput | BlingTituloOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BlingTituloWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BlingTitulos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BlingTitulos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BlingTitulos
+    **/
+    _count?: true | BlingTituloCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: BlingTituloAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BlingTituloSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BlingTituloMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BlingTituloMaxAggregateInputType
+  }
+
+  export type GetBlingTituloAggregateType<T extends BlingTituloAggregateArgs> = {
+        [P in keyof T & keyof AggregateBlingTitulo]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBlingTitulo[P]>
+      : GetScalarType<T[P], AggregateBlingTitulo[P]>
+  }
+
+
+
+
+  export type BlingTituloGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BlingTituloWhereInput
+    orderBy?: BlingTituloOrderByWithAggregationInput | BlingTituloOrderByWithAggregationInput[]
+    by: BlingTituloScalarFieldEnum[] | BlingTituloScalarFieldEnum
+    having?: BlingTituloScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BlingTituloCountAggregateInputType | true
+    _avg?: BlingTituloAvgAggregateInputType
+    _sum?: BlingTituloSumAggregateInputType
+    _min?: BlingTituloMinAggregateInputType
+    _max?: BlingTituloMaxAggregateInputType
+  }
+
+  export type BlingTituloGroupByOutputType = {
+    id: string
+    companyId: string
+    kind: string
+    blingId: string
+    situacao: number
+    amountCents: number
+    openCents: number
+    dueDate: Date
+    contactId: string | null
+    contactName: string | null
+    description: string | null
+    detailAt: Date | null
+    _count: BlingTituloCountAggregateOutputType | null
+    _avg: BlingTituloAvgAggregateOutputType | null
+    _sum: BlingTituloSumAggregateOutputType | null
+    _min: BlingTituloMinAggregateOutputType | null
+    _max: BlingTituloMaxAggregateOutputType | null
+  }
+
+  type GetBlingTituloGroupByPayload<T extends BlingTituloGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BlingTituloGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BlingTituloGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BlingTituloGroupByOutputType[P]>
+            : GetScalarType<T[P], BlingTituloGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BlingTituloSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    kind?: boolean
+    blingId?: boolean
+    situacao?: boolean
+    amountCents?: boolean
+    openCents?: boolean
+    dueDate?: boolean
+    contactId?: boolean
+    contactName?: boolean
+    description?: boolean
+    detailAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["blingTitulo"]>
+
+  export type BlingTituloSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    kind?: boolean
+    blingId?: boolean
+    situacao?: boolean
+    amountCents?: boolean
+    openCents?: boolean
+    dueDate?: boolean
+    contactId?: boolean
+    contactName?: boolean
+    description?: boolean
+    detailAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["blingTitulo"]>
+
+  export type BlingTituloSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    kind?: boolean
+    blingId?: boolean
+    situacao?: boolean
+    amountCents?: boolean
+    openCents?: boolean
+    dueDate?: boolean
+    contactId?: boolean
+    contactName?: boolean
+    description?: boolean
+    detailAt?: boolean
+  }
+
+  export type BlingTituloInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+  export type BlingTituloIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+
+  export type $BlingTituloPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BlingTitulo"
+    objects: {
+      company: Prisma.$CompanyPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      companyId: string
+      kind: string
+      blingId: string
+      situacao: number
+      amountCents: number
+      openCents: number
+      dueDate: Date
+      contactId: string | null
+      contactName: string | null
+      description: string | null
+      detailAt: Date | null
+    }, ExtArgs["result"]["blingTitulo"]>
+    composites: {}
+  }
+
+  type BlingTituloGetPayload<S extends boolean | null | undefined | BlingTituloDefaultArgs> = $Result.GetResult<Prisma.$BlingTituloPayload, S>
+
+  type BlingTituloCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<BlingTituloFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: BlingTituloCountAggregateInputType | true
+    }
+
+  export interface BlingTituloDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BlingTitulo'], meta: { name: 'BlingTitulo' } }
+    /**
+     * Find zero or one BlingTitulo that matches the filter.
+     * @param {BlingTituloFindUniqueArgs} args - Arguments to find a BlingTitulo
+     * @example
+     * // Get one BlingTitulo
+     * const blingTitulo = await prisma.blingTitulo.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BlingTituloFindUniqueArgs>(args: SelectSubset<T, BlingTituloFindUniqueArgs<ExtArgs>>): Prisma__BlingTituloClient<$Result.GetResult<Prisma.$BlingTituloPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one BlingTitulo that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {BlingTituloFindUniqueOrThrowArgs} args - Arguments to find a BlingTitulo
+     * @example
+     * // Get one BlingTitulo
+     * const blingTitulo = await prisma.blingTitulo.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BlingTituloFindUniqueOrThrowArgs>(args: SelectSubset<T, BlingTituloFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BlingTituloClient<$Result.GetResult<Prisma.$BlingTituloPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first BlingTitulo that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BlingTituloFindFirstArgs} args - Arguments to find a BlingTitulo
+     * @example
+     * // Get one BlingTitulo
+     * const blingTitulo = await prisma.blingTitulo.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BlingTituloFindFirstArgs>(args?: SelectSubset<T, BlingTituloFindFirstArgs<ExtArgs>>): Prisma__BlingTituloClient<$Result.GetResult<Prisma.$BlingTituloPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first BlingTitulo that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BlingTituloFindFirstOrThrowArgs} args - Arguments to find a BlingTitulo
+     * @example
+     * // Get one BlingTitulo
+     * const blingTitulo = await prisma.blingTitulo.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BlingTituloFindFirstOrThrowArgs>(args?: SelectSubset<T, BlingTituloFindFirstOrThrowArgs<ExtArgs>>): Prisma__BlingTituloClient<$Result.GetResult<Prisma.$BlingTituloPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more BlingTitulos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BlingTituloFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BlingTitulos
+     * const blingTitulos = await prisma.blingTitulo.findMany()
+     * 
+     * // Get first 10 BlingTitulos
+     * const blingTitulos = await prisma.blingTitulo.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const blingTituloWithIdOnly = await prisma.blingTitulo.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BlingTituloFindManyArgs>(args?: SelectSubset<T, BlingTituloFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BlingTituloPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a BlingTitulo.
+     * @param {BlingTituloCreateArgs} args - Arguments to create a BlingTitulo.
+     * @example
+     * // Create one BlingTitulo
+     * const BlingTitulo = await prisma.blingTitulo.create({
+     *   data: {
+     *     // ... data to create a BlingTitulo
+     *   }
+     * })
+     * 
+     */
+    create<T extends BlingTituloCreateArgs>(args: SelectSubset<T, BlingTituloCreateArgs<ExtArgs>>): Prisma__BlingTituloClient<$Result.GetResult<Prisma.$BlingTituloPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many BlingTitulos.
+     * @param {BlingTituloCreateManyArgs} args - Arguments to create many BlingTitulos.
+     * @example
+     * // Create many BlingTitulos
+     * const blingTitulo = await prisma.blingTitulo.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BlingTituloCreateManyArgs>(args?: SelectSubset<T, BlingTituloCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many BlingTitulos and returns the data saved in the database.
+     * @param {BlingTituloCreateManyAndReturnArgs} args - Arguments to create many BlingTitulos.
+     * @example
+     * // Create many BlingTitulos
+     * const blingTitulo = await prisma.blingTitulo.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many BlingTitulos and only return the `id`
+     * const blingTituloWithIdOnly = await prisma.blingTitulo.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BlingTituloCreateManyAndReturnArgs>(args?: SelectSubset<T, BlingTituloCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BlingTituloPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a BlingTitulo.
+     * @param {BlingTituloDeleteArgs} args - Arguments to delete one BlingTitulo.
+     * @example
+     * // Delete one BlingTitulo
+     * const BlingTitulo = await prisma.blingTitulo.delete({
+     *   where: {
+     *     // ... filter to delete one BlingTitulo
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BlingTituloDeleteArgs>(args: SelectSubset<T, BlingTituloDeleteArgs<ExtArgs>>): Prisma__BlingTituloClient<$Result.GetResult<Prisma.$BlingTituloPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one BlingTitulo.
+     * @param {BlingTituloUpdateArgs} args - Arguments to update one BlingTitulo.
+     * @example
+     * // Update one BlingTitulo
+     * const blingTitulo = await prisma.blingTitulo.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BlingTituloUpdateArgs>(args: SelectSubset<T, BlingTituloUpdateArgs<ExtArgs>>): Prisma__BlingTituloClient<$Result.GetResult<Prisma.$BlingTituloPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more BlingTitulos.
+     * @param {BlingTituloDeleteManyArgs} args - Arguments to filter BlingTitulos to delete.
+     * @example
+     * // Delete a few BlingTitulos
+     * const { count } = await prisma.blingTitulo.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BlingTituloDeleteManyArgs>(args?: SelectSubset<T, BlingTituloDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BlingTitulos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BlingTituloUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BlingTitulos
+     * const blingTitulo = await prisma.blingTitulo.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BlingTituloUpdateManyArgs>(args: SelectSubset<T, BlingTituloUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one BlingTitulo.
+     * @param {BlingTituloUpsertArgs} args - Arguments to update or create a BlingTitulo.
+     * @example
+     * // Update or create a BlingTitulo
+     * const blingTitulo = await prisma.blingTitulo.upsert({
+     *   create: {
+     *     // ... data to create a BlingTitulo
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BlingTitulo we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BlingTituloUpsertArgs>(args: SelectSubset<T, BlingTituloUpsertArgs<ExtArgs>>): Prisma__BlingTituloClient<$Result.GetResult<Prisma.$BlingTituloPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of BlingTitulos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BlingTituloCountArgs} args - Arguments to filter BlingTitulos to count.
+     * @example
+     * // Count the number of BlingTitulos
+     * const count = await prisma.blingTitulo.count({
+     *   where: {
+     *     // ... the filter for the BlingTitulos we want to count
+     *   }
+     * })
+    **/
+    count<T extends BlingTituloCountArgs>(
+      args?: Subset<T, BlingTituloCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BlingTituloCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BlingTitulo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BlingTituloAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BlingTituloAggregateArgs>(args: Subset<T, BlingTituloAggregateArgs>): Prisma.PrismaPromise<GetBlingTituloAggregateType<T>>
+
+    /**
+     * Group by BlingTitulo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BlingTituloGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BlingTituloGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BlingTituloGroupByArgs['orderBy'] }
+        : { orderBy?: BlingTituloGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BlingTituloGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBlingTituloGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BlingTitulo model
+   */
+  readonly fields: BlingTituloFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BlingTitulo.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BlingTituloClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BlingTitulo model
+   */ 
+  interface BlingTituloFieldRefs {
+    readonly id: FieldRef<"BlingTitulo", 'String'>
+    readonly companyId: FieldRef<"BlingTitulo", 'String'>
+    readonly kind: FieldRef<"BlingTitulo", 'String'>
+    readonly blingId: FieldRef<"BlingTitulo", 'String'>
+    readonly situacao: FieldRef<"BlingTitulo", 'Int'>
+    readonly amountCents: FieldRef<"BlingTitulo", 'Int'>
+    readonly openCents: FieldRef<"BlingTitulo", 'Int'>
+    readonly dueDate: FieldRef<"BlingTitulo", 'DateTime'>
+    readonly contactId: FieldRef<"BlingTitulo", 'String'>
+    readonly contactName: FieldRef<"BlingTitulo", 'String'>
+    readonly description: FieldRef<"BlingTitulo", 'String'>
+    readonly detailAt: FieldRef<"BlingTitulo", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BlingTitulo findUnique
+   */
+  export type BlingTituloFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BlingTitulo
+     */
+    select?: BlingTituloSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BlingTituloInclude<ExtArgs> | null
+    /**
+     * Filter, which BlingTitulo to fetch.
+     */
+    where: BlingTituloWhereUniqueInput
+  }
+
+  /**
+   * BlingTitulo findUniqueOrThrow
+   */
+  export type BlingTituloFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BlingTitulo
+     */
+    select?: BlingTituloSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BlingTituloInclude<ExtArgs> | null
+    /**
+     * Filter, which BlingTitulo to fetch.
+     */
+    where: BlingTituloWhereUniqueInput
+  }
+
+  /**
+   * BlingTitulo findFirst
+   */
+  export type BlingTituloFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BlingTitulo
+     */
+    select?: BlingTituloSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BlingTituloInclude<ExtArgs> | null
+    /**
+     * Filter, which BlingTitulo to fetch.
+     */
+    where?: BlingTituloWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BlingTitulos to fetch.
+     */
+    orderBy?: BlingTituloOrderByWithRelationInput | BlingTituloOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BlingTitulos.
+     */
+    cursor?: BlingTituloWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BlingTitulos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BlingTitulos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BlingTitulos.
+     */
+    distinct?: BlingTituloScalarFieldEnum | BlingTituloScalarFieldEnum[]
+  }
+
+  /**
+   * BlingTitulo findFirstOrThrow
+   */
+  export type BlingTituloFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BlingTitulo
+     */
+    select?: BlingTituloSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BlingTituloInclude<ExtArgs> | null
+    /**
+     * Filter, which BlingTitulo to fetch.
+     */
+    where?: BlingTituloWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BlingTitulos to fetch.
+     */
+    orderBy?: BlingTituloOrderByWithRelationInput | BlingTituloOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BlingTitulos.
+     */
+    cursor?: BlingTituloWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BlingTitulos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BlingTitulos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BlingTitulos.
+     */
+    distinct?: BlingTituloScalarFieldEnum | BlingTituloScalarFieldEnum[]
+  }
+
+  /**
+   * BlingTitulo findMany
+   */
+  export type BlingTituloFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BlingTitulo
+     */
+    select?: BlingTituloSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BlingTituloInclude<ExtArgs> | null
+    /**
+     * Filter, which BlingTitulos to fetch.
+     */
+    where?: BlingTituloWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BlingTitulos to fetch.
+     */
+    orderBy?: BlingTituloOrderByWithRelationInput | BlingTituloOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BlingTitulos.
+     */
+    cursor?: BlingTituloWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BlingTitulos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BlingTitulos.
+     */
+    skip?: number
+    distinct?: BlingTituloScalarFieldEnum | BlingTituloScalarFieldEnum[]
+  }
+
+  /**
+   * BlingTitulo create
+   */
+  export type BlingTituloCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BlingTitulo
+     */
+    select?: BlingTituloSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BlingTituloInclude<ExtArgs> | null
+    /**
+     * The data needed to create a BlingTitulo.
+     */
+    data: XOR<BlingTituloCreateInput, BlingTituloUncheckedCreateInput>
+  }
+
+  /**
+   * BlingTitulo createMany
+   */
+  export type BlingTituloCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BlingTitulos.
+     */
+    data: BlingTituloCreateManyInput | BlingTituloCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BlingTitulo createManyAndReturn
+   */
+  export type BlingTituloCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BlingTitulo
+     */
+    select?: BlingTituloSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many BlingTitulos.
+     */
+    data: BlingTituloCreateManyInput | BlingTituloCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BlingTituloIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BlingTitulo update
+   */
+  export type BlingTituloUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BlingTitulo
+     */
+    select?: BlingTituloSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BlingTituloInclude<ExtArgs> | null
+    /**
+     * The data needed to update a BlingTitulo.
+     */
+    data: XOR<BlingTituloUpdateInput, BlingTituloUncheckedUpdateInput>
+    /**
+     * Choose, which BlingTitulo to update.
+     */
+    where: BlingTituloWhereUniqueInput
+  }
+
+  /**
+   * BlingTitulo updateMany
+   */
+  export type BlingTituloUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BlingTitulos.
+     */
+    data: XOR<BlingTituloUpdateManyMutationInput, BlingTituloUncheckedUpdateManyInput>
+    /**
+     * Filter which BlingTitulos to update
+     */
+    where?: BlingTituloWhereInput
+  }
+
+  /**
+   * BlingTitulo upsert
+   */
+  export type BlingTituloUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BlingTitulo
+     */
+    select?: BlingTituloSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BlingTituloInclude<ExtArgs> | null
+    /**
+     * The filter to search for the BlingTitulo to update in case it exists.
+     */
+    where: BlingTituloWhereUniqueInput
+    /**
+     * In case the BlingTitulo found by the `where` argument doesn't exist, create a new BlingTitulo with this data.
+     */
+    create: XOR<BlingTituloCreateInput, BlingTituloUncheckedCreateInput>
+    /**
+     * In case the BlingTitulo was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BlingTituloUpdateInput, BlingTituloUncheckedUpdateInput>
+  }
+
+  /**
+   * BlingTitulo delete
+   */
+  export type BlingTituloDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BlingTitulo
+     */
+    select?: BlingTituloSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BlingTituloInclude<ExtArgs> | null
+    /**
+     * Filter which BlingTitulo to delete.
+     */
+    where: BlingTituloWhereUniqueInput
+  }
+
+  /**
+   * BlingTitulo deleteMany
+   */
+  export type BlingTituloDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BlingTitulos to delete
+     */
+    where?: BlingTituloWhereInput
+  }
+
+  /**
+   * BlingTitulo without action
+   */
+  export type BlingTituloDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BlingTitulo
+     */
+    select?: BlingTituloSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BlingTituloInclude<ExtArgs> | null
   }
 
 
@@ -186767,12 +187953,31 @@ export namespace Prisma {
     autoSync: 'autoSync',
     financeCutoff: 'financeCutoff',
     lastSyncReport: 'lastSyncReport',
+    panelStatus: 'panelStatus',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     createdById: 'createdById'
   };
 
   export type BlingIntegrationScalarFieldEnum = (typeof BlingIntegrationScalarFieldEnum)[keyof typeof BlingIntegrationScalarFieldEnum]
+
+
+  export const BlingTituloScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    kind: 'kind',
+    blingId: 'blingId',
+    situacao: 'situacao',
+    amountCents: 'amountCents',
+    openCents: 'openCents',
+    dueDate: 'dueDate',
+    contactId: 'contactId',
+    contactName: 'contactName',
+    description: 'description',
+    detailAt: 'detailAt'
+  };
+
+  export type BlingTituloScalarFieldEnum = (typeof BlingTituloScalarFieldEnum)[keyof typeof BlingTituloScalarFieldEnum]
 
 
   export const CpanelIntegrationScalarFieldEnum: {
@@ -190704,6 +191909,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestListRelationFilter
     timesheetSignatures?: TimesheetSignatureListRelationFilter
     blingIntegration?: XOR<BlingIntegrationNullableRelationFilter, BlingIntegrationWhereInput> | null
+    blingTitulos?: BlingTituloListRelationFilter
     cpanelIntegration?: XOR<CpanelIntegrationNullableRelationFilter, CpanelIntegrationWhereInput> | null
     storageObjects?: StorageObjectListRelationFilter
     libraryItems?: ClientLibraryItemListRelationFilter
@@ -190858,6 +192064,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestOrderByRelationAggregateInput
     timesheetSignatures?: TimesheetSignatureOrderByRelationAggregateInput
     blingIntegration?: BlingIntegrationOrderByWithRelationInput
+    blingTitulos?: BlingTituloOrderByRelationAggregateInput
     cpanelIntegration?: CpanelIntegrationOrderByWithRelationInput
     storageObjects?: StorageObjectOrderByRelationAggregateInput
     libraryItems?: ClientLibraryItemOrderByRelationAggregateInput
@@ -191015,6 +192222,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestListRelationFilter
     timesheetSignatures?: TimesheetSignatureListRelationFilter
     blingIntegration?: XOR<BlingIntegrationNullableRelationFilter, BlingIntegrationWhereInput> | null
+    blingTitulos?: BlingTituloListRelationFilter
     cpanelIntegration?: XOR<CpanelIntegrationNullableRelationFilter, CpanelIntegrationWhereInput> | null
     storageObjects?: StorageObjectListRelationFilter
     libraryItems?: ClientLibraryItemListRelationFilter
@@ -195840,6 +197048,7 @@ export namespace Prisma {
     autoSync?: BoolFilter<"BlingIntegration"> | boolean
     financeCutoff?: DateTimeNullableFilter<"BlingIntegration"> | Date | string | null
     lastSyncReport?: JsonNullableFilter<"BlingIntegration">
+    panelStatus?: JsonNullableFilter<"BlingIntegration">
     createdAt?: DateTimeFilter<"BlingIntegration"> | Date | string
     updatedAt?: DateTimeFilter<"BlingIntegration"> | Date | string
     createdById?: StringNullableFilter<"BlingIntegration"> | string | null
@@ -195861,6 +197070,7 @@ export namespace Prisma {
     autoSync?: SortOrder
     financeCutoff?: SortOrderInput | SortOrder
     lastSyncReport?: SortOrderInput | SortOrder
+    panelStatus?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     createdById?: SortOrderInput | SortOrder
@@ -195885,6 +197095,7 @@ export namespace Prisma {
     autoSync?: BoolFilter<"BlingIntegration"> | boolean
     financeCutoff?: DateTimeNullableFilter<"BlingIntegration"> | Date | string | null
     lastSyncReport?: JsonNullableFilter<"BlingIntegration">
+    panelStatus?: JsonNullableFilter<"BlingIntegration">
     createdAt?: DateTimeFilter<"BlingIntegration"> | Date | string
     updatedAt?: DateTimeFilter<"BlingIntegration"> | Date | string
     createdById?: StringNullableFilter<"BlingIntegration"> | string | null
@@ -195906,6 +197117,7 @@ export namespace Prisma {
     autoSync?: SortOrder
     financeCutoff?: SortOrderInput | SortOrder
     lastSyncReport?: SortOrderInput | SortOrder
+    panelStatus?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     createdById?: SortOrderInput | SortOrder
@@ -195934,9 +197146,103 @@ export namespace Prisma {
     autoSync?: BoolWithAggregatesFilter<"BlingIntegration"> | boolean
     financeCutoff?: DateTimeNullableWithAggregatesFilter<"BlingIntegration"> | Date | string | null
     lastSyncReport?: JsonNullableWithAggregatesFilter<"BlingIntegration">
+    panelStatus?: JsonNullableWithAggregatesFilter<"BlingIntegration">
     createdAt?: DateTimeWithAggregatesFilter<"BlingIntegration"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"BlingIntegration"> | Date | string
     createdById?: StringNullableWithAggregatesFilter<"BlingIntegration"> | string | null
+  }
+
+  export type BlingTituloWhereInput = {
+    AND?: BlingTituloWhereInput | BlingTituloWhereInput[]
+    OR?: BlingTituloWhereInput[]
+    NOT?: BlingTituloWhereInput | BlingTituloWhereInput[]
+    id?: StringFilter<"BlingTitulo"> | string
+    companyId?: StringFilter<"BlingTitulo"> | string
+    kind?: StringFilter<"BlingTitulo"> | string
+    blingId?: StringFilter<"BlingTitulo"> | string
+    situacao?: IntFilter<"BlingTitulo"> | number
+    amountCents?: IntFilter<"BlingTitulo"> | number
+    openCents?: IntFilter<"BlingTitulo"> | number
+    dueDate?: DateTimeFilter<"BlingTitulo"> | Date | string
+    contactId?: StringNullableFilter<"BlingTitulo"> | string | null
+    contactName?: StringNullableFilter<"BlingTitulo"> | string | null
+    description?: StringNullableFilter<"BlingTitulo"> | string | null
+    detailAt?: DateTimeNullableFilter<"BlingTitulo"> | Date | string | null
+    company?: XOR<CompanyRelationFilter, CompanyWhereInput>
+  }
+
+  export type BlingTituloOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    kind?: SortOrder
+    blingId?: SortOrder
+    situacao?: SortOrder
+    amountCents?: SortOrder
+    openCents?: SortOrder
+    dueDate?: SortOrder
+    contactId?: SortOrderInput | SortOrder
+    contactName?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    detailAt?: SortOrderInput | SortOrder
+    company?: CompanyOrderByWithRelationInput
+  }
+
+  export type BlingTituloWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    companyId_kind_blingId?: BlingTituloCompanyIdKindBlingIdCompoundUniqueInput
+    AND?: BlingTituloWhereInput | BlingTituloWhereInput[]
+    OR?: BlingTituloWhereInput[]
+    NOT?: BlingTituloWhereInput | BlingTituloWhereInput[]
+    companyId?: StringFilter<"BlingTitulo"> | string
+    kind?: StringFilter<"BlingTitulo"> | string
+    blingId?: StringFilter<"BlingTitulo"> | string
+    situacao?: IntFilter<"BlingTitulo"> | number
+    amountCents?: IntFilter<"BlingTitulo"> | number
+    openCents?: IntFilter<"BlingTitulo"> | number
+    dueDate?: DateTimeFilter<"BlingTitulo"> | Date | string
+    contactId?: StringNullableFilter<"BlingTitulo"> | string | null
+    contactName?: StringNullableFilter<"BlingTitulo"> | string | null
+    description?: StringNullableFilter<"BlingTitulo"> | string | null
+    detailAt?: DateTimeNullableFilter<"BlingTitulo"> | Date | string | null
+    company?: XOR<CompanyRelationFilter, CompanyWhereInput>
+  }, "id" | "companyId_kind_blingId">
+
+  export type BlingTituloOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    kind?: SortOrder
+    blingId?: SortOrder
+    situacao?: SortOrder
+    amountCents?: SortOrder
+    openCents?: SortOrder
+    dueDate?: SortOrder
+    contactId?: SortOrderInput | SortOrder
+    contactName?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    detailAt?: SortOrderInput | SortOrder
+    _count?: BlingTituloCountOrderByAggregateInput
+    _avg?: BlingTituloAvgOrderByAggregateInput
+    _max?: BlingTituloMaxOrderByAggregateInput
+    _min?: BlingTituloMinOrderByAggregateInput
+    _sum?: BlingTituloSumOrderByAggregateInput
+  }
+
+  export type BlingTituloScalarWhereWithAggregatesInput = {
+    AND?: BlingTituloScalarWhereWithAggregatesInput | BlingTituloScalarWhereWithAggregatesInput[]
+    OR?: BlingTituloScalarWhereWithAggregatesInput[]
+    NOT?: BlingTituloScalarWhereWithAggregatesInput | BlingTituloScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"BlingTitulo"> | string
+    companyId?: StringWithAggregatesFilter<"BlingTitulo"> | string
+    kind?: StringWithAggregatesFilter<"BlingTitulo"> | string
+    blingId?: StringWithAggregatesFilter<"BlingTitulo"> | string
+    situacao?: IntWithAggregatesFilter<"BlingTitulo"> | number
+    amountCents?: IntWithAggregatesFilter<"BlingTitulo"> | number
+    openCents?: IntWithAggregatesFilter<"BlingTitulo"> | number
+    dueDate?: DateTimeWithAggregatesFilter<"BlingTitulo"> | Date | string
+    contactId?: StringNullableWithAggregatesFilter<"BlingTitulo"> | string | null
+    contactName?: StringNullableWithAggregatesFilter<"BlingTitulo"> | string | null
+    description?: StringNullableWithAggregatesFilter<"BlingTitulo"> | string | null
+    detailAt?: DateTimeNullableWithAggregatesFilter<"BlingTitulo"> | Date | string | null
   }
 
   export type CpanelIntegrationWhereInput = {
@@ -206651,6 +207957,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -206804,6 +208111,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -206957,6 +208265,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -207110,6 +208419,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -212536,6 +213846,7 @@ export namespace Prisma {
     autoSync?: boolean
     financeCutoff?: Date | string | null
     lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
+    panelStatus?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -212557,6 +213868,7 @@ export namespace Prisma {
     autoSync?: boolean
     financeCutoff?: Date | string | null
     lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
+    panelStatus?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -212576,6 +213888,7 @@ export namespace Prisma {
     autoSync?: BoolFieldUpdateOperationsInput | boolean
     financeCutoff?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
+    panelStatus?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -212597,6 +213910,7 @@ export namespace Prisma {
     autoSync?: BoolFieldUpdateOperationsInput | boolean
     financeCutoff?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
+    panelStatus?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -212617,6 +213931,7 @@ export namespace Prisma {
     autoSync?: boolean
     financeCutoff?: Date | string | null
     lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
+    panelStatus?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -212636,6 +213951,7 @@ export namespace Prisma {
     autoSync?: BoolFieldUpdateOperationsInput | boolean
     financeCutoff?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
+    panelStatus?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -212656,9 +213972,114 @@ export namespace Prisma {
     autoSync?: BoolFieldUpdateOperationsInput | boolean
     financeCutoff?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
+    panelStatus?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type BlingTituloCreateInput = {
+    id?: string
+    kind: string
+    blingId: string
+    situacao: number
+    amountCents: number
+    openCents: number
+    dueDate: Date | string
+    contactId?: string | null
+    contactName?: string | null
+    description?: string | null
+    detailAt?: Date | string | null
+    company: CompanyCreateNestedOneWithoutBlingTitulosInput
+  }
+
+  export type BlingTituloUncheckedCreateInput = {
+    id?: string
+    companyId: string
+    kind: string
+    blingId: string
+    situacao: number
+    amountCents: number
+    openCents: number
+    dueDate: Date | string
+    contactId?: string | null
+    contactName?: string | null
+    description?: string | null
+    detailAt?: Date | string | null
+  }
+
+  export type BlingTituloUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    blingId?: StringFieldUpdateOperationsInput | string
+    situacao?: IntFieldUpdateOperationsInput | number
+    amountCents?: IntFieldUpdateOperationsInput | number
+    openCents?: IntFieldUpdateOperationsInput | number
+    dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    contactId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactName?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    detailAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    company?: CompanyUpdateOneRequiredWithoutBlingTitulosNestedInput
+  }
+
+  export type BlingTituloUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    blingId?: StringFieldUpdateOperationsInput | string
+    situacao?: IntFieldUpdateOperationsInput | number
+    amountCents?: IntFieldUpdateOperationsInput | number
+    openCents?: IntFieldUpdateOperationsInput | number
+    dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    contactId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactName?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    detailAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type BlingTituloCreateManyInput = {
+    id?: string
+    companyId: string
+    kind: string
+    blingId: string
+    situacao: number
+    amountCents: number
+    openCents: number
+    dueDate: Date | string
+    contactId?: string | null
+    contactName?: string | null
+    description?: string | null
+    detailAt?: Date | string | null
+  }
+
+  export type BlingTituloUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    blingId?: StringFieldUpdateOperationsInput | string
+    situacao?: IntFieldUpdateOperationsInput | number
+    amountCents?: IntFieldUpdateOperationsInput | number
+    openCents?: IntFieldUpdateOperationsInput | number
+    dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    contactId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactName?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    detailAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type BlingTituloUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    blingId?: StringFieldUpdateOperationsInput | string
+    situacao?: IntFieldUpdateOperationsInput | number
+    amountCents?: IntFieldUpdateOperationsInput | number
+    openCents?: IntFieldUpdateOperationsInput | number
+    dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    contactId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactName?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    detailAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type CpanelIntegrationCreateInput = {
@@ -224802,6 +226223,12 @@ export namespace Prisma {
     isNot?: BlingIntegrationWhereInput | null
   }
 
+  export type BlingTituloListRelationFilter = {
+    every?: BlingTituloWhereInput
+    some?: BlingTituloWhereInput
+    none?: BlingTituloWhereInput
+  }
+
   export type CpanelIntegrationNullableRelationFilter = {
     is?: CpanelIntegrationWhereInput | null
     isNot?: CpanelIntegrationWhereInput | null
@@ -225086,6 +226513,10 @@ export namespace Prisma {
   }
 
   export type VideoCategoryReleaseOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type BlingTituloOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -228529,6 +229960,7 @@ export namespace Prisma {
     autoSync?: SortOrder
     financeCutoff?: SortOrder
     lastSyncReport?: SortOrder
+    panelStatus?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     createdById?: SortOrder
@@ -228580,6 +230012,69 @@ export namespace Prisma {
   export type BlingIntegrationSumOrderByAggregateInput = {
     lastClientsSynced?: SortOrder
     lastInvoicesSynced?: SortOrder
+  }
+
+  export type BlingTituloCompanyIdKindBlingIdCompoundUniqueInput = {
+    companyId: string
+    kind: string
+    blingId: string
+  }
+
+  export type BlingTituloCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    kind?: SortOrder
+    blingId?: SortOrder
+    situacao?: SortOrder
+    amountCents?: SortOrder
+    openCents?: SortOrder
+    dueDate?: SortOrder
+    contactId?: SortOrder
+    contactName?: SortOrder
+    description?: SortOrder
+    detailAt?: SortOrder
+  }
+
+  export type BlingTituloAvgOrderByAggregateInput = {
+    situacao?: SortOrder
+    amountCents?: SortOrder
+    openCents?: SortOrder
+  }
+
+  export type BlingTituloMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    kind?: SortOrder
+    blingId?: SortOrder
+    situacao?: SortOrder
+    amountCents?: SortOrder
+    openCents?: SortOrder
+    dueDate?: SortOrder
+    contactId?: SortOrder
+    contactName?: SortOrder
+    description?: SortOrder
+    detailAt?: SortOrder
+  }
+
+  export type BlingTituloMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    kind?: SortOrder
+    blingId?: SortOrder
+    situacao?: SortOrder
+    amountCents?: SortOrder
+    openCents?: SortOrder
+    dueDate?: SortOrder
+    contactId?: SortOrder
+    contactName?: SortOrder
+    description?: SortOrder
+    detailAt?: SortOrder
+  }
+
+  export type BlingTituloSumOrderByAggregateInput = {
+    situacao?: SortOrder
+    amountCents?: SortOrder
+    openCents?: SortOrder
   }
 
   export type CpanelIntegrationCountOrderByAggregateInput = {
@@ -237463,6 +238958,13 @@ export namespace Prisma {
     connect?: BlingIntegrationWhereUniqueInput
   }
 
+  export type BlingTituloCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<BlingTituloCreateWithoutCompanyInput, BlingTituloUncheckedCreateWithoutCompanyInput> | BlingTituloCreateWithoutCompanyInput[] | BlingTituloUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: BlingTituloCreateOrConnectWithoutCompanyInput | BlingTituloCreateOrConnectWithoutCompanyInput[]
+    createMany?: BlingTituloCreateManyCompanyInputEnvelope
+    connect?: BlingTituloWhereUniqueInput | BlingTituloWhereUniqueInput[]
+  }
+
   export type CpanelIntegrationCreateNestedOneWithoutCompanyInput = {
     create?: XOR<CpanelIntegrationCreateWithoutCompanyInput, CpanelIntegrationUncheckedCreateWithoutCompanyInput>
     connectOrCreate?: CpanelIntegrationCreateOrConnectWithoutCompanyInput
@@ -238141,6 +239643,13 @@ export namespace Prisma {
     create?: XOR<BlingIntegrationCreateWithoutCompanyInput, BlingIntegrationUncheckedCreateWithoutCompanyInput>
     connectOrCreate?: BlingIntegrationCreateOrConnectWithoutCompanyInput
     connect?: BlingIntegrationWhereUniqueInput
+  }
+
+  export type BlingTituloUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<BlingTituloCreateWithoutCompanyInput, BlingTituloUncheckedCreateWithoutCompanyInput> | BlingTituloCreateWithoutCompanyInput[] | BlingTituloUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: BlingTituloCreateOrConnectWithoutCompanyInput | BlingTituloCreateOrConnectWithoutCompanyInput[]
+    createMany?: BlingTituloCreateManyCompanyInputEnvelope
+    connect?: BlingTituloWhereUniqueInput | BlingTituloWhereUniqueInput[]
   }
 
   export type CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput = {
@@ -239491,6 +241000,20 @@ export namespace Prisma {
     update?: XOR<XOR<BlingIntegrationUpdateToOneWithWhereWithoutCompanyInput, BlingIntegrationUpdateWithoutCompanyInput>, BlingIntegrationUncheckedUpdateWithoutCompanyInput>
   }
 
+  export type BlingTituloUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<BlingTituloCreateWithoutCompanyInput, BlingTituloUncheckedCreateWithoutCompanyInput> | BlingTituloCreateWithoutCompanyInput[] | BlingTituloUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: BlingTituloCreateOrConnectWithoutCompanyInput | BlingTituloCreateOrConnectWithoutCompanyInput[]
+    upsert?: BlingTituloUpsertWithWhereUniqueWithoutCompanyInput | BlingTituloUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: BlingTituloCreateManyCompanyInputEnvelope
+    set?: BlingTituloWhereUniqueInput | BlingTituloWhereUniqueInput[]
+    disconnect?: BlingTituloWhereUniqueInput | BlingTituloWhereUniqueInput[]
+    delete?: BlingTituloWhereUniqueInput | BlingTituloWhereUniqueInput[]
+    connect?: BlingTituloWhereUniqueInput | BlingTituloWhereUniqueInput[]
+    update?: BlingTituloUpdateWithWhereUniqueWithoutCompanyInput | BlingTituloUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: BlingTituloUpdateManyWithWhereWithoutCompanyInput | BlingTituloUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: BlingTituloScalarWhereInput | BlingTituloScalarWhereInput[]
+  }
+
   export type CpanelIntegrationUpdateOneWithoutCompanyNestedInput = {
     create?: XOR<CpanelIntegrationCreateWithoutCompanyInput, CpanelIntegrationUncheckedCreateWithoutCompanyInput>
     connectOrCreate?: CpanelIntegrationCreateOrConnectWithoutCompanyInput
@@ -240837,6 +242360,20 @@ export namespace Prisma {
     delete?: BlingIntegrationWhereInput | boolean
     connect?: BlingIntegrationWhereUniqueInput
     update?: XOR<XOR<BlingIntegrationUpdateToOneWithWhereWithoutCompanyInput, BlingIntegrationUpdateWithoutCompanyInput>, BlingIntegrationUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<BlingTituloCreateWithoutCompanyInput, BlingTituloUncheckedCreateWithoutCompanyInput> | BlingTituloCreateWithoutCompanyInput[] | BlingTituloUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: BlingTituloCreateOrConnectWithoutCompanyInput | BlingTituloCreateOrConnectWithoutCompanyInput[]
+    upsert?: BlingTituloUpsertWithWhereUniqueWithoutCompanyInput | BlingTituloUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: BlingTituloCreateManyCompanyInputEnvelope
+    set?: BlingTituloWhereUniqueInput | BlingTituloWhereUniqueInput[]
+    disconnect?: BlingTituloWhereUniqueInput | BlingTituloWhereUniqueInput[]
+    delete?: BlingTituloWhereUniqueInput | BlingTituloWhereUniqueInput[]
+    connect?: BlingTituloWhereUniqueInput | BlingTituloWhereUniqueInput[]
+    update?: BlingTituloUpdateWithWhereUniqueWithoutCompanyInput | BlingTituloUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: BlingTituloUpdateManyWithWhereWithoutCompanyInput | BlingTituloUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: BlingTituloScalarWhereInput | BlingTituloScalarWhereInput[]
   }
 
   export type CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput = {
@@ -244987,6 +246524,20 @@ export namespace Prisma {
     upsert?: CompanyUpsertWithoutBlingIntegrationInput
     connect?: CompanyWhereUniqueInput
     update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutBlingIntegrationInput, CompanyUpdateWithoutBlingIntegrationInput>, CompanyUncheckedUpdateWithoutBlingIntegrationInput>
+  }
+
+  export type CompanyCreateNestedOneWithoutBlingTitulosInput = {
+    create?: XOR<CompanyCreateWithoutBlingTitulosInput, CompanyUncheckedCreateWithoutBlingTitulosInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutBlingTitulosInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type CompanyUpdateOneRequiredWithoutBlingTitulosNestedInput = {
+    create?: XOR<CompanyCreateWithoutBlingTitulosInput, CompanyUncheckedCreateWithoutBlingTitulosInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutBlingTitulosInput
+    upsert?: CompanyUpsertWithoutBlingTitulosInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutBlingTitulosInput, CompanyUpdateWithoutBlingTitulosInput>, CompanyUncheckedUpdateWithoutBlingTitulosInput>
   }
 
   export type CompanyCreateNestedOneWithoutCpanelIntegrationInput = {
@@ -251018,6 +252569,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -251170,6 +252722,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -253224,6 +254777,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -253376,6 +254930,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -255899,6 +257454,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -256051,6 +257607,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -256356,6 +257913,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -256508,6 +258066,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -257777,6 +259336,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -257929,6 +259489,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -258086,6 +259647,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -258238,6 +259800,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -262573,6 +264136,7 @@ export namespace Prisma {
     autoSync?: boolean
     financeCutoff?: Date | string | null
     lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
+    panelStatus?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -262592,6 +264156,7 @@ export namespace Prisma {
     autoSync?: boolean
     financeCutoff?: Date | string | null
     lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
+    panelStatus?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -262600,6 +264165,44 @@ export namespace Prisma {
   export type BlingIntegrationCreateOrConnectWithoutCompanyInput = {
     where: BlingIntegrationWhereUniqueInput
     create: XOR<BlingIntegrationCreateWithoutCompanyInput, BlingIntegrationUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type BlingTituloCreateWithoutCompanyInput = {
+    id?: string
+    kind: string
+    blingId: string
+    situacao: number
+    amountCents: number
+    openCents: number
+    dueDate: Date | string
+    contactId?: string | null
+    contactName?: string | null
+    description?: string | null
+    detailAt?: Date | string | null
+  }
+
+  export type BlingTituloUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    kind: string
+    blingId: string
+    situacao: number
+    amountCents: number
+    openCents: number
+    dueDate: Date | string
+    contactId?: string | null
+    contactName?: string | null
+    description?: string | null
+    detailAt?: Date | string | null
+  }
+
+  export type BlingTituloCreateOrConnectWithoutCompanyInput = {
+    where: BlingTituloWhereUniqueInput
+    create: XOR<BlingTituloCreateWithoutCompanyInput, BlingTituloUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type BlingTituloCreateManyCompanyInputEnvelope = {
+    data: BlingTituloCreateManyCompanyInput | BlingTituloCreateManyCompanyInput[]
+    skipDuplicates?: boolean
   }
 
   export type CpanelIntegrationCreateWithoutCompanyInput = {
@@ -262999,6 +264602,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -263151,6 +264755,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -266178,6 +267783,7 @@ export namespace Prisma {
     autoSync?: BoolFieldUpdateOperationsInput | boolean
     financeCutoff?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
+    panelStatus?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -266197,9 +267803,44 @@ export namespace Prisma {
     autoSync?: BoolFieldUpdateOperationsInput | boolean
     financeCutoff?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastSyncReport?: NullableJsonNullValueInput | InputJsonValue
+    panelStatus?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type BlingTituloUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: BlingTituloWhereUniqueInput
+    update: XOR<BlingTituloUpdateWithoutCompanyInput, BlingTituloUncheckedUpdateWithoutCompanyInput>
+    create: XOR<BlingTituloCreateWithoutCompanyInput, BlingTituloUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type BlingTituloUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: BlingTituloWhereUniqueInput
+    data: XOR<BlingTituloUpdateWithoutCompanyInput, BlingTituloUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type BlingTituloUpdateManyWithWhereWithoutCompanyInput = {
+    where: BlingTituloScalarWhereInput
+    data: XOR<BlingTituloUpdateManyMutationInput, BlingTituloUncheckedUpdateManyWithoutCompanyInput>
+  }
+
+  export type BlingTituloScalarWhereInput = {
+    AND?: BlingTituloScalarWhereInput | BlingTituloScalarWhereInput[]
+    OR?: BlingTituloScalarWhereInput[]
+    NOT?: BlingTituloScalarWhereInput | BlingTituloScalarWhereInput[]
+    id?: StringFilter<"BlingTitulo"> | string
+    companyId?: StringFilter<"BlingTitulo"> | string
+    kind?: StringFilter<"BlingTitulo"> | string
+    blingId?: StringFilter<"BlingTitulo"> | string
+    situacao?: IntFilter<"BlingTitulo"> | number
+    amountCents?: IntFilter<"BlingTitulo"> | number
+    openCents?: IntFilter<"BlingTitulo"> | number
+    dueDate?: DateTimeFilter<"BlingTitulo"> | Date | string
+    contactId?: StringNullableFilter<"BlingTitulo"> | string | null
+    contactName?: StringNullableFilter<"BlingTitulo"> | string | null
+    description?: StringNullableFilter<"BlingTitulo"> | string | null
+    detailAt?: DateTimeNullableFilter<"BlingTitulo"> | Date | string | null
   }
 
   export type CpanelIntegrationUpsertWithoutCompanyInput = {
@@ -266455,6 +268096,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -266607,6 +268249,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -267075,6 +268718,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -267227,6 +268871,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -267484,6 +269129,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -267636,6 +269282,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -268021,6 +269668,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -268173,6 +269821,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -268473,6 +270122,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -268625,6 +270275,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -269586,6 +271237,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -269738,6 +271390,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -270489,6 +272142,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -270641,6 +272295,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -270829,6 +272484,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -270981,6 +272637,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -271489,6 +273146,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -271641,6 +273299,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -271835,6 +273494,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -271987,6 +273647,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -272507,6 +274168,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -272659,6 +274321,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -272853,6 +274516,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -273005,6 +274669,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -273173,6 +274838,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -273325,6 +274991,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -273522,6 +275189,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -273674,6 +275342,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -274000,6 +275669,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -274152,6 +275822,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -274739,6 +276410,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -274891,6 +276563,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -275613,6 +277286,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -275765,6 +277439,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -275933,6 +277608,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -276085,6 +277761,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -276237,6 +277914,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -276389,6 +278067,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -276694,6 +278373,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -276846,6 +278526,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -277278,6 +278959,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -277430,6 +279112,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -278059,6 +279742,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -278211,6 +279895,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -278451,6 +280136,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -278603,6 +280289,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -279216,6 +280903,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -279368,6 +281056,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -279995,6 +281684,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -280147,6 +281837,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -280356,6 +282047,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -280508,6 +282200,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -280962,6 +282655,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -281114,6 +282808,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -281833,6 +283528,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -281985,6 +283681,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -282689,6 +284386,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -282841,6 +284539,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -283330,6 +285029,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -283482,6 +285182,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -283634,6 +285335,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -283786,6 +285488,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -284080,6 +285783,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -284232,6 +285936,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -284972,6 +286677,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -285124,6 +286830,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -285430,6 +287137,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -285582,6 +287290,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -286429,6 +288138,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -286581,6 +288291,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -287105,6 +288816,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -287257,6 +288969,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -287915,6 +289628,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -288067,6 +289781,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -288971,6 +290686,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -289123,6 +290839,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -294704,6 +296421,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -294856,6 +296574,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -295074,6 +296793,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -295226,6 +296946,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -295600,6 +297321,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -295752,6 +297474,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -295971,6 +297694,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -296123,6 +297847,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -296275,6 +298000,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -296427,6 +298153,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -296629,6 +298356,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -296781,6 +298509,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -296980,6 +298709,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -297132,6 +298862,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -297337,6 +299068,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -297489,6 +299221,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -297641,6 +299374,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -297793,6 +299527,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -297961,6 +299696,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -298113,6 +299849,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -298265,6 +300002,7 @@ export namespace Prisma {
     timeOffEntries?: TimeOffEntryCreateNestedManyWithoutCompanyInput
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -298417,6 +300155,7 @@ export namespace Prisma {
     timeOffEntries?: TimeOffEntryUncheckedCreateNestedManyWithoutCompanyInput
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -298585,6 +300324,7 @@ export namespace Prisma {
     timeOffEntries?: TimeOffEntryUpdateManyWithoutCompanyNestedInput
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -298737,6 +300477,635 @@ export namespace Prisma {
     timeOffEntries?: TimeOffEntryUncheckedUpdateManyWithoutCompanyNestedInput
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
+    cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
+    libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
+  }
+
+  export type CompanyCreateWithoutBlingTitulosInput = {
+    id?: string
+    name: string
+    tradeName?: string | null
+    slug: string
+    reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
+    segment?: string | null
+    phone?: string | null
+    email?: string | null
+    website?: string | null
+    logoUrl?: string | null
+    brandColor?: string | null
+    googleReviewUrl?: string | null
+    status?: $Enums.CompanyStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    document?: string | null
+    blingContactId?: string | null
+    billingNotes?: string | null
+    driveFolderUrl?: string | null
+    clickupListUrl?: string | null
+    hasSystemAccess?: boolean
+    fullSystemAccess?: boolean
+    moduleWhatsapp?: boolean
+    moduleCrm?: boolean
+    moduleTickets?: boolean
+    moduleAI?: boolean
+    moduleGamificacao?: boolean
+    moduleProjetos?: boolean
+    moduleCalendario?: boolean
+    moduleEmailMarketing?: boolean
+    moduleEmailInbox?: boolean
+    moduleProspeccao?: boolean
+    serpapiKey?: string | null
+    moduleClickup?: boolean
+    moduleCampanhas?: boolean
+    moduleBling?: boolean
+    moduleRelatorioMarketing?: boolean
+    moduleLinks?: boolean
+    moduleInstagram?: boolean
+    moduleEspacoCliente?: boolean
+    moduleVideos?: boolean
+    modoAtendimento?: $Enums.ModoAtendimento
+    aiMonthlyQuota?: number
+    aiUsedThisMonth?: number
+    aiQuotaResetAt?: Date | string | null
+    emailAiTriageAuto?: boolean
+    emailAutoSpam?: boolean
+    triggerOnly?: boolean
+    webhookToken?: string | null
+    clientDocuments?: ClientDocumentCreateNestedManyWithoutClientCompanyInput
+    clientEmails?: InboxEmailCreateNestedManyWithoutClientCompanyInput
+    parentCompany?: CompanyCreateNestedOneWithoutSubCompaniesInput
+    subCompanies?: CompanyCreateNestedManyWithoutParentCompanyInput
+    users?: UserCreateNestedManyWithoutCompanyInput
+    userScores?: UserScoreCreateNestedManyWithoutCompanyInput
+    userBadges?: UserBadgeCreateNestedManyWithoutCompanyInput
+    scoreEvents?: ScoreEventCreateNestedManyWithoutCompanyInput
+    scoreRuleConfigs?: ScoreRuleConfigCreateNestedManyWithoutCompanyInput
+    setorClickupListsAsClient?: SetorClickupListCreateNestedManyWithoutClientCompanyInput
+    rewards?: RewardCreateNestedManyWithoutCompanyInput
+    rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutCompanyInput
+    businessHours?: BusinessHoursConfigCreateNestedManyWithoutCompanyInput
+    campaigns?: CampaignCreateNestedManyWithoutCompanyInput
+    leads?: LeadCreateNestedManyWithoutCompanyInput
+    tasks?: TaskCreateNestedManyWithoutCompanyInput
+    tags?: TagCreateNestedManyWithoutCompanyInput
+    customFieldDefs?: CustomFieldDefCreateNestedManyWithoutCompanyInput
+    emailConfig?: CompanyEmailConfigCreateNestedOneWithoutCompanyInput
+    emailTemplates?: EmailTemplateCreateNestedManyWithoutCompanyInput
+    emailCampaigns?: EmailCampaignCreateNestedManyWithoutCompanyInput
+    emailUnsubscribes?: EmailUnsubscribeCreateNestedManyWithoutCompanyInput
+    emailAccounts?: EmailAccountCreateNestedManyWithoutCompanyInput
+    inboxEmails?: InboxEmailCreateNestedManyWithoutCompanyInput
+    inboxSenderRules?: InboxSenderRuleCreateNestedManyWithoutCompanyInput
+    inboxEmailTags?: InboxEmailTagCreateNestedManyWithoutCompanyInput
+    emailDrafts?: EmailDraftCreateNestedManyWithoutCompanyInput
+    companyFieldDefs?: CompanyCustomFieldDefCreateNestedManyWithoutOwnerCompanyInput
+    companyCustomValues?: CompanyCustomValueCreateNestedManyWithoutCompanyInput
+    whatsappInstances?: WhatsappInstanceCreateNestedManyWithoutCompanyInput
+    messages?: MessageCreateNestedManyWithoutCompanyInput
+    keywordRules?: KeywordRuleCreateNestedManyWithoutCompanyInput
+    tickets?: TicketCreateNestedManyWithoutCompanyInput
+    ticketsAsClient?: TicketCreateNestedManyWithoutClientCompanyInput
+    clientServices?: ClientServiceCreateNestedManyWithoutClientCompanyInput
+    clientInvoices?: ClientInvoiceCreateNestedManyWithoutClientCompanyInput
+    monthlyTargets?: MonthlyTargetCreateNestedManyWithoutCompanyInput
+    bonuses?: BonusCreateNestedManyWithoutCompanyInput
+    bonusClosures?: BonusClosureCreateNestedManyWithoutCompanyInput
+    salesAsAgency?: SaleCreateNestedManyWithoutCompanyInput
+    salesAsClient?: SaleCreateNestedManyWithoutClientCompanyInput
+    trackingLinks?: TrackingLinkCreateNestedManyWithoutCompanyInput
+    bioPage?: BioPageCreateNestedOneWithoutCompanyInput
+    pipelineStages?: PipelineStageConfigCreateNestedManyWithoutCompanyInput
+    contacts?: CompanyContactCreateNestedManyWithoutCompanyInput
+    setores?: SetorCreateNestedManyWithoutCompanyInput
+    conversations?: ConversationCreateNestedManyWithoutCompanyInput
+    activities?: ActivityCreateNestedManyWithoutCompanyInput
+    assets?: CompanyAssetCreateNestedManyWithoutCompanyInput
+    credentialAccessLogs?: CredentialAccessLogCreateNestedManyWithoutCompanyInput
+    secureNotes?: CompanySecureNoteCreateNestedManyWithoutCompanyInput
+    secureNoteAccessLogs?: SecureNoteAccessLogCreateNestedManyWithoutCompanyInput
+    marketingIntegrations?: MarketingIntegrationCreateNestedManyWithoutCompanyInput
+    metaConversionConfig?: MetaConversionConfigCreateNestedOneWithoutCompanyInput
+    metaConversionLogs?: MetaConversionLogCreateNestedManyWithoutCompanyInput
+    instagramAccounts?: InstagramAccountCreateNestedManyWithoutCompanyInput
+    igAutomations?: IgAutomationCreateNestedManyWithoutCompanyInput
+    igAutomationRuns?: IgAutomationRunCreateNestedManyWithoutCompanyInput
+    igAiReplies?: IgAiReplyCreateNestedManyWithoutCompanyInput
+    igConversations?: IgConversationCreateNestedManyWithoutCompanyInput
+    facebookPages?: FacebookPageCreateNestedManyWithoutCompanyInput
+    analyticsSnapshots?: AnalyticsSnapshotCreateNestedManyWithoutCompanyInput
+    analyticsTopPages?: AnalyticsTopPageCreateNestedManyWithoutCompanyInput
+    analyticsTrafficSources?: AnalyticsTrafficSourceCreateNestedManyWithoutCompanyInput
+    analyticsGeoData?: AnalyticsGeoDataCreateNestedManyWithoutCompanyInput
+    analyticsEventDaily?: AnalyticsEventDailyCreateNestedManyWithoutCompanyInput
+    analyticsEventParamDaily?: AnalyticsEventParamDailyCreateNestedManyWithoutCompanyInput
+    marketingEventConfig?: MarketingEventConfigCreateNestedManyWithoutCompanyInput
+    searchConsoleQueries?: SearchConsoleQueryCreateNestedManyWithoutCompanyInput
+    gbpInsights?: GbpInsightCreateNestedManyWithoutCompanyInput
+    gbpReviews?: GbpReviewCreateNestedManyWithoutCompanyInput
+    gbpSearchKeywords?: GbpSearchKeywordCreateNestedManyWithoutCompanyInput
+    gbpProfileSnapshots?: GbpProfileSnapshotCreateNestedManyWithoutCompanyInput
+    adCampaignDailies?: AdCampaignDailyCreateNestedManyWithoutCompanyInput
+    adSearchTermDailies?: AdSearchTermDailyCreateNestedManyWithoutCompanyInput
+    adCreatives?: AdCreativeCreateNestedManyWithoutCompanyInput
+    adCreativeDailies?: AdCreativeDailyCreateNestedManyWithoutCompanyInput
+    subscription?: SubscriptionCreateNestedOneWithoutCompanyInput
+    billingEvents?: BillingEventCreateNestedManyWithoutCompanyInput
+    addons?: SubscriptionAddonCreateNestedManyWithoutCompanyInput
+    couponRedemptions?: CouponRedemptionCreateNestedManyWithoutCompanyInput
+    assistants?: AssistantCreateNestedManyWithoutCompanyInput
+    scheduledMessages?: ScheduledMessageCreateNestedManyWithoutCompanyInput
+    aiUsageLogs?: AiUsageLogCreateNestedManyWithoutCompanyInput
+    services?: ServiceCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowCreateNestedManyWithoutCompanyInput
+    videoCategories?: VideoCategoryCreateNestedManyWithoutCompanyInput
+    videoReleases?: VideoCategoryReleaseCreateNestedManyWithoutCompanyInput
+    quickReplies?: QuickReplyCreateNestedManyWithoutCompanyInput
+    timePunches?: TimePunchCreateNestedManyWithoutCompanyInput
+    workScheduleDays?: WorkScheduleDayCreateNestedManyWithoutCompanyInput
+    timeOffEntries?: TimeOffEntryCreateNestedManyWithoutCompanyInput
+    punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
+    timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
+    blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
+    storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
+    libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutBlingTitulosInput = {
+    id?: string
+    name: string
+    tradeName?: string | null
+    slug: string
+    reportToken?: string | null
+    reportSendGroup?: boolean
+    reportSentMonth?: string | null
+    segment?: string | null
+    phone?: string | null
+    email?: string | null
+    website?: string | null
+    logoUrl?: string | null
+    brandColor?: string | null
+    googleReviewUrl?: string | null
+    status?: $Enums.CompanyStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    document?: string | null
+    blingContactId?: string | null
+    billingNotes?: string | null
+    driveFolderUrl?: string | null
+    clickupListUrl?: string | null
+    hasSystemAccess?: boolean
+    fullSystemAccess?: boolean
+    moduleWhatsapp?: boolean
+    moduleCrm?: boolean
+    moduleTickets?: boolean
+    moduleAI?: boolean
+    moduleGamificacao?: boolean
+    moduleProjetos?: boolean
+    moduleCalendario?: boolean
+    moduleEmailMarketing?: boolean
+    moduleEmailInbox?: boolean
+    moduleProspeccao?: boolean
+    serpapiKey?: string | null
+    moduleClickup?: boolean
+    moduleCampanhas?: boolean
+    moduleBling?: boolean
+    moduleRelatorioMarketing?: boolean
+    moduleLinks?: boolean
+    moduleInstagram?: boolean
+    moduleEspacoCliente?: boolean
+    moduleVideos?: boolean
+    modoAtendimento?: $Enums.ModoAtendimento
+    aiMonthlyQuota?: number
+    aiUsedThisMonth?: number
+    aiQuotaResetAt?: Date | string | null
+    parentCompanyId?: string | null
+    emailAiTriageAuto?: boolean
+    emailAutoSpam?: boolean
+    triggerOnly?: boolean
+    webhookToken?: string | null
+    clientDocuments?: ClientDocumentUncheckedCreateNestedManyWithoutClientCompanyInput
+    clientEmails?: InboxEmailUncheckedCreateNestedManyWithoutClientCompanyInput
+    subCompanies?: CompanyUncheckedCreateNestedManyWithoutParentCompanyInput
+    users?: UserUncheckedCreateNestedManyWithoutCompanyInput
+    userScores?: UserScoreUncheckedCreateNestedManyWithoutCompanyInput
+    userBadges?: UserBadgeUncheckedCreateNestedManyWithoutCompanyInput
+    scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutCompanyInput
+    scoreRuleConfigs?: ScoreRuleConfigUncheckedCreateNestedManyWithoutCompanyInput
+    setorClickupListsAsClient?: SetorClickupListUncheckedCreateNestedManyWithoutClientCompanyInput
+    rewards?: RewardUncheckedCreateNestedManyWithoutCompanyInput
+    rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutCompanyInput
+    businessHours?: BusinessHoursConfigUncheckedCreateNestedManyWithoutCompanyInput
+    campaigns?: CampaignUncheckedCreateNestedManyWithoutCompanyInput
+    leads?: LeadUncheckedCreateNestedManyWithoutCompanyInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutCompanyInput
+    tags?: TagUncheckedCreateNestedManyWithoutCompanyInput
+    customFieldDefs?: CustomFieldDefUncheckedCreateNestedManyWithoutCompanyInput
+    emailConfig?: CompanyEmailConfigUncheckedCreateNestedOneWithoutCompanyInput
+    emailTemplates?: EmailTemplateUncheckedCreateNestedManyWithoutCompanyInput
+    emailCampaigns?: EmailCampaignUncheckedCreateNestedManyWithoutCompanyInput
+    emailUnsubscribes?: EmailUnsubscribeUncheckedCreateNestedManyWithoutCompanyInput
+    emailAccounts?: EmailAccountUncheckedCreateNestedManyWithoutCompanyInput
+    inboxEmails?: InboxEmailUncheckedCreateNestedManyWithoutCompanyInput
+    inboxSenderRules?: InboxSenderRuleUncheckedCreateNestedManyWithoutCompanyInput
+    inboxEmailTags?: InboxEmailTagUncheckedCreateNestedManyWithoutCompanyInput
+    emailDrafts?: EmailDraftUncheckedCreateNestedManyWithoutCompanyInput
+    companyFieldDefs?: CompanyCustomFieldDefUncheckedCreateNestedManyWithoutOwnerCompanyInput
+    companyCustomValues?: CompanyCustomValueUncheckedCreateNestedManyWithoutCompanyInput
+    whatsappInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutCompanyInput
+    messages?: MessageUncheckedCreateNestedManyWithoutCompanyInput
+    keywordRules?: KeywordRuleUncheckedCreateNestedManyWithoutCompanyInput
+    tickets?: TicketUncheckedCreateNestedManyWithoutCompanyInput
+    ticketsAsClient?: TicketUncheckedCreateNestedManyWithoutClientCompanyInput
+    clientServices?: ClientServiceUncheckedCreateNestedManyWithoutClientCompanyInput
+    clientInvoices?: ClientInvoiceUncheckedCreateNestedManyWithoutClientCompanyInput
+    monthlyTargets?: MonthlyTargetUncheckedCreateNestedManyWithoutCompanyInput
+    bonuses?: BonusUncheckedCreateNestedManyWithoutCompanyInput
+    bonusClosures?: BonusClosureUncheckedCreateNestedManyWithoutCompanyInput
+    salesAsAgency?: SaleUncheckedCreateNestedManyWithoutCompanyInput
+    salesAsClient?: SaleUncheckedCreateNestedManyWithoutClientCompanyInput
+    trackingLinks?: TrackingLinkUncheckedCreateNestedManyWithoutCompanyInput
+    bioPage?: BioPageUncheckedCreateNestedOneWithoutCompanyInput
+    pipelineStages?: PipelineStageConfigUncheckedCreateNestedManyWithoutCompanyInput
+    contacts?: CompanyContactUncheckedCreateNestedManyWithoutCompanyInput
+    setores?: SetorUncheckedCreateNestedManyWithoutCompanyInput
+    conversations?: ConversationUncheckedCreateNestedManyWithoutCompanyInput
+    activities?: ActivityUncheckedCreateNestedManyWithoutCompanyInput
+    assets?: CompanyAssetUncheckedCreateNestedManyWithoutCompanyInput
+    credentialAccessLogs?: CredentialAccessLogUncheckedCreateNestedManyWithoutCompanyInput
+    secureNotes?: CompanySecureNoteUncheckedCreateNestedManyWithoutCompanyInput
+    secureNoteAccessLogs?: SecureNoteAccessLogUncheckedCreateNestedManyWithoutCompanyInput
+    marketingIntegrations?: MarketingIntegrationUncheckedCreateNestedManyWithoutCompanyInput
+    metaConversionConfig?: MetaConversionConfigUncheckedCreateNestedOneWithoutCompanyInput
+    metaConversionLogs?: MetaConversionLogUncheckedCreateNestedManyWithoutCompanyInput
+    instagramAccounts?: InstagramAccountUncheckedCreateNestedManyWithoutCompanyInput
+    igAutomations?: IgAutomationUncheckedCreateNestedManyWithoutCompanyInput
+    igAutomationRuns?: IgAutomationRunUncheckedCreateNestedManyWithoutCompanyInput
+    igAiReplies?: IgAiReplyUncheckedCreateNestedManyWithoutCompanyInput
+    igConversations?: IgConversationUncheckedCreateNestedManyWithoutCompanyInput
+    facebookPages?: FacebookPageUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsSnapshots?: AnalyticsSnapshotUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsTopPages?: AnalyticsTopPageUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsTrafficSources?: AnalyticsTrafficSourceUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsGeoData?: AnalyticsGeoDataUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsEventDaily?: AnalyticsEventDailyUncheckedCreateNestedManyWithoutCompanyInput
+    analyticsEventParamDaily?: AnalyticsEventParamDailyUncheckedCreateNestedManyWithoutCompanyInput
+    marketingEventConfig?: MarketingEventConfigUncheckedCreateNestedManyWithoutCompanyInput
+    searchConsoleQueries?: SearchConsoleQueryUncheckedCreateNestedManyWithoutCompanyInput
+    gbpInsights?: GbpInsightUncheckedCreateNestedManyWithoutCompanyInput
+    gbpReviews?: GbpReviewUncheckedCreateNestedManyWithoutCompanyInput
+    gbpSearchKeywords?: GbpSearchKeywordUncheckedCreateNestedManyWithoutCompanyInput
+    gbpProfileSnapshots?: GbpProfileSnapshotUncheckedCreateNestedManyWithoutCompanyInput
+    adCampaignDailies?: AdCampaignDailyUncheckedCreateNestedManyWithoutCompanyInput
+    adSearchTermDailies?: AdSearchTermDailyUncheckedCreateNestedManyWithoutCompanyInput
+    adCreatives?: AdCreativeUncheckedCreateNestedManyWithoutCompanyInput
+    adCreativeDailies?: AdCreativeDailyUncheckedCreateNestedManyWithoutCompanyInput
+    subscription?: SubscriptionUncheckedCreateNestedOneWithoutCompanyInput
+    billingEvents?: BillingEventUncheckedCreateNestedManyWithoutCompanyInput
+    addons?: SubscriptionAddonUncheckedCreateNestedManyWithoutCompanyInput
+    couponRedemptions?: CouponRedemptionUncheckedCreateNestedManyWithoutCompanyInput
+    assistants?: AssistantUncheckedCreateNestedManyWithoutCompanyInput
+    scheduledMessages?: ScheduledMessageUncheckedCreateNestedManyWithoutCompanyInput
+    aiUsageLogs?: AiUsageLogUncheckedCreateNestedManyWithoutCompanyInput
+    services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedCreateNestedManyWithoutCompanyInput
+    taskFlows?: TaskFlowUncheckedCreateNestedManyWithoutCompanyInput
+    videoCategories?: VideoCategoryUncheckedCreateNestedManyWithoutCompanyInput
+    videoReleases?: VideoCategoryReleaseUncheckedCreateNestedManyWithoutCompanyInput
+    quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutCompanyInput
+    timePunches?: TimePunchUncheckedCreateNestedManyWithoutCompanyInput
+    workScheduleDays?: WorkScheduleDayUncheckedCreateNestedManyWithoutCompanyInput
+    timeOffEntries?: TimeOffEntryUncheckedCreateNestedManyWithoutCompanyInput
+    punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
+    timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
+    blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
+    libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutBlingTitulosInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutBlingTitulosInput, CompanyUncheckedCreateWithoutBlingTitulosInput>
+  }
+
+  export type CompanyUpsertWithoutBlingTitulosInput = {
+    update: XOR<CompanyUpdateWithoutBlingTitulosInput, CompanyUncheckedUpdateWithoutBlingTitulosInput>
+    create: XOR<CompanyCreateWithoutBlingTitulosInput, CompanyUncheckedCreateWithoutBlingTitulosInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutBlingTitulosInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutBlingTitulosInput, CompanyUncheckedUpdateWithoutBlingTitulosInput>
+  }
+
+  export type CompanyUpdateWithoutBlingTitulosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tradeName?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
+    segment?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    brandColor?: NullableStringFieldUpdateOperationsInput | string | null
+    googleReviewUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumCompanyStatusFieldUpdateOperationsInput | $Enums.CompanyStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    document?: NullableStringFieldUpdateOperationsInput | string | null
+    blingContactId?: NullableStringFieldUpdateOperationsInput | string | null
+    billingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    clickupListUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSystemAccess?: BoolFieldUpdateOperationsInput | boolean
+    fullSystemAccess?: BoolFieldUpdateOperationsInput | boolean
+    moduleWhatsapp?: BoolFieldUpdateOperationsInput | boolean
+    moduleCrm?: BoolFieldUpdateOperationsInput | boolean
+    moduleTickets?: BoolFieldUpdateOperationsInput | boolean
+    moduleAI?: BoolFieldUpdateOperationsInput | boolean
+    moduleGamificacao?: BoolFieldUpdateOperationsInput | boolean
+    moduleProjetos?: BoolFieldUpdateOperationsInput | boolean
+    moduleCalendario?: BoolFieldUpdateOperationsInput | boolean
+    moduleEmailMarketing?: BoolFieldUpdateOperationsInput | boolean
+    moduleEmailInbox?: BoolFieldUpdateOperationsInput | boolean
+    moduleProspeccao?: BoolFieldUpdateOperationsInput | boolean
+    serpapiKey?: NullableStringFieldUpdateOperationsInput | string | null
+    moduleClickup?: BoolFieldUpdateOperationsInput | boolean
+    moduleCampanhas?: BoolFieldUpdateOperationsInput | boolean
+    moduleBling?: BoolFieldUpdateOperationsInput | boolean
+    moduleRelatorioMarketing?: BoolFieldUpdateOperationsInput | boolean
+    moduleLinks?: BoolFieldUpdateOperationsInput | boolean
+    moduleInstagram?: BoolFieldUpdateOperationsInput | boolean
+    moduleEspacoCliente?: BoolFieldUpdateOperationsInput | boolean
+    moduleVideos?: BoolFieldUpdateOperationsInput | boolean
+    modoAtendimento?: EnumModoAtendimentoFieldUpdateOperationsInput | $Enums.ModoAtendimento
+    aiMonthlyQuota?: IntFieldUpdateOperationsInput | number
+    aiUsedThisMonth?: IntFieldUpdateOperationsInput | number
+    aiQuotaResetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailAiTriageAuto?: BoolFieldUpdateOperationsInput | boolean
+    emailAutoSpam?: BoolFieldUpdateOperationsInput | boolean
+    triggerOnly?: BoolFieldUpdateOperationsInput | boolean
+    webhookToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientDocuments?: ClientDocumentUpdateManyWithoutClientCompanyNestedInput
+    clientEmails?: InboxEmailUpdateManyWithoutClientCompanyNestedInput
+    parentCompany?: CompanyUpdateOneWithoutSubCompaniesNestedInput
+    subCompanies?: CompanyUpdateManyWithoutParentCompanyNestedInput
+    users?: UserUpdateManyWithoutCompanyNestedInput
+    userScores?: UserScoreUpdateManyWithoutCompanyNestedInput
+    userBadges?: UserBadgeUpdateManyWithoutCompanyNestedInput
+    scoreEvents?: ScoreEventUpdateManyWithoutCompanyNestedInput
+    scoreRuleConfigs?: ScoreRuleConfigUpdateManyWithoutCompanyNestedInput
+    setorClickupListsAsClient?: SetorClickupListUpdateManyWithoutClientCompanyNestedInput
+    rewards?: RewardUpdateManyWithoutCompanyNestedInput
+    rewardRedemptions?: RewardRedemptionUpdateManyWithoutCompanyNestedInput
+    businessHours?: BusinessHoursConfigUpdateManyWithoutCompanyNestedInput
+    campaigns?: CampaignUpdateManyWithoutCompanyNestedInput
+    leads?: LeadUpdateManyWithoutCompanyNestedInput
+    tasks?: TaskUpdateManyWithoutCompanyNestedInput
+    tags?: TagUpdateManyWithoutCompanyNestedInput
+    customFieldDefs?: CustomFieldDefUpdateManyWithoutCompanyNestedInput
+    emailConfig?: CompanyEmailConfigUpdateOneWithoutCompanyNestedInput
+    emailTemplates?: EmailTemplateUpdateManyWithoutCompanyNestedInput
+    emailCampaigns?: EmailCampaignUpdateManyWithoutCompanyNestedInput
+    emailUnsubscribes?: EmailUnsubscribeUpdateManyWithoutCompanyNestedInput
+    emailAccounts?: EmailAccountUpdateManyWithoutCompanyNestedInput
+    inboxEmails?: InboxEmailUpdateManyWithoutCompanyNestedInput
+    inboxSenderRules?: InboxSenderRuleUpdateManyWithoutCompanyNestedInput
+    inboxEmailTags?: InboxEmailTagUpdateManyWithoutCompanyNestedInput
+    emailDrafts?: EmailDraftUpdateManyWithoutCompanyNestedInput
+    companyFieldDefs?: CompanyCustomFieldDefUpdateManyWithoutOwnerCompanyNestedInput
+    companyCustomValues?: CompanyCustomValueUpdateManyWithoutCompanyNestedInput
+    whatsappInstances?: WhatsappInstanceUpdateManyWithoutCompanyNestedInput
+    messages?: MessageUpdateManyWithoutCompanyNestedInput
+    keywordRules?: KeywordRuleUpdateManyWithoutCompanyNestedInput
+    tickets?: TicketUpdateManyWithoutCompanyNestedInput
+    ticketsAsClient?: TicketUpdateManyWithoutClientCompanyNestedInput
+    clientServices?: ClientServiceUpdateManyWithoutClientCompanyNestedInput
+    clientInvoices?: ClientInvoiceUpdateManyWithoutClientCompanyNestedInput
+    monthlyTargets?: MonthlyTargetUpdateManyWithoutCompanyNestedInput
+    bonuses?: BonusUpdateManyWithoutCompanyNestedInput
+    bonusClosures?: BonusClosureUpdateManyWithoutCompanyNestedInput
+    salesAsAgency?: SaleUpdateManyWithoutCompanyNestedInput
+    salesAsClient?: SaleUpdateManyWithoutClientCompanyNestedInput
+    trackingLinks?: TrackingLinkUpdateManyWithoutCompanyNestedInput
+    bioPage?: BioPageUpdateOneWithoutCompanyNestedInput
+    pipelineStages?: PipelineStageConfigUpdateManyWithoutCompanyNestedInput
+    contacts?: CompanyContactUpdateManyWithoutCompanyNestedInput
+    setores?: SetorUpdateManyWithoutCompanyNestedInput
+    conversations?: ConversationUpdateManyWithoutCompanyNestedInput
+    activities?: ActivityUpdateManyWithoutCompanyNestedInput
+    assets?: CompanyAssetUpdateManyWithoutCompanyNestedInput
+    credentialAccessLogs?: CredentialAccessLogUpdateManyWithoutCompanyNestedInput
+    secureNotes?: CompanySecureNoteUpdateManyWithoutCompanyNestedInput
+    secureNoteAccessLogs?: SecureNoteAccessLogUpdateManyWithoutCompanyNestedInput
+    marketingIntegrations?: MarketingIntegrationUpdateManyWithoutCompanyNestedInput
+    metaConversionConfig?: MetaConversionConfigUpdateOneWithoutCompanyNestedInput
+    metaConversionLogs?: MetaConversionLogUpdateManyWithoutCompanyNestedInput
+    instagramAccounts?: InstagramAccountUpdateManyWithoutCompanyNestedInput
+    igAutomations?: IgAutomationUpdateManyWithoutCompanyNestedInput
+    igAutomationRuns?: IgAutomationRunUpdateManyWithoutCompanyNestedInput
+    igAiReplies?: IgAiReplyUpdateManyWithoutCompanyNestedInput
+    igConversations?: IgConversationUpdateManyWithoutCompanyNestedInput
+    facebookPages?: FacebookPageUpdateManyWithoutCompanyNestedInput
+    analyticsSnapshots?: AnalyticsSnapshotUpdateManyWithoutCompanyNestedInput
+    analyticsTopPages?: AnalyticsTopPageUpdateManyWithoutCompanyNestedInput
+    analyticsTrafficSources?: AnalyticsTrafficSourceUpdateManyWithoutCompanyNestedInput
+    analyticsGeoData?: AnalyticsGeoDataUpdateManyWithoutCompanyNestedInput
+    analyticsEventDaily?: AnalyticsEventDailyUpdateManyWithoutCompanyNestedInput
+    analyticsEventParamDaily?: AnalyticsEventParamDailyUpdateManyWithoutCompanyNestedInput
+    marketingEventConfig?: MarketingEventConfigUpdateManyWithoutCompanyNestedInput
+    searchConsoleQueries?: SearchConsoleQueryUpdateManyWithoutCompanyNestedInput
+    gbpInsights?: GbpInsightUpdateManyWithoutCompanyNestedInput
+    gbpReviews?: GbpReviewUpdateManyWithoutCompanyNestedInput
+    gbpSearchKeywords?: GbpSearchKeywordUpdateManyWithoutCompanyNestedInput
+    gbpProfileSnapshots?: GbpProfileSnapshotUpdateManyWithoutCompanyNestedInput
+    adCampaignDailies?: AdCampaignDailyUpdateManyWithoutCompanyNestedInput
+    adSearchTermDailies?: AdSearchTermDailyUpdateManyWithoutCompanyNestedInput
+    adCreatives?: AdCreativeUpdateManyWithoutCompanyNestedInput
+    adCreativeDailies?: AdCreativeDailyUpdateManyWithoutCompanyNestedInput
+    subscription?: SubscriptionUpdateOneWithoutCompanyNestedInput
+    billingEvents?: BillingEventUpdateManyWithoutCompanyNestedInput
+    addons?: SubscriptionAddonUpdateManyWithoutCompanyNestedInput
+    couponRedemptions?: CouponRedemptionUpdateManyWithoutCompanyNestedInput
+    assistants?: AssistantUpdateManyWithoutCompanyNestedInput
+    scheduledMessages?: ScheduledMessageUpdateManyWithoutCompanyNestedInput
+    aiUsageLogs?: AiUsageLogUpdateManyWithoutCompanyNestedInput
+    services?: ServiceUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUpdateManyWithoutCompanyNestedInput
+    videoCategories?: VideoCategoryUpdateManyWithoutCompanyNestedInput
+    videoReleases?: VideoCategoryReleaseUpdateManyWithoutCompanyNestedInput
+    quickReplies?: QuickReplyUpdateManyWithoutCompanyNestedInput
+    timePunches?: TimePunchUpdateManyWithoutCompanyNestedInput
+    workScheduleDays?: WorkScheduleDayUpdateManyWithoutCompanyNestedInput
+    timeOffEntries?: TimeOffEntryUpdateManyWithoutCompanyNestedInput
+    punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
+    timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
+    blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
+    storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
+    libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutBlingTitulosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tradeName?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    reportToken?: NullableStringFieldUpdateOperationsInput | string | null
+    reportSendGroup?: BoolFieldUpdateOperationsInput | boolean
+    reportSentMonth?: NullableStringFieldUpdateOperationsInput | string | null
+    segment?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    brandColor?: NullableStringFieldUpdateOperationsInput | string | null
+    googleReviewUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumCompanyStatusFieldUpdateOperationsInput | $Enums.CompanyStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    document?: NullableStringFieldUpdateOperationsInput | string | null
+    blingContactId?: NullableStringFieldUpdateOperationsInput | string | null
+    billingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    driveFolderUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    clickupListUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSystemAccess?: BoolFieldUpdateOperationsInput | boolean
+    fullSystemAccess?: BoolFieldUpdateOperationsInput | boolean
+    moduleWhatsapp?: BoolFieldUpdateOperationsInput | boolean
+    moduleCrm?: BoolFieldUpdateOperationsInput | boolean
+    moduleTickets?: BoolFieldUpdateOperationsInput | boolean
+    moduleAI?: BoolFieldUpdateOperationsInput | boolean
+    moduleGamificacao?: BoolFieldUpdateOperationsInput | boolean
+    moduleProjetos?: BoolFieldUpdateOperationsInput | boolean
+    moduleCalendario?: BoolFieldUpdateOperationsInput | boolean
+    moduleEmailMarketing?: BoolFieldUpdateOperationsInput | boolean
+    moduleEmailInbox?: BoolFieldUpdateOperationsInput | boolean
+    moduleProspeccao?: BoolFieldUpdateOperationsInput | boolean
+    serpapiKey?: NullableStringFieldUpdateOperationsInput | string | null
+    moduleClickup?: BoolFieldUpdateOperationsInput | boolean
+    moduleCampanhas?: BoolFieldUpdateOperationsInput | boolean
+    moduleBling?: BoolFieldUpdateOperationsInput | boolean
+    moduleRelatorioMarketing?: BoolFieldUpdateOperationsInput | boolean
+    moduleLinks?: BoolFieldUpdateOperationsInput | boolean
+    moduleInstagram?: BoolFieldUpdateOperationsInput | boolean
+    moduleEspacoCliente?: BoolFieldUpdateOperationsInput | boolean
+    moduleVideos?: BoolFieldUpdateOperationsInput | boolean
+    modoAtendimento?: EnumModoAtendimentoFieldUpdateOperationsInput | $Enums.ModoAtendimento
+    aiMonthlyQuota?: IntFieldUpdateOperationsInput | number
+    aiUsedThisMonth?: IntFieldUpdateOperationsInput | number
+    aiQuotaResetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parentCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
+    emailAiTriageAuto?: BoolFieldUpdateOperationsInput | boolean
+    emailAutoSpam?: BoolFieldUpdateOperationsInput | boolean
+    triggerOnly?: BoolFieldUpdateOperationsInput | boolean
+    webhookToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientDocuments?: ClientDocumentUncheckedUpdateManyWithoutClientCompanyNestedInput
+    clientEmails?: InboxEmailUncheckedUpdateManyWithoutClientCompanyNestedInput
+    subCompanies?: CompanyUncheckedUpdateManyWithoutParentCompanyNestedInput
+    users?: UserUncheckedUpdateManyWithoutCompanyNestedInput
+    userScores?: UserScoreUncheckedUpdateManyWithoutCompanyNestedInput
+    userBadges?: UserBadgeUncheckedUpdateManyWithoutCompanyNestedInput
+    scoreEvents?: ScoreEventUncheckedUpdateManyWithoutCompanyNestedInput
+    scoreRuleConfigs?: ScoreRuleConfigUncheckedUpdateManyWithoutCompanyNestedInput
+    setorClickupListsAsClient?: SetorClickupListUncheckedUpdateManyWithoutClientCompanyNestedInput
+    rewards?: RewardUncheckedUpdateManyWithoutCompanyNestedInput
+    rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutCompanyNestedInput
+    businessHours?: BusinessHoursConfigUncheckedUpdateManyWithoutCompanyNestedInput
+    campaigns?: CampaignUncheckedUpdateManyWithoutCompanyNestedInput
+    leads?: LeadUncheckedUpdateManyWithoutCompanyNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutCompanyNestedInput
+    tags?: TagUncheckedUpdateManyWithoutCompanyNestedInput
+    customFieldDefs?: CustomFieldDefUncheckedUpdateManyWithoutCompanyNestedInput
+    emailConfig?: CompanyEmailConfigUncheckedUpdateOneWithoutCompanyNestedInput
+    emailTemplates?: EmailTemplateUncheckedUpdateManyWithoutCompanyNestedInput
+    emailCampaigns?: EmailCampaignUncheckedUpdateManyWithoutCompanyNestedInput
+    emailUnsubscribes?: EmailUnsubscribeUncheckedUpdateManyWithoutCompanyNestedInput
+    emailAccounts?: EmailAccountUncheckedUpdateManyWithoutCompanyNestedInput
+    inboxEmails?: InboxEmailUncheckedUpdateManyWithoutCompanyNestedInput
+    inboxSenderRules?: InboxSenderRuleUncheckedUpdateManyWithoutCompanyNestedInput
+    inboxEmailTags?: InboxEmailTagUncheckedUpdateManyWithoutCompanyNestedInput
+    emailDrafts?: EmailDraftUncheckedUpdateManyWithoutCompanyNestedInput
+    companyFieldDefs?: CompanyCustomFieldDefUncheckedUpdateManyWithoutOwnerCompanyNestedInput
+    companyCustomValues?: CompanyCustomValueUncheckedUpdateManyWithoutCompanyNestedInput
+    whatsappInstances?: WhatsappInstanceUncheckedUpdateManyWithoutCompanyNestedInput
+    messages?: MessageUncheckedUpdateManyWithoutCompanyNestedInput
+    keywordRules?: KeywordRuleUncheckedUpdateManyWithoutCompanyNestedInput
+    tickets?: TicketUncheckedUpdateManyWithoutCompanyNestedInput
+    ticketsAsClient?: TicketUncheckedUpdateManyWithoutClientCompanyNestedInput
+    clientServices?: ClientServiceUncheckedUpdateManyWithoutClientCompanyNestedInput
+    clientInvoices?: ClientInvoiceUncheckedUpdateManyWithoutClientCompanyNestedInput
+    monthlyTargets?: MonthlyTargetUncheckedUpdateManyWithoutCompanyNestedInput
+    bonuses?: BonusUncheckedUpdateManyWithoutCompanyNestedInput
+    bonusClosures?: BonusClosureUncheckedUpdateManyWithoutCompanyNestedInput
+    salesAsAgency?: SaleUncheckedUpdateManyWithoutCompanyNestedInput
+    salesAsClient?: SaleUncheckedUpdateManyWithoutClientCompanyNestedInput
+    trackingLinks?: TrackingLinkUncheckedUpdateManyWithoutCompanyNestedInput
+    bioPage?: BioPageUncheckedUpdateOneWithoutCompanyNestedInput
+    pipelineStages?: PipelineStageConfigUncheckedUpdateManyWithoutCompanyNestedInput
+    contacts?: CompanyContactUncheckedUpdateManyWithoutCompanyNestedInput
+    setores?: SetorUncheckedUpdateManyWithoutCompanyNestedInput
+    conversations?: ConversationUncheckedUpdateManyWithoutCompanyNestedInput
+    activities?: ActivityUncheckedUpdateManyWithoutCompanyNestedInput
+    assets?: CompanyAssetUncheckedUpdateManyWithoutCompanyNestedInput
+    credentialAccessLogs?: CredentialAccessLogUncheckedUpdateManyWithoutCompanyNestedInput
+    secureNotes?: CompanySecureNoteUncheckedUpdateManyWithoutCompanyNestedInput
+    secureNoteAccessLogs?: SecureNoteAccessLogUncheckedUpdateManyWithoutCompanyNestedInput
+    marketingIntegrations?: MarketingIntegrationUncheckedUpdateManyWithoutCompanyNestedInput
+    metaConversionConfig?: MetaConversionConfigUncheckedUpdateOneWithoutCompanyNestedInput
+    metaConversionLogs?: MetaConversionLogUncheckedUpdateManyWithoutCompanyNestedInput
+    instagramAccounts?: InstagramAccountUncheckedUpdateManyWithoutCompanyNestedInput
+    igAutomations?: IgAutomationUncheckedUpdateManyWithoutCompanyNestedInput
+    igAutomationRuns?: IgAutomationRunUncheckedUpdateManyWithoutCompanyNestedInput
+    igAiReplies?: IgAiReplyUncheckedUpdateManyWithoutCompanyNestedInput
+    igConversations?: IgConversationUncheckedUpdateManyWithoutCompanyNestedInput
+    facebookPages?: FacebookPageUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsSnapshots?: AnalyticsSnapshotUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsTopPages?: AnalyticsTopPageUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsTrafficSources?: AnalyticsTrafficSourceUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsGeoData?: AnalyticsGeoDataUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsEventDaily?: AnalyticsEventDailyUncheckedUpdateManyWithoutCompanyNestedInput
+    analyticsEventParamDaily?: AnalyticsEventParamDailyUncheckedUpdateManyWithoutCompanyNestedInput
+    marketingEventConfig?: MarketingEventConfigUncheckedUpdateManyWithoutCompanyNestedInput
+    searchConsoleQueries?: SearchConsoleQueryUncheckedUpdateManyWithoutCompanyNestedInput
+    gbpInsights?: GbpInsightUncheckedUpdateManyWithoutCompanyNestedInput
+    gbpReviews?: GbpReviewUncheckedUpdateManyWithoutCompanyNestedInput
+    gbpSearchKeywords?: GbpSearchKeywordUncheckedUpdateManyWithoutCompanyNestedInput
+    gbpProfileSnapshots?: GbpProfileSnapshotUncheckedUpdateManyWithoutCompanyNestedInput
+    adCampaignDailies?: AdCampaignDailyUncheckedUpdateManyWithoutCompanyNestedInput
+    adSearchTermDailies?: AdSearchTermDailyUncheckedUpdateManyWithoutCompanyNestedInput
+    adCreatives?: AdCreativeUncheckedUpdateManyWithoutCompanyNestedInput
+    adCreativeDailies?: AdCreativeDailyUncheckedUpdateManyWithoutCompanyNestedInput
+    subscription?: SubscriptionUncheckedUpdateOneWithoutCompanyNestedInput
+    billingEvents?: BillingEventUncheckedUpdateManyWithoutCompanyNestedInput
+    addons?: SubscriptionAddonUncheckedUpdateManyWithoutCompanyNestedInput
+    couponRedemptions?: CouponRedemptionUncheckedUpdateManyWithoutCompanyNestedInput
+    assistants?: AssistantUncheckedUpdateManyWithoutCompanyNestedInput
+    scheduledMessages?: ScheduledMessageUncheckedUpdateManyWithoutCompanyNestedInput
+    aiUsageLogs?: AiUsageLogUncheckedUpdateManyWithoutCompanyNestedInput
+    services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    workTimeEstimates?: WorkTimeEstimateUncheckedUpdateManyWithoutCompanyNestedInput
+    taskFlows?: TaskFlowUncheckedUpdateManyWithoutCompanyNestedInput
+    videoCategories?: VideoCategoryUncheckedUpdateManyWithoutCompanyNestedInput
+    videoReleases?: VideoCategoryReleaseUncheckedUpdateManyWithoutCompanyNestedInput
+    quickReplies?: QuickReplyUncheckedUpdateManyWithoutCompanyNestedInput
+    timePunches?: TimePunchUncheckedUpdateManyWithoutCompanyNestedInput
+    workScheduleDays?: WorkScheduleDayUncheckedUpdateManyWithoutCompanyNestedInput
+    timeOffEntries?: TimeOffEntryUncheckedUpdateManyWithoutCompanyNestedInput
+    punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
+    timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
+    blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -298890,6 +301259,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
   }
@@ -299042,6 +301412,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
   }
@@ -299210,6 +301581,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
   }
@@ -299362,6 +301734,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
   }
@@ -299513,6 +301886,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -299665,6 +302039,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -299833,6 +302208,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -299985,6 +302361,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -300137,6 +302514,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -300289,6 +302667,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -300457,6 +302836,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -300609,6 +302989,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -300761,6 +303142,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -300913,6 +303295,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -301405,6 +303788,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -301557,6 +303941,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -301789,6 +304174,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -301941,6 +304327,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -302256,6 +304643,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -302408,6 +304796,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -302647,6 +305036,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -302799,6 +305189,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -303081,6 +305472,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -303233,6 +305625,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -303511,6 +305904,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -303663,6 +306057,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -303945,6 +306340,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -304097,6 +306493,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -304375,6 +306772,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -304527,6 +306925,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -304913,6 +307312,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -305065,6 +307465,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -305555,6 +307956,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -305707,6 +308109,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -305875,6 +308278,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -306027,6 +308431,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -306179,6 +308584,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -306331,6 +308737,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -306499,6 +308906,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -306651,6 +309059,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -306803,6 +309212,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -306955,6 +309365,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -307123,6 +309534,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -307275,6 +309687,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -307427,6 +309840,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -307579,6 +309993,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -307747,6 +310162,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -307899,6 +310315,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -308051,6 +310468,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -308203,6 +310621,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -308371,6 +310790,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -308523,6 +310943,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -308675,6 +311096,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -308827,6 +311249,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -308995,6 +311418,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -309147,6 +311571,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -309299,6 +311724,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -309451,6 +311877,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -309619,6 +312046,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -309771,6 +312199,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -309923,6 +312352,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -310075,6 +312505,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -310243,6 +312674,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -310395,6 +312827,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -310547,6 +312980,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -310699,6 +313133,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -310867,6 +313302,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -311019,6 +313455,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -311171,6 +313608,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -311323,6 +313761,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -311491,6 +313930,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -311643,6 +314083,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -311795,6 +314236,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -311947,6 +314389,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -312115,6 +314558,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -312267,6 +314711,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -312419,6 +314864,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -312571,6 +315017,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -312739,6 +315186,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -312891,6 +315339,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -313043,6 +315492,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -313195,6 +315645,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -313363,6 +315814,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -313515,6 +315967,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -313667,6 +316120,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -313819,6 +316273,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -313987,6 +316442,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -314139,6 +316595,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -314291,6 +316748,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -314443,6 +316901,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -314611,6 +317070,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -314763,6 +317223,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -314915,6 +317376,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -315067,6 +317529,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -315235,6 +317698,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -315387,6 +317851,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -315539,6 +318004,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -315691,6 +318157,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -315859,6 +318326,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -316011,6 +318479,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -316163,6 +318632,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -316315,6 +318785,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -316483,6 +318954,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -316635,6 +319107,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -316787,6 +319260,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -316939,6 +319413,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -317131,6 +319606,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -317283,6 +319759,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -317522,6 +319999,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -317674,6 +320152,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -317878,6 +320357,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -318030,6 +320510,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -318335,6 +320816,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -318487,6 +320969,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -318829,6 +321312,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -318981,6 +321465,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -319307,6 +321792,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -319459,6 +321945,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -319770,6 +322257,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -319922,6 +322410,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -320211,6 +322700,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -320363,6 +322853,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -320674,6 +323165,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -320826,6 +323318,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -321115,6 +323608,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -321267,6 +323761,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -321578,6 +324073,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -321730,6 +324226,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -321882,6 +324379,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -322034,6 +324532,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -322202,6 +324701,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -322354,6 +324854,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -323066,6 +325567,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -323218,6 +325720,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -323386,6 +325889,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -323538,6 +326042,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -323690,6 +326195,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -323842,6 +326348,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -324072,6 +326579,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -324224,6 +326732,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -324419,6 +326928,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -324571,6 +327081,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -325099,6 +327610,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -325251,6 +327763,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -326127,6 +328640,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -326279,6 +328793,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -326447,6 +328962,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -326599,6 +329115,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -326751,6 +329268,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -326903,6 +329421,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -327183,6 +329702,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -327335,6 +329855,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -327519,6 +330040,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -327671,6 +330193,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -328117,6 +330640,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -328269,6 +330793,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -328486,6 +331011,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -328638,6 +331164,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -329108,6 +331635,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -329260,6 +331788,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -329457,6 +331986,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -329609,6 +332139,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -329777,6 +332308,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -329929,6 +332461,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -330081,6 +332614,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -330233,6 +332767,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -330401,6 +332936,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -330553,6 +333089,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -330881,6 +333418,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -331033,6 +333571,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -331286,6 +333825,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -331438,6 +333978,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -331606,6 +334147,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -331758,6 +334300,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -331926,6 +334469,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -332078,6 +334622,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -332230,6 +334775,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -332382,6 +334928,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -332550,6 +335097,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -332702,6 +335250,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -332937,6 +335486,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -333089,6 +335639,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -333304,6 +335855,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -333456,6 +336008,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -333608,6 +336161,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -333760,6 +336314,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -334362,6 +336917,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -334514,6 +337070,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -335090,6 +337647,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -335242,6 +337800,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -335455,6 +338014,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -335607,6 +338167,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -336158,6 +338719,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -336310,6 +338872,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -336573,6 +339136,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -336725,6 +339289,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -336978,6 +339543,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -337130,6 +339696,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -337533,6 +340100,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -337685,6 +340253,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -337922,6 +340491,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -338074,6 +340644,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -338538,6 +341109,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -338690,6 +341262,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -339212,6 +341785,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -339364,6 +341938,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -339728,6 +342303,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -339880,6 +342456,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -340494,6 +343071,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -340646,6 +343224,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -340942,6 +343521,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -341094,6 +343674,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -341540,6 +344121,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -341692,6 +344274,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -342000,6 +344583,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -342152,6 +344736,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -342490,6 +345075,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -342642,6 +345228,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -342810,6 +345397,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -342962,6 +345550,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -343114,6 +345703,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -343266,6 +345856,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -343737,6 +346328,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -343889,6 +346481,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -344362,6 +346955,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -344514,6 +347108,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -344682,6 +347277,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -344834,6 +347430,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -344986,6 +347583,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -345138,6 +347736,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -345364,6 +347963,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -345516,6 +348116,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -345754,6 +348355,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -345906,6 +348508,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -346117,6 +348720,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -346269,6 +348873,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -346501,6 +349106,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -346653,6 +349259,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -346958,6 +349565,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -347110,6 +349718,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -347405,6 +350014,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -347557,6 +350167,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -347862,6 +350473,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -348014,6 +350626,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -348309,6 +350922,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -348461,6 +351075,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -348903,6 +351518,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -349055,6 +351671,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -349493,6 +352110,7 @@ export namespace Prisma {
     timeOffEntries?: TimeOffEntryCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -349645,6 +352263,7 @@ export namespace Prisma {
     timeOffEntries?: TimeOffEntryUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -350087,6 +352706,7 @@ export namespace Prisma {
     timeOffEntries?: TimeOffEntryUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -350239,6 +352859,7 @@ export namespace Prisma {
     timeOffEntries?: TimeOffEntryUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -350677,6 +353298,7 @@ export namespace Prisma {
     timeOffEntries?: TimeOffEntryCreateNestedManyWithoutCompanyInput
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -350829,6 +353451,7 @@ export namespace Prisma {
     timeOffEntries?: TimeOffEntryUncheckedCreateNestedManyWithoutCompanyInput
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -351134,6 +353757,7 @@ export namespace Prisma {
     timeOffEntries?: TimeOffEntryUpdateManyWithoutCompanyNestedInput
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -351286,6 +353910,7 @@ export namespace Prisma {
     timeOffEntries?: TimeOffEntryUncheckedUpdateManyWithoutCompanyNestedInput
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -351582,6 +354207,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
   }
@@ -351734,6 +354360,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
   }
@@ -352338,6 +354965,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
   }
@@ -352490,6 +355118,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
   }
@@ -353114,6 +355743,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
   }
@@ -353266,6 +355896,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
   }
@@ -353485,6 +356116,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
   }
@@ -353637,6 +356269,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
   }
@@ -353845,6 +356478,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -353997,6 +356631,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -354423,6 +357058,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -354575,6 +357211,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -355686,6 +358323,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -355838,6 +358476,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -356400,6 +359039,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -356552,6 +359192,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -358445,6 +361086,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -358597,6 +361239,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -358765,6 +361408,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -358917,6 +361561,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -359069,6 +361714,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemCreateNestedManyWithoutClientCompanyInput
@@ -359221,6 +361867,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutCompanyInput
     timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutCompanyInput
     blingIntegration?: BlingIntegrationUncheckedCreateNestedOneWithoutCompanyInput
+    blingTitulos?: BlingTituloUncheckedCreateNestedManyWithoutCompanyInput
     cpanelIntegration?: CpanelIntegrationUncheckedCreateNestedOneWithoutCompanyInput
     storageObjects?: StorageObjectUncheckedCreateNestedManyWithoutCompanyInput
     libraryItems?: ClientLibraryItemUncheckedCreateNestedManyWithoutClientCompanyInput
@@ -359481,6 +362128,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -359633,6 +362281,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -364110,6 +366759,20 @@ export namespace Prisma {
     ip?: string | null
   }
 
+  export type BlingTituloCreateManyCompanyInput = {
+    id?: string
+    kind: string
+    blingId: string
+    situacao: number
+    amountCents: number
+    openCents: number
+    dueDate: Date | string
+    contactId?: string | null
+    contactName?: string | null
+    description?: string | null
+    detailAt?: Date | string | null
+  }
+
   export type StorageObjectCreateManyCompanyInput = {
     id?: string
     bucket: string
@@ -364461,6 +367124,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUpdateManyWithoutClientCompanyNestedInput
@@ -364613,6 +367277,7 @@ export namespace Prisma {
     punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutCompanyNestedInput
     timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutCompanyNestedInput
     blingIntegration?: BlingIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
+    blingTitulos?: BlingTituloUncheckedUpdateManyWithoutCompanyNestedInput
     cpanelIntegration?: CpanelIntegrationUncheckedUpdateOneWithoutCompanyNestedInput
     storageObjects?: StorageObjectUncheckedUpdateManyWithoutCompanyNestedInput
     libraryItems?: ClientLibraryItemUncheckedUpdateManyWithoutClientCompanyNestedInput
@@ -369386,6 +372051,48 @@ export namespace Prisma {
     month?: IntFieldUpdateOperationsInput | number
     signedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ip?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type BlingTituloUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    blingId?: StringFieldUpdateOperationsInput | string
+    situacao?: IntFieldUpdateOperationsInput | number
+    amountCents?: IntFieldUpdateOperationsInput | number
+    openCents?: IntFieldUpdateOperationsInput | number
+    dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    contactId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactName?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    detailAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type BlingTituloUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    blingId?: StringFieldUpdateOperationsInput | string
+    situacao?: IntFieldUpdateOperationsInput | number
+    amountCents?: IntFieldUpdateOperationsInput | number
+    openCents?: IntFieldUpdateOperationsInput | number
+    dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    contactId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactName?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    detailAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type BlingTituloUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    blingId?: StringFieldUpdateOperationsInput | string
+    situacao?: IntFieldUpdateOperationsInput | number
+    amountCents?: IntFieldUpdateOperationsInput | number
+    openCents?: IntFieldUpdateOperationsInput | number
+    dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    contactId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactName?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    detailAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type StorageObjectUpdateWithoutCompanyInput = {
@@ -378688,6 +381395,10 @@ export namespace Prisma {
      * @deprecated Use BlingIntegrationDefaultArgs instead
      */
     export type BlingIntegrationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = BlingIntegrationDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use BlingTituloDefaultArgs instead
+     */
+    export type BlingTituloArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = BlingTituloDefaultArgs<ExtArgs>
     /**
      * @deprecated Use CpanelIntegrationDefaultArgs instead
      */

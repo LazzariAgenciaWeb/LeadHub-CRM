@@ -571,6 +571,7 @@ model Company {
 
   // Integração Bling (só a AZZ conecta — 1 conexão por empresa, na prática singleton).
   blingIntegration  BlingIntegration?
+  blingTitulos      BlingTitulo[]
   cpanelIntegration CpanelIntegration?
 
   // Arquivos no MinIO (anexos de chamados/tarefas) — base do consumo de espaço.
@@ -2401,12 +2402,39 @@ model BlingIntegration {
   financeCutoff DateTime?
   // Resumo do último sync (contagens + itens pra revisar), mostrado na tela.
   lastSyncReport Json?
+  // Última leitura do Painel financeiro, por lista:
+  // { RECEBER: { at, error }, PAGAR: { at, error } } — `at` é a última que deu certo.
+  panelStatus    Json?
 
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   createdById String?
 
   @@index([status, lastSyncAt])
+}
+
+// Contas EM ABERTO no Bling (a receber e a pagar), como estão lá. Cópia só de
+// leitura pro Painel financeiro: cada leitura troca a lista inteira. Não tem
+// ligação com ClientInvoice de propósito — o total tem que bater com a tela do
+// Bling, inclusive de cliente sem vínculo aqui. Ver src/lib/bling-painel.ts.
+model BlingTitulo {
+  id        String  @id @default(cuid())
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  kind        String // RECEBER | PAGAR
+  blingId     String
+  situacao    Int // 1 em aberto · 3 parcialmente pago
+  amountCents Int // valor da conta
+  openCents   Int // quanto falta (= valor, menos o que já foi pago)
+  dueDate     DateTime // meio-dia UTC do vencimento
+  contactId   String?
+  contactName String?
+  description String?   @db.Text // histórico (só contas a pagar)
+  detailAt    DateTime? // quando o detalhe foi lido no Bling
+
+  @@unique([companyId, kind, blingId])
+  @@index([companyId, kind, dueDate])
 }
 
 // ─── cPanel — hospedagem do cliente ─────────────────────────────────────────────

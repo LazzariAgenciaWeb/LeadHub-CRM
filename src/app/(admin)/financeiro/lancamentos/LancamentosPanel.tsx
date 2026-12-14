@@ -372,7 +372,7 @@ export default function LancamentosPanel({ data }: { data: LancamentosData }) {
             </span>
           </div>
           <p className="text-xs text-slate-600 mb-3">
-            Cobranças em aberto que vencem na competência, mais as vencidas de meses anteriores.
+            Cobranças em aberto que vencem na competência, mais as vencidas de antes.
             Parcela de venda aparece aqui no mês dela — é o lembrete de cobrar.
           </p>
 

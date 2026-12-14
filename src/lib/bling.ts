@@ -427,7 +427,7 @@ async function listPorPeriodo<T extends { id: number }>(
   path: string,
   desde: Date,
   ate: Date,
-  query: (de: string, ate: string) => Record<string, string>
+  query: (de: string, ate: string) => Record<string, string | string[]>
 ): Promise<T[]> {
   const porId = new Map<string, T>();
   for (const [n, j] of janelasDeData(desde, ate).entries()) {
@@ -450,6 +450,70 @@ export function listContasReceber(companyId: string, desde: Date): Promise<Bling
 /** Detalhe de uma conta a receber (histórico, nº documento, boleto, borderôs). */
 export async function getContaReceber(companyId: string, id: number | string): Promise<BlingContaReceber | null> {
   const json = await blingFetch<{ data?: BlingContaReceber }>(companyId, `/contas/receber/${id}`);
+  return json?.data ?? null;
+}
+
+const ANOS_ATRAS = 3; // conta em aberto mais velha que isso não existe na carteira
+
+const janelaAbertos = () => {
+  const agora = Date.now();
+  return [new Date(agora - ANOS_ATRAS * 365 * DAY_MS), new Date(agora + ANOS_A_FRENTE * 365 * DAY_MS)] as const;
+};
+
+/** Em aberto ou parcialmente pago — o que a tela do Bling mostra em "Em aberto". */
+export function contaEmAberto(c: { situacao?: number | string }): boolean {
+  const s = Number(c.situacao);
+  return s === BLING_SITUACAO.ABERTO || s === BLING_SITUACAO.PARCIAL;
+}
+
+/** Todas as contas a receber em aberto, de qualquer vencimento (Painel financeiro). */
+export async function listContasReceberAbertas(companyId: string): Promise<BlingContaReceber[]> {
+  const [desde, ate] = janelaAbertos();
+  const rows = await listPorPeriodo<BlingContaReceber>(companyId, "/contas/receber", desde, ate, (de, fim) => ({
+    tipoFiltroData: "V",
+    dataInicial: de,
+    dataFinal: fim,
+    situacoes: [String(BLING_SITUACAO.ABERTO), String(BLING_SITUACAO.PARCIAL)],
+  }));
+  return rows.filter(contaEmAberto);
+}
+
+/** Conta a pagar. A listagem só traz id/situação/vencimento/valor/contato.id. */
+export interface BlingContaPagar {
+  id: number;
+  situacao?: number | string;
+  vencimento?: string;
+  valor?: number;
+  saldo?: number; // quanto falta pagar (detalhe)
+  historico?: string; // detalhe
+  contato?: { id?: number; nome?: string };
+}
+
+/** Todas as contas a pagar em aberto. Aqui o filtro de situação aceita uma por vez. */
+export async function listContasPagarAbertas(companyId: string): Promise<BlingContaPagar[]> {
+  const [desde, ate] = janelaAbertos();
+  const porId = new Map<string, BlingContaPagar>();
+  for (const situacao of [BLING_SITUACAO.ABERTO, BLING_SITUACAO.PARCIAL]) {
+    const rows = await listPorPeriodo<BlingContaPagar>(companyId, "/contas/pagar", desde, ate, (de, fim) => ({
+      dataVencimentoInicial: de,
+      dataVencimentoFinal: fim,
+      situacao: String(situacao),
+    }));
+    for (const r of rows) if (contaEmAberto(r)) porId.set(String(r.id), r);
+    await sleep(350);
+  }
+  return [...porId.values()];
+}
+
+/** Detalhe de uma conta a pagar (histórico e saldo). */
+export async function getContaPagar(companyId: string, id: number | string): Promise<BlingContaPagar | null> {
+  const json = await blingFetch<{ data?: BlingContaPagar }>(companyId, `/contas/pagar/${id}`);
+  return json?.data ?? null;
+}
+
+/** Cadastro de um contato (fornecedor, funcionário, cliente…). */
+export async function getContato(companyId: string, id: number | string): Promise<BlingContato | null> {
+  const json = await blingFetch<{ data?: BlingContato }>(companyId, `/contatos/${id}`);
   return json?.data ?? null;
 }
 

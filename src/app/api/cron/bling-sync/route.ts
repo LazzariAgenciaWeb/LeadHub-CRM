@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { runBlingSync } from "@/lib/bling-sync";
+import { syncBlingPanel } from "@/lib/bling-painel";
 
 // GET /api/cron/bling-sync
 //
@@ -36,6 +37,9 @@ export async function GET(req: NextRequest) {
     } catch (e: any) {
       results.push({ companyId: integ.companyId, ok: false, error: e?.message ?? "erro" });
     }
+    // Painel financeiro: cópia só de leitura, à parte do espelho — um falhar
+    // não para o outro. O erro de cada lista fica gravado e aparece na tela.
+    await syncBlingPanel(integ.companyId).catch((e) => console.error("[cron/bling-sync] painel:", e?.message ?? e));
   }
 
   return NextResponse.json({
