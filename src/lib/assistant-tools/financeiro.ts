@@ -3,7 +3,7 @@ import type { Prisma } from "@/generated/prisma";
 import { logFinance } from "@/lib/finance-log";
 import {
   InvoiceOpError, PAYMENT_METHODS, balanceCents, cancelInvoice, normalizeExternalId, receivedCents,
-  registerInvoicePayment, resolveInvoiceId, reverseInvoicePayment, updateInvoice, withExternalIdLock,
+  registerInvoicePayment, registerInvoiceSend, resolveInvoiceId, reverseInvoicePayment, updateInvoice, withExternalIdLock,
   agencyInvoiceScope, type PaymentResult,
 } from "@/lib/invoice-ops";
 import { billedServiceIds, invoiceParts } from "@/lib/invoice-split";
@@ -491,6 +491,33 @@ export const atualizarCobranca: ToolDef<UpdInput> = {
   }),
 };
 
+export const registrarEnvioCobranca: ToolDef<{ cobrancaId?: string; externalId?: string; canal: string; para: string; conteudo?: string; em?: string }> = {
+  name: "registrar_envio_cobranca",
+  description:
+    "Anota no histórico da fatura que o boleto/nota JÁ FOI enviado ao cliente (por onde, pra quem e quando). NÃO envia nada. O cliente vê essa linha no portal, então use só depois de o envio ter saído de verdade, com o e-mail/número exato que recebeu. O mesmo envio no mesmo dia não duplica.",
+  input_schema: {
+    type: "object",
+    properties: {
+      ...REF_PROPS,
+      canal: { type: "string", enum: ["EMAIL", "WHATSAPP"] },
+      para: { type: "string", description: "E-mail ou número que recebeu (vários separados por vírgula)" },
+      conteudo: { type: "string", enum: ["BOLETO_E_NOTA", "BOLETO", "NOTA"], description: "Padrão BOLETO_E_NOTA" },
+      em: { type: "string", description: "Quando foi enviado, ISO 8601 com fuso -03:00 (padrão: agora)" },
+    },
+    required: ["canal", "para"],
+  },
+  mutating: true,
+  confirm: true,
+  summarize: (i) => `Anotar envio da cobrança ${refOf(i)} para ${i.para}`,
+  run: (input, ctx) => guard(async () => {
+    const at = input.em ? parseDate(input.em) : null;
+    if (input.em && !at) return fail("Data do envio inválida. Use ISO 8601 com fuso -03:00.");
+    const invoiceId = await resolveInvoiceId(ctx.companyId, { invoiceId: input.cobrancaId, externalId: input.externalId });
+    const r = await registerInvoiceSend({ agencyId: ctx.companyId, invoiceId, channel: input.canal, to: input.para, content: input.conteudo, at, actor: actorOf(ctx), source: sourceOf(ctx) });
+    return ok(`📨 Envio anotado na cobrança "${r.description}" de ${r.clientName}: ${r.para}.`, { data: r, link: appUrl(`/empresas/${r.clientCompanyId}?aba=financeiro`) });
+  }),
+};
+
 // ─── Fila do mês ────────────────────────────────────────────────────────────
 
 export const filaCobranca: ToolDef<Record<string, never>> = {
@@ -554,4 +581,5 @@ export const cobrancasTools: ToolDef[] = [
   estornarPagamento,
   cancelarCobranca,
   atualizarCobranca,
+  registrarEnvioCobranca,
 ];

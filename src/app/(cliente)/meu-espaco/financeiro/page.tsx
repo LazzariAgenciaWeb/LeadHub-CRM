@@ -5,6 +5,7 @@ import Link from "next/link";
 import { portalFinanceiroAtivo } from "@/lib/portal-flags";
 import { isOverdueByDay } from "@/lib/datetime";
 import { clientInvoiceLabel } from "@/lib/invoice-client-label";
+import { HISTORY_LOG_ACTIONS, invoiceHistory } from "@/lib/invoice-history";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +26,13 @@ export default async function FinanceiroPage() {
   const invoices = await prisma.clientInvoice.findMany({
     where:   { clientCompanyId: companyId, status: { not: "CANCELADO" } },
     orderBy: [{ dueDate: "asc" }],
-    select:  { id: true, description: true, amountCents: true, dueDate: true, status: true, paidAt: true, paidCents: true, lastPaymentAt: true, boletoUrl: true, invoiceUrl: true, referenceMonth: true },
+    select:  { id: true, description: true, amountCents: true, dueDate: true, status: true, paidAt: true, paidCents: true, lastPaymentAt: true, boletoUrl: true, invoiceUrl: true, referenceMonth: true, issuedAt: true, nfseNumber: true, nfseIssuedAt: true, nfseFileKey: true },
+  });
+  // Envios de cada fatura (o histórico é: aberta → nota → enviada → paga).
+  const events = await prisma.financeLog.findMany({
+    where:   { clientCompanyId: companyId, entity: "COBRANCA", action: { in: [...HISTORY_LOG_ACTIONS] } },
+    select:  { entityId: true, action: true, createdAt: true, meta: true },
+    orderBy: { createdAt: "asc" },
   });
 
   const now = new Date();
@@ -41,6 +48,7 @@ export default async function FinanceiroPage() {
   function Row({ v }: { v: (typeof invoices)[number] }) {
     const overdueRow = v.status === "ABERTO" && isOverdueByDay(v.dueDate, now); // vence hoje ainda não é atraso
     const pill = v.status === "PAGO" ? { l: "Pago", t: "ok" } : overdueRow ? { l: "Atrasado", t: "late" } : (v.paidCents ?? 0) > 0 ? { l: "Pago em parte", t: "open" } : { l: "Em aberto", t: "open" };
+    const hist = invoiceHistory(v, events.filter((e) => e.entityId === v.id));
     return (
       <div className={`frow ${pill.t}`}>
         <span className="fbar" />
@@ -49,7 +57,7 @@ export default async function FinanceiroPage() {
           <div className="fdesc">{clientInvoiceLabel(v.description)}</div>
           <div className="fmeta">
             {v.status === "PAGO" && v.paidAt ? (
-              <>Recebido em {fmtD(new Date(v.paidAt))}</>
+              <>Vencimento {fmtD(new Date(v.dueDate))} · recebido em {fmtD(new Date(v.paidAt))}</>
             ) : (
               <>
                 Vencimento {fmtD(new Date(v.dueDate))}
@@ -63,8 +71,14 @@ export default async function FinanceiroPage() {
         <span className={`fpill ${pill.t}`}>{pill.l}</span>
         <div className="fact">
           {v.status !== "PAGO" && v.boletoUrl && <a href={v.boletoUrl} target="_blank" rel="noreferrer" className="fbtn">Pagar boleto</a>}
-          {v.invoiceUrl && <a href={v.invoiceUrl} target="_blank" rel="noreferrer" className="flk">Nota fiscal</a>}
+          {(v.nfseFileKey || v.invoiceUrl) && <a href={v.nfseFileKey ? `/api/empresas/${companyId}/financeiro/${v.id}/nota` : v.invoiceUrl!} target="_blank" rel="noreferrer" className="flk">Nota fiscal</a>}
         </div>
+        {hist.length > 0 && (
+          <details className="fhist" open={v.status !== "PAGO"}>
+            <summary>Histórico</summary>
+            <ol>{hist.map((h, n) => <li key={n} className={h.kind === "PAGA" ? "ok" : undefined}>{h.text}</li>)}</ol>
+          </details>
+        )}
       </div>
     );
   }
@@ -137,7 +151,7 @@ const CSS = `
 .fsh h2{margin:0;font-size:16px;font-weight:740}
 .fsh .fc{font-size:11px;font-weight:700;color:var(--ink3);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:99px;padding:1px 9px}
 .flist{display:flex;flex-direction:column;gap:10px}
-.frow{position:relative;display:flex;align-items:center;gap:14px;padding:15px 16px 15px 18px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line)}
+.frow{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:15px 16px 15px 18px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line)}
 .frow .fbar{position:absolute;left:0;top:0;bottom:0;width:4px}
 .frow.open .fbar{background:var(--warn)} .frow.late .fbar{background:var(--late)} .frow.ok .fbar{background:var(--ok)}
 .frow.late{border-color:rgba(248,113,113,.28)}
@@ -153,5 +167,11 @@ const CSS = `
 .fbtn{font-size:12.5px;font-weight:660;color:#fff;text-decoration:none;white-space:nowrap;padding:8px 14px;border-radius:9px;background:#D6157A;box-shadow:0 8px 20px -10px rgba(110,134,255,.7)}
 .flk{font-size:12.5px;font-weight:650;color:#AFC0FF;text-decoration:none;white-space:nowrap}
 .fempty{color:var(--ink3);font-size:14px;padding:22px;border:1px dashed var(--line2);border-radius:14px;text-align:center}
-@media (max-width:560px){.frow{flex-wrap:wrap}.fval{min-width:0}.fact{width:100%}}
+.fmid{flex-basis:200px}
+.fhist{width:100%;font-size:12px;color:var(--ink2);border-top:1px solid var(--line);padding-top:10px}
+.fhist summary{cursor:pointer;font-weight:650;color:var(--ink3);width:max-content}
+.fhist ol{list-style:none;margin:8px 0 0;padding:0 0 0 12px;border-left:2px solid var(--line2);display:flex;flex-direction:column;gap:5px}
+.fhist li{overflow-wrap:anywhere}
+.fhist li.ok{color:var(--ok)}
+@media (max-width:560px){.fval{min-width:0}.fact{width:100%}}
 `;

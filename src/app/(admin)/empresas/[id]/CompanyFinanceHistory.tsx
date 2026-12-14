@@ -25,6 +25,7 @@ const ACTION_LABEL: Record<string, { label: string; cls: string }> = {
   EXCLUIDO: { label: "excluído", cls: "text-red-400" },
   IGNORADO: { label: "ignorado no mês", cls: "text-slate-400" },
   IGNORADO_REVERTIDO: { label: "voltou pra fila", cls: "text-emerald-400" },
+  ENVIADO: { label: "enviada ao cliente", cls: "text-blue-400" },
   CONTRATO_ENVIADO: { label: "contrato enviado", cls: "text-blue-400" },
   ACEITE_REGISTRADO: { label: "aceite registrado", cls: "text-emerald-400" },
   ACEITE_REMOVIDO: { label: "aceite removido", cls: "text-red-400" },

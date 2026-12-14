@@ -119,14 +119,17 @@ const model = (rows: Row[]) => ({
     return { ...r };
   },
 });
+const emails: Row[] = []; // caixa de entrada da agência
 const fake: any = {
   company: model(companies),
   clientInvoice: model(invoices),
   clientInvoiceItem: model(items),
   clientService: model(services),
   billingSkip: model(skips),
-  financeLog: { create: async ({ data }: any) => { logs.push(data); return data; } },
+  financeLog: { findMany: async ({ where }: any) => logs.filter((l) => matchWhere(l, where)), create: async ({ data }: any) => { logs.push(data); return data; } },
   blingIntegration: model([integ]),
+  inboxEmail: { findMany: async ({ where }: any) => emails.filter((e) => e.fromEmail === where.fromEmail && !e.suspicious && e.sentAt >= where.sentAt.gte) },
+  emailAccount: { findMany: async () => [{ fromEmail: "financeiro@azz.com.br" }] },
   $executeRaw: async () => 0,
   $transaction: async (fn: any) => fn(fake),
 };
@@ -432,7 +435,7 @@ const check = (name: string, cond: boolean, extra?: any) => {
   );
   invoices.push(inv({ id: "f09", clientCompanyId: "F", description: "Site 9/12 (antiga)", amountCents: 210833, dueDate: D("2026-12-15"), referenceMonth: "2026-12", externalId: "BLING:5001" }));
   contas.push(
-    { id: 5000, situacao: 1, vencimento: "2026-12-24", valor: 145, contato: { id: "v1" }, historico: "Mensal dez", linkBoleto: "https://boleto/5000" },
+    { id: 5000, situacao: 1, vencimento: "2026-12-24", valor: 145, contato: { id: "v1" }, historico: "Mensal dez", dataEmissao: "2026-12-14", linkBoleto: "https://boleto/5000" },
     { id: 5001, situacao: 5, vencimento: "2026-12-17", valor: 2108.33, contato: { id: "f9" }, numeroDocumento: "OS2383" }, // substituída
     { id: 5002, situacao: 1, vencimento: "2026-12-17", valor: 2108.33, contato: { id: "f9" }, numeroDocumento: "001083", historico: "Site 9/12", linkBoleto: "https://boleto/5002" },
     { id: 5003, situacao: 1, vencimento: "2027-01-15", valor: 2108.33, contato: { id: "f9" }, numeroDocumento: "OS2384", historico: "Site 10/12" },
@@ -459,6 +462,65 @@ const check = (name: string, cond: boolean, extra?: any) => {
   notasExtra.push({ id: 90, situacao: 1, numero: "1090", valor: 145, dataEmissao: "2027-01-05", contato: { id: "v1" }, link: "https://nfse/1090" });
   await run();
   check("nota de janeiro vai pra janeiro", byExt(5006).invoiceUrl === "https://nfse/1090" && byExt(5000).invoiceUrl === "https://nfse/1082", byExt(5006));
+  check("emissão da conta entra na cobrança nova", byExt(5000).issuedAt?.toISOString().slice(0, 10) === "2026-12-14", byExt(5000));
+  contas.find((c) => c.id === 5003)!.dataEmissao = "2026-11-26";
+  await run();
+  check("emissão que faltava é completada na cobrança que já existia", byExt(5003).issuedAt?.toISOString().slice(0, 10) === "2026-11-26", byExt(5003));
+
+  // ── Histórico da fatura ──
+  const { invoiceHistory } = await import("../src/lib/invoice-history");
+  const { registerInvoiceSend } = await import("../src/lib/invoice-ops");
+  const v = byExt(5000);
+  const envio = { agencyId: "azz", invoiceId: v.id, channel: "EMAIL", to: "contas@v.com.br", at: new Date("2026-12-14T14:52:00Z"), actor: { name: "Claude" }, source: "teste" };
+  await registerInvoiceSend(envio);
+  const erro = async (o: any) => { try { await registerInvoiceSend({ ...envio, ...o }); return ""; } catch (e: any) { return e.message as string; } };
+  check("mesmo envio não duplica", (await erro({})).includes("já está no histórico"));
+  check("e-mail inválido é recusado", (await erro({ to: "fulano" })).includes("e-mail"));
+  check("cobrança cancelada não recebe envio", (await erro({ invoiceId: byExt(5001).id })).includes("cancelada"));
+  const hist = (o: Row = {}) => invoiceHistory({ ...v, ...o } as any, logs.filter((l) => l.entityId === v.id) as any).map((h) => h.text);
+  check("histórico: aberta, nota, enviada, paga, nessa ordem", JSON.stringify(hist({ status: "PAGO", paidAt: new Date("2026-12-24T00:00:00Z") })) === JSON.stringify([
+    "Aberta em 14/12/2026", "Nota fiscal nº 1082 emitida em 14/12/2026",
+    "Boleto e nota fiscal enviados por e-mail para contas@v.com.br em 14/12/2026", "Paga em 24/12/2026",
+  ]), hist({ status: "PAGO", paidAt: new Date("2026-12-24T00:00:00Z") }));
+  check("em aberto não mostra pagamento", hist().length === 3, hist());
+  check("sem data de emissão não inventa a abertura", !hist({ issuedAt: null })[0].startsWith("Aberta"));
+  // ── Link que abre sem login, PDF e envio pela cópia do e-mail ──
+  const CHAVE = "4".repeat(50);
+  contatos.push({ id: "h9", nome: "CLIENTE H", numeroDocumento: "780", situacao: "A" });
+  companies.push({ id: "H", name: "Cliente H", tradeName: null, parentCompanyId: "azz", document: "780", blingContactId: "h9" });
+  const antigo = `https://www.bling.com.br/relatorios/danfse.php?chaveAcesso=${CHAVE}`;
+  invoices.push(
+    inv({ id: "h1", clientCompanyId: "H", description: "Mensal H", amountCents: 7700, dueDate: D("2026-12-28"), externalId: "BLING:5010", invoiceUrl: antigo }),
+    inv({ id: "h2", clientCompanyId: "H", description: "À mão", amountCents: 8800, dueDate: D("2026-12-28"), externalId: "BLING:5011", invoiceUrl: "https://drive/nota-h2" }),
+  );
+  contas.push(
+    { id: 5010, situacao: 1, vencimento: "2026-12-28", valor: 77, contato: { id: "h9" }, numeroDocumento: "1100" },
+    { id: 5011, situacao: 1, vencimento: "2026-12-28", valor: 88, contato: { id: "h9" }, numeroDocumento: "1101" },
+  );
+  notasExtra.push(
+    { id: 100, situacao: 1, numero: "1100", valor: 77, dataEmissao: "2026-12-14", contato: { id: "h9" }, link: antigo },
+    { id: 101, situacao: 1, numero: "1101", valor: 88, dataEmissao: "2026-12-14", contato: { id: "h9" }, link: "https://nfse/1101" },
+  );
+  const pdf = (id: number) => [{ id: `a${id}`, filename: `danfse_${id}.pdf` }, { id: `b${id}`, filename: "boleto.pdf" }];
+  emails.push(
+    { id: "e1", fromEmail: "do-not-reply@bling.com.br", toEmail: "financeiro@azz.com.br", ccEmail: null, sentAt: new Date("2026-12-14T13:00:00Z"), attachments: pdf(100) },
+    { id: "e2", fromEmail: "do-not-reply@bling.com.br", toEmail: "contas@h.com.br", ccEmail: "financeiro@azz.com.br", sentAt: new Date("2026-12-14T14:07:00Z"), attachments: pdf(100) },
+    { id: "e3", fromEmail: "golpe@x.com", toEmail: "contas@h.com.br", ccEmail: null, sentAt: new Date("2026-12-14T15:00:00Z"), attachments: pdf(100) },
+  );
+  await run();
+  const h1 = () => byExt(5010);
+  const envios = (id: string) => logs.filter((l) => l.entityId === id && l.action === "ENVIADO");
+  check("link que pedia login vira consulta pública", h1().invoiceUrl === `https://www.nfse.gov.br/ConsultaPublica/?tpc=1&chave=${CHAVE}` && h1().nfseId === "100" && h1().nfseNumber === "1100", h1());
+  check("nota posta à mão não é trocada", byExt(5011).invoiceUrl === "https://drive/nota-h2" && !byExt(5011).nfseId, byExt(5011));
+  check("envio sai da cópia do e-mail; teste interno e remetente estranho não", envios("h1").length === 1 && envios("h1")[0].meta.para === "contas@h.com.br" && envios("h1")[0].meta.conteudo === "BOLETO_E_NOTA", envios("h1"));
+  await run();
+  check("rodar de novo não repete o envio", envios("h1").length === 1);
+  notasExtra.find((n) => n.id === 100)!.situacao = 3;
+  const mortaSo = await run();
+  check("nota cancelada sem outra no lugar vira aviso", JSON.stringify(mortaSo).includes("foi cancelada no Bling"));
+  notasExtra.push({ id: 102, situacao: 1, numero: "1102", valor: 77, dataEmissao: "2026-12-15", contato: { id: "h9" }, link: "https://nfse/1102" });
+  await run();
+  check("nota nova entra no lugar da cancelada", h1().invoiceUrl === "https://nfse/1102" && h1().nfseId === "102", h1());
   const nn = JSON.stringify(invoices);
   await run();
   check("repetir não muda as notas", JSON.stringify(invoices) === nn);

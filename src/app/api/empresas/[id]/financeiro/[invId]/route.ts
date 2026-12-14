@@ -60,6 +60,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   }
   if (body.boletoUrl !== undefined)  set("boletoUrl", body.boletoUrl ? String(body.boletoUrl).trim() : null, antes.boletoUrl);
   if (body.invoiceUrl !== undefined) set("invoiceUrl", body.invoiceUrl ? String(body.invoiceUrl).trim() : null, antes.invoiceUrl);
+  // Link da nota trocado à mão vale mais que a nota espelhada do Bling.
+  if ("invoiceUrl" in data) Object.assign(data, { nfseId: null, nfseNumber: null, nfseIssuedAt: null, nfseFileKey: null });
   if (body.externalId !== undefined) set("externalId", normalizeExternalId(body.externalId), antes.externalId);
   if (body.notes !== undefined)      set("notes", body.notes ? String(body.notes) : null, antes.notes);
 

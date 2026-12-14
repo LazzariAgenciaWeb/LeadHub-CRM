@@ -3,6 +3,7 @@ import { getEffectiveSession, isImpersonating } from "@/lib/effective-session";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { can, clientRecordAccess } from "@/lib/permissions";
+import { HISTORY_LOG_ACTIONS } from "@/lib/invoice-history";
 import { invoiceParts } from "@/lib/invoice-split";
 import { prisma } from "@/lib/prisma";
 import { gruposDoCliente } from "@/lib/client-report-send";
@@ -106,7 +107,7 @@ export default async function EmpresaDetailPage({
 
   // Serviços contratados + catálogo da agência (seletor) + financeiro do cliente.
   const catalogOwnerId = company.parentCompanyId ?? id;
-  const [contractedRaw, catalogRaw, invoicesRaw, financeLogsRaw] = await Promise.all([
+  const [contractedRaw, catalogRaw, invoicesRaw, financeLogsRaw, invoiceEventsRaw] = await Promise.all([
     !access.financeiro ? [] : prisma.clientService.findMany({
       where:   { clientCompanyId: id },
       orderBy: [{ order: "asc" }, { createdAt: "desc" }],
@@ -128,6 +129,12 @@ export default async function EmpresaDetailPage({
       orderBy: { createdAt: "desc" },
       take: 80,
     }),
+    // Envios de TODAS as cobranças: alimentam o histórico de cada uma.
+    !access.financeiro ? [] : prisma.financeLog.findMany({
+      where: { clientCompanyId: id, entity: "COBRANCA", action: { in: [...HISTORY_LOG_ACTIONS] } },
+      select: { entityId: true, action: true, createdAt: true, meta: true },
+      orderBy: { createdAt: "asc" },
+    }),
   ]);
   const contracted = contractedRaw.map((c) => ({
     id: c.id, serviceId: c.serviceId, serviceName: c.service?.name ?? null,
@@ -145,6 +152,8 @@ export default async function EmpresaDetailPage({
     description: v.description, referenceMonth: v.referenceMonth, amountCents: v.amountCents,
     dueDate: v.dueDate.toISOString(), status: v.status, paidAt: v.paidAt?.toISOString() ?? null,
     boletoUrl: v.boletoUrl, invoiceUrl: v.invoiceUrl, externalId: v.externalId, notes: v.notes,
+    issuedAt: v.issuedAt?.toISOString() ?? null, nfseNumber: v.nfseNumber, nfseIssuedAt: v.nfseIssuedAt?.toISOString() ?? null, hasNfsePdf: !!v.nfseFileKey, paidCents: v.paidCents, lastPaymentAt: v.lastPaymentAt?.toISOString() ?? null,
+    logs: invoiceEventsRaw.filter((l) => l.entityId === v.id).map((l) => ({ action: l.action, createdAt: l.createdAt.toISOString(), meta: l.meta as unknown })),
     parts: v.items.length > 0 ? invoiceParts(v).parts.map((p) => ({ label: p.label, amountCents: p.amountCents, receivedCents: p.receivedCents })) : [],
   }));
 
@@ -573,6 +582,7 @@ export default async function EmpresaDetailPage({
           contracted={contracted}
           catalog={catalogRaw}
           invoices={invoices}
+          clientEmail={company.email ?? null}
           access={access}
           billingNotes={access.financeiro ? ((company as any).billingNotes ?? null) : null}
           financeLogs={financeLogsRaw.map((l) => ({

@@ -3,13 +3,18 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { invoiceParts } from "@/lib/invoice-split";
-import { Plus, Trash2, Pencil, CheckCircle2, RotateCcw, Wallet, FileText, ExternalLink } from "lucide-react";
+import { invoiceHistory, type HistoryLog } from "@/lib/invoice-history";
+import { Plus, Trash2, Pencil, CheckCircle2, RotateCcw, Wallet, FileText, ExternalLink, Send } from "lucide-react";
 
 type Inv = {
   id: string; clientServiceId: string | null; serviceLabel: string | null;
   description: string; referenceMonth: string | null; amountCents: number;
   dueDate: string; status: string; paidAt: string | null;
   boletoUrl: string | null; invoiceUrl: string | null; externalId: string | null; notes: string | null;
+  nfseNumber: string | null; nfseIssuedAt: string | null; hasNfsePdf: boolean;
+  issuedAt: string | null; paidCents: number | null; lastPaymentAt: string | null;
+  /** Envios ao cliente — viram linhas do histórico da fatura. */
+  logs: HistoryLog[];
   /** Divisão por serviço — só em boleto que cobra vários. */
   parts: { label: string; amountCents: number; receivedCents: number }[];
 };
@@ -20,9 +25,9 @@ const dt = (s: string) => new Date(s).toLocaleDateString("pt-BR");
 const input = "w-full bg-[#161f30] border border-[#1e2d45] rounded-lg px-3 py-2 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500";
 
 export default function CompanyFinanceiro({
-  companyId, initial, services,
+  companyId, initial, services, clientEmail,
 }: {
-  companyId: string; initial: Inv[]; services: Svc[];
+  companyId: string; initial: Inv[]; services: Svc[]; clientEmail: string | null;
 }) {
   const router = useRouter();
   const [items, setItems] = useState<Inv[]>(initial);
@@ -41,6 +46,32 @@ export default function CompanyFinanceiro({
   const [fNota, setFNota] = useState("");
   const [fExt, setFExt] = useState("");
   const [fNotes, setFNotes] = useState("");
+
+  // Registrar envio (o envio é feito no Bling/WhatsApp; aqui só fica anotado)
+  const [sending, setSending] = useState<string | null>(null);
+  const [sCanal, setSCanal] = useState("EMAIL");
+  const [sPara, setSPara] = useState("");
+  const [sConteudo, setSConteudo] = useState("BOLETO_E_NOTA");
+  const [sEm, setSEm] = useState("");
+  const [sErr, setSErr] = useState("");
+  const [sSaving, setSSaving] = useState(false);
+
+  function openSend(it: Inv) {
+    setSending(it.id); setSErr(""); setSCanal("EMAIL"); setSPara(clientEmail ?? "");
+    setSConteudo(it.boletoUrl && !it.invoiceUrl && !it.hasNfsePdf ? "BOLETO" : "BOLETO_E_NOTA"); setSEm("");
+  }
+  async function saveSend(it: Inv) {
+    setSSaving(true); setSErr("");
+    const res = await fetch(`/api/empresas/${companyId}/financeiro/${it.id}/envio`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ canal: sCanal, para: sPara, conteudo: sConteudo, em: sEm ? new Date(sEm).toISOString() : null }),
+    });
+    const d = await res.json().catch(() => ({}));
+    setSSaving(false);
+    if (!res.ok) { setSErr(d.error ?? "Erro ao registrar"); return; }
+    setItems((prev) => prev.map((x) => x.id === it.id ? { ...x, logs: [...x.logs, d.log] } : x));
+    setSending(null); router.refresh();
+  }
 
   function openNew() {
     setEditing("new"); setErr("");
@@ -81,7 +112,7 @@ export default function CompanyFinanceiro({
     if (!res.ok) { const e = await res.json().catch(() => ({})); setErr(e.error ?? "Erro ao salvar"); return; }
     const d = await res.json();
     const norm = normalize(d);
-    setItems((prev) => isNew ? [norm, ...prev] : prev.map((x) => x.id === norm.id ? norm : x));
+    setItems((prev) => isNew ? [norm, ...prev] : prev.map((x) => x.id === norm.id ? { ...norm, logs: x.logs } : x));
     close(); router.refresh();
   }
 
@@ -91,6 +122,7 @@ export default function CompanyFinanceiro({
       description: d.description, referenceMonth: d.referenceMonth ?? null, amountCents: d.amountCents,
       dueDate: d.dueDate, status: d.status, paidAt: d.paidAt ?? null,
       boletoUrl: d.boletoUrl ?? null, invoiceUrl: d.invoiceUrl ?? null, externalId: d.externalId ?? null, notes: d.notes ?? null,
+      issuedAt: d.issuedAt ?? null, nfseNumber: d.nfseNumber ?? null, nfseIssuedAt: d.nfseIssuedAt ?? null, hasNfsePdf: !!d.nfseFileKey, paidCents: d.paidCents ?? null, lastPaymentAt: d.lastPaymentAt ?? null, logs: [],
       parts: d.items?.length ? invoiceParts(d).parts : [],
     };
   }
@@ -100,7 +132,7 @@ export default function CompanyFinanceiro({
       method: "PATCH", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status: paid ? "PAGO" : "ABERTO" }),
     });
-    if (res.ok) { const d = await res.json(); setItems((prev) => prev.map((x) => x.id === it.id ? normalize(d) : x)); router.refresh(); }
+    if (res.ok) { const d = await res.json(); setItems((prev) => prev.map((x) => x.id === it.id ? { ...normalize(d), logs: x.logs } : x)); router.refresh(); }
   }
 
   async function remove(it: Inv) {
@@ -213,6 +245,7 @@ export default function CompanyFinanceiro({
         <div className="space-y-2">
           {items.map((it) => {
             const st = statusOf(it);
+            const hist = invoiceHistory(it, it.logs);
             return (
               <div key={it.id} className="bg-[#0a0f1a] border border-[#1e2d45] rounded-lg p-3 flex items-start gap-3 group">
                 <div className="min-w-0 flex-1">
@@ -239,14 +272,47 @@ export default function CompanyFinanceiro({
                     <span>vence {dt(it.dueDate)}</span>
                     {it.paidAt && <span className="text-emerald-400">liquidado {dt(it.paidAt)}</span>}
                     {it.boletoUrl && <a href={it.boletoUrl} target="_blank" rel="noreferrer" className="text-indigo-400 hover:underline inline-flex items-center gap-1"><ExternalLink className="w-3 h-3" /> boleto</a>}
-                    {it.invoiceUrl && <a href={it.invoiceUrl} target="_blank" rel="noreferrer" className="text-indigo-400 hover:underline inline-flex items-center gap-1"><FileText className="w-3 h-3" /> NF</a>}
+                    {(it.hasNfsePdf || it.invoiceUrl) && <a href={it.hasNfsePdf ? `/api/empresas/${companyId}/financeiro/${it.id}/nota` : it.invoiceUrl!} target="_blank" rel="noreferrer" className="text-indigo-400 hover:underline inline-flex items-center gap-1"><FileText className="w-3 h-3" /> NF</a>}
                   </div>
+                  {hist.length > 0 && (
+                    <ol className="mt-2 space-y-0.5 border-l border-[#1e2d45] pl-2.5">
+                      {hist.map((h, n) => (
+                        <li key={n} className={`text-[11px] break-words ${h.kind === "PAGA" ? "text-emerald-400" : "text-slate-400"}`}>{h.text}</li>
+                      ))}
+                    </ol>
+                  )}
+                  {sending === it.id && (
+                    <div className="mt-2 p-3 rounded-lg border border-indigo-500/30 bg-[#0f1623] space-y-2">
+                      <p className="text-slate-400 text-xs">Anota um envio já feito. Não envia nada. O cliente vê esta linha no portal.</p>
+                      <div className="grid sm:grid-cols-2 gap-2">
+                        <select aria-label="Canal" value={sCanal} onChange={(e) => { setSCanal(e.target.value); setSPara(e.target.value === "EMAIL" ? clientEmail ?? "" : ""); }} className={input}>
+                          <option value="EMAIL">E-mail</option>
+                          <option value="WHATSAPP">WhatsApp</option>
+                        </select>
+                        <select aria-label="O que foi enviado" value={sConteudo} onChange={(e) => setSConteudo(e.target.value)} className={input}>
+                          <option value="BOLETO_E_NOTA">Boleto e nota</option>
+                          <option value="BOLETO">Só o boleto</option>
+                          <option value="NOTA">Só a nota</option>
+                        </select>
+                        <input aria-label="Para quem" value={sPara} onChange={(e) => setSPara(e.target.value)} placeholder={sCanal === "EMAIL" ? "email@cliente.com.br" : "(44) 99999-9999"} className={input} />
+                        <input aria-label="Quando (vazio = agora)" title="Vazio = agora" type="datetime-local" value={sEm} onChange={(e) => setSEm(e.target.value)} className={input} />
+                      </div>
+                      {sErr && <p className="text-red-400 text-xs">{sErr}</p>}
+                      <div className="flex gap-2">
+                        <button onClick={() => saveSend(it)} disabled={sSaving} className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white text-xs font-medium">{sSaving ? "Salvando…" : "Registrar envio"}</button>
+                        <button onClick={() => setSending(null)} className="px-3 py-1.5 rounded-lg bg-[#161f30] border border-[#1e2d45] text-slate-300 text-xs">Cancelar</button>
+                      </div>
+                    </div>
+                  )}
                 </div>
                 <div className="flex gap-1.5 items-center flex-none">
                   {it.status !== "PAGO" ? (
                     <button onClick={() => quickPay(it, true)} className="text-emerald-500 hover:text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity" title="Marcar pago (hoje)"><CheckCircle2 className="w-4 h-4" /></button>
                   ) : (
                     <button onClick={() => quickPay(it, false)} className="text-slate-500 hover:text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity" title="Reabrir"><RotateCcw className="w-4 h-4" /></button>
+                  )}
+                  {it.status !== "CANCELADO" && (
+                    <button onClick={() => openSend(it)} className="text-slate-500 hover:text-indigo-400 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity" title="Registrar envio ao cliente"><Send className="w-3.5 h-3.5" /></button>
                   )}
                   <button onClick={() => openEdit(it)} className="text-slate-500 hover:text-indigo-400 opacity-0 group-hover:opacity-100 transition-opacity" title="Editar"><Pencil className="w-3.5 h-3.5" /></button>
                   <button onClick={() => remove(it)} className="text-slate-500 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity" title="Excluir"><Trash2 className="w-3.5 h-3.5" /></button>

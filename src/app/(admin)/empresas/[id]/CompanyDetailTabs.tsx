@@ -122,6 +122,8 @@ interface Props {
   contracted: any[];
   catalog: { id: string; name: string }[];
   invoices: any[];
+  /** E-mail do cadastro: já vem preenchido ao registrar um envio. */
+  clientEmail?: string | null;
   financeLogs: FinanceLogItem[];
   billingNotes: string | null;
   /**
@@ -263,6 +265,7 @@ export default function CompanyDetailTabs({
   contracted,
   catalog,
   invoices,
+  clientEmail = null,
   financeLogs,
   billingNotes,
   isClientCompany = false,
@@ -424,6 +427,7 @@ export default function CompanyDetailTabs({
             <CompanyFinanceiro
               companyId={companyId}
               initial={invoices}
+              clientEmail={clientEmail}
               services={contracted.map((c: any) => ({ id: c.id, label: c.label }))}
             />
           </div>

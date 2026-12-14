@@ -150943,10 +150943,15 @@ export namespace Prisma {
     referenceMonth: string | null
     amountCents: number | null
     dueDate: Date | null
+    issuedAt: Date | null
     status: string | null
     paidAt: Date | null
     boletoUrl: string | null
     invoiceUrl: string | null
+    nfseId: string | null
+    nfseNumber: string | null
+    nfseIssuedAt: Date | null
+    nfseFileKey: string | null
     notes: string | null
     externalId: string | null
     provider: string | null
@@ -150972,10 +150977,15 @@ export namespace Prisma {
     referenceMonth: string | null
     amountCents: number | null
     dueDate: Date | null
+    issuedAt: Date | null
     status: string | null
     paidAt: Date | null
     boletoUrl: string | null
     invoiceUrl: string | null
+    nfseId: string | null
+    nfseNumber: string | null
+    nfseIssuedAt: Date | null
+    nfseFileKey: string | null
     notes: string | null
     externalId: string | null
     provider: string | null
@@ -151001,10 +151011,15 @@ export namespace Prisma {
     referenceMonth: number
     amountCents: number
     dueDate: number
+    issuedAt: number
     status: number
     paidAt: number
     boletoUrl: number
     invoiceUrl: number
+    nfseId: number
+    nfseNumber: number
+    nfseIssuedAt: number
+    nfseFileKey: number
     notes: number
     externalId: number
     provider: number
@@ -151046,10 +151061,15 @@ export namespace Prisma {
     referenceMonth?: true
     amountCents?: true
     dueDate?: true
+    issuedAt?: true
     status?: true
     paidAt?: true
     boletoUrl?: true
     invoiceUrl?: true
+    nfseId?: true
+    nfseNumber?: true
+    nfseIssuedAt?: true
+    nfseFileKey?: true
     notes?: true
     externalId?: true
     provider?: true
@@ -151075,10 +151095,15 @@ export namespace Prisma {
     referenceMonth?: true
     amountCents?: true
     dueDate?: true
+    issuedAt?: true
     status?: true
     paidAt?: true
     boletoUrl?: true
     invoiceUrl?: true
+    nfseId?: true
+    nfseNumber?: true
+    nfseIssuedAt?: true
+    nfseFileKey?: true
     notes?: true
     externalId?: true
     provider?: true
@@ -151104,10 +151129,15 @@ export namespace Prisma {
     referenceMonth?: true
     amountCents?: true
     dueDate?: true
+    issuedAt?: true
     status?: true
     paidAt?: true
     boletoUrl?: true
     invoiceUrl?: true
+    nfseId?: true
+    nfseNumber?: true
+    nfseIssuedAt?: true
+    nfseFileKey?: true
     notes?: true
     externalId?: true
     provider?: true
@@ -151220,10 +151250,15 @@ export namespace Prisma {
     referenceMonth: string | null
     amountCents: number
     dueDate: Date
+    issuedAt: Date | null
     status: string
     paidAt: Date | null
     boletoUrl: string | null
     invoiceUrl: string | null
+    nfseId: string | null
+    nfseNumber: string | null
+    nfseIssuedAt: Date | null
+    nfseFileKey: string | null
     notes: string | null
     externalId: string | null
     provider: string | null
@@ -151268,10 +151303,15 @@ export namespace Prisma {
     referenceMonth?: boolean
     amountCents?: boolean
     dueDate?: boolean
+    issuedAt?: boolean
     status?: boolean
     paidAt?: boolean
     boletoUrl?: boolean
     invoiceUrl?: boolean
+    nfseId?: boolean
+    nfseNumber?: boolean
+    nfseIssuedAt?: boolean
+    nfseFileKey?: boolean
     notes?: boolean
     externalId?: boolean
     provider?: boolean
@@ -151302,10 +151342,15 @@ export namespace Prisma {
     referenceMonth?: boolean
     amountCents?: boolean
     dueDate?: boolean
+    issuedAt?: boolean
     status?: boolean
     paidAt?: boolean
     boletoUrl?: boolean
     invoiceUrl?: boolean
+    nfseId?: boolean
+    nfseNumber?: boolean
+    nfseIssuedAt?: boolean
+    nfseFileKey?: boolean
     notes?: boolean
     externalId?: boolean
     provider?: boolean
@@ -151334,10 +151379,15 @@ export namespace Prisma {
     referenceMonth?: boolean
     amountCents?: boolean
     dueDate?: boolean
+    issuedAt?: boolean
     status?: boolean
     paidAt?: boolean
     boletoUrl?: boolean
     invoiceUrl?: boolean
+    nfseId?: boolean
+    nfseNumber?: boolean
+    nfseIssuedAt?: boolean
+    nfseFileKey?: boolean
     notes?: boolean
     externalId?: boolean
     provider?: boolean
@@ -151384,10 +151434,15 @@ export namespace Prisma {
       referenceMonth: string | null
       amountCents: number
       dueDate: Date
+      issuedAt: Date | null
       status: string
       paidAt: Date | null
       boletoUrl: string | null
       invoiceUrl: string | null
+      nfseId: string | null
+      nfseNumber: string | null
+      nfseIssuedAt: Date | null
+      nfseFileKey: string | null
       notes: string | null
       externalId: string | null
       provider: string | null
@@ -151807,10 +151862,15 @@ export namespace Prisma {
     readonly referenceMonth: FieldRef<"ClientInvoice", 'String'>
     readonly amountCents: FieldRef<"ClientInvoice", 'Int'>
     readonly dueDate: FieldRef<"ClientInvoice", 'DateTime'>
+    readonly issuedAt: FieldRef<"ClientInvoice", 'DateTime'>
     readonly status: FieldRef<"ClientInvoice", 'String'>
     readonly paidAt: FieldRef<"ClientInvoice", 'DateTime'>
     readonly boletoUrl: FieldRef<"ClientInvoice", 'String'>
     readonly invoiceUrl: FieldRef<"ClientInvoice", 'String'>
+    readonly nfseId: FieldRef<"ClientInvoice", 'String'>
+    readonly nfseNumber: FieldRef<"ClientInvoice", 'String'>
+    readonly nfseIssuedAt: FieldRef<"ClientInvoice", 'DateTime'>
+    readonly nfseFileKey: FieldRef<"ClientInvoice", 'String'>
     readonly notes: FieldRef<"ClientInvoice", 'String'>
     readonly externalId: FieldRef<"ClientInvoice", 'String'>
     readonly provider: FieldRef<"ClientInvoice", 'String'>
@@ -189172,10 +189232,15 @@ export namespace Prisma {
     referenceMonth: 'referenceMonth',
     amountCents: 'amountCents',
     dueDate: 'dueDate',
+    issuedAt: 'issuedAt',
     status: 'status',
     paidAt: 'paidAt',
     boletoUrl: 'boletoUrl',
     invoiceUrl: 'invoiceUrl',
+    nfseId: 'nfseId',
+    nfseNumber: 'nfseNumber',
+    nfseIssuedAt: 'nfseIssuedAt',
+    nfseFileKey: 'nfseFileKey',
     notes: 'notes',
     externalId: 'externalId',
     provider: 'provider',
@@ -203453,10 +203518,15 @@ export namespace Prisma {
     referenceMonth?: StringNullableFilter<"ClientInvoice"> | string | null
     amountCents?: IntFilter<"ClientInvoice"> | number
     dueDate?: DateTimeFilter<"ClientInvoice"> | Date | string
+    issuedAt?: DateTimeNullableFilter<"ClientInvoice"> | Date | string | null
     status?: StringFilter<"ClientInvoice"> | string
     paidAt?: DateTimeNullableFilter<"ClientInvoice"> | Date | string | null
     boletoUrl?: StringNullableFilter<"ClientInvoice"> | string | null
     invoiceUrl?: StringNullableFilter<"ClientInvoice"> | string | null
+    nfseId?: StringNullableFilter<"ClientInvoice"> | string | null
+    nfseNumber?: StringNullableFilter<"ClientInvoice"> | string | null
+    nfseIssuedAt?: DateTimeNullableFilter<"ClientInvoice"> | Date | string | null
+    nfseFileKey?: StringNullableFilter<"ClientInvoice"> | string | null
     notes?: StringNullableFilter<"ClientInvoice"> | string | null
     externalId?: StringNullableFilter<"ClientInvoice"> | string | null
     provider?: StringNullableFilter<"ClientInvoice"> | string | null
@@ -203486,10 +203556,15 @@ export namespace Prisma {
     referenceMonth?: SortOrderInput | SortOrder
     amountCents?: SortOrder
     dueDate?: SortOrder
+    issuedAt?: SortOrderInput | SortOrder
     status?: SortOrder
     paidAt?: SortOrderInput | SortOrder
     boletoUrl?: SortOrderInput | SortOrder
     invoiceUrl?: SortOrderInput | SortOrder
+    nfseId?: SortOrderInput | SortOrder
+    nfseNumber?: SortOrderInput | SortOrder
+    nfseIssuedAt?: SortOrderInput | SortOrder
+    nfseFileKey?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
     externalId?: SortOrderInput | SortOrder
     provider?: SortOrderInput | SortOrder
@@ -203522,10 +203597,15 @@ export namespace Prisma {
     referenceMonth?: StringNullableFilter<"ClientInvoice"> | string | null
     amountCents?: IntFilter<"ClientInvoice"> | number
     dueDate?: DateTimeFilter<"ClientInvoice"> | Date | string
+    issuedAt?: DateTimeNullableFilter<"ClientInvoice"> | Date | string | null
     status?: StringFilter<"ClientInvoice"> | string
     paidAt?: DateTimeNullableFilter<"ClientInvoice"> | Date | string | null
     boletoUrl?: StringNullableFilter<"ClientInvoice"> | string | null
     invoiceUrl?: StringNullableFilter<"ClientInvoice"> | string | null
+    nfseId?: StringNullableFilter<"ClientInvoice"> | string | null
+    nfseNumber?: StringNullableFilter<"ClientInvoice"> | string | null
+    nfseIssuedAt?: DateTimeNullableFilter<"ClientInvoice"> | Date | string | null
+    nfseFileKey?: StringNullableFilter<"ClientInvoice"> | string | null
     notes?: StringNullableFilter<"ClientInvoice"> | string | null
     externalId?: StringNullableFilter<"ClientInvoice"> | string | null
     provider?: StringNullableFilter<"ClientInvoice"> | string | null
@@ -203555,10 +203635,15 @@ export namespace Prisma {
     referenceMonth?: SortOrderInput | SortOrder
     amountCents?: SortOrder
     dueDate?: SortOrder
+    issuedAt?: SortOrderInput | SortOrder
     status?: SortOrder
     paidAt?: SortOrderInput | SortOrder
     boletoUrl?: SortOrderInput | SortOrder
     invoiceUrl?: SortOrderInput | SortOrder
+    nfseId?: SortOrderInput | SortOrder
+    nfseNumber?: SortOrderInput | SortOrder
+    nfseIssuedAt?: SortOrderInput | SortOrder
+    nfseFileKey?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
     externalId?: SortOrderInput | SortOrder
     provider?: SortOrderInput | SortOrder
@@ -203592,10 +203677,15 @@ export namespace Prisma {
     referenceMonth?: StringNullableWithAggregatesFilter<"ClientInvoice"> | string | null
     amountCents?: IntWithAggregatesFilter<"ClientInvoice"> | number
     dueDate?: DateTimeWithAggregatesFilter<"ClientInvoice"> | Date | string
+    issuedAt?: DateTimeNullableWithAggregatesFilter<"ClientInvoice"> | Date | string | null
     status?: StringWithAggregatesFilter<"ClientInvoice"> | string
     paidAt?: DateTimeNullableWithAggregatesFilter<"ClientInvoice"> | Date | string | null
     boletoUrl?: StringNullableWithAggregatesFilter<"ClientInvoice"> | string | null
     invoiceUrl?: StringNullableWithAggregatesFilter<"ClientInvoice"> | string | null
+    nfseId?: StringNullableWithAggregatesFilter<"ClientInvoice"> | string | null
+    nfseNumber?: StringNullableWithAggregatesFilter<"ClientInvoice"> | string | null
+    nfseIssuedAt?: DateTimeNullableWithAggregatesFilter<"ClientInvoice"> | Date | string | null
+    nfseFileKey?: StringNullableWithAggregatesFilter<"ClientInvoice"> | string | null
     notes?: StringNullableWithAggregatesFilter<"ClientInvoice"> | string | null
     externalId?: StringNullableWithAggregatesFilter<"ClientInvoice"> | string | null
     provider?: StringNullableWithAggregatesFilter<"ClientInvoice"> | string | null
@@ -221101,10 +221191,15 @@ export namespace Prisma {
     referenceMonth?: string | null
     amountCents: number
     dueDate: Date | string
+    issuedAt?: Date | string | null
     status?: string
     paidAt?: Date | string | null
     boletoUrl?: string | null
     invoiceUrl?: string | null
+    nfseId?: string | null
+    nfseNumber?: string | null
+    nfseIssuedAt?: Date | string | null
+    nfseFileKey?: string | null
     notes?: string | null
     externalId?: string | null
     provider?: string | null
@@ -221133,10 +221228,15 @@ export namespace Prisma {
     referenceMonth?: string | null
     amountCents: number
     dueDate: Date | string
+    issuedAt?: Date | string | null
     status?: string
     paidAt?: Date | string | null
     boletoUrl?: string | null
     invoiceUrl?: string | null
+    nfseId?: string | null
+    nfseNumber?: string | null
+    nfseIssuedAt?: Date | string | null
+    nfseFileKey?: string | null
     notes?: string | null
     externalId?: string | null
     provider?: string | null
@@ -221161,10 +221261,15 @@ export namespace Prisma {
     referenceMonth?: NullableStringFieldUpdateOperationsInput | string | null
     amountCents?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     boletoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseId?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nfseFileKey?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -221193,10 +221298,15 @@ export namespace Prisma {
     referenceMonth?: NullableStringFieldUpdateOperationsInput | string | null
     amountCents?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     boletoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseId?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nfseFileKey?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -221223,10 +221333,15 @@ export namespace Prisma {
     referenceMonth?: string | null
     amountCents: number
     dueDate: Date | string
+    issuedAt?: Date | string | null
     status?: string
     paidAt?: Date | string | null
     boletoUrl?: string | null
     invoiceUrl?: string | null
+    nfseId?: string | null
+    nfseNumber?: string | null
+    nfseIssuedAt?: Date | string | null
+    nfseFileKey?: string | null
     notes?: string | null
     externalId?: string | null
     provider?: string | null
@@ -221250,10 +221365,15 @@ export namespace Prisma {
     referenceMonth?: NullableStringFieldUpdateOperationsInput | string | null
     amountCents?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     boletoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseId?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nfseFileKey?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -221278,10 +221398,15 @@ export namespace Prisma {
     referenceMonth?: NullableStringFieldUpdateOperationsInput | string | null
     amountCents?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     boletoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseId?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nfseFileKey?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -234347,10 +234472,15 @@ export namespace Prisma {
     referenceMonth?: SortOrder
     amountCents?: SortOrder
     dueDate?: SortOrder
+    issuedAt?: SortOrder
     status?: SortOrder
     paidAt?: SortOrder
     boletoUrl?: SortOrder
     invoiceUrl?: SortOrder
+    nfseId?: SortOrder
+    nfseNumber?: SortOrder
+    nfseIssuedAt?: SortOrder
+    nfseFileKey?: SortOrder
     notes?: SortOrder
     externalId?: SortOrder
     provider?: SortOrder
@@ -234383,10 +234513,15 @@ export namespace Prisma {
     referenceMonth?: SortOrder
     amountCents?: SortOrder
     dueDate?: SortOrder
+    issuedAt?: SortOrder
     status?: SortOrder
     paidAt?: SortOrder
     boletoUrl?: SortOrder
     invoiceUrl?: SortOrder
+    nfseId?: SortOrder
+    nfseNumber?: SortOrder
+    nfseIssuedAt?: SortOrder
+    nfseFileKey?: SortOrder
     notes?: SortOrder
     externalId?: SortOrder
     provider?: SortOrder
@@ -234412,10 +234547,15 @@ export namespace Prisma {
     referenceMonth?: SortOrder
     amountCents?: SortOrder
     dueDate?: SortOrder
+    issuedAt?: SortOrder
     status?: SortOrder
     paidAt?: SortOrder
     boletoUrl?: SortOrder
     invoiceUrl?: SortOrder
+    nfseId?: SortOrder
+    nfseNumber?: SortOrder
+    nfseIssuedAt?: SortOrder
+    nfseFileKey?: SortOrder
     notes?: SortOrder
     externalId?: SortOrder
     provider?: SortOrder
@@ -261441,10 +261581,15 @@ export namespace Prisma {
     referenceMonth?: string | null
     amountCents: number
     dueDate: Date | string
+    issuedAt?: Date | string | null
     status?: string
     paidAt?: Date | string | null
     boletoUrl?: string | null
     invoiceUrl?: string | null
+    nfseId?: string | null
+    nfseNumber?: string | null
+    nfseIssuedAt?: Date | string | null
+    nfseFileKey?: string | null
     notes?: string | null
     externalId?: string | null
     provider?: string | null
@@ -261471,10 +261616,15 @@ export namespace Prisma {
     referenceMonth?: string | null
     amountCents: number
     dueDate: Date | string
+    issuedAt?: Date | string | null
     status?: string
     paidAt?: Date | string | null
     boletoUrl?: string | null
     invoiceUrl?: string | null
+    nfseId?: string | null
+    nfseNumber?: string | null
+    nfseIssuedAt?: Date | string | null
+    nfseFileKey?: string | null
     notes?: string | null
     externalId?: string | null
     provider?: string | null
@@ -265771,10 +265921,15 @@ export namespace Prisma {
     referenceMonth?: StringNullableFilter<"ClientInvoice"> | string | null
     amountCents?: IntFilter<"ClientInvoice"> | number
     dueDate?: DateTimeFilter<"ClientInvoice"> | Date | string
+    issuedAt?: DateTimeNullableFilter<"ClientInvoice"> | Date | string | null
     status?: StringFilter<"ClientInvoice"> | string
     paidAt?: DateTimeNullableFilter<"ClientInvoice"> | Date | string | null
     boletoUrl?: StringNullableFilter<"ClientInvoice"> | string | null
     invoiceUrl?: StringNullableFilter<"ClientInvoice"> | string | null
+    nfseId?: StringNullableFilter<"ClientInvoice"> | string | null
+    nfseNumber?: StringNullableFilter<"ClientInvoice"> | string | null
+    nfseIssuedAt?: DateTimeNullableFilter<"ClientInvoice"> | Date | string | null
+    nfseFileKey?: StringNullableFilter<"ClientInvoice"> | string | null
     notes?: StringNullableFilter<"ClientInvoice"> | string | null
     externalId?: StringNullableFilter<"ClientInvoice"> | string | null
     provider?: StringNullableFilter<"ClientInvoice"> | string | null
@@ -340793,10 +340948,15 @@ export namespace Prisma {
     referenceMonth?: string | null
     amountCents: number
     dueDate: Date | string
+    issuedAt?: Date | string | null
     status?: string
     paidAt?: Date | string | null
     boletoUrl?: string | null
     invoiceUrl?: string | null
+    nfseId?: string | null
+    nfseNumber?: string | null
+    nfseIssuedAt?: Date | string | null
+    nfseFileKey?: string | null
     notes?: string | null
     externalId?: string | null
     provider?: string | null
@@ -340823,10 +340983,15 @@ export namespace Prisma {
     referenceMonth?: string | null
     amountCents: number
     dueDate: Date | string
+    issuedAt?: Date | string | null
     status?: string
     paidAt?: Date | string | null
     boletoUrl?: string | null
     invoiceUrl?: string | null
+    nfseId?: string | null
+    nfseNumber?: string | null
+    nfseIssuedAt?: Date | string | null
+    nfseFileKey?: string | null
     notes?: string | null
     externalId?: string | null
     provider?: string | null
@@ -342662,10 +342827,15 @@ export namespace Prisma {
     referenceMonth?: string | null
     amountCents: number
     dueDate: Date | string
+    issuedAt?: Date | string | null
     status?: string
     paidAt?: Date | string | null
     boletoUrl?: string | null
     invoiceUrl?: string | null
+    nfseId?: string | null
+    nfseNumber?: string | null
+    nfseIssuedAt?: Date | string | null
+    nfseFileKey?: string | null
     notes?: string | null
     externalId?: string | null
     provider?: string | null
@@ -342693,10 +342863,15 @@ export namespace Prisma {
     referenceMonth?: string | null
     amountCents: number
     dueDate: Date | string
+    issuedAt?: Date | string | null
     status?: string
     paidAt?: Date | string | null
     boletoUrl?: string | null
     invoiceUrl?: string | null
+    nfseId?: string | null
+    nfseNumber?: string | null
+    nfseIssuedAt?: Date | string | null
+    nfseFileKey?: string | null
     notes?: string | null
     externalId?: string | null
     provider?: string | null
@@ -342801,10 +342976,15 @@ export namespace Prisma {
     referenceMonth?: NullableStringFieldUpdateOperationsInput | string | null
     amountCents?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     boletoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseId?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nfseFileKey?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -342832,10 +343012,15 @@ export namespace Prisma {
     referenceMonth?: NullableStringFieldUpdateOperationsInput | string | null
     amountCents?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     boletoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseId?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nfseFileKey?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -343814,10 +343999,15 @@ export namespace Prisma {
     referenceMonth?: string | null
     amountCents: number
     dueDate: Date | string
+    issuedAt?: Date | string | null
     status?: string
     paidAt?: Date | string | null
     boletoUrl?: string | null
     invoiceUrl?: string | null
+    nfseId?: string | null
+    nfseNumber?: string | null
+    nfseIssuedAt?: Date | string | null
+    nfseFileKey?: string | null
     notes?: string | null
     externalId?: string | null
     provider?: string | null
@@ -343845,10 +344035,15 @@ export namespace Prisma {
     referenceMonth?: string | null
     amountCents: number
     dueDate: Date | string
+    issuedAt?: Date | string | null
     status?: string
     paidAt?: Date | string | null
     boletoUrl?: string | null
     invoiceUrl?: string | null
+    nfseId?: string | null
+    nfseNumber?: string | null
+    nfseIssuedAt?: Date | string | null
+    nfseFileKey?: string | null
     notes?: string | null
     externalId?: string | null
     provider?: string | null
@@ -365827,10 +366022,15 @@ export namespace Prisma {
     referenceMonth?: string | null
     amountCents: number
     dueDate: Date | string
+    issuedAt?: Date | string | null
     status?: string
     paidAt?: Date | string | null
     boletoUrl?: string | null
     invoiceUrl?: string | null
+    nfseId?: string | null
+    nfseNumber?: string | null
+    nfseIssuedAt?: Date | string | null
+    nfseFileKey?: string | null
     notes?: string | null
     externalId?: string | null
     provider?: string | null
@@ -369164,10 +369364,15 @@ export namespace Prisma {
     referenceMonth?: NullableStringFieldUpdateOperationsInput | string | null
     amountCents?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     boletoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseId?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nfseFileKey?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -369194,10 +369399,15 @@ export namespace Prisma {
     referenceMonth?: NullableStringFieldUpdateOperationsInput | string | null
     amountCents?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     boletoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseId?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nfseFileKey?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -369223,10 +369433,15 @@ export namespace Prisma {
     referenceMonth?: NullableStringFieldUpdateOperationsInput | string | null
     amountCents?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     boletoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseId?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nfseFileKey?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -379571,10 +379786,15 @@ export namespace Prisma {
     referenceMonth?: string | null
     amountCents: number
     dueDate: Date | string
+    issuedAt?: Date | string | null
     status?: string
     paidAt?: Date | string | null
     boletoUrl?: string | null
     invoiceUrl?: string | null
+    nfseId?: string | null
+    nfseNumber?: string | null
+    nfseIssuedAt?: Date | string | null
+    nfseFileKey?: string | null
     notes?: string | null
     externalId?: string | null
     provider?: string | null
@@ -379631,10 +379851,15 @@ export namespace Prisma {
     referenceMonth?: NullableStringFieldUpdateOperationsInput | string | null
     amountCents?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     boletoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseId?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nfseFileKey?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -379661,10 +379886,15 @@ export namespace Prisma {
     referenceMonth?: NullableStringFieldUpdateOperationsInput | string | null
     amountCents?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     boletoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseId?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nfseFileKey?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -379690,10 +379920,15 @@ export namespace Prisma {
     referenceMonth?: NullableStringFieldUpdateOperationsInput | string | null
     amountCents?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     boletoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseId?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nfseFileKey?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -379889,10 +380124,15 @@ export namespace Prisma {
     referenceMonth?: string | null
     amountCents: number
     dueDate: Date | string
+    issuedAt?: Date | string | null
     status?: string
     paidAt?: Date | string | null
     boletoUrl?: string | null
     invoiceUrl?: string | null
+    nfseId?: string | null
+    nfseNumber?: string | null
+    nfseIssuedAt?: Date | string | null
+    nfseFileKey?: string | null
     notes?: string | null
     externalId?: string | null
     provider?: string | null
@@ -380010,10 +380250,15 @@ export namespace Prisma {
     referenceMonth?: NullableStringFieldUpdateOperationsInput | string | null
     amountCents?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     boletoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseId?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nfseFileKey?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -380041,10 +380286,15 @@ export namespace Prisma {
     referenceMonth?: NullableStringFieldUpdateOperationsInput | string | null
     amountCents?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     boletoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseId?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nfseFileKey?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -380070,10 +380320,15 @@ export namespace Prisma {
     referenceMonth?: NullableStringFieldUpdateOperationsInput | string | null
     amountCents?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     boletoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     invoiceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseId?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    nfseIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nfseFileKey?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     externalId?: NullableStringFieldUpdateOperationsInput | string | null
     provider?: NullableStringFieldUpdateOperationsInput | string | null

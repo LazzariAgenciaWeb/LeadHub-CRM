@@ -4693,7 +4693,7 @@ model FinanceLog {
   clientCompanyId String? // cliente afetado
   entity          String // "CONTRATO" | "COBRANCA"
   entityId        String?
-  action          String // CRIADO | ALTERADO | ENCERRADO | REABERTO | FATURADO | PAGO | PAGAMENTO_PARCIAL | ESTORNADO | CANCELADO | EXCLUIDO | IGNORADO | IGNORADO_REVERTIDO
+  action          String // CRIADO | ALTERADO | ENCERRADO | REABERTO | FATURADO | PAGO | PAGAMENTO_PARCIAL | ESTORNADO | CANCELADO | EXCLUIDO | ENVIADO (boleto/nota ao cliente) | IGNORADO | IGNORADO_REVERTIDO
   description     String?  @db.Text // motivo/descritivo informado por quem fez
   meta            Json? // antes/depois, valores, competência
   userName        String?
@@ -4718,10 +4718,17 @@ model ClientInvoice {
   referenceMonth String? // competência "YYYY-MM"
   amountCents    Int // valor em centavos (evita Decimal na serialização)
   dueDate        DateTime // vencimento
+  issuedAt       DateTime? // emissão da conta no Bling ("Aberta em" no histórico). Nulo = não se sabe.
   status         String    @default("ABERTO") // ABERTO | PAGO | CANCELADO (atraso é derivado do vencimento)
   paidAt         DateTime? // data de liquidação (baixa)
   boletoUrl      String? // link/PDF do boleto ou linha digitável
   invoiceUrl     String? // link da nota fiscal (NF)
+  // NFS-e espelhada do Bling. nfseFileKey = PDF guardado no storage, tirado da
+  // cópia do e-mail que o Bling manda (o link do Bling exige login).
+  nfseId         String?
+  nfseNumber     String?
+  nfseIssuedAt   DateTime?
+  nfseFileKey    String?
   notes          String?   @db.Text
 
   // ID do título no sistema financeiro, no formato SISTEMA:número
@@ -4782,6 +4789,7 @@ model ClientInvoice {
   // não dá pra expressar índice parcial no schema Prisma.
   @@index([provider, externalId])
   @@index([externalId])
+  @@index([nfseId])
 }
 
 // Parte de uma cobrança que pertence a um serviço. Só existe em boleto com

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { SEND_CHANNELS, SEND_CONTENTS, historyDate } from "@/lib/invoice-history";
 import { logFinance } from "@/lib/finance-log";
 import { allocateCents, type SplitItem } from "@/lib/invoice-split";
 
@@ -553,4 +554,50 @@ export async function updateInvoice(input: UpdateInput) {
     receivedCents: rec,
     balanceCents: settles ? 0 : inv.status === "ABERTO" ? Math.max(0, newAmount - rec) : 0,
   };
+}
+
+/**
+ * Anota que o boleto/nota foi ENVIADO ao cliente (por onde, pra quem e quando).
+ * O envio em si é feito fora daqui (Bling, WhatsApp): isto só alimenta o
+ * histórico da fatura, que o cliente também vê no portal.
+ */
+export async function registerInvoiceSend(input: {
+  agencyId: string; invoiceId: string; channel: string; to: string; content?: string | null; at?: Date | null; actor: Actor; source: string;
+  /** E-mail da caixa do GoHub que prova o envio (evita anotar o mesmo duas vezes). */
+  emailId?: string;
+}) {
+  const inv = await load(input.agencyId, input.invoiceId);
+  if (inv.status === "CANCELADO") throw new InvoiceOpError("CANCELADA", `A cobrança "${inv.description}" está cancelada. Nada foi registrado.`);
+  const canal = String(input.channel ?? "").toUpperCase();
+  if (!Object.hasOwn(SEND_CHANNELS, canal)) throw new InvoiceOpError("INVALIDO", "Canal do envio: EMAIL ou WHATSAPP.");
+  const conteudo = String(input.content || "BOLETO_E_NOTA").toUpperCase();
+  if (!Object.hasOwn(SEND_CONTENTS, conteudo)) throw new InvoiceOpError("INVALIDO", "O que foi enviado: BOLETO_E_NOTA, BOLETO ou NOTA.");
+  const para = String(input.to ?? "").split(/[,;]/).map((x) => x.trim()).filter(Boolean);
+  const valido = canal === "EMAIL" ? (x: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x) : (x: string) => x.replace(/\D/g, "").length >= 10;
+  if (para.length === 0 || !para.every(valido)) {
+    throw new InvoiceOpError("INVALIDO", canal === "EMAIL" ? "Informe o e-mail de quem recebeu." : "Informe o número de WhatsApp com DDD.");
+  }
+  const em = input.at ?? new Date();
+  if (Number.isNaN(em.getTime()) || em.getTime() > Date.now() + 3600_000) throw new InvoiceOpError("INVALIDO", "Data do envio inválida.");
+
+  const meta = { descricao: inv.description, competencia: inv.referenceMonth, valorCents: inv.amountCents, canal, conteudo, para: para.join(", "), em: em.toISOString(), origem: input.source, ...(input.emailId && { emailId: input.emailId }) };
+  // Mesmo envio anotado duas vezes (clique duplo, rotina repetida) não duplica a linha.
+  const antes = await prisma.financeLog.findMany({
+    where: { companyId: input.agencyId, entity: "COBRANCA", entityId: inv.id, action: "ENVIADO" },
+    select: { meta: true },
+  });
+  const igual = antes.some(({ meta: m }) => {
+    const x = (m ?? {}) as Record<string, unknown>;
+    return x.canal === canal && x.conteudo === conteudo && x.para === meta.para && typeof x.em === "string" && historyDate(x.em) === historyDate(em);
+  });
+  if (igual) throw new InvoiceOpError("INVALIDO", "Esse envio já está no histórico desta cobrança.");
+
+  // Direto no banco (não logFinance): aqui o registro É a operação, falha tem que aparecer.
+  await prisma.financeLog.create({
+    data: {
+      companyId: input.agencyId, clientCompanyId: inv.clientCompanyId, entity: "COBRANCA", entityId: inv.id,
+      action: "ENVIADO", description: `${SEND_CONTENTS[conteudo as keyof typeof SEND_CONTENTS]} ${SEND_CHANNELS[canal as keyof typeof SEND_CHANNELS]} para ${meta.para}.`, meta, userName: input.actor.name,
+    },
+  });
+  return { invoiceId: inv.id, clientCompanyId: inv.clientCompanyId, clientName: inv.clientName, description: inv.description, canal, conteudo, para: meta.para, em: meta.em };
 }

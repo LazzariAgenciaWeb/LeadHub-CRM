@@ -336,6 +336,20 @@ export function blingUrl(link: string | null | undefined): string | null {
   return /^[a-z][a-z0-9+.-]*:/i.test(l) ? null : `https://www.bling.com.br/${l.replace(/^\/+/, "")}`;
 }
 
+/**
+ * Link da NFS-e que abre pra quem NÃO tem login no Bling. O que a API devolve
+ * (relatorios/danfse.php?chaveAcesso=…) cai na tela de login; com a mesma chave
+ * a consulta pública nacional mostra a nota pra qualquer um.
+ */
+export function notaPublicaUrl(link: string | null | undefined): string | null {
+  const url = blingUrl(link);
+  const chave = notaSoComLogin(url) ? /[?&]chaveAcesso=(\d{50})\b/.exec(url!)?.[1] : null;
+  return chave ? `https://www.nfse.gov.br/ConsultaPublica/?tpc=1&chave=${chave}` : url;
+}
+export function notaSoComLogin(url: string | null | undefined): boolean {
+  return /^https:\/\/www\.bling\.com\.br\/relatorios\/danfse\.php\?/.test(url ?? "");
+}
+
 /** Só dígitos de um CPF/CNPJ (chave de casamento). */
 export function onlyDigits(doc: string | null | undefined): string {
   return (doc ?? "").replace(/\D/g, "");

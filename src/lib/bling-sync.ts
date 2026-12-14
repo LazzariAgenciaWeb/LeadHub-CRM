@@ -50,6 +50,7 @@ import {
   InvoiceOpError,
   type Actor,
 } from "./invoice-ops";
+import { syncNotasDoEmail } from "./bling-nota-email";
 import { logFinance } from "./finance-log";
 import {
   SPLIT_SERVICE_SELECT, billingUnits, matchUnit, unitToInvoiceData,
@@ -59,6 +60,8 @@ import {
   BLING_SITUACAO,
   blingUrl,
   nfseValida,
+  notaPublicaUrl,
+  notaSoComLogin,
   createContato,
   getBordero,
   getContaReceber,
@@ -406,12 +409,14 @@ type InvRow = {
   description: string;
   amountCents: number;
   dueDate: Date;
+  issuedAt: Date | null;
   status: string;
   paidCents: number | null;
   paidAt: Date | null;
   externalId: string | null;
   boletoUrl: string | null;
   invoiceUrl: string | null;
+  nfseId: string | null;
   referenceMonth: string | null;
   saleId: string | null;
   clientServiceId: string | null;
@@ -434,6 +439,7 @@ export type FinanceAction =
       description: string;
       amountCents: number;
       dueDate: string;
+      issuedAt: string | null;
       boletoUrl: string | null;
       clientServiceId: string | null;
       /** Divisão por serviço quando o boleto cobra vários (clientServiceId nulo). */
@@ -485,7 +491,11 @@ export type FinanceAction =
       clientName: string;
       description: string;
       nfseNumero: string | null;
+      nfseId: string;
+      /** Emissão da nota (YYYY-MM-DD), pro histórico da fatura. */
+      emissao: string;
       url: string;
+      urlAntes: string | null;
     };
 
 /** Cobrança que pode receber uma NFS-e: já existe no GoHub ou nasce nesta rodada. */
@@ -497,6 +507,7 @@ type NotaAlvo = {
   amountCents: number;
   due: Date;
   url: string | null;
+  nfseId: string | null;
 };
 
 /** "001083" e "1083/1" → "1083" (o Bling põe a parcela depois da barra). */
@@ -514,6 +525,8 @@ export interface ReviewItem {
 export interface FinancePlan {
   cutoff: string;
   contasLidas: number;
+  /** Data de emissão que faltava em cobrança já espelhada (só alimenta o histórico). */
+  emissoes: { invoiceId: string; issuedAt: string }[];
   actions: FinanceAction[];
   review: ReviewItem[];
   semCliente: { blingContatoId: string; nome: string; contas: number; totalCents: number }[];
@@ -572,6 +585,7 @@ async function planFinanceiro(companyId: string, cutoff: Date, withSample: boole
   const plan: FinancePlan = {
     cutoff: cutoff.toISOString().slice(0, 10), // gravado em UTC: no fuso daqui viraria a véspera
     contasLidas: 0,
+    emissoes: [],
     actions: [],
     review: [],
     semCliente: [],
@@ -604,8 +618,8 @@ async function planFinanceiro(companyId: string, cutoff: Date, withSample: boole
       ],
     },
     select: {
-      id: true, clientCompanyId: true, description: true, amountCents: true, dueDate: true, status: true,
-      paidCents: true, paidAt: true, externalId: true, boletoUrl: true, invoiceUrl: true,
+      id: true, clientCompanyId: true, description: true, amountCents: true, dueDate: true, issuedAt: true, status: true,
+      paidCents: true, paidAt: true, externalId: true, boletoUrl: true, invoiceUrl: true, nfseId: true,
       referenceMonth: true, saleId: true, clientServiceId: true, items: { select: { clientServiceId: true, amountCents: true } },
     },
   });
@@ -775,18 +789,21 @@ async function planFinanceiro(companyId: string, cutoff: Date, withSample: boole
           review({ blingId, cliente: cName, motivo: `Conta ${SITUACAO_LABEL[sit]} no Bling, mas sem data/valor do recebimento legível — será criada em aberto.` });
         }
       }
+      const emissaoNova = parseBlingDate(conta.dataEmissao);
       const month = ymd(venc).slice(0, 7);
       const unit = matchUnit(unitsOf(client.id, month), valorCents, coveredServices(client.id, month));
       if (unit) setCover(client.id, month, ext, unit.serviceIds);
       else semServico.push({ blingId, clientId: client.id, month, valorCents, venc });
       plan.actions.push({
         kind: "CRIAR", blingId, clientCompanyId: client.id, clientName: cName, description,
-        amountCents: valorCents, dueDate: ymd(venc), boletoUrl: boleto,
+        amountCents: valorCents, dueDate: ymd(venc), issuedAt: emissaoNova ? ymd(emissaoNova) : null, boletoUrl: boleto,
         ...(unit ? unitToInvoiceData(unit) : { clientServiceId: null, items: [] }), thenPay,
       });
       continue;
     }
     claimed.add(inv.id);
+    const emissao = parseBlingDate(conta.dataEmissao);
+    if (emissao && !inv.issuedAt) plan.emissoes.push({ invoiceId: inv.id, issuedAt: ymd(emissao) });
 
     // ── Existe → comparar ──
     const gotReceived = receivedCents(inv);
@@ -934,13 +951,14 @@ async function planFinanceiro(companyId: string, cutoff: Date, withSample: boole
         amountCents: aj?.amountCents ?? i.amountCents,
         due: aj?.dueDate ? parseBlingDate(aj.dueDate)! : i.dueDate,
         url: i.invoiceUrl,
+        nfseId: i.nfseId ?? null,
       });
     }
     for (const a of plan.actions) {
       if (a.kind !== "CRIAR") continue;
       alvos.push({
         invoiceId: null, blingId: a.blingId, clientId: a.clientCompanyId, description: a.description,
-        amountCents: a.amountCents, due: parseBlingDate(a.dueDate)!, url: null,
+        amountCents: a.amountCents, due: parseBlingDate(a.dueDate)!, url: null, nfseId: null,
       });
     }
     const docDe = async (t: NotaAlvo): Promise<string> => {
@@ -963,6 +981,7 @@ async function planFinanceiro(companyId: string, cutoff: Date, withSample: boole
     });
     validas.sort((a, b) => a.emissao.getTime() - b.emissao.getTime() || Number(a.numero) - Number(b.numero));
     const usados = new Set<NotaAlvo>();
+    const notasMortas = new Set(notas.filter((nf) => !nfseValida(nf.situacao)).map((nf) => String(nf.id)));
 
     for (const { nf, client, valor, emissao, numero } of validas) {
       const cName = client.tradeName || client.name;
@@ -976,10 +995,10 @@ async function planFinanceiro(companyId: string, cutoff: Date, withSample: boole
       );
       if (perto.length === 0) continue;
 
-      // 1º o link que já está na cobrança; 2º o nº da nota na conta do Bling;
+      // 1º a nota (ou o link) que já está na cobrança; 2º o nº da nota na conta do Bling;
       // 3º o vencimento mais próximo da emissão, fora as contas de outra nota.
-      let url = blingUrl(nf.linkPDF || nf.link || nf.linkNFSe);
-      let alvo = url ? perto.find((t) => t.url === url) : undefined;
+      let url = notaPublicaUrl(nf.linkPDF || nf.link || nf.linkNFSe);
+      let alvo = perto.find((t) => t.nfseId === String(nf.id)) ?? (url ? perto.find((t) => notaPublicaUrl(t.url) === url) : undefined);
       if (!alvo) {
         const outras = new Set(validas.filter((v) => v.client.id === client.id && v.numero !== numero).map((v) => v.numero));
         const docs = new Map<NotaAlvo, string>();
@@ -1004,10 +1023,15 @@ async function planFinanceiro(companyId: string, cutoff: Date, withSample: boole
       }
       if (!alvo) continue;
       usados.add(alvo);
-      if (alvo.url) continue; // já tem nota (não troca a que alguém pôs à mão)
+      if (alvo.nfseId === String(nf.id)) continue; // já ligada
+      // Link que alguém pôs à mão fica. O que veio do Bling é completado, e o
+      // que só abria com login no Bling é trocado pelo público.
+      // Nota cancelada no Bling dá lugar à que foi emitida no lugar dela.
+      const trocavel = notaSoComLogin(alvo.url) || (!!alvo.nfseId && notasMortas.has(alvo.nfseId));
+      if (alvo.url && alvo.url !== url && !trocavel) continue;
       if (!url) {
         const det = await throttled(() => getNfse(companyId, nf.id));
-        url = blingUrl(det?.linkPDF || det?.link || det?.linkNFSe);
+        url = notaPublicaUrl(det?.linkPDF || det?.link || det?.linkNFSe);
       }
       if (!url) {
         review({ cliente: cName, motivo: `NFS-e ${nf.numero ?? "?"} veio do Bling sem link pra abrir. Anexe à mão na cobrança.` });
@@ -1015,8 +1039,13 @@ async function planFinanceiro(companyId: string, cutoff: Date, withSample: boole
       }
       plan.actions.push({
         kind: "NOTA", invoiceId: alvo.invoiceId, blingId: alvo.blingId, clientName: cName,
-        description: alvo.description, nfseNumero: nf.numero ?? null, url,
+        description: alvo.description, nfseId: String(nf.id), nfseNumero: numero || null, emissao: ymd(emissao), url, urlAntes: alvo.url,
       });
+    }
+    for (const t of alvos) {
+      if (t.nfseId && notasMortas.has(t.nfseId) && !usados.has(t)) {
+        review({ cliente: clientName(t.clientId), motivo: `A nota ligada a "${t.description}" (${brl(t.amountCents)}) foi cancelada no Bling, mas ainda aparece na cobrança. Confira se saiu outra no lugar.` });
+      }
     }
   } catch (e: any) {
     review({ motivo: `NFS-e não lida (${e?.message?.slice(0, 120) ?? "erro"}). Confira se o app do Bling tem permissão de Notas de Serviço.` });
@@ -1061,6 +1090,14 @@ async function executeFinance(companyId: string, plan: FinancePlan): Promise<Fin
     r.baixadas++;
   };
 
+  for (const e of plan.emissoes) {
+    try {
+      await prisma.clientInvoice.updateMany({ where: { id: e.invoiceId, issuedAt: null }, data: { issuedAt: parseBlingDate(e.issuedAt) } });
+    } catch (err: any) {
+      r.erros.push(`EMISSAO · ${e.invoiceId}: ${err?.message ?? "erro"}`.slice(0, 400));
+    }
+  }
+
   const criadas = new Map<string, string>(); // conta do Bling → cobrança criada agora
   for (const a of plan.actions) {
     try {
@@ -1089,6 +1126,7 @@ async function executeFinance(companyId: string, plan: FinancePlan): Promise<Fin
                 referenceMonth: a.dueDate.slice(0, 7),
                 amountCents: a.amountCents,
                 dueDate: due,
+                issuedAt: a.issuedAt ? parseBlingDate(a.issuedAt) : null,
                 status: "ABERTO",
                 boletoUrl: a.boletoUrl,
                 externalId: ext,
@@ -1148,10 +1186,13 @@ async function executeFinance(companyId: string, plan: FinancePlan): Promise<Fin
           break;
         }
         case "NOTA": {
-          // Só preenche se ainda estiver vazio (não troca nota que alguém pôs à mão).
+          // Só grava se o link ainda for o que o plano leu (não troca o que alguém pôs à mão).
           const invoiceId = a.invoiceId ?? (a.blingId ? criadas.get(a.blingId) : undefined);
           if (!invoiceId) break; // a criação falhou e já está nos erros
-          const u = await prisma.clientInvoice.updateMany({ where: { id: invoiceId, invoiceUrl: null }, data: { invoiceUrl: a.url } });
+          const u = await prisma.clientInvoice.updateMany({
+            where: { id: invoiceId, invoiceUrl: a.urlAntes },
+            data: { invoiceUrl: a.url, nfseId: a.nfseId, nfseNumber: a.nfseNumero, nfseIssuedAt: parseBlingDate(a.emissao), nfseFileKey: null },
+          });
           r.notas += u.count;
           break;
         }
@@ -1247,6 +1288,9 @@ export function runBlingSync(companyId: string, trigger: "manual" | "cron" = "ma
       if (cutoff) {
         fplan = await planFinanceiro(companyId, cutoff, false);
         financeiro = await executeFinance(companyId, fplan);
+        // PDF da nota e "enviada pra quem", pela cópia do e-mail do Bling. À parte:
+        // caixa de e-mail fora do ar não pode derrubar o espelho.
+        await syncNotasDoEmail(companyId, cutoff).catch((e) => console.error("[bling-sync] notas do e-mail:", e?.message ?? e));
       }
       const report: SyncReport = {
         ranAt: new Date().toISOString(),
