@@ -158,6 +158,7 @@ const contatos: Row[] = [
   { id: "f1", nome: "FORNECEDOR", numeroDocumento: "888", situacao: "A" },
 ];
 const calls: string[] = [];
+const notasExtra: Row[] = [];
 let contasFora = false; // simula o Bling recusando a listagem de contas
 const reqHeaders: Record<string, string>[] = [];
 (globalThis as any).fetch = async (url: string, init?: any) => {
@@ -185,7 +186,7 @@ const reqHeaders: Record<string, string>[] = [];
   if (m) return ok(contas.find((c) => String(c.id) === m![1]));
   m = /^\/borderos\/(\d+)$/.exec(p);
   if (m) return ok(borderos[m[1]]);
-  if (p === "/nfse") return ok([
+  if (p === "/nfse") return ok([...notasExtra,
     { id: 3, numero: "1098", situacao: 3, valor: 500, dataEmissao: "2026-12-01", contato: { id: "b1" }, linkPDF: "https://nfse/1098.pdf" }, // cancelada
     { id: 4, numero: "1099", situacao: 0, valor: 500, dataEmissao: "2026-12-01", contato: { id: "b1" }, linkPDF: "https://nfse/1099.pdf" }, // pendente
     { id: 5, situacao: 1, numero: "1100", valor: 500, dataEmissao: "2026-12-01", contato: { id: "b1" }, linkPDF: "https://nfse/1100.pdf" }]);
@@ -417,6 +418,50 @@ const check = (name: string, cond: boolean, extra?: any) => {
     (pj.actions.find((a: any) => a.blingId === "4001") as any)?.boletoUrl === "https://www.bling.com.br/doc.view.php?id=abc");
   check("link com esquema estranho é descartado", blingUrl("javascript:alert(1)") === null && blingUrl("https://x/y") === "https://x/y" && blingUrl("") === null);
   check("situação não tratada vai pra revisão e não cria", pj.review.some((x) => x.blingId === "4002") && !pj.actions.some((a: any) => a.blingId === "4002"));
+
+  // ── Nota na cobrança certa (casos reais de 14/12/2026) ──
+  companies.push(
+    { id: "V", name: "Consórcio V", tradeName: null, parentCompanyId: "azz", document: "777", blingContactId: "v1" },
+    { id: "F", name: "Clínica F", tradeName: null, parentCompanyId: "azz", document: "778", blingContactId: "f9" },
+    { id: "G", name: "Cliente G", tradeName: null, parentCompanyId: "azz", document: "779", blingContactId: "g9" },
+  );
+  contatos.push(
+    { id: "v1", nome: "CONSORCIO V", numeroDocumento: "777", situacao: "A" },
+    { id: "f9", nome: "CLINICA F", numeroDocumento: "778", situacao: "A" },
+    { id: "g9", nome: "CLIENTE G", numeroDocumento: "779", situacao: "A" },
+  );
+  invoices.push(inv({ id: "f09", clientCompanyId: "F", description: "Site 9/12 (antiga)", amountCents: 210833, dueDate: D("2026-12-15"), referenceMonth: "2026-12", externalId: "BLING:5001" }));
+  contas.push(
+    { id: 5000, situacao: 1, vencimento: "2026-12-24", valor: 145, contato: { id: "v1" }, historico: "Mensal dez", linkBoleto: "https://boleto/5000" },
+    { id: 5001, situacao: 5, vencimento: "2026-12-17", valor: 2108.33, contato: { id: "f9" }, numeroDocumento: "OS2383" }, // substituída
+    { id: 5002, situacao: 1, vencimento: "2026-12-17", valor: 2108.33, contato: { id: "f9" }, numeroDocumento: "001083", historico: "Site 9/12", linkBoleto: "https://boleto/5002" },
+    { id: 5003, situacao: 1, vencimento: "2027-01-15", valor: 2108.33, contato: { id: "f9" }, numeroDocumento: "OS2384", historico: "Site 10/12" },
+    { id: 5004, situacao: 1, vencimento: "2026-12-20", valor: 90, contato: { id: "g9" }, historico: "Igual 1" },
+    { id: 5005, situacao: 1, vencimento: "2026-12-21", valor: 90, contato: { id: "g9" }, historico: "Igual 2" },
+  );
+  notasExtra.push(
+    { id: 82, situacao: 1, numero: "1082", valor: 145, dataEmissao: "2026-12-14", contato: { id: "v1" }, link: "https://nfse/1082" },
+    { id: 83, situacao: 1, numero: "1083", valor: 2108.33, dataEmissao: "2026-12-14", contato: { id: "f9" }, link: "https://nfse/1083" },
+    { id: 84, situacao: 1, numero: "1084", valor: 90, dataEmissao: "2026-12-14", contato: { id: "g9" }, link: "https://nfse/1084" },
+  );
+  const rn = await run();
+  check("nota entra já na rodada que cria a cobrança, com o boleto", byExt(5000).invoiceUrl === "https://nfse/1082" && byExt(5000).boletoUrl === "https://boleto/5000", byExt(5000));
+  check("parcelas iguais: nota vai pra conta com o nº dela", byExt(5002).invoiceUrl === "https://nfse/1083" && !byExt(5003).invoiceUrl && !byExt(5001).invoiceUrl, [byExt(5001), byExt(5002), byExt(5003)]);
+  check("conta substituída no Bling é cancelada no GoHub", byExt(5001).status === "CANCELADO");
+  check("duas contas iguais sem nº: não chuta", !byExt(5004).invoiceUrl && !byExt(5005).invoiceUrl);
+  check("aviso da nota em dúvida aparece", JSON.stringify(rn).includes("NFS-e 1084"));
+  contas.push({ id: 5006, situacao: 1, vencimento: "2027-01-24", valor: 145, contato: { id: "v1" }, historico: "Mensal jan" });
+  await run();
+  check("nota de dezembro não cai na mensalidade de janeiro", !byExt(5006).invoiceUrl && byExt(5000).invoiceUrl === "https://nfse/1082");
+  notasExtra.find((n) => n.id === 82)!.link = "https://nfse/1082?novo=1"; // o Bling pode trocar o link
+  await run();
+  check("link trocado no Bling também não leva a nota pra janeiro", !byExt(5006).invoiceUrl);
+  notasExtra.push({ id: 90, situacao: 1, numero: "1090", valor: 145, dataEmissao: "2027-01-05", contato: { id: "v1" }, link: "https://nfse/1090" });
+  await run();
+  check("nota de janeiro vai pra janeiro", byExt(5006).invoiceUrl === "https://nfse/1090" && byExt(5000).invoiceUrl === "https://nfse/1082", byExt(5006));
+  const nn = JSON.stringify(invoices);
+  await run();
+  check("repetir não muda as notas", JSON.stringify(invoices) === nn);
 
   console.log(fails ? `\n${fails} FALHA(S)` : "\nTudo certo.");
   process.exit(fails ? 1 : 0);

@@ -477,7 +477,33 @@ export type FinanceAction =
       servico: string;
       items: SplitItem[];
     }
-  | { kind: "NOTA"; invoiceId: string; clientName: string; description: string; nfseNumero: string | null; url: string };
+  | {
+      kind: "NOTA";
+      /** null = a cobrança nasce nesta mesma rodada (achar pelo blingId). */
+      invoiceId: string | null;
+      blingId: string | null;
+      clientName: string;
+      description: string;
+      nfseNumero: string | null;
+      url: string;
+    };
+
+/** Cobrança que pode receber uma NFS-e: já existe no GoHub ou nasce nesta rodada. */
+type NotaAlvo = {
+  invoiceId: string | null;
+  blingId: string | null;
+  clientId: string;
+  description: string;
+  amountCents: number;
+  due: Date;
+  url: string | null;
+};
+
+/** "001083" e "1083/1" → "1083" (o Bling põe a parcela depois da barra). */
+function numeroNota(n: string | number | null | undefined): string {
+  const t = String(n ?? "").trim().split("/")[0].trim();
+  return /^\d+$/.test(t) ? t.replace(/^0+/, "") : "";
+}
 
 export interface ReviewItem {
   blingId?: string;
@@ -608,6 +634,8 @@ async function planFinanceiro(companyId: string, cutoff: Date, withSample: boole
   plan.contasLidas = contas.length;
   if (plan.amostra) plan.amostra.contaLista = contas[0] ?? null;
 
+  // Nº do documento de cada conta: quando a nota sai pelo Bling, é o nº dela.
+  const docByBling = new Map<string, string>();
   const semCliente = new Map<string, FinancePlan["semCliente"][number]>();
   const seenExt = new Set<string>();
 
@@ -680,6 +708,7 @@ async function planFinanceiro(companyId: string, cutoff: Date, withSample: boole
       if (det) conta = { ...listed, ...det };
       if (plan.amostra && !plan.amostra.contaDetalhe) plan.amostra.contaDetalhe = det;
     }
+    if (needDetail || conta.numeroDocumento) docByBling.set(blingId, conta.numeroDocumento ?? "");
 
     if (sit != null && !SITUACOES_TRATADAS.includes(sit)) {
       review({ blingId, cliente: cName, motivo: `Conta com situação "${SITUACAO_LABEL[sit] ?? sit}" no Bling — o espelho não trata esse caso. Conferir à mão.` });
@@ -881,39 +910,112 @@ async function planFinanceiro(companyId: string, cutoff: Date, withSample: boole
 
   plan.semCliente = [...semCliente.values()].sort((a, b) => b.totalCents - a.totalCents);
 
-  // ── NFS-e → link da nota na cobrança (só cobranças que já existem) ──
+  // ── NFS-e → link da nota na cobrança (inclusive a que nasce nesta rodada) ──
+  // Cobranças que já têm nota também concorrem: é o que impede a nota de
+  // dezembro de cair na mensalidade de janeiro, que tem o mesmo valor.
   try {
     const nfseSince = new Date(cutoff.getTime() - 45 * 86_400_000);
     const notas = await listNfse(companyId, nfseSince);
     if (plan.amostra) plan.amostra.nfseLista = notas[0] ?? null;
-    const usedInv = new Set<string>();
-    const semNota = invoices.filter((i) => !i.invoiceUrl && i.status !== "CANCELADO");
-    for (const nf of notas) {
-      if (!nfseValida(nf.situacao)) continue;
+
+    const canceladasAgora = new Set(plan.actions.flatMap((a) => (a.kind === "CANCELAR" ? [a.invoiceId] : [])));
+    const ajustes = new Map(plan.actions.flatMap((a) => (a.kind === "ATUALIZAR" ? [[a.invoiceId, a] as const] : [])));
+    const ligadas = new Map(plan.actions.flatMap((a) => (a.kind === "VINCULAR" ? [[a.invoiceId, a.blingId] as const] : [])));
+    const alvos: NotaAlvo[] = [];
+    for (const i of invoices) {
+      if (i.status === "CANCELADO" || canceladasAgora.has(i.id)) continue;
+      const aj = ajustes.get(i.id);
+      const ext = i.externalId ?? "";
+      alvos.push({
+        invoiceId: i.id,
+        blingId: ligadas.get(i.id) ?? (ext.startsWith("BLING:") ? ext.slice(6) : ext.startsWith("cr:") ? ext.slice(3) : null),
+        clientId: i.clientCompanyId,
+        description: i.description,
+        amountCents: aj?.amountCents ?? i.amountCents,
+        due: aj?.dueDate ? parseBlingDate(aj.dueDate)! : i.dueDate,
+        url: i.invoiceUrl,
+      });
+    }
+    for (const a of plan.actions) {
+      if (a.kind !== "CRIAR") continue;
+      alvos.push({
+        invoiceId: null, blingId: a.blingId, clientId: a.clientCompanyId, description: a.description,
+        amountCents: a.amountCents, due: parseBlingDate(a.dueDate)!, url: null,
+      });
+    }
+    const docDe = async (t: NotaAlvo): Promise<string> => {
+      if (!t.blingId) return "";
+      if (!docByBling.has(t.blingId)) {
+        const det = await throttled(() => getContaReceber(companyId, t.blingId!));
+        docByBling.set(t.blingId, det?.numeroDocumento ?? "");
+      }
+      return numeroNota(docByBling.get(t.blingId));
+    };
+
+    const validas = notas.flatMap((nf) => {
       const cid = nf.contato?.id != null ? String(nf.contato.id) : null;
       const client = cid ? clientByBling.get(cid) : undefined;
       const valor = toCents(nf.valor);
       const emissao = parseBlingDate(nf.dataEmissao);
-      if (!client || valor == null || !emissao) continue;
-      const cands = semNota.filter(
-        (i) =>
-          !usedInv.has(i.id) &&
-          i.clientCompanyId === client.id &&
-          i.amountCents === valor &&
-          i.dueDate.getTime() >= emissao.getTime() - 10 * 86_400_000 &&
-          i.dueDate.getTime() <= emissao.getTime() + 60 * 86_400_000
+      return nfseValida(nf.situacao) && client && valor != null && emissao
+        ? [{ nf, client, valor, emissao, numero: numeroNota(nf.numero) }]
+        : [];
+    });
+    validas.sort((a, b) => a.emissao.getTime() - b.emissao.getTime() || Number(a.numero) - Number(b.numero));
+    const usados = new Set<NotaAlvo>();
+
+    for (const { nf, client, valor, emissao, numero } of validas) {
+      const cName = client.tradeName || client.name;
+      const perto = alvos.filter(
+        (t) =>
+          !usados.has(t) &&
+          t.clientId === client.id &&
+          t.amountCents === valor &&
+          t.due.getTime() >= emissao.getTime() - 10 * 86_400_000 &&
+          t.due.getTime() <= emissao.getTime() + 60 * 86_400_000
       );
-      if (cands.length !== 1) continue;
+      if (perto.length === 0) continue;
+
+      // 1º o link que já está na cobrança; 2º o nº da nota na conta do Bling;
+      // 3º o vencimento mais próximo da emissão, fora as contas de outra nota.
       let url = blingUrl(nf.linkPDF || nf.link || nf.linkNFSe);
+      let alvo = url ? perto.find((t) => t.url === url) : undefined;
+      if (!alvo) {
+        const outras = new Set(validas.filter((v) => v.client.id === client.id && v.numero !== numero).map((v) => v.numero));
+        const docs = new Map<NotaAlvo, string>();
+        // Uma candidata só: basta o nº que já foi lido (evita consulta à toa no Bling).
+        for (const t of perto) docs.set(t, perto.length > 1 ? await docDe(t) : numeroNota(docByBling.get(t.blingId ?? "")));
+        alvo = numero ? perto.find((t) => docs.get(t) === numero) : undefined;
+        if (!alvo) {
+          const livres = perto
+            .filter((t) => !docs.get(t) || !outras.has(docs.get(t)!))
+            .sort((a, b) => daysBetween(a.due, emissao) - daysBetween(b.due, emissao));
+          if (livres.length > 1 && daysBetween(livres[0].due, livres[1].due) <= 5) {
+            if (livres.some((t) => !t.url)) {
+              review({
+                cliente: cName,
+                motivo: `NFS-e ${nf.numero ?? "?"} de ${brl(valor)}: há ${livres.length} cobranças iguais com vencimento próximo. Ponha o nº da nota em "Nº documento" da conta certa no Bling.`,
+              });
+            }
+            continue;
+          }
+          alvo = livres[0];
+        }
+      }
+      if (!alvo) continue;
+      usados.add(alvo);
+      if (alvo.url) continue; // já tem nota (não troca a que alguém pôs à mão)
       if (!url) {
         const det = await throttled(() => getNfse(companyId, nf.id));
         url = blingUrl(det?.linkPDF || det?.link || det?.linkNFSe);
       }
-      if (!url) continue;
-      usedInv.add(cands[0].id);
+      if (!url) {
+        review({ cliente: cName, motivo: `NFS-e ${nf.numero ?? "?"} veio do Bling sem link pra abrir. Anexe à mão na cobrança.` });
+        continue;
+      }
       plan.actions.push({
-        kind: "NOTA", invoiceId: cands[0].id, clientName: client.tradeName || client.name,
-        description: cands[0].description, nfseNumero: nf.numero ?? null, url,
+        kind: "NOTA", invoiceId: alvo.invoiceId, blingId: alvo.blingId, clientName: cName,
+        description: alvo.description, nfseNumero: nf.numero ?? null, url,
       });
     }
   } catch (e: any) {
@@ -959,6 +1061,7 @@ async function executeFinance(companyId: string, plan: FinancePlan): Promise<Fin
     r.baixadas++;
   };
 
+  const criadas = new Map<string, string>(); // conta do Bling → cobrança criada agora
   for (const a of plan.actions) {
     try {
       switch (a.kind) {
@@ -996,6 +1099,7 @@ async function executeFinance(companyId: string, plan: FinancePlan): Promise<Fin
             })
           );
           r.criadas++;
+          criadas.set(a.blingId, created.id);
           await logFinance({
             companyId,
             clientCompanyId: a.clientCompanyId,
@@ -1045,7 +1149,9 @@ async function executeFinance(companyId: string, plan: FinancePlan): Promise<Fin
         }
         case "NOTA": {
           // Só preenche se ainda estiver vazio (não troca nota que alguém pôs à mão).
-          const u = await prisma.clientInvoice.updateMany({ where: { id: a.invoiceId, invoiceUrl: null }, data: { invoiceUrl: a.url } });
+          const invoiceId = a.invoiceId ?? (a.blingId ? criadas.get(a.blingId) : undefined);
+          if (!invoiceId) break; // a criação falhou e já está nos erros
+          const u = await prisma.clientInvoice.updateMany({ where: { id: invoiceId, invoiceUrl: null }, data: { invoiceUrl: a.url } });
           r.notas += u.count;
           break;
         }
