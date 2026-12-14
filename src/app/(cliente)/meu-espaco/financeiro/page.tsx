@@ -3,6 +3,7 @@ import { getEffectiveSession } from "@/lib/effective-session";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { portalFinanceiroAtivo } from "@/lib/portal-flags";
+import { isOverdueByDay } from "@/lib/datetime";
 
 export const dynamic = "force-dynamic";
 
@@ -32,12 +33,12 @@ export default async function FinanceiroPage() {
   // Pagamento parcial abate: o que conta é o saldo.
   const saldo = (v: (typeof invoices)[number]) => Math.max(0, v.amountCents - (v.paidCents ?? 0));
   const openTotal = abertas.reduce((s, v) => s + saldo(v), 0);
-  const overdue = abertas.filter((v) => new Date(v.dueDate) < now);
+  const overdue = abertas.filter((v) => isOverdueByDay(v.dueDate, now));
   const overdueTotal = overdue.reduce((s, v) => s + saldo(v), 0);
   const nextDue = abertas.map((v) => new Date(v.dueDate)).sort((a, b) => a.getTime() - b.getTime())[0] ?? null;
 
   function Row({ v }: { v: (typeof invoices)[number] }) {
-    const overdueRow = v.status === "ABERTO" && new Date(v.dueDate) < now;
+    const overdueRow = v.status === "ABERTO" && isOverdueByDay(v.dueDate, now); // vence hoje ainda não é atraso
     const pill = v.status === "PAGO" ? { l: "Pago", t: "ok" } : overdueRow ? { l: "Atrasado", t: "late" } : (v.paidCents ?? 0) > 0 ? { l: "Pago em parte", t: "open" } : { l: "Em aberto", t: "open" };
     return (
       <div className={`frow ${pill.t}`}>
