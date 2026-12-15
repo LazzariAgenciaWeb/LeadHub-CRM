@@ -80,6 +80,79 @@ function LinkOut({ href, children }: { href: string; children: React.ReactNode }
     : <Link href={href} className="text-indigo-400 hover:underline">{children}</Link>;
 }
 
+interface PickEmail {
+  id: string; direction: string; fromEmail: string; fromName: string | null; toEmail: string | null;
+  subject: string | null; snippet: string | null; sentAt: string; clientMark: string | null;
+  clientCompany: { id: string; name: string } | null;
+}
+
+/**
+ * Aceite por e-mail sem copiar link: lista os e-mails recebidos do cliente
+ * (caixa do GoHub) e busca na caixa inteira quando ele respondeu de outro
+ * endereço. "Usar este e-mail" registra o aceite com data, remetente e o
+ * próprio e-mail como comprovante (mesma rota da aba E-mails do cliente).
+ */
+function AcceptanceEmailPicker({ clientCompanyId, busy, onPick }: {
+  clientCompanyId: string; busy: boolean; onPick: (e: PickEmail) => void;
+}) {
+  const [rows, setRows] = useState<PickEmail[] | null>(null);
+  const [q, setQ] = useState("");
+  const [searched, setSearched] = useState("");
+  const [note, setNote] = useState("");
+
+  const fetchRows = useCallback(async (term: string) => {
+    setRows(null); setNote("");
+    const url = term
+      ? `/api/companies/${clientCompanyId}/central/emails?mode=search&q=${encodeURIComponent(term)}`
+      : `/api/companies/${clientCompanyId}/central/emails?dir=IN`;
+    const j = await fetch(url).then((r) => r.json()).catch(() => ({}));
+    if (j.noAccess) setNote("Você não tem acesso a nenhuma caixa de e-mail do GoHub.");
+    else if (j.error) setNote(j.error);
+    setRows((j.emails ?? []).slice(0, 12));
+    setSearched(term);
+  }, [clientCompanyId]);
+
+  useEffect(() => { fetchRows(""); }, [fetchRows]);
+
+  return (
+    <div className="sm:col-span-2 border border-indigo-500/25 bg-indigo-500/5 rounded-lg p-2.5 flex flex-col gap-2">
+      <div className="text-[11px] text-slate-300 font-semibold">Escolha o e-mail em que o cliente deu o aceite</div>
+      <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); fetchRows(q.trim()); }}>
+        <input className={input} placeholder="Buscar na caixa toda: assunto, nome ou e-mail de quem respondeu" value={q} onChange={(e) => setQ(e.target.value)} />
+        <button type="submit" className={`${btnGhost} shrink-0`}>Buscar</button>
+        {searched && <button type="button" className={`${btnGhost} shrink-0`} onClick={() => { setQ(""); fetchRows(""); }}>Limpar</button>}
+      </form>
+      <div className="text-[10px] text-slate-500">
+        {searched ? `Resultado da busca por "${searched}" em todas as caixas.` : "Últimos e-mails recebidos deste cliente."}
+      </div>
+      {note && <div className="text-[11px] text-amber-300">{note}</div>}
+      {rows === null ? <div className="text-[11px] text-slate-500">Carregando e-mails…</div> : rows.length === 0 ? (
+        <div className="text-[11px] text-slate-500">
+          {searched ? "Nenhum e-mail encontrado." : "Nenhum e-mail recebido ligado a este cliente. Busque pelo nome ou e-mail de quem respondeu."}
+        </div>
+      ) : (
+        <ul className="flex flex-col divide-y divide-[#1e2d45]/60 max-h-72 overflow-y-auto">
+          {rows.map((e) => (
+            <li key={e.id} className="py-2 flex items-start gap-2">
+              <div className="min-w-0 flex-1">
+                <div className="text-[11px] text-slate-400 truncate">
+                  {e.direction === "OUT" ? "↗ enviado" : "↙"} {new Date(e.sentAt).toLocaleDateString("pt-BR")} · {e.fromName || e.fromEmail}
+                  {e.fromName && <span className="text-slate-600"> &lt;{e.fromEmail}&gt;</span>}
+                  {searched && e.clientCompany && e.clientCompany.id !== clientCompanyId && <span className="text-amber-400/80"> · ligado a {e.clientCompany.name}</span>}
+                </div>
+                <div className="text-xs text-white truncate">{e.subject || "(sem assunto)"}</div>
+                {e.snippet && <div className="text-[11px] text-slate-500 line-clamp-2">{e.snippet}</div>}
+                <a href={`/emails?email=${e.id}`} target="_blank" rel="noopener noreferrer" className="text-[10px] text-indigo-400 hover:underline">abrir e-mail ↗</a>
+              </div>
+              <button disabled={busy} className={`${btnPrimary} shrink-0`} onClick={() => onPick(e)}>Usar este e-mail</button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export default function SaleContractEditor({
   saleId, canEdit = true, onChanged, compact = false,
 }: { saleId: string; canEdit?: boolean; onChanged?: () => void; compact?: boolean }) {
@@ -120,6 +193,28 @@ export default function SaleContractEditor({
     await load();
     onChanged?.();
     return true;
+  }
+
+  /** Aceite a partir de um e-mail da caixa: data, quem e comprovante vêm do próprio e-mail. */
+  async function acceptFromEmail(e: PickEmail, clientCompanyId: string) {
+    const who = e.direction === "OUT" ? (acc.name.trim() || null) : null;
+    if (e.direction === "OUT" && !who && !confirm("Esse e-mail foi ENVIADO por nós. Usar mesmo assim? (preencha \"Aceito por\" abaixo pra dizer quem aceitou)")) return;
+    setBusy(true); setErr(""); setOk("");
+    const res = await fetch(`/api/companies/${clientCompanyId}/central/emails`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "mark", mark: "ACEITE", emailId: e.id, saleId,
+        acceptedByName: who ?? (acc.name.trim() || null), acceptedByEmail: acc.email.trim() || null,
+        contractDocType: acc.docType, contractDocumentId: acc.docId || null,
+      }),
+    });
+    const j = await res.json().catch(() => ({}));
+    setBusy(false);
+    if (!res.ok) { setErr(j.error ?? "Não foi possível registrar o aceite."); return; }
+    setOk("Aceite registrado a partir do e-mail.");
+    setOpen(null);
+    await load();
+    onChanged?.();
   }
 
   if (!data) return <div className="text-slate-500 text-xs p-3">{err || "Carregando contrato…"}</div>;
@@ -201,6 +296,12 @@ export default function SaleContractEditor({
               <label className="flex flex-col gap-1 text-[10px] text-slate-500">Data do aceite
                 <input type="date" className={input} max={today()} value={acc.date} onChange={(e) => setAcc({ ...acc, date: e.target.value })} />
               </label>
+              {acc.type === "EMAIL" && s.clientCompanyId && (
+                <>
+                  <AcceptanceEmailPicker clientCompanyId={s.clientCompanyId} busy={busy} onPick={(e) => acceptFromEmail(e, s.clientCompanyId!)} />
+                  <div className="sm:col-span-2 text-[10px] text-slate-500 uppercase tracking-wide mt-1">ou preencha à mão</div>
+                </>
+              )}
               <label className="flex flex-col gap-1 text-[10px] text-slate-500 sm:col-span-2">{acc.type === "WHATSAPP" ? "Link ou observação (opcional)" : "Link do aceite (Autentique, e-mail…)"}
                 <input className={input} placeholder={acc.type === "WHATSAPP" ? "ex.: confirmou no grupo do cliente" : "https://…"} value={acc.url} onChange={(e) => setAcc({ ...acc, url: e.target.value })} />
               </label>
@@ -221,7 +322,9 @@ export default function SaleContractEditor({
                 <button className={btnGhost} onClick={() => setOpen(null)}>Cancelar</button>
               </div>
               <p className="sm:col-span-2 text-[10px] text-slate-600">
-                Aceite por e-mail também pode ser marcado direto na aba E-mails do cliente.
+                {acc.type === "EMAIL" && !s.clientCompanyId
+                  ? "Venda sem cliente vinculado: ligue a venda a um cliente pra escolher o e-mail direto da caixa."
+                  : "Aceite por e-mail também pode ser marcado direto na aba E-mails do cliente."}
               </p>
             </div>
           ) : (

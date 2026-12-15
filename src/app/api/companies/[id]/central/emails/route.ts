@@ -126,6 +126,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         await recordAcceptance(saleId, {
           acceptanceType: "EMAIL", emailId,
           acceptedByName: body?.acceptedByName ?? null, acceptedByEmail: body?.acceptedByEmail ?? null,
+          // Vindo da esteira: o tipo/documento escolhido no Envio acompanha.
+          contractDocType: body?.contractDocType ? String(body.contractDocType) : null,
+          contractDocumentId: body?.contractDocumentId ? String(body.contractDocumentId) : null,
         }, scope.agencyId, actor);
       } else if (mark === "FATURAMENTO") {
         await confirmBilling(saleId, { emailId, confirmedBy: body?.confirmedBy ?? null }, scope.agencyId, actor);
