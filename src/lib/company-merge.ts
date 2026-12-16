@@ -1,5 +1,68 @@
 import { prisma } from "./prisma";
 
+// Move as linhas de `table` cuja coluna `col` aponta pra origem, fazendo-as
+// apontar pro destino. `keyCols` são as outras colunas de uma unique que inclui
+// `col`: onde origem e destino já têm a mesma chave, a linha do destino
+// prevalece e a da origem é descartada (senão o UPDATE estoura a unique).
+// `keyCols = []` = a própria `col` é unique (só cabe uma linha por empresa).
+// `keyCols = null` = não há unique envolvendo `col`, só move.
+async function moveRows(
+  tx: { $executeRawUnsafe: (query: string, ...values: unknown[]) => Promise<number> },
+  table: string,
+  col: string,
+  keyCols: string[] | null,
+  sourceId: string,
+  targetId: string
+): Promise<{ moved: number; dropped: number }> {
+  let dropped = 0;
+  if (keyCols) {
+    const join = keyCols.length
+      ? keyCols.map((c) => `s."${c}" = d."${c}"`).join(" AND ")
+      : "TRUE";
+    dropped = Number(
+      await tx.$executeRawUnsafe(
+        `DELETE FROM "${table}" AS s
+         WHERE s."${col}" = $1
+           AND EXISTS (
+             SELECT 1 FROM "${table}" AS d
+             WHERE d."${col}" = $2 AND ${join}
+           )`,
+        sourceId,
+        targetId
+      )
+    );
+  }
+  const moved = Number(
+    await tx.$executeRawUnsafe(
+      `UPDATE "${table}" SET "${col}" = $2 WHERE "${col}" = $1`,
+      sourceId,
+      targetId
+    )
+  );
+  return { moved, dropped };
+}
+
+// Campos da ficha que a origem empresta ao destino quando o destino está vazio.
+// Os únicos (blingContactId, reportToken, webhookToken) só podem ser copiados
+// depois que a origem é apagada.
+const FICHA_CAMPOS = [
+  "tradeName",
+  "segment",
+  "phone",
+  "email",
+  "website",
+  "logoUrl",
+  "brandColor",
+  "googleReviewUrl",
+  "document",
+  "blingContactId",
+  "driveFolderUrl",
+  "clickupListUrl",
+  "reportToken",
+  "webhookToken",
+  "serpapiKey",
+] as const;
+
 // ─── Merge de empresas ────────────────────────────────────────────────────────
 // Transfere todos os dados vinculados à empresa `sourceId` para `targetId` e
 // deleta a empresa de origem. Resolve conflitos de unique constraints
@@ -28,14 +91,8 @@ export async function mergeCompany(
   }
 
   const [source, target] = await Promise.all([
-    prisma.company.findUnique({
-      where: { id: sourceId },
-      select: { id: true, name: true, parentCompanyId: true },
-    }),
-    prisma.company.findUnique({
-      where: { id: targetId },
-      select: { id: true, name: true, parentCompanyId: true },
-    }),
+    prisma.company.findUnique({ where: { id: sourceId } }),
+    prisma.company.findUnique({ where: { id: targetId } }),
   ]);
   if (!source) throw new Error("Empresa origem não encontrada.");
   if (!target) throw new Error("Empresa destino não encontrada.");
@@ -451,8 +508,161 @@ export async function mergeCompany(
         })
       ).count;
 
+      // ── 12c) Vínculos "de cliente" (clientCompanyId e afins) ─────────────
+      // Chamados, projetos, e-mails da caixa, documentos e biblioteca apontam
+      // pro cliente por outra coluna. Sem isto, ao apagar a origem os chamados,
+      // projetos e e-mails ficariam "sem cliente" e documentos/biblioteca seriam
+      // apagados por cascata.
+      const clientLinks: Array<[string, string]> = [
+        ["Ticket", "clientCompanyId"],
+        ["SetorClickupList", "clientCompanyId"],
+        ["InboxEmail", "clientCompanyId"],
+        ["ClientDocument", "clientCompanyId"],
+        ["ClientLibraryItem", "clientCompanyId"],
+        ["StorageObject", "libraryCompanyId"],
+        ["AssistantNote", "clientCompanyId"],
+        ["FinanceLog", "clientCompanyId"],
+      ];
+      for (const [table, col] of clientLinks) {
+        const r = await moveRows(tx, table, col, null, sourceId, targetId);
+        transferred[`${table}.${col}`] = r.moved;
+      }
+
+      // ── 12d) Definições de campo da empresa: unique (ownerCompanyId, key) ─
+      // Mesmo tratamento do CustomFieldDef: chave igual vira o mesmo campo.
+      const srcCFDs = await tx.companyCustomFieldDef.findMany({
+        where: { ownerCompanyId: sourceId },
+        select: { id: true, key: true },
+      });
+      const dstCFDByKey = new Map(
+        (
+          await tx.companyCustomFieldDef.findMany({
+            where: { ownerCompanyId: targetId },
+            select: { id: true, key: true },
+          })
+        ).map((f) => [f.key, f.id])
+      );
+      let cfdMoved = 0;
+      let cfdMerged = 0;
+      for (const f of srcCFDs) {
+        const existing = dstCFDByKey.get(f.key);
+        if (existing) {
+          await tx.$executeRaw`
+            UPDATE "CompanyCustomValue" v SET "fieldId" = ${existing}
+            WHERE v."fieldId" = ${f.id}
+              AND NOT EXISTS (
+                SELECT 1 FROM "CompanyCustomValue" v2
+                WHERE v2."companyId" = v."companyId" AND v2."fieldId" = ${existing}
+              )
+          `;
+          await tx.companyCustomValue.deleteMany({ where: { fieldId: f.id } });
+          await tx.companyCustomFieldDef.delete({ where: { id: f.id } });
+          cfdMerged++;
+        } else {
+          await tx.companyCustomFieldDef.update({
+            where: { id: f.id },
+            data: { ownerCompanyId: targetId },
+          });
+          cfdMoved++;
+        }
+      }
+      transferred.companyCustomFieldDefs = cfdMoved;
+      conflicts.companyCustomFieldDefs = cfdMerged;
+
+      // ── 12e) Demais tabelas por companyId ────────────────────────────────
+      // Tudo que ainda apontava pra origem e seria apagado por cascata.
+      // keyCols = resto da unique que inclui companyId (destino vence).
+      const companyTables: Array<[string, string[] | null]> = [
+        ["CompanyCustomValue", ["fieldId"]],
+        ["CompanySecureNote", null],
+        ["SecureNoteAccessLog", null],
+        ["QuickReply", null],
+        ["BlingIntegration", []],
+        ["BlingTitulo", ["kind", "blingId"]],
+        ["CpanelIntegration", []],
+        ["MetaConversionConfig", []],
+        ["MetaConversionLog", ["eventId"]],
+        ["InstagramAccount", null],
+        ["IgAutomation", null],
+        ["IgAutomationRun", null],
+        ["IgAiReply", null],
+        ["IgConversation", null],
+        ["IgMessage", null],
+        ["FacebookPage", null],
+        ["AnalyticsEventDaily", ["integrationId", "date", "source", "eventName"]],
+        [
+          "AnalyticsEventParamDaily",
+          ["integrationId", "date", "source", "eventName", "paramName", "paramValue"],
+        ],
+        ["MarketingEventConfig", ["source", "eventName"]],
+        ["GbpInsight", ["integrationId", "date"]],
+        ["GbpReview", null],
+        ["GbpSearchKeyword", ["integrationId", "year", "month", "keyword"]],
+        ["GbpProfileSnapshot", null],
+        ["AdCampaignDaily", ["provider", "date", "externalCampaignId"]],
+        ["AdSearchTermDaily", ["provider", "date", "searchTerm", "adGroupId"]],
+        ["AdCreative", ["provider", "externalAdId"]],
+        ["AdCreativeDaily", ["provider", "date", "externalAdId"]],
+        ["CompanyEmailConfig", []],
+        ["EmailTemplate", null],
+        ["EmailCampaign", null],
+        ["EmailUnsubscribe", ["email"]],
+        ["EmailAccount", null],
+        ["InboxEmail", null],
+        ["EmailDraft", null],
+        ["InboxSenderRule", ["fromEmail"]],
+        ["InboxEmailTag", ["name"]],
+        ["SubscriptionAddon", ["type"]],
+        ["CouponRedemption", ["couponId"]],
+        ["Assistant", null],
+        ["AssistantNote", null],
+        ["ScheduledMessage", null],
+        ["AiUsageLog", null],
+        ["Service", null],
+        ["BonusClosure", ["month"]],
+        ["Bonus", null],
+        ["VideoCategory", null],
+        ["VideoCategoryRelease", ["categoryId"]],
+        ["TimePunch", null],
+        ["WorkScheduleDay", null],
+        ["TimeOffEntry", null],
+        ["PunchAdjustRequest", null],
+        ["TimesheetSignature", null],
+        ["StorageObject", null],
+        ["ClientDocument", null],
+        ["FinanceLog", null],
+        ["InternalIp", ["ip"]],
+        ["BioPage", []],
+        ["WorkTimeEstimate", ["kind", "key"]],
+        ["TaskFlow", null],
+      ];
+      for (const [table, keyCols] of companyTables) {
+        const r = await moveRows(tx, table, "companyId", keyCols, sourceId, targetId);
+        transferred[table] = r.moved;
+        if (r.dropped) conflicts[table] = r.dropped;
+      }
+
       // ── 13) Finalmente, deleta a empresa origem ──────────────────────────
       await tx.company.delete({ where: { id: sourceId } });
+
+      // ── 14) Ficha: completa o destino com o que só a origem tinha ────────
+      // Vem depois do delete porque blingContactId/reportToken/webhookToken
+      // são únicos. Destino vence: só preenche campo vazio.
+      const fill: Record<string, string> = {};
+      for (const campo of FICHA_CAMPOS) {
+        const dst = target[campo];
+        const src = source[campo];
+        if ((dst === null || dst === "") && src) fill[campo] = src;
+      }
+      if (source.billingNotes && source.billingNotes !== target.billingNotes) {
+        fill.billingNotes = target.billingNotes
+          ? `${target.billingNotes}\n\n[de ${source.name}]\n${source.billingNotes}`
+          : source.billingNotes;
+      }
+      if (Object.keys(fill).length) {
+        await tx.company.update({ where: { id: targetId }, data: fill });
+        transferred.fichaCampos = Object.keys(fill).length;
+      }
     },
     { maxWait: 10_000, timeout: 60_000 }
   );

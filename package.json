@@ -17,6 +17,7 @@
     "import:contratos-clickup": "tsx scripts/import-clickup-contratos.ts",
     "test:gamification": "tsx scripts/test-gamification.ts",
     "test:bling": "tsx scripts/test-bling-sync.ts",
+    "test:company-merge": "tsx scripts/test-company-merge.ts",
     "test:bling-painel": "tsx scripts/test-bling-painel.ts",
     "test:business-hours": "tsx scripts/test-business-hours.ts",
     "test:messaging": "tsx scripts/test-messaging-flow.ts",
