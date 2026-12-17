@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getEffectiveSession } from "@/lib/effective-session";
 import { prisma } from "@/lib/prisma";
+import { alertClientGroupOnNewTicket } from "@/lib/ticket-notify";
 
 // POST /api/meu-espaco/chamados
 //
@@ -82,6 +83,12 @@ export async function POST(req: NextRequest) {
       },
     },
     select: { id: true, title: true, category: true, status: true, createdAt: true },
+  });
+
+  // Aviso no grupo de WhatsApp do cliente — pra equipe não esquecer de olhar.
+  await alertClientGroupOnNewTicket({
+    ticketId: ticket.id, agencyId, clientCompanyId: companyId,
+    title: ticket.title, category, authorName: userName ?? null,
   });
 
   return NextResponse.json({ ok: true, ticket }, { status: 201 });

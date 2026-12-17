@@ -2,6 +2,8 @@ import { prisma } from "./prisma";
 import { evolutionSendText } from "./evolution";
 import { upsertConversation, resolveOwnExternalId } from "./whatsapp";
 import { SYSTEM_TIMEZONE } from "./business-hours";
+import { resolveGroupInstanceId } from "./approval";
+import { deliverScheduledMessage } from "./scheduled-send";
 
 // Notifica o cliente no WhatsApp quando o chamado que ele acompanha muda
 // pra status final (RESOLVED/CLOSED). Fire-and-forget: erros são logados,
@@ -112,5 +114,81 @@ export async function notifyClientOnTicketClose(args: {
   } catch (err) {
     console.error("[TicketNotify] falhou", err);
     return { sent: false, reason: (err as Error)?.message ?? "erro" };
+  }
+}
+
+// ─── Alerta no grupo do cliente quando ELE abre chamado pelo GoHub ───────────
+// O chamado aberto no portal (/meu-espaco) só aparecia na lista de Chamados e
+// se perdia. Agora sai um aviso no grupo de WhatsApp do cliente — o mesmo das
+// aprovações de peça (approvalGroupJid dos projetos); sem projeto com grupo,
+// cai no grupo ligado ao cadastro do cliente (CompanyContact isGroup). O
+// cliente vê que chegou e a equipe, que está no grupo, não esquece de olhar.
+// Nunca lança: falha aqui não pode derrubar a abertura do chamado.
+
+async function gruposDoClienteParaAlerta(clientCompanyId: string): Promise<string[]> {
+  const projetos = await prisma.setorClickupList.findMany({
+    where:  { clientCompanyId, status: { not: "CANCELADO" }, approvalGroupJid: { not: null } },
+    select: { approvalGroupJid: true },
+  });
+  const jids = [...new Set(projetos.map((p) => p.approvalGroupJid!).filter(Boolean))];
+  if (jids.length) return jids;
+  const contatos = await prisma.companyContact.findMany({
+    where:  { companyId: clientCompanyId, isGroup: true, phone: { contains: "@g.us" } },
+    select: { phone: true },
+  });
+  return [...new Set(contatos.map((c) => c.phone).filter((p): p is string => !!p))];
+}
+
+export async function alertClientGroupOnNewTicket(args: {
+  ticketId:        string;
+  agencyId:        string;
+  clientCompanyId: string;
+  title:           string;
+  category:        string;
+  authorName:      string | null;
+}): Promise<{ sent: number }> {
+  const { ticketId, agencyId, clientCompanyId, title, category, authorName } = args;
+  try {
+    const grupos = await gruposDoClienteParaAlerta(clientCompanyId);
+    if (grupos.length === 0) return { sent: 0 };
+
+    const tipo = category === "Pedido" ? "pedido" : "chamado";
+    const body = [
+      `📩 *Novo ${tipo} aberto pelo GoHub*`,
+      `*${title}*`,
+      authorName ? `Aberto por ${authorName}.` : null,
+      ``,
+      `Recebemos aqui e a equipe já vai verificar. Respondemos por aqui ou pelo próprio chamado.`,
+    ].filter((l) => l !== null).join("\n");
+
+    let sent = 0;
+    for (const jid of grupos) {
+      const instanceId = await resolveGroupInstanceId(agencyId, jid);
+      if (!instanceId) continue;
+      const msg = await prisma.scheduledMessage.create({
+        data: {
+          companyId: agencyId, instanceId, phone: jid, body, sendAt: new Date(),
+          kind: "ticket_opened", meta: { ticketId, clientCompanyId },
+        },
+      });
+      if ((await deliverScheduledMessage(msg.id)) === "sent") sent++;
+    }
+
+    if (sent) {
+      await prisma.activity.create({
+        data: {
+          type: "VALUE_CHANGED",
+          body: `Alerta do chamado enviado no grupo de WhatsApp do cliente`,
+          meta: { field: "groupAlertOnOpen", channel: "whatsapp", grupos: sent },
+          authorName: "Sistema",
+          ticketId,
+          companyId: agencyId,
+        },
+      }).catch(() => { /* não crítico */ });
+    }
+    return { sent };
+  } catch (err) {
+    console.error("[TicketNotify] alerta no grupo falhou", err);
+    return { sent: 0 };
   }
 }

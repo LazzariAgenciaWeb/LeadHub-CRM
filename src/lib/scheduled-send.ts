@@ -64,8 +64,9 @@ export async function deliverScheduledMessage(id: string): Promise<"sent" | "fai
     // Agendada MANUAL (atendente) ou de aprovação de peça → sai com o nome de
     // quem disparou (ou sem autor, no lembrete automático) e NÃO é marcada como
     // agente de IA (senão cai no filtro "IA atendeu" e no balão teal). Demais
-    // kinds (lembretes do agente) seguem como IA.
-    const isManual = msg.kind === "manual" || !!msg.kind?.startsWith("approval");
+    // kinds (lembretes do agente) seguem como IA. "ticket_opened" (alerta de
+    // chamado aberto pelo cliente) é aviso do sistema, também não é IA.
+    const isManual = msg.kind === "manual" || msg.kind === "ticket_opened" || !!msg.kind?.startsWith("approval");
     const manualUserId = isManual ? ((msg.meta as any)?.userId ?? null) : null;
     await prisma.message.create({
       data: {
