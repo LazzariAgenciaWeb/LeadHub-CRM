@@ -170,6 +170,8 @@ const STYLE = `
 .slide .vt button{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;border:0;background:transparent;color:var(--ink3);cursor:pointer}
 .slide .vt button.on{background:#2A3150;color:#fff}
 .vnote{font-size:13px;margin-top:10px}
+.vnote.alt{border-color:rgba(245,181,100,.45);background:rgba(245,181,100,.08)}
+.vnote.alt b{color:var(--warn)}
 .tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin:14px 0 6px}
 .tabs button{flex:1;border:0;background:transparent;color:var(--ink3);font-size:13px;font-weight:700;padding:8px 0;border-radius:9px;cursor:pointer}
 .tabs button.on{background:#1B2134;color:var(--ink)}
@@ -747,6 +749,9 @@ export default function AprovarClient(p: Props) {
                     {p.files.length > 1 && <span className="tag">{i + 1}/{p.files.length}</span>}
                     {fmtOf[f.id] && <span className={`tag ${fmtOf[f.id]}`}>{fmtOf[f.id] === "story" ? "Stories" : "Feed"}</span>}
                     {countFor(f.id) > 0 && <span className="tag adjn">✎ {countFor(f.id)}</span>}
+                    {(f.status === "alteracao" || f.status === "reprovada") && !f.prev && (
+                      <span className="tag adjn">{f.status === "reprovada" ? "✕ Reprovada · em ajuste" : "✎ Em alteração"}</span>
+                    )}
                     {f.prev && <span className="tag nv">{before[f.id] ? "Versão anterior" : "Versão nova"}</span>}
                     {picked.has(f.id) && <span className="tag nv">✓ aprovada</span>}
                   </div>
@@ -853,6 +858,12 @@ export default function AprovarClient(p: Props) {
                 )}
                 <div className="count">{idx + 1} de {p.files.length} · {p.files[idx]?.fileName.replace(/\.[a-z0-9]{2,5}$/i, "")}</div>
               </>
+            )}
+            {(p.files[idx]?.status === "alteracao" || p.files[idx]?.status === "reprovada") && !p.files[idx]?.prev && (
+              <div className="card vnote alt">
+                <b>{p.files[idx].status === "reprovada" ? "Reprovada" : "Em alteração"}</b> — a equipe está ajustando esta arte
+                {p.files[idx].note ? <>: <i>“{p.files[idx].note}”</i></> : "."}
+              </div>
             )}
             {p.files[idx]?.prev && (
               <div className="card vnote">

@@ -56,6 +56,19 @@ async function load(token: string) {
   const meta = new Map((version?.attachments ?? []).map((a) => [a.id, a]));
   // Anexos da equipe por id — "rep" liga a versão nova à que voltou com ajuste.
   const teamAtt = new Map(comments.filter((c) => c.by !== "client").flatMap((c) => c.attachments ?? []).map((a) => [a.id, a]));
+  // Status de cada arte: o que a equipe marcou em QUALQUER andamento (ex.:
+  // "Alteração" num anexo do "Trazido do ClickUp") vale, não só o do envio.
+  // Pedido de alteração/reprovada ganha de aprovada, que ganha de aguardando.
+  const RANK: Record<string, number> = { alteracao: 4, reprovada: 4, aprovada: 3, aguardando: 2, nova: 1 };
+  const markOf = new Map<string, { status: string; note: string | null }>();
+  for (const c of comments) {
+    if (c.by === "client") continue;
+    for (const a of c.attachments ?? []) {
+      if (!a.status) continue;
+      const cur = markOf.get(a.id);
+      if (!cur || (RANK[a.status] ?? 0) >= (RANK[cur.status] ?? 0)) markOf.set(a.id, { status: a.status, note: a.note ?? cur?.note ?? null });
+    }
+  }
   const prevOf = (id: string): ApprovalFile["prev"] => {
     const rep = teamAtt.get(id)?.rep;
     const old = rep ? teamAtt.get(rep) : undefined;
@@ -67,7 +80,7 @@ async function load(token: string) {
     .filter((id) => byId.has(id) && fileVisibleToClient(task.comments, id))
     .map(async (id) => {
       const o = byId.get(id)!;
-      const f: ApprovalFile = { id, fileName: o.fileName, mimeType: o.mimeType, status: meta.get(id)?.status ?? null, note: meta.get(id)?.note ?? null, prev: prevOf(id) };
+      const f: ApprovalFile = { id, fileName: o.fileName, mimeType: o.mimeType, status: markOf.get(id)?.status ?? meta.get(id)?.status ?? null, note: markOf.get(id)?.note ?? meta.get(id)?.note ?? null, prev: prevOf(id) };
       // Vídeo: o player recebe o endereço FINAL e fixo. Pela rota com redirect,
       // cada pedaço buscado (ao arrastar a barra de tempo) ganhava um link novo
       // e o Chrome parava de tocar. 3 h de validade cobrem a sessão.
