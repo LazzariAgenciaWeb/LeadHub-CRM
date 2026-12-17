@@ -10,7 +10,7 @@ import {
   Sparkles, Users, Star, Inbox, CheckCircle2, ChevronUp,
   Send, StickyNote, Target, DollarSign, Search, Bot, BotOff, Pause, Building2, Link2,
   ArrowRightLeft, ArrowRight, Ticket, User, Trophy, Ban, XCircle, Zap, Eye, EyeOff, RefreshCw, Trash2,
-  Copy, ExternalLink,
+  Copy, ExternalLink, MoreVertical,
   type LucideIcon,
 } from "lucide-react";
 import { phoneSearchVariants } from "@/lib/phone-search";
@@ -531,6 +531,10 @@ export default function WhatsappManager({
   }, [initialConversations, extraConvs]);
 
   const [selectedConv, setSelectedConv] = useState<Conversation | null>(null);
+  // Celular: as ações do cabeçalho (Pegar, Finalizar, IA, follow-up...) não
+  // cabem na largura e empurravam o nome do contato pra fora da tela. Lá elas
+  // ficam num painel que abre no botão ⋮.
+  const [showHeaderActions, setShowHeaderActions] = useState(false);
 
   // Override de instância de envio — POR CONVERSA (derivado do Map acima).
   const sendInstanceOverride = selectedConv ? (sendInstanceByConv.get(selectedConv.phone) ?? "") : "";
@@ -842,12 +846,36 @@ export default function WhatsappManager({
   // Filters
   // Detecção de mobile (< 768px) via JS — mais confiável que breakpoints Tailwind em SSR
   const [isMobile, setIsMobile] = useState(false);
+  // < 1024px é onde a barra de navegação de baixo existe (lg:hidden). Ela some
+  // da frente no chat e, na lista, o espaço dela é reservado dentro da lista.
+  const [isCompact, setIsCompact] = useState(false);
   useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
+    const check = () => {
+      setIsMobile(window.innerWidth < 768);
+      setIsCompact(window.innerWidth < 1024);
+    };
     check();
     window.addEventListener("resize", check);
     return () => window.removeEventListener("resize", check);
   }, []);
+
+  // Celular/tablet: desliga o padding de 64px que o LayoutShell reserva pra
+  // barra de baixo (ele criava rolagem dupla nesta tela, que já tem altura
+  // cheia) e, com a conversa aberta no celular, tira a barra da frente do
+  // compositor. As regras moram no globals.css — aqui só ligamos a chave.
+  useEffect(() => { setShowHeaderActions(false); }, [selectedConv?.phone]);
+
+  useEffect(() => {
+    const body = document.body;
+    if (isCompact) body.dataset.waFullheight = "1";
+    else delete body.dataset.waFullheight;
+    if (isMobile && selectedConv) body.dataset.waChat = "1";
+    else delete body.dataset.waChat;
+    return () => {
+      delete body.dataset.waFullheight;
+      delete body.dataset.waChat;
+    };
+  }, [isCompact, isMobile, selectedConv]);
 
   const [search, setSearch] = useState("");
   // Conversas vindas do endpoint de busca server-side (cobre histórico além
@@ -3437,10 +3465,21 @@ export default function WhatsappManager({
     return merged;
   }, [convMessages, parsedNotes]);
 
+  // Cabeçalho da conversa: no computador as ações ficam em linha à direita; no
+  // celular elas viram um painel que o botão ⋮ abre — assim o nome do contato
+  // volta a aparecer, que é a informação mais importante do topo.
+  const headerActionsCls = isMobile
+    ? `absolute right-2 top-full z-40 mt-1 max-w-[92vw] flex flex-wrap items-center justify-end gap-1.5 rounded-xl border border-[#1e2d45] bg-[#0d1525] p-2 shadow-2xl ${showHeaderActions ? "" : "hidden"}`
+    : "flex items-center gap-1.5 flex-shrink-0";
+
   return (
     <div className="flex flex-col h-full overflow-hidden">
-      {/* Header */}
-      <div className="px-4 md:px-6 pt-4 md:pt-5 pb-3 flex-shrink-0 border-b border-[#1e2d45]">
+      {/* Header — no celular some quando a conversa está aberta: a tela inteira
+          vira a conversa, como num app de mensagem. */}
+      <div
+        className="px-4 md:px-6 pt-4 md:pt-5 pb-3 flex-shrink-0 border-b border-[#1e2d45]"
+        style={{ display: isMobile && selectedConv ? "none" : undefined }}
+      >
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <h1 className="text-white font-bold text-lg md:text-xl">🗨️ Mensagens</h1>
@@ -3781,7 +3820,11 @@ export default function WhatsappManager({
               </div>
             </div>
           ) : (
-            <div ref={convListRef} className="flex-1 overflow-y-auto divide-y divide-[#1e2d45]/50 flex flex-col">
+            <div
+              ref={convListRef}
+              className="flex-1 overflow-y-auto divide-y divide-[#1e2d45]/50 flex flex-col"
+              style={{ paddingBottom: isCompact ? 68 : undefined }}
+            >
               {filteredConvs.map((conv) => {
                 const instanceName = conv.lastMsg?.instance?.instanceName;
                 const isSelected = selectedConv?.phone === conv.phone;
@@ -4036,7 +4079,12 @@ export default function WhatsappManager({
             Mobile: some quando nenhuma conversa estiver aberta. */}
         <div
           className="flex-1 flex flex-col overflow-hidden relative"
-          style={{ display: isMobile && !selectedConv ? "none" : undefined }}
+          style={{
+            display: isMobile && !selectedConv ? "none" : undefined,
+            // Tablet: a barra de baixo segue na tela (lá não escondemos, porque
+            // não existe o botão "voltar" pra trazê-la de volta).
+            paddingBottom: isCompact && !isMobile ? 68 : undefined,
+          }}
         >
           {!selectedConv ? (
             <div className="flex-1 flex items-center justify-center text-center p-8">
@@ -4049,7 +4097,7 @@ export default function WhatsappManager({
           ) : (
             <>
               {/* Conv header */}
-              <div className="px-3 md:px-5 py-3.5 border-b border-[#1e2d45] flex items-center justify-between flex-shrink-0 gap-2">
+              <div className="relative px-3 md:px-5 py-2.5 md:py-3.5 border-b border-[#1e2d45] flex items-center justify-between flex-shrink-0 gap-2">
                 {/* Botão voltar — apenas mobile */}
                 <button
                   className="md:hidden flex-shrink-0 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
@@ -4289,14 +4337,32 @@ export default function WhatsappManager({
                   )}
                 </div>
 
+                {/* Celular: abre/fecha o painel com as ações da conversa. */}
+                {isMobile && (
+                  <button
+                    type="button"
+                    onClick={() => setShowHeaderActions((v) => !v)}
+                    title="Ações da conversa"
+                    aria-label="Ações da conversa"
+                    className={`flex-shrink-0 p-1.5 rounded-lg border transition-colors ${
+                      showHeaderActions
+                        ? "bg-indigo-600 border-indigo-500 text-white"
+                        : "bg-[#0f1623] border-[#1e2d45] text-slate-400"
+                    }`}
+                  >
+                    <MoreVertical className="w-5 h-5" strokeWidth={2.5} />
+                  </button>
+                )}
+
                 {/* Direita: ações contextuais — primário sempre é Finalizar (ação mais comum).
-                    Pegar fica como secundário discreto se não for sua. */}
+                    Pegar fica como secundário discreto se não for sua.
+                    No celular vira painel flutuante (botão ⋮ acima). */}
                 {(() => {
                   const conv = selectedConv.conversation;
                   // Sem Conversation (registros legacy) → ainda assim oferece Finalizar via quickResolve
                   if (!conv) {
                     return (
-                      <div className="flex items-center gap-1.5 flex-shrink-0">
+                      <div className={headerActionsCls}>
                         <button
                           onClick={(e) => quickResolve(e as any, selectedConv)}
                           className="px-3 py-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/15 text-emerald-300 text-xs font-medium hover:bg-emerald-500/25 transition-colors flex items-center gap-1.5"
@@ -4315,7 +4381,7 @@ export default function WhatsappManager({
                   const isClosed = currentStatus === "CLOSED";
 
                   return (
-                    <div className="flex items-center gap-1.5 flex-shrink-0">
+                    <div className={headerActionsCls}>
                       {/* Pegar (secundário, só se não for minha e não fechada) */}
                       {!isClosed && !isMine && (
                         <button
@@ -6169,7 +6235,10 @@ export default function WhatsappManager({
                   </div>
                 )}
 
-                <form onSubmit={handleReply} className="relative flex items-end gap-2">
+                {/* No celular o campo de texto ocupa a linha inteira e os botões
+                    descem pra linha de baixo — numa só linha o campo ficava com
+                    uns 60px de largura, impossível de escrever. */}
+                <form onSubmit={handleReply} className="relative flex items-end gap-2 max-md:flex-wrap">
 
                   {/* ── Botão + Ações (abre para cima) ── */}
                   {(() => {
@@ -6554,7 +6623,7 @@ export default function WhatsappManager({
                   >
                     📎
                   </button>
-                  <div className="flex-1 relative">
+                  <div className="flex-1 relative max-md:order-first max-md:basis-full">
                     <textarea
                       ref={replyTextareaRef}
                       value={replyText}
@@ -6602,6 +6671,10 @@ export default function WhatsappManager({
                       placeholder={
                         pendingMedia
                           ? "Adicione uma legenda (opcional)..."
+                          : isMobile
+                          // No celular o campo é estreito: a dica de teclado
+                          // quebrava em 2 linhas e ficava cortada.
+                          ? (currentSendInstance ? `Via ${instDisplay(currentSendInstance.instanceName)}...` : "Mensagem...")
                           : currentSendInstance
                           ? `Escreva via ${instDisplay(currentSendInstance.instanceName)}... (Enter envia)`
                           : "Digite uma mensagem... (Enter envia · Ctrl+Enter nova linha)"
@@ -6650,7 +6723,7 @@ export default function WhatsappManager({
                   </button>
                 </form>
                 <div className="flex items-center justify-between mt-1 gap-3">
-                  <p className="text-slate-700 text-[10px]">Enter envia · Ctrl+Enter quebra linha</p>
+                  <p className="hidden md:block text-slate-700 text-[10px]">Enter envia · Ctrl+Enter quebra linha</p>
                   {userSignature && (
                     <label className="flex items-center gap-1.5 cursor-pointer select-none group" title={`Anexa "-- _${userSignature}_" (itálico) no fim`}>
                       <input

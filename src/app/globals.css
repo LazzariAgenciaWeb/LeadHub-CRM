@@ -88,3 +88,18 @@ input[type="week"] {
     font-size: 16px;
   }
 }
+
+/* ── Caixa de mensagens no celular ──────────────────────────────────────────
+   A tela de mensagens já é uma coluna de altura cheia com rolagem própria
+   (lista de conversas e histórico, cada um com o seu scroll). O padding que o
+   LayoutShell reserva pra barra de baixo criava uma SEGUNDA rolagem de 64px:
+   o compositor ficava escondido atrás da barra e a tela "pulava" ao arrastar.
+   Aqui o padding sai, e quem reserva o espaço da barra é a própria lista.
+   Com a conversa aberta no celular, a barra sai da frente — o botão ⟨ do topo
+   volta pra lista, que traz a barra de volta. */
+body[data-wa-fullheight] main[data-app-main] {
+  padding-bottom: 0 !important;
+}
+body[data-wa-chat] nav[data-mobile-nav] {
+  display: none !important;
+}
