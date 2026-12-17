@@ -5,6 +5,7 @@ import { evolutionSendText, evolutionSendMedia, evolutionSendAudio } from "@/lib
 import { upsertConversation, resolveOwnExternalId } from "@/lib/whatsapp";
 import { assertModule } from "@/lib/billing";
 import { enforceSendGuards, releaseQuota } from "@/lib/whatsapp-guard";
+import { assertCanUseInstance } from "@/lib/whatsapp-send-auth";
 import { ActivityType } from "@/generated/prisma";
 
 // POST /api/whatsapp/[id]/send
@@ -22,7 +23,6 @@ export async function POST(
 
   const { id } = await params;
   const userRole = (session.user as any).role;
-  const userCompanyId = (session.user as any).companyId;
 
   const instance = await prisma.whatsappInstance.findUnique({
     where: { id },
@@ -30,8 +30,12 @@ export async function POST(
   });
   if (!instance) return NextResponse.json({ error: "Instância não encontrada" }, { status: 404 });
 
-  if (userRole !== "SUPER_ADMIN" && instance.companyId !== userCompanyId) {
-    return NextResponse.json({ error: "Não autorizado" }, { status: 403 });
+  // Empresa + setor + instância privada. A tela já filtra a lista, mas até
+  // aqui a rota aceitava qualquer instanceId da empresa (incluindo o número
+  // pessoal de um colega) pra quem chamasse a API direto.
+  const instAuth = await assertCanUseInstance(session, instance);
+  if (!instAuth.ok) {
+    return NextResponse.json({ error: instAuth.error }, { status: instAuth.status });
   }
 
   // Gate de modo: em VISAO a empresa não envia mensagens pelo painel.

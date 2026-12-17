@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { getEffectiveSession } from "@/lib/effective-session";
 import { prisma } from "@/lib/prisma";
 import { assertModule } from "@/lib/billing";
+import { assertCanUseInstance } from "@/lib/whatsapp-send-auth";
+import { isPhoneKnown } from "@/lib/whatsapp-guard";
 
 // Mensagens agendadas MANUAIS (atendente escolhe data/hora).
 // Reaproveita a fila ScheduledMessage processada pelo cron
@@ -60,7 +62,6 @@ export async function POST(req: NextRequest) {
   if (!gate.ok) return gate.response;
 
   const role = (session.user as any).role;
-  const userCompanyId = (session.user as any).companyId as string | undefined;
   const userId = (session.user as any).id as string | undefined;
   const userName = (session.user as any).name as string | undefined;
 
@@ -116,11 +117,27 @@ export async function POST(req: NextRequest) {
 
   const instance = await prisma.whatsappInstance.findUnique({
     where: { id: instanceId },
-    select: { id: true, companyId: true, company: { select: { modoAtendimento: true } } },
+    select: { id: true, companyId: true, ownerUserId: true, company: { select: { modoAtendimento: true } } },
   });
   if (!instance) return NextResponse.json({ error: "Instância não encontrada" }, { status: 404 });
-  if (role !== "SUPER_ADMIN" && instance.companyId !== userCompanyId) {
-    return NextResponse.json({ error: "Não autorizado" }, { status: 403 });
+
+  // Mesma regra do envio: empresa + setor + instância privada.
+  const instAuth = await assertCanUseInstance(session, instance);
+  if (!instAuth.ok) {
+    return NextResponse.json({ error: instAuth.error }, { status: instAuth.status });
+  }
+
+  // Contato novo (cold message): a fila do cron entrega direto na Evolution,
+  // sem passar pelos guards do envio. Sem esta checagem, agendar pra daqui a
+  // 1 minuto era o caminho livre pra burlar a trava do atendente.
+  if (role === "CLIENT" && !(await isPhoneKnown(instance.companyId, phone))) {
+    return NextResponse.json(
+      {
+        error:
+          "Sem histórico de mensagens recebidas deste contato. Apenas administradores podem iniciar conversas com novos contatos.",
+      },
+      { status: 403 },
+    );
   }
   // Mesma regra do envio: empresa em modo Visão não envia pelo painel.
   if (role !== "SUPER_ADMIN" && instance.company?.modoAtendimento === "VISAO") {
