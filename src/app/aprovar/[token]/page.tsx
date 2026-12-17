@@ -69,14 +69,26 @@ async function load(token: string) {
       if (!cur || (RANK[a.status] ?? 0) >= (RANK[cur.status] ?? 0)) markOf.set(a.id, { status: a.status, note: a.note ?? cur?.note ?? null });
     }
   }
+  // Arquivos que ainda existem: a versão anterior pode ter sido apagada
+  // (ex.: cópia duplicada do ClickUp) — aí o "Antes" usa a arte de mesmo nome
+  // sem o sufixo de versão ("... v2.png" → "....png"), se ela existir.
+  const alive = new Set((await prisma.storageObject.findMany({
+    where: { projectTaskId: task.id, status: "READY" }, select: { id: true },
+  })).map((o) => o.id));
+  const baseName = (n: string) => n.replace(/\.[a-z0-9]{2,5}$/i, "").replace(/[\s_-]*v\d+$/i, "").replace(/[\s_-]+/g, " ").trim().toLowerCase();
   const prevOf = (id: string): ApprovalFile["prev"] => {
-    const rep = teamAtt.get(id)?.rep;
-    const old = rep ? teamAtt.get(rep) : undefined;
-    return old && fileVisibleToClient(task.comments, old.id)
+    const me = teamAtt.get(id);
+    const rep = me?.rep;
+    let old = rep ? teamAtt.get(rep) : undefined;
+    if (rep && (!old || !alive.has(old.id)) && me) {
+      const b = baseName(me.fileName);
+      old = [...teamAtt.values()].find((a) => a.id !== id && alive.has(a.id) && !a.rep && baseName(a.fileName) === b);
+    }
+    return old && alive.has(old.id) && fileVisibleToClient(task.comments, old.id)
       ? { id: old.id, fileName: old.fileName, mimeType: old.mimeType, note: old.note ?? null }
       : undefined;
   };
-  const files: ApprovalFile[] = await Promise.all(ids
+  const filesAll: ApprovalFile[] = await Promise.all(ids
     .filter((id) => byId.has(id) && fileVisibleToClient(task.comments, id))
     .map(async (id) => {
       const o = byId.get(id)!;
@@ -107,6 +119,9 @@ async function load(token: string) {
       }
       return f;
     }));
+  // A versão anterior aparece no "Antes" da nova — não como slide separado.
+  const asPrev = new Set(filesAll.flatMap((f) => (f.prev ? [f.prev.id] : [])));
+  const files = filesAll.filter((f) => !asPrev.has(f.id));
 
   // Links da peça (pasta do Drive, Canva…): seção LINKS da tarefa + links
   // dos andamentos visíveis. Só http(s), sem repetir.
@@ -289,7 +304,7 @@ async function load(token: string) {
     ? comments
         .filter((c) => c.by !== "client")
         .flatMap((c) => c.attachments ?? [])
-        .filter((a) => (a.status === "alteracao" || a.status === "reprovada") && !current.has(a.id)
+        .filter((a) => (a.status === "alteracao" || a.status === "reprovada") && !current.has(a.id) && alive.has(a.id)
           && fileVisibleToClient(task.comments, a.id) && !seenPrev.has(a.id) && !!seenPrev.add(a.id))
         .map((a) => ({ id: a.id, fileName: a.fileName, mimeType: a.mimeType, status: a.status ?? null, note: a.note ?? null }))
         .sort((x, y) => x.fileName.localeCompare(y.fileName, "pt-BR", { numeric: true }))
@@ -313,7 +328,7 @@ async function load(token: string) {
     ? comments
         .filter((c) => c.by !== "client")
         .flatMap((c) => c.attachments ?? [])
-        .filter((a) => a.status === "aprovada" && !current.has(a.id) && fileVisibleToClient(task.comments, a.id))
+        .filter((a) => a.status === "aprovada" && !current.has(a.id) && alive.has(a.id) && fileVisibleToClient(task.comments, a.id))
         .filter((a, i, arr) => arr.findIndex((x) => x.id === a.id) === i)
         .map((a) => ({ id: a.id, fileName: a.fileName, mimeType: a.mimeType }))
         .sort((x, y) => x.fileName.localeCompare(y.fileName, "pt-BR", { numeric: true }))

@@ -5,6 +5,8 @@ import { presignDownload, deleteObject, MEDIA_TTL_SEC } from "@/lib/storage/s3";
 import { driveLinkedResponse, isDriveLinked } from "@/lib/storage/drive-linked";
 import { authorizeTarget, targetOf, isManager } from "@/lib/storage/access";
 import { imageVariant, parseVariant, variantResponse, deleteImageVariants } from "@/lib/storage/thumb";
+import { readComments, sanitizeComments } from "@/lib/checklist";
+import { Prisma } from "@/generated/prisma";
 
 // Tipos que o navegador pode abrir direto (preview). O resto sempre baixa —
 // evita HTML/script servido inline a partir do domínio do storage.
@@ -126,9 +128,25 @@ export async function DELETE(
   if (r.obj.projectTaskId) {
     const task = await prisma.projectTask.findUnique({
       where: { id: r.obj.projectTaskId },
-      select: { projectId: true },
+      select: { projectId: true, comments: true },
     });
     if (task) {
+      // Tira o cartão do arquivo apagado dos andamentos (senão fica um "?"
+      // que a equipe pode marcar e ligar versão nova a algo que não existe).
+      const cs = readComments(task.comments);
+      if (cs.some((c) => c.attachments?.some((a) => a.id === id))) {
+        const next = cs
+          .map((c) => {
+            if (!c.attachments?.some((a) => a.id === id)) return c;
+            const rest = c.attachments.filter((a) => a.id !== id);
+            return { ...c, attachments: rest.length ? rest : undefined };
+          })
+          .filter((c) => c.text?.trim() || c.attachments?.length || c.links?.length || c.by === "client");
+        await prisma.projectTask.update({
+          where: { id: r.obj.projectTaskId },
+          data:  { comments: sanitizeComments(next) ?? Prisma.DbNull },
+        }).catch(() => {});
+      }
       await prisma.projectTaskEvent.create({
         data: {
           taskId: r.obj.projectTaskId, projectId: task.projectId, type: "FILE_REMOVED",
