@@ -295,6 +295,17 @@ interface WaMessage {
   mediaType?: string | null;
   // Transcrição do áudio — uso interno, nunca volta pro WhatsApp.
   transcript?: string | null;
+  // Preview de link pronto do WhatsApp (title/description/host). A miniatura
+  // vem do endpoint /link-thumb quando hasThumb — nunca no JSON da listagem.
+  linkPreview?: {
+    // `url` ausente = marcador do backfill ("essa mensagem não tem preview"),
+    // guardado pra não reexaminar o payload toda rodada. A UI testa `?.url`.
+    url?: string | null;
+    title: string | null;
+    description: string | null;
+    host: string | null;
+    hasThumb: boolean;
+  } | null;
 }
 
 const LEAD_STATUS_COLOR: Record<string, string> = {
@@ -5721,6 +5732,51 @@ export default function WhatsappManager({
                                 className={`text-sm whitespace-pre-wrap break-words ${isMedia ? (isOut || isOursInGroup ? "italic text-indigo-200" : "italic text-slate-400") : ""}`}
                                 linkClass={isOut || isOursInGroup ? "text-indigo-100 decoration-indigo-200/60" : "text-cyan-300 decoration-cyan-400/50"}
                               />
+                            )}
+
+                            {/* Preview de link (YouTube, Instagram, qualquer
+                                site). Quem gera é o WhatsApp de quem mandou —
+                                a gente só mostra o que já veio junto. Card
+                                inteiro clicável: abre o link em outra guia. */}
+                            {msg.linkPreview?.url && (
+                              <a
+                                href={msg.linkPreview.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                title={`Abrir ${msg.linkPreview.host ?? msg.linkPreview.url}`}
+                                className={`mt-1.5 flex items-stretch rounded-lg border overflow-hidden transition-colors ${
+                                  isOut || isOursInGroup
+                                    ? "bg-black/15 border-white/15 hover:bg-black/30"
+                                    : "bg-black/20 border-white/10 hover:bg-black/35"
+                                }`}
+                              >
+                                {msg.linkPreview.hasThumb && (
+                                  <img
+                                    src={`/api/whatsapp/messages/${msg.id}/link-thumb`}
+                                    alt=""
+                                    loading="lazy"
+                                    className="w-16 h-16 object-cover flex-shrink-0 bg-black/30"
+                                    onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+                                  />
+                                )}
+                                <div className="min-w-0 flex-1 p-2">
+                                  {msg.linkPreview.title && (
+                                    <div className={`text-[11px] font-semibold leading-snug line-clamp-2 ${isOut || isOursInGroup ? "text-white" : "text-slate-200"}`}>
+                                      {msg.linkPreview.title}
+                                    </div>
+                                  )}
+                                  {msg.linkPreview.description && (
+                                    <div className={`text-[10px] leading-snug line-clamp-2 mt-0.5 ${isOut || isOursInGroup ? "text-indigo-100/70" : "text-slate-400"}`}>
+                                      {msg.linkPreview.description}
+                                    </div>
+                                  )}
+                                  {msg.linkPreview.host && (
+                                    <div className={`text-[9px] uppercase tracking-wide mt-1 truncate ${isOut || isOursInGroup ? "text-indigo-200/60" : "text-slate-500"}`}>
+                                      {msg.linkPreview.host}
+                                    </div>
+                                  )}
+                                </div>
+                              </a>
                             )}
                             {/* Reações (emoji) — agrupadas por emoji, tooltip com quem reagiu */}
                             {msg.reactions && Object.keys(msg.reactions).length > 0 && (() => {

@@ -748,11 +748,15 @@ export async function processInboundMessage(payload: {
   quotedBody?: string | null;
   mediaBase64?: string | null;
   mediaType?: string | null;
+  // Preview de link já pronto, vindo do WhatsApp de quem mandou (ver
+  // src/lib/link-preview.ts). Metadado leve + miniatura em coluna separada.
+  linkPreview?: unknown | null;
+  linkThumb?: string | null;
   // Autoritativo: Evolution marcou key.fromMe. Quando true, a mensagem é
   // nossa mesmo que a detecção por participantPhone/nome falhe (ex: @lid).
   fromMe?: boolean;
 }) {
-  const { instanceName, phone, body, externalId, rawPayload, contactName, participantPhone, participantName, receivedAt, quotedId, quotedBody, mediaBase64, mediaType, fromMe } = payload;
+  const { instanceName, phone, body, externalId, rawPayload, contactName, participantPhone, participantName, receivedAt, quotedId, quotedBody, mediaBase64, mediaType, linkPreview, linkThumb, fromMe } = payload;
 
   // Log de entrada — visível nos logs do servidor (Railway/Vercel)
   console.log(`[WA inbound] instance=${instanceName} phone=${phone} externalId=${externalId ?? "?"} body="${body.slice(0, 60)}"`);
@@ -874,6 +878,8 @@ export async function processInboundMessage(payload: {
       ...(quotedId ? { quotedId, quotedBody: quotedBody ?? null } : {}),
       ...(mediaType ? { mediaType } : {}),
       ...(mediaBase64 ? { mediaBase64 } : {}),
+      ...(linkPreview ? { linkPreview: linkPreview as any } : {}),
+      ...(linkThumb ? { linkThumb } : {}),
     });
 
     // Sentinela de grupo (primeiro-socorro): só quando quem falou foi o
@@ -956,6 +962,8 @@ export async function processInboundMessage(payload: {
           ...(quotedId ? { quotedId, quotedBody: quotedBody ?? null } : {}),
           ...(mediaType ? { mediaType } : {}),
       ...(mediaBase64 ? { mediaBase64 } : {}),
+      ...(linkPreview ? { linkPreview: linkPreview as any } : {}),
+      ...(linkThumb ? { linkThumb } : {}),
         });
         // Persiste o pushName para aparecer na lista de conversas mesmo sem lead
         if (contactName) await saveWAContactName(phone, contactName, companyId);
@@ -1049,6 +1057,8 @@ export async function processInboundMessage(payload: {
       ...(quotedId ? { quotedId, quotedBody: quotedBody ?? null } : {}),
       ...(mediaType ? { mediaType } : {}),
       ...(mediaBase64 ? { mediaBase64 } : {}),
+      ...(linkPreview ? { linkPreview: linkPreview as any } : {}),
+      ...(linkThumb ? { linkThumb } : {}),
     });
     // Persiste o pushName para aparecer na lista de conversas mesmo sem lead
     if (contactName) await saveWAContactName(phone, contactName, companyId);
@@ -1158,6 +1168,8 @@ export async function processInboundMessage(payload: {
     ...(quotedId ? { quotedId, quotedBody: quotedBody ?? null } : {}),
     ...(mediaType ? { mediaType } : {}),
     ...(mediaBase64 ? { mediaBase64 } : {}),
+    ...(linkPreview ? { linkPreview: linkPreview as any } : {}),
+    ...(linkThumb ? { linkThumb } : {}),
   });
 
   // Push notification — só pra quem é responsável pela conversa.

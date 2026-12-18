@@ -101,6 +101,10 @@ export async function GET(req: NextRequest) {
     deletedAt:         true, // aviso "apagada pelo remetente"
     reactions:         true, // emojis de reação
     receiptsByUser:    true, // recibos por participante (grupo) — aviso "fulano sem confirmação"
+    // Preview de link: só o metadado (título/descrição/host). A miniatura
+    // mora em linkThumb e NUNCA entra aqui — a UI busca em
+    // /api/whatsapp/messages/[id]/link-thumb quando linkPreview.hasThumb.
+    linkPreview:       true,
     instance: { select: { instanceName: true } },
     campaign: { select: { id: true, name: true } },
     sentBy:   { select: { id: true, name: true } },

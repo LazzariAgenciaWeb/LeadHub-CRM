@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { processInboundMessage, upsertConversation, scopedExternalId } from "@/lib/whatsapp";
+import { extractLinkPreview } from "@/lib/link-preview";
 import { guardWebhook } from "@/lib/webhook-auth";
 
 /**
@@ -521,6 +522,11 @@ export async function POST(request: NextRequest) {
     // mediaType é setado para TODA imagem/áudio (independente do base64): é o que
     // sinaliza `hasMedia` na UI e o mime pro fetch sob demanda. Sem ele, mídia
     // recebida com base64:false apareceria só como texto "[imagem]".
+    // Preview de link (YouTube, Instagram, qualquer site): o WhatsApp de quem
+    // mandou já manda título/descrição/miniatura prontos. Serve tanto pra
+    // mensagem recebida quanto pro eco do celular da equipe.
+    const { preview: linkPreview, thumb: linkThumb } = extractLinkPreview(message);
+
     const mediaType: string | null = (isImageMsg || isAudioMsg)
       ? (message?.imageMessage?.mimetype ??
          message?.audioMessage?.mimetype ??
@@ -668,6 +674,8 @@ export async function POST(request: NextRequest) {
                 conversationId: conv.id,
                 ...(mediaType ? { mediaType } : {}),
                 ...(mediaBase64 ? { mediaBase64 } : {}),
+                ...(linkPreview ? { linkPreview: linkPreview as any } : {}),
+                ...(linkThumb ? { linkThumb } : {}),
                 ...(quotedId ? { quotedId, quotedBody } : {}),
               },
             });
@@ -706,6 +714,8 @@ export async function POST(request: NextRequest) {
       quotedBody,
       mediaBase64,
       mediaType,
+      linkPreview,
+      linkThumb,
       fromMe,
     });
 

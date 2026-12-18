@@ -1220,6 +1220,14 @@ model Message {
   transcript   String?   @db.Text
   transcriptAt DateTime?
 
+  // Preview de link (YouTube, Instagram, qualquer site): o WhatsApp de quem
+  // mandou já entrega título/descrição/miniatura dentro de extendedTextMessage.
+  // linkPreview guarda só o METADADO (pequeno, vai na listagem); a miniatura
+  // fica em linkThumb e é servida sob demanda por
+  // /api/whatsapp/messages/[id]/link-thumb — listagem NUNCA trafega blob.
+  linkPreview Json?
+  linkThumb   String? @db.Text
+
   // Apagada no WhatsApp (revoke/protocolMessage). MANTEMOS o conteúdo — valor
   // pro atendimento — e a UI mostra o aviso "apagada pelo remetente".
   deletedAt DateTime?
