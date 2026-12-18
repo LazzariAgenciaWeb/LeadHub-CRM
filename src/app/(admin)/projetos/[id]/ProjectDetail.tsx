@@ -2567,11 +2567,13 @@ function TaskEditor({ projectId, task, onClose, stageSuggestions, tagSuggestions
                             </div>
                           </div>
                         ) : c.text && (
-                          <RichMessageBody
-                            text={c.text}
-                            className="text-[13px] text-slate-200 leading-relaxed"
-                            linkClassName={K.link}
-                          />
+                          <LongText long={c.text.length > 1200 || c.text.split("\n").length > 18}>
+                            <RichMessageBody
+                              text={c.text}
+                              className="text-[13px] text-slate-200 leading-relaxed"
+                              linkClassName={K.link}
+                            />
+                          </LongText>
                         )}
                         {/* Anexos do comentário (snapshot no JSON — binário no MinIO).
                             Cada um tem status (nova/aguardando/alteração/aprovada/reprovada)
@@ -2860,6 +2862,20 @@ const RAIL_TONE: Record<"slate" | "emerald" | "indigo" | "rose", { idle: string;
   indigo:  { idle: "text-slate-400 hover:text-indigo-200 hover:bg-indigo-500/10", active: "text-indigo-100 bg-indigo-500/25" },
   rose:    { idle: "text-slate-500 hover:text-rose-300 hover:bg-rose-500/10",     active: "text-rose-200 bg-rose-500/15" },
 };
+
+/** Texto longo no andamento: mostra o começo com "ver mais" — o texto inteiro está salvo. */
+function LongText({ long, children }: { long: boolean; children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  if (!long) return <>{children}</>;
+  return (
+    <div>
+      <div className={open ? "" : "max-h-72 overflow-hidden [mask-image:linear-gradient(to_bottom,black_75%,transparent)]"}>{children}</div>
+      <button type="button" onClick={() => setOpen((v) => !v)} className="mt-1 text-[11px] font-semibold text-indigo-300 hover:text-indigo-200">
+        {open ? "ver menos ▲" : "ver o texto todo ▼"}
+      </button>
+    </div>
+  );
+}
 
 /** Botão do trilho de ações do comentário: ícone + o que ele faz, legível. */
 function RailBtn({ icon, label, title, tone, active = false, onClick }: {

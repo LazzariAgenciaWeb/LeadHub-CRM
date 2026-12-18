@@ -90,7 +90,10 @@ export type TaskComment = {
 };
 
 const MAX_COMMENTS = 100;
-const MAX_COMMENT_TEXT = 2000;
+// Teto alto: legenda + roteiro passam fácil de 3–5 mil. Antes era 2000 e cortava
+// calado (o ClickUp recebia o texto inteiro e o GoHub guardava só o começo).
+const MAX_COMMENT_TEXT = 20000;
+const CUT_MARK = "\n\n…(texto cortado — passou de 20.000 caracteres)";
 const MAX_ATTACHMENTS = 20;
 const MAX_LINKS = 20;
 
@@ -99,7 +102,11 @@ export function sanitizeComments(raw: unknown): TaskComment[] | null {
   const out: TaskComment[] = [];
   for (const it of raw) {
     if (!it || typeof it !== "object") continue;
-    const text = String((it as any).text ?? "").trim().slice(0, MAX_COMMENT_TEXT);
+    const full = String((it as any).text ?? "").trim();
+    // Se passar do teto, avisa no próprio texto — nunca cortar sem marca.
+    const text = full.length > MAX_COMMENT_TEXT
+      ? full.slice(0, MAX_COMMENT_TEXT - CUT_MARK.length) + CUT_MARK
+      : full;
     // Permite comentário SEM texto se tiver ao menos 1 anexo ou 1 link (ex.: só
     // "aqui está o arquivo novo"). Antes ficava fora e o cliente não via nada.
     const hasAttach = Array.isArray((it as any).attachments) && (it as any).attachments.length > 0;
