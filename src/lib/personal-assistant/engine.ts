@@ -4,6 +4,8 @@ import { getAnthropicConfig, anthropicClient } from "@/lib/anthropic";
 import { getOpenAIConfig } from "@/lib/openai";
 import { getAiUsage } from "@/lib/assistant";
 import { ALL_TOOLS, anthropicToolDefs, getTool, type ToolChannel, type ToolContext, type ToolResult } from "@/lib/assistant-tools/registry";
+import { getRoutingConfig, pickModel } from "./routing";
+import { listPendingSuggestions, suggestionsPromptBlock } from "./suggestions";
 import { memoryPromptBlock } from "./memory";
 
 /**
@@ -67,7 +69,7 @@ function nowInTz(): { iso: string; human: string; weekday: string } {
   return { iso, human, weekday };
 }
 
-function buildSystemPrompt(ctx: ToolContext, companyName: string, pending: { summary: string } | null, memory = ""): string {
+function buildSystemPrompt(ctx: ToolContext, companyName: string, pending: { summary: string } | null, memory = "", suggestions = ""): string {
   const t = nowInTz();
   const channelHints: Record<ToolChannel, string> = {
     WHATSAPP: "Canal: WhatsApp. Formatação do WhatsApp: *negrito* com asteriscos simples, sem markdown (#, **, tabelas). Mensagens curtas. Emojis com moderação.",
@@ -100,6 +102,7 @@ function buildSystemPrompt(ctx: ToolContext, companyName: string, pending: { sum
     ``,
     channelHints[ctx.channel],
     memory ? `\nO QUE VOCÊ JÁ SABE (memória de longo prazo; os ids servem pra atualizar_memoria/esquecer_memoria):\n${memory}` : "",
+    suggestions ? `\n${suggestions}` : "",
     pending ? `\nAÇÃO PENDENTE DE CONFIRMAÇÃO: ${pending.summary}. Se o usuário confirmar, chame ${CONFIRM_TOOL}. Se disser outra coisa não relacionada, cancele com ${CANCEL_TOOL} e siga o novo pedido.` : "",
   ].join("\n");
 }
@@ -190,12 +193,14 @@ export async function runPersonalAssistant(params: {
   if (provider.name === "openai" && !openai) {
     return { ok: false, reply: "", actions: [], error: "Chave da OpenAI não configurada. Configurações → Integrações → IA." };
   }
-  const modelUsed = provider.name === "openai" ? provider.model || openai!.model : anthropic!.model;
+  let modelUsed = provider.name === "openai" ? provider.model || openai!.model : anthropic!.model;
 
   const company = await prisma.company.findUnique({ where: { id: ctx.companyId }, select: { name: true } });
   const pending = await loadPending(userId);
   const memory = await memoryPromptBlock(userId).catch((e) => { console.error("[assistente] memória:", e); return ""; });
-  const system = buildSystemPrompt(ctx, company?.name ?? "empresa", pending ? { summary: pending.summary } : null, memory);
+  // MCP não recebe as sugestões: lá quem conversa com o usuário é o Claude.
+  const suggestions = channel === "MCP" ? "" : await listPendingSuggestions(userId).then(suggestionsPromptBlock).catch(() => "");
+  const system = buildSystemPrompt(ctx, company?.name ?? "empresa", pending ? { summary: pending.summary } : null, memory, suggestions);
   const history = await loadHistory(userId, channel);
   const tools: Anthropic.Tool[] = [...anthropicToolDefs(), ...extraToolDefs()];
 
@@ -242,7 +247,22 @@ export async function runPersonalAssistant(params: {
       const out = await runOpenAILoop({ apiKey: openai!.apiKey, model: modelUsed, system, history, text, tools, executeTool });
       finalText = out.text; tokensIn = out.tokensIn; tokensOut = out.tokensOut;
     } else {
-      const out = await runAnthropicLoop({ config: anthropic!, system, history, text, tools, executeTool });
+      // Mensagem simples vai pro modelo mais barato (routing.ts). Se a conta não
+      // tiver esse modelo, refaz no principal — só quando nada foi executado ainda.
+      const routing = await getRoutingConfig().catch(() => ({ enabled: false, fastModel: anthropic!.model }));
+      const pick = pickModel({ text, hasPending: !!pending, mainModel: anthropic!.model, fastModel: routing.fastModel, enabled: routing.enabled });
+      modelUsed = pick.model;
+      let out: LoopOut;
+      try {
+        out = await runAnthropicLoop({ config: { ...anthropic!, model: pick.model }, system, history, text, tools, executeTool });
+      } catch (e) {
+        const status = (e as { status?: number })?.status ?? 0;
+        const modelProblem = pick.routed && actions.length === 0 && !newPending && [400, 403, 404].includes(status);
+        if (!modelProblem) throw e;
+        console.warn(`[assistente] modelo rápido ${pick.model} falhou (${status}); usando ${anthropic!.model}`);
+        modelUsed = anthropic!.model;
+        out = await runAnthropicLoop({ config: anthropic!, system, history, text, tools, executeTool });
+      }
       finalText = out.text; tokensIn = out.tokensIn; tokensOut = out.tokensOut;
     }
   } catch (e: any) {

@@ -42,7 +42,8 @@
     "fix:conversation-clients": "tsx scripts/fix-conversation-clients.ts",
     "test:assistant-dedupe": "tsx scripts/test-assistant-dedupe.ts",
     "test:assistant-fila": "tsx scripts/test-assistant-fila.ts",
-    "test:assistant-memoria-voz": "tsx scripts/test-assistant-memoria-voz.ts"
+    "test:assistant-memoria-voz": "tsx scripts/test-assistant-memoria-voz.ts",
+    "test:assistant-proativo": "tsx scripts/test-assistant-proativo.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

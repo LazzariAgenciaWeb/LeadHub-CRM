@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
  * Meu Perfil → Assistente pessoal:
  *  - MemoryCard: o que o assistente guardou sobre você (ver, editar, apagar, adicionar)
  *  - VoiceCard: voz das respostas (app + WhatsApp + resumo da manhã)
+ *  - ProactiveCard: liga/desliga as sugestões e o aprendizado de rotinas
  */
 
 type Memory = { id: string; content: string; category: string; source: string; createdAt: string; updatedAt: string };
@@ -216,6 +217,63 @@ export function VoiceCard({ whatsappLinked }: { whatsappLinked: boolean }) {
               O texto continua indo junto com o áudio. Resposta muito longa é falada só até um trecho; o resto fica no texto.
               {!whatsappLinked && " As opções do WhatsApp valem depois que você vincular o grupo, acima."}
             </div>
+          </>
+        )}
+        {err && <div className="text-xs px-3 py-2 rounded-lg border text-red-400 bg-red-500/10 border-red-500/20">❌ {err}</div>}
+      </div>
+    </section>
+  );
+}
+
+type ProactivePrefs = { suggestions: boolean; learn: boolean };
+
+export function ProactiveCard() {
+  const [prefs, setPrefs] = useState<ProactivePrefs | null>(null);
+  const [saved, setSaved] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("/api/assistente/proativo").then(async (r) => { if (r.ok) setPrefs((await r.json()).prefs); }).catch(() => {});
+  }, []);
+
+  async function update(patch: Partial<ProactivePrefs>) {
+    if (!prefs) return;
+    setPrefs({ ...prefs, ...patch }); setErr(null);
+    const r = await fetch("/api/assistente/proativo", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patch) });
+    if (!r.ok) { setErr("Não consegui salvar."); return; }
+    setPrefs((await r.json()).prefs);
+    setSaved(true); setTimeout(() => setSaved(false), 1500);
+  }
+
+  return (
+    <section className="bg-[#0f1623] border border-[#1e2d45] rounded-xl overflow-hidden">
+      <div className="px-5 py-4 border-b border-[#1e2d45]">
+        <h2 className="text-white font-bold text-sm">💡 Sugestões e rotinas</h2>
+        <p className="text-slate-500 text-xs mt-0.5">
+          O assistente pode tomar a iniciativa de propor coisas, mas nunca faz nada sozinho: cada sugestão espera o seu “aprovar”, na tela do Assistente ou respondendo no WhatsApp.
+          São poucas (no máximo 3 novas por dia), vêm junto do resumo da manhã e o que você dispensar não volta.
+        </p>
+      </div>
+      <div className="p-5 space-y-3">
+        {!prefs ? (
+          <div className="text-xs text-slate-500">Carregando…</div>
+        ) : (
+          <>
+            <label className="flex items-start gap-2 text-xs text-slate-300 cursor-pointer">
+              <input type="checkbox" checked={prefs.suggestions} onChange={(e) => update({ suggestions: e.target.checked })} className="mt-0.5 accent-indigo-500" />
+              <span>
+                <span className="text-white font-semibold block">Sugerir ações a partir da minha fila</span>
+                <span className="text-slate-500">Arquivar itens parados há mais de uma semana, limpar avisos antigos de rotina, criar tarefa pra retomar uma negociação ou destravar um projeto sem próxima ação. Nunca mexe em financeiro.</span>
+              </span>
+            </label>
+            <label className="flex items-start gap-2 text-xs text-slate-300 cursor-pointer">
+              <input type="checkbox" checked={prefs.learn} onChange={(e) => update({ learn: e.target.checked })} className="mt-0.5 accent-indigo-500" />
+              <span>
+                <span className="text-white font-semibold block">Aprender minhas rotinas</span>
+                <span className="text-slate-500">Uma vez por semana ele relê o que você pediu a ele e, se notar um hábito ou preferência que se repete, pergunta se pode guardar na memória.</span>
+              </span>
+            </label>
+            {saved && <div className="text-[11px] text-emerald-400">salvo</div>}
           </>
         )}
         {err && <div className="text-xs px-3 py-2 rounded-lg border text-red-400 bg-red-500/10 border-red-500/20">❌ {err}</div>}

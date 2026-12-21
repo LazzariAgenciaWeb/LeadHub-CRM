@@ -44,7 +44,7 @@ check("espaços e quebras viram um espaço", cleanMemoryContent("  um\n\n fato  
 
 console.log("Memória — ferramentas registradas");
 for (const n of ["lembrar_fato", "listar_memorias", "atualizar_memoria", "esquecer_memoria"]) check(n, !!getTool(n));
-check("entraram no FIM da lista (ordem estável do cache)", ALL_TOOLS.slice(-4).map((t) => t.name).join(",") === "lembrar_fato,listar_memorias,atualizar_memoria,esquecer_memoria");
+check("ordem estável no fim da lista (cache do prompt)", ALL_TOOLS.slice(-7).map((t) => t.name).join(",") === "lembrar_fato,listar_memorias,atualizar_memoria,esquecer_memoria,listar_sugestoes,aprovar_sugestao,dispensar_sugestao");
 check("nomes de ferramenta continuam únicos", new Set(ALL_TOOLS.map((t) => t.name)).size === ALL_TOOLS.length);
 
 console.log("Voz — texto pra falar");

@@ -15,6 +15,7 @@ import { centralTools } from "./central";
 import { clientesTools } from "./clientes";
 import { siteTools } from "./site";
 import { memoriaTools } from "./memoria";
+import { sugestoesTools } from "./sugestoes";
 
 export type { ToolDef, ToolContext, ToolResult, ToolChannel } from "./types";
 export { buildFilaDoDia, formatFila, type FilaDoDia, type FilaItem } from "./fila";
@@ -37,6 +38,7 @@ export const ALL_TOOLS: ToolDef[] = [
   ...cobrancasTools,
   concluirTarefaLead,
   ...memoriaTools,
+  ...sugestoesTools,
 ];
 
 /** Só pelo MCP: no chat/WhatsApp a resposta já vai pro canal. */

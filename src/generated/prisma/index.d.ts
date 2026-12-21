@@ -44,6 +44,11 @@ export type AssistantTurn = $Result.DefaultSelection<Prisma.$AssistantTurnPayloa
  */
 export type AssistantMemory = $Result.DefaultSelection<Prisma.$AssistantMemoryPayload>
 /**
+ * Model AssistantSuggestion
+ * 
+ */
+export type AssistantSuggestion = $Result.DefaultSelection<Prisma.$AssistantSuggestionPayload>
+/**
  * Model AssistantPendingAction
  * 
  */
@@ -1899,6 +1904,16 @@ export class PrismaClient<
     * ```
     */
   get assistantMemory(): Prisma.AssistantMemoryDelegate<ExtArgs>;
+
+  /**
+   * `prisma.assistantSuggestion`: Exposes CRUD operations for the **AssistantSuggestion** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AssistantSuggestions
+    * const assistantSuggestions = await prisma.assistantSuggestion.findMany()
+    * ```
+    */
+  get assistantSuggestion(): Prisma.AssistantSuggestionDelegate<ExtArgs>;
 
   /**
    * `prisma.assistantPendingAction`: Exposes CRUD operations for the **AssistantPendingAction** model.
@@ -3836,6 +3851,7 @@ export namespace Prisma {
     AssistantNoteEvent: 'AssistantNoteEvent',
     AssistantTurn: 'AssistantTurn',
     AssistantMemory: 'AssistantMemory',
+    AssistantSuggestion: 'AssistantSuggestion',
     AssistantPendingAction: 'AssistantPendingAction',
     QuickReply: 'QuickReply',
     VaultEmailChallenge: 'VaultEmailChallenge',
@@ -4000,7 +4016,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "user" | "assistantNote" | "assistantDigestItem" | "assistantNoteEvent" | "assistantTurn" | "assistantMemory" | "assistantPendingAction" | "quickReply" | "vaultEmailChallenge" | "vaultTrustedSession" | "userGoogleConnection" | "company" | "campaign" | "trackingLink" | "clickEvent" | "lead" | "tag" | "leadTag" | "customFieldDef" | "leadCustomValue" | "companyCustomFieldDef" | "companyCustomValue" | "task" | "leadComment" | "pipelineStageConfig" | "companyContact" | "whatsappInstance" | "message" | "keywordRule" | "setting" | "whatsappQuota" | "conversation" | "conversationNote" | "activity" | "ticket" | "ticketMessage" | "setor" | "setorEmailAccount" | "setorClickupList" | "projectTask" | "projectTaskAdjustment" | "projectService" | "projectTaskEvent" | "ticketAccessUser" | "projectAccessUser" | "projectTaskState" | "projectActivity" | "projectMember" | "projectMaterial" | "setorUser" | "setorInstance" | "companyAsset" | "companyCredential" | "credentialAccessLog" | "companySecureNote" | "secureNoteAccessLog" | "marketingIntegration" | "blingIntegration" | "blingTitulo" | "cpanelIntegration" | "metaConversionConfig" | "metaConversionLog" | "instagramAccount" | "igAutomation" | "igAutomationRun" | "igAiReply" | "igConversation" | "igMessage" | "facebookPage" | "analyticsSnapshot" | "analyticsTopPage" | "analyticsTrafficSource" | "analyticsGeoData" | "analyticsEventDaily" | "analyticsEventParamDaily" | "marketingEventConfig" | "searchConsoleQuery" | "gbpInsight" | "gbpReview" | "gbpSearchKeyword" | "gbpProfileSnapshot" | "adCampaignDaily" | "adSearchTermDaily" | "adCreative" | "adCreativeDaily" | "subscription" | "businessHoursConfig" | "businessHoursInterval" | "reward" | "rewardRedemption" | "userScore" | "userBadge" | "scoreEvent" | "scoreRuleConfig" | "pushSubscription" | "userNotifPreferences" | "companyEmailConfig" | "emailTemplate" | "emailCampaign" | "emailRecipient" | "emailEvent" | "emailUnsubscribe" | "emailAccount" | "inboxEmail" | "emailDraft" | "inboxSenderRule" | "inboxEmailAttachment" | "inboxEmailTag" | "billingEvent" | "subscriptionAddon" | "coupon" | "couponRedemption" | "adminAuditLog" | "assistant" | "scheduledMessage" | "assistantRoute" | "aiUsageLog" | "service" | "clientService" | "billingSkip" | "financeLog" | "clientInvoice" | "clientInvoiceItem" | "sale" | "bonusClosure" | "bonus" | "monthlyTarget" | "videoCategory" | "videoCategoryRelease" | "video" | "timePunch" | "workScheduleDay" | "timeOffEntry" | "punchAdjustRequest" | "timesheetSignature" | "storageObject" | "clientLibraryItem" | "clientDocument" | "mcpOAuthClient" | "mcpOAuthCode" | "mcpAccessKey" | "mcpOAuthToken" | "internalIp" | "assistantRule" | "caldavRequestLog" | "bioPage" | "bioBlock" | "bioQuestion" | "bioSubmission" | "bioProgress" | "bioEvent" | "bioDomain" | "loginHandoff" | "workTimeEstimate" | "taskFlow"
+      modelProps: "user" | "assistantNote" | "assistantDigestItem" | "assistantNoteEvent" | "assistantTurn" | "assistantMemory" | "assistantSuggestion" | "assistantPendingAction" | "quickReply" | "vaultEmailChallenge" | "vaultTrustedSession" | "userGoogleConnection" | "company" | "campaign" | "trackingLink" | "clickEvent" | "lead" | "tag" | "leadTag" | "customFieldDef" | "leadCustomValue" | "companyCustomFieldDef" | "companyCustomValue" | "task" | "leadComment" | "pipelineStageConfig" | "companyContact" | "whatsappInstance" | "message" | "keywordRule" | "setting" | "whatsappQuota" | "conversation" | "conversationNote" | "activity" | "ticket" | "ticketMessage" | "setor" | "setorEmailAccount" | "setorClickupList" | "projectTask" | "projectTaskAdjustment" | "projectService" | "projectTaskEvent" | "ticketAccessUser" | "projectAccessUser" | "projectTaskState" | "projectActivity" | "projectMember" | "projectMaterial" | "setorUser" | "setorInstance" | "companyAsset" | "companyCredential" | "credentialAccessLog" | "companySecureNote" | "secureNoteAccessLog" | "marketingIntegration" | "blingIntegration" | "blingTitulo" | "cpanelIntegration" | "metaConversionConfig" | "metaConversionLog" | "instagramAccount" | "igAutomation" | "igAutomationRun" | "igAiReply" | "igConversation" | "igMessage" | "facebookPage" | "analyticsSnapshot" | "analyticsTopPage" | "analyticsTrafficSource" | "analyticsGeoData" | "analyticsEventDaily" | "analyticsEventParamDaily" | "marketingEventConfig" | "searchConsoleQuery" | "gbpInsight" | "gbpReview" | "gbpSearchKeyword" | "gbpProfileSnapshot" | "adCampaignDaily" | "adSearchTermDaily" | "adCreative" | "adCreativeDaily" | "subscription" | "businessHoursConfig" | "businessHoursInterval" | "reward" | "rewardRedemption" | "userScore" | "userBadge" | "scoreEvent" | "scoreRuleConfig" | "pushSubscription" | "userNotifPreferences" | "companyEmailConfig" | "emailTemplate" | "emailCampaign" | "emailRecipient" | "emailEvent" | "emailUnsubscribe" | "emailAccount" | "inboxEmail" | "emailDraft" | "inboxSenderRule" | "inboxEmailAttachment" | "inboxEmailTag" | "billingEvent" | "subscriptionAddon" | "coupon" | "couponRedemption" | "adminAuditLog" | "assistant" | "scheduledMessage" | "assistantRoute" | "aiUsageLog" | "service" | "clientService" | "billingSkip" | "financeLog" | "clientInvoice" | "clientInvoiceItem" | "sale" | "bonusClosure" | "bonus" | "monthlyTarget" | "videoCategory" | "videoCategoryRelease" | "video" | "timePunch" | "workScheduleDay" | "timeOffEntry" | "punchAdjustRequest" | "timesheetSignature" | "storageObject" | "clientLibraryItem" | "clientDocument" | "mcpOAuthClient" | "mcpOAuthCode" | "mcpAccessKey" | "mcpOAuthToken" | "internalIp" | "assistantRule" | "caldavRequestLog" | "bioPage" | "bioBlock" | "bioQuestion" | "bioSubmission" | "bioProgress" | "bioEvent" | "bioDomain" | "loginHandoff" | "workTimeEstimate" | "taskFlow"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4421,6 +4437,76 @@ export namespace Prisma {
           count: {
             args: Prisma.AssistantMemoryCountArgs<ExtArgs>
             result: $Utils.Optional<AssistantMemoryCountAggregateOutputType> | number
+          }
+        }
+      }
+      AssistantSuggestion: {
+        payload: Prisma.$AssistantSuggestionPayload<ExtArgs>
+        fields: Prisma.AssistantSuggestionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AssistantSuggestionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantSuggestionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AssistantSuggestionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantSuggestionPayload>
+          }
+          findFirst: {
+            args: Prisma.AssistantSuggestionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantSuggestionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AssistantSuggestionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantSuggestionPayload>
+          }
+          findMany: {
+            args: Prisma.AssistantSuggestionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantSuggestionPayload>[]
+          }
+          create: {
+            args: Prisma.AssistantSuggestionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantSuggestionPayload>
+          }
+          createMany: {
+            args: Prisma.AssistantSuggestionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AssistantSuggestionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantSuggestionPayload>[]
+          }
+          delete: {
+            args: Prisma.AssistantSuggestionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantSuggestionPayload>
+          }
+          update: {
+            args: Prisma.AssistantSuggestionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantSuggestionPayload>
+          }
+          deleteMany: {
+            args: Prisma.AssistantSuggestionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AssistantSuggestionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.AssistantSuggestionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantSuggestionPayload>
+          }
+          aggregate: {
+            args: Prisma.AssistantSuggestionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAssistantSuggestion>
+          }
+          groupBy: {
+            args: Prisma.AssistantSuggestionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AssistantSuggestionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AssistantSuggestionCountArgs<ExtArgs>
+            result: $Utils.Optional<AssistantSuggestionCountAggregateOutputType> | number
           }
         }
       }
@@ -25112,6 +25198,964 @@ export namespace Prisma {
      * Select specific fields to fetch from the AssistantMemory
      */
     select?: AssistantMemorySelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AssistantSuggestion
+   */
+
+  export type AggregateAssistantSuggestion = {
+    _count: AssistantSuggestionCountAggregateOutputType | null
+    _min: AssistantSuggestionMinAggregateOutputType | null
+    _max: AssistantSuggestionMaxAggregateOutputType | null
+  }
+
+  export type AssistantSuggestionMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    kind: string | null
+    title: string | null
+    detail: string | null
+    tool: string | null
+    dedupeKey: string | null
+    status: string | null
+    result: string | null
+    createdAt: Date | null
+    resolvedAt: Date | null
+  }
+
+  export type AssistantSuggestionMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    kind: string | null
+    title: string | null
+    detail: string | null
+    tool: string | null
+    dedupeKey: string | null
+    status: string | null
+    result: string | null
+    createdAt: Date | null
+    resolvedAt: Date | null
+  }
+
+  export type AssistantSuggestionCountAggregateOutputType = {
+    id: number
+    userId: number
+    kind: number
+    title: number
+    detail: number
+    tool: number
+    input: number
+    dedupeKey: number
+    status: number
+    result: number
+    createdAt: number
+    resolvedAt: number
+    _all: number
+  }
+
+
+  export type AssistantSuggestionMinAggregateInputType = {
+    id?: true
+    userId?: true
+    kind?: true
+    title?: true
+    detail?: true
+    tool?: true
+    dedupeKey?: true
+    status?: true
+    result?: true
+    createdAt?: true
+    resolvedAt?: true
+  }
+
+  export type AssistantSuggestionMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    kind?: true
+    title?: true
+    detail?: true
+    tool?: true
+    dedupeKey?: true
+    status?: true
+    result?: true
+    createdAt?: true
+    resolvedAt?: true
+  }
+
+  export type AssistantSuggestionCountAggregateInputType = {
+    id?: true
+    userId?: true
+    kind?: true
+    title?: true
+    detail?: true
+    tool?: true
+    input?: true
+    dedupeKey?: true
+    status?: true
+    result?: true
+    createdAt?: true
+    resolvedAt?: true
+    _all?: true
+  }
+
+  export type AssistantSuggestionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AssistantSuggestion to aggregate.
+     */
+    where?: AssistantSuggestionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AssistantSuggestions to fetch.
+     */
+    orderBy?: AssistantSuggestionOrderByWithRelationInput | AssistantSuggestionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AssistantSuggestionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AssistantSuggestions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AssistantSuggestions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AssistantSuggestions
+    **/
+    _count?: true | AssistantSuggestionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AssistantSuggestionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AssistantSuggestionMaxAggregateInputType
+  }
+
+  export type GetAssistantSuggestionAggregateType<T extends AssistantSuggestionAggregateArgs> = {
+        [P in keyof T & keyof AggregateAssistantSuggestion]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAssistantSuggestion[P]>
+      : GetScalarType<T[P], AggregateAssistantSuggestion[P]>
+  }
+
+
+
+
+  export type AssistantSuggestionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AssistantSuggestionWhereInput
+    orderBy?: AssistantSuggestionOrderByWithAggregationInput | AssistantSuggestionOrderByWithAggregationInput[]
+    by: AssistantSuggestionScalarFieldEnum[] | AssistantSuggestionScalarFieldEnum
+    having?: AssistantSuggestionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AssistantSuggestionCountAggregateInputType | true
+    _min?: AssistantSuggestionMinAggregateInputType
+    _max?: AssistantSuggestionMaxAggregateInputType
+  }
+
+  export type AssistantSuggestionGroupByOutputType = {
+    id: string
+    userId: string
+    kind: string
+    title: string
+    detail: string | null
+    tool: string
+    input: JsonValue
+    dedupeKey: string
+    status: string
+    result: string | null
+    createdAt: Date
+    resolvedAt: Date | null
+    _count: AssistantSuggestionCountAggregateOutputType | null
+    _min: AssistantSuggestionMinAggregateOutputType | null
+    _max: AssistantSuggestionMaxAggregateOutputType | null
+  }
+
+  type GetAssistantSuggestionGroupByPayload<T extends AssistantSuggestionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AssistantSuggestionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AssistantSuggestionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AssistantSuggestionGroupByOutputType[P]>
+            : GetScalarType<T[P], AssistantSuggestionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AssistantSuggestionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    kind?: boolean
+    title?: boolean
+    detail?: boolean
+    tool?: boolean
+    input?: boolean
+    dedupeKey?: boolean
+    status?: boolean
+    result?: boolean
+    createdAt?: boolean
+    resolvedAt?: boolean
+  }, ExtArgs["result"]["assistantSuggestion"]>
+
+  export type AssistantSuggestionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    kind?: boolean
+    title?: boolean
+    detail?: boolean
+    tool?: boolean
+    input?: boolean
+    dedupeKey?: boolean
+    status?: boolean
+    result?: boolean
+    createdAt?: boolean
+    resolvedAt?: boolean
+  }, ExtArgs["result"]["assistantSuggestion"]>
+
+  export type AssistantSuggestionSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    kind?: boolean
+    title?: boolean
+    detail?: boolean
+    tool?: boolean
+    input?: boolean
+    dedupeKey?: boolean
+    status?: boolean
+    result?: boolean
+    createdAt?: boolean
+    resolvedAt?: boolean
+  }
+
+
+  export type $AssistantSuggestionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AssistantSuggestion"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      kind: string
+      title: string
+      detail: string | null
+      tool: string
+      input: Prisma.JsonValue
+      dedupeKey: string
+      status: string
+      result: string | null
+      createdAt: Date
+      resolvedAt: Date | null
+    }, ExtArgs["result"]["assistantSuggestion"]>
+    composites: {}
+  }
+
+  type AssistantSuggestionGetPayload<S extends boolean | null | undefined | AssistantSuggestionDefaultArgs> = $Result.GetResult<Prisma.$AssistantSuggestionPayload, S>
+
+  type AssistantSuggestionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<AssistantSuggestionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: AssistantSuggestionCountAggregateInputType | true
+    }
+
+  export interface AssistantSuggestionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AssistantSuggestion'], meta: { name: 'AssistantSuggestion' } }
+    /**
+     * Find zero or one AssistantSuggestion that matches the filter.
+     * @param {AssistantSuggestionFindUniqueArgs} args - Arguments to find a AssistantSuggestion
+     * @example
+     * // Get one AssistantSuggestion
+     * const assistantSuggestion = await prisma.assistantSuggestion.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AssistantSuggestionFindUniqueArgs>(args: SelectSubset<T, AssistantSuggestionFindUniqueArgs<ExtArgs>>): Prisma__AssistantSuggestionClient<$Result.GetResult<Prisma.$AssistantSuggestionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one AssistantSuggestion that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {AssistantSuggestionFindUniqueOrThrowArgs} args - Arguments to find a AssistantSuggestion
+     * @example
+     * // Get one AssistantSuggestion
+     * const assistantSuggestion = await prisma.assistantSuggestion.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AssistantSuggestionFindUniqueOrThrowArgs>(args: SelectSubset<T, AssistantSuggestionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AssistantSuggestionClient<$Result.GetResult<Prisma.$AssistantSuggestionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first AssistantSuggestion that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AssistantSuggestionFindFirstArgs} args - Arguments to find a AssistantSuggestion
+     * @example
+     * // Get one AssistantSuggestion
+     * const assistantSuggestion = await prisma.assistantSuggestion.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AssistantSuggestionFindFirstArgs>(args?: SelectSubset<T, AssistantSuggestionFindFirstArgs<ExtArgs>>): Prisma__AssistantSuggestionClient<$Result.GetResult<Prisma.$AssistantSuggestionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first AssistantSuggestion that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AssistantSuggestionFindFirstOrThrowArgs} args - Arguments to find a AssistantSuggestion
+     * @example
+     * // Get one AssistantSuggestion
+     * const assistantSuggestion = await prisma.assistantSuggestion.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AssistantSuggestionFindFirstOrThrowArgs>(args?: SelectSubset<T, AssistantSuggestionFindFirstOrThrowArgs<ExtArgs>>): Prisma__AssistantSuggestionClient<$Result.GetResult<Prisma.$AssistantSuggestionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more AssistantSuggestions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AssistantSuggestionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AssistantSuggestions
+     * const assistantSuggestions = await prisma.assistantSuggestion.findMany()
+     * 
+     * // Get first 10 AssistantSuggestions
+     * const assistantSuggestions = await prisma.assistantSuggestion.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const assistantSuggestionWithIdOnly = await prisma.assistantSuggestion.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AssistantSuggestionFindManyArgs>(args?: SelectSubset<T, AssistantSuggestionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssistantSuggestionPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a AssistantSuggestion.
+     * @param {AssistantSuggestionCreateArgs} args - Arguments to create a AssistantSuggestion.
+     * @example
+     * // Create one AssistantSuggestion
+     * const AssistantSuggestion = await prisma.assistantSuggestion.create({
+     *   data: {
+     *     // ... data to create a AssistantSuggestion
+     *   }
+     * })
+     * 
+     */
+    create<T extends AssistantSuggestionCreateArgs>(args: SelectSubset<T, AssistantSuggestionCreateArgs<ExtArgs>>): Prisma__AssistantSuggestionClient<$Result.GetResult<Prisma.$AssistantSuggestionPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many AssistantSuggestions.
+     * @param {AssistantSuggestionCreateManyArgs} args - Arguments to create many AssistantSuggestions.
+     * @example
+     * // Create many AssistantSuggestions
+     * const assistantSuggestion = await prisma.assistantSuggestion.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AssistantSuggestionCreateManyArgs>(args?: SelectSubset<T, AssistantSuggestionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AssistantSuggestions and returns the data saved in the database.
+     * @param {AssistantSuggestionCreateManyAndReturnArgs} args - Arguments to create many AssistantSuggestions.
+     * @example
+     * // Create many AssistantSuggestions
+     * const assistantSuggestion = await prisma.assistantSuggestion.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AssistantSuggestions and only return the `id`
+     * const assistantSuggestionWithIdOnly = await prisma.assistantSuggestion.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AssistantSuggestionCreateManyAndReturnArgs>(args?: SelectSubset<T, AssistantSuggestionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssistantSuggestionPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a AssistantSuggestion.
+     * @param {AssistantSuggestionDeleteArgs} args - Arguments to delete one AssistantSuggestion.
+     * @example
+     * // Delete one AssistantSuggestion
+     * const AssistantSuggestion = await prisma.assistantSuggestion.delete({
+     *   where: {
+     *     // ... filter to delete one AssistantSuggestion
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AssistantSuggestionDeleteArgs>(args: SelectSubset<T, AssistantSuggestionDeleteArgs<ExtArgs>>): Prisma__AssistantSuggestionClient<$Result.GetResult<Prisma.$AssistantSuggestionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one AssistantSuggestion.
+     * @param {AssistantSuggestionUpdateArgs} args - Arguments to update one AssistantSuggestion.
+     * @example
+     * // Update one AssistantSuggestion
+     * const assistantSuggestion = await prisma.assistantSuggestion.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AssistantSuggestionUpdateArgs>(args: SelectSubset<T, AssistantSuggestionUpdateArgs<ExtArgs>>): Prisma__AssistantSuggestionClient<$Result.GetResult<Prisma.$AssistantSuggestionPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more AssistantSuggestions.
+     * @param {AssistantSuggestionDeleteManyArgs} args - Arguments to filter AssistantSuggestions to delete.
+     * @example
+     * // Delete a few AssistantSuggestions
+     * const { count } = await prisma.assistantSuggestion.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AssistantSuggestionDeleteManyArgs>(args?: SelectSubset<T, AssistantSuggestionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AssistantSuggestions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AssistantSuggestionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AssistantSuggestions
+     * const assistantSuggestion = await prisma.assistantSuggestion.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AssistantSuggestionUpdateManyArgs>(args: SelectSubset<T, AssistantSuggestionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one AssistantSuggestion.
+     * @param {AssistantSuggestionUpsertArgs} args - Arguments to update or create a AssistantSuggestion.
+     * @example
+     * // Update or create a AssistantSuggestion
+     * const assistantSuggestion = await prisma.assistantSuggestion.upsert({
+     *   create: {
+     *     // ... data to create a AssistantSuggestion
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AssistantSuggestion we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AssistantSuggestionUpsertArgs>(args: SelectSubset<T, AssistantSuggestionUpsertArgs<ExtArgs>>): Prisma__AssistantSuggestionClient<$Result.GetResult<Prisma.$AssistantSuggestionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of AssistantSuggestions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AssistantSuggestionCountArgs} args - Arguments to filter AssistantSuggestions to count.
+     * @example
+     * // Count the number of AssistantSuggestions
+     * const count = await prisma.assistantSuggestion.count({
+     *   where: {
+     *     // ... the filter for the AssistantSuggestions we want to count
+     *   }
+     * })
+    **/
+    count<T extends AssistantSuggestionCountArgs>(
+      args?: Subset<T, AssistantSuggestionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AssistantSuggestionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AssistantSuggestion.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AssistantSuggestionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AssistantSuggestionAggregateArgs>(args: Subset<T, AssistantSuggestionAggregateArgs>): Prisma.PrismaPromise<GetAssistantSuggestionAggregateType<T>>
+
+    /**
+     * Group by AssistantSuggestion.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AssistantSuggestionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AssistantSuggestionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AssistantSuggestionGroupByArgs['orderBy'] }
+        : { orderBy?: AssistantSuggestionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AssistantSuggestionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAssistantSuggestionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AssistantSuggestion model
+   */
+  readonly fields: AssistantSuggestionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AssistantSuggestion.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AssistantSuggestionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AssistantSuggestion model
+   */ 
+  interface AssistantSuggestionFieldRefs {
+    readonly id: FieldRef<"AssistantSuggestion", 'String'>
+    readonly userId: FieldRef<"AssistantSuggestion", 'String'>
+    readonly kind: FieldRef<"AssistantSuggestion", 'String'>
+    readonly title: FieldRef<"AssistantSuggestion", 'String'>
+    readonly detail: FieldRef<"AssistantSuggestion", 'String'>
+    readonly tool: FieldRef<"AssistantSuggestion", 'String'>
+    readonly input: FieldRef<"AssistantSuggestion", 'Json'>
+    readonly dedupeKey: FieldRef<"AssistantSuggestion", 'String'>
+    readonly status: FieldRef<"AssistantSuggestion", 'String'>
+    readonly result: FieldRef<"AssistantSuggestion", 'String'>
+    readonly createdAt: FieldRef<"AssistantSuggestion", 'DateTime'>
+    readonly resolvedAt: FieldRef<"AssistantSuggestion", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AssistantSuggestion findUnique
+   */
+  export type AssistantSuggestionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantSuggestion
+     */
+    select?: AssistantSuggestionSelect<ExtArgs> | null
+    /**
+     * Filter, which AssistantSuggestion to fetch.
+     */
+    where: AssistantSuggestionWhereUniqueInput
+  }
+
+  /**
+   * AssistantSuggestion findUniqueOrThrow
+   */
+  export type AssistantSuggestionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantSuggestion
+     */
+    select?: AssistantSuggestionSelect<ExtArgs> | null
+    /**
+     * Filter, which AssistantSuggestion to fetch.
+     */
+    where: AssistantSuggestionWhereUniqueInput
+  }
+
+  /**
+   * AssistantSuggestion findFirst
+   */
+  export type AssistantSuggestionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantSuggestion
+     */
+    select?: AssistantSuggestionSelect<ExtArgs> | null
+    /**
+     * Filter, which AssistantSuggestion to fetch.
+     */
+    where?: AssistantSuggestionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AssistantSuggestions to fetch.
+     */
+    orderBy?: AssistantSuggestionOrderByWithRelationInput | AssistantSuggestionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AssistantSuggestions.
+     */
+    cursor?: AssistantSuggestionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AssistantSuggestions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AssistantSuggestions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AssistantSuggestions.
+     */
+    distinct?: AssistantSuggestionScalarFieldEnum | AssistantSuggestionScalarFieldEnum[]
+  }
+
+  /**
+   * AssistantSuggestion findFirstOrThrow
+   */
+  export type AssistantSuggestionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantSuggestion
+     */
+    select?: AssistantSuggestionSelect<ExtArgs> | null
+    /**
+     * Filter, which AssistantSuggestion to fetch.
+     */
+    where?: AssistantSuggestionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AssistantSuggestions to fetch.
+     */
+    orderBy?: AssistantSuggestionOrderByWithRelationInput | AssistantSuggestionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AssistantSuggestions.
+     */
+    cursor?: AssistantSuggestionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AssistantSuggestions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AssistantSuggestions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AssistantSuggestions.
+     */
+    distinct?: AssistantSuggestionScalarFieldEnum | AssistantSuggestionScalarFieldEnum[]
+  }
+
+  /**
+   * AssistantSuggestion findMany
+   */
+  export type AssistantSuggestionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantSuggestion
+     */
+    select?: AssistantSuggestionSelect<ExtArgs> | null
+    /**
+     * Filter, which AssistantSuggestions to fetch.
+     */
+    where?: AssistantSuggestionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AssistantSuggestions to fetch.
+     */
+    orderBy?: AssistantSuggestionOrderByWithRelationInput | AssistantSuggestionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AssistantSuggestions.
+     */
+    cursor?: AssistantSuggestionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AssistantSuggestions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AssistantSuggestions.
+     */
+    skip?: number
+    distinct?: AssistantSuggestionScalarFieldEnum | AssistantSuggestionScalarFieldEnum[]
+  }
+
+  /**
+   * AssistantSuggestion create
+   */
+  export type AssistantSuggestionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantSuggestion
+     */
+    select?: AssistantSuggestionSelect<ExtArgs> | null
+    /**
+     * The data needed to create a AssistantSuggestion.
+     */
+    data: XOR<AssistantSuggestionCreateInput, AssistantSuggestionUncheckedCreateInput>
+  }
+
+  /**
+   * AssistantSuggestion createMany
+   */
+  export type AssistantSuggestionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AssistantSuggestions.
+     */
+    data: AssistantSuggestionCreateManyInput | AssistantSuggestionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AssistantSuggestion createManyAndReturn
+   */
+  export type AssistantSuggestionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantSuggestion
+     */
+    select?: AssistantSuggestionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many AssistantSuggestions.
+     */
+    data: AssistantSuggestionCreateManyInput | AssistantSuggestionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AssistantSuggestion update
+   */
+  export type AssistantSuggestionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantSuggestion
+     */
+    select?: AssistantSuggestionSelect<ExtArgs> | null
+    /**
+     * The data needed to update a AssistantSuggestion.
+     */
+    data: XOR<AssistantSuggestionUpdateInput, AssistantSuggestionUncheckedUpdateInput>
+    /**
+     * Choose, which AssistantSuggestion to update.
+     */
+    where: AssistantSuggestionWhereUniqueInput
+  }
+
+  /**
+   * AssistantSuggestion updateMany
+   */
+  export type AssistantSuggestionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AssistantSuggestions.
+     */
+    data: XOR<AssistantSuggestionUpdateManyMutationInput, AssistantSuggestionUncheckedUpdateManyInput>
+    /**
+     * Filter which AssistantSuggestions to update
+     */
+    where?: AssistantSuggestionWhereInput
+  }
+
+  /**
+   * AssistantSuggestion upsert
+   */
+  export type AssistantSuggestionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantSuggestion
+     */
+    select?: AssistantSuggestionSelect<ExtArgs> | null
+    /**
+     * The filter to search for the AssistantSuggestion to update in case it exists.
+     */
+    where: AssistantSuggestionWhereUniqueInput
+    /**
+     * In case the AssistantSuggestion found by the `where` argument doesn't exist, create a new AssistantSuggestion with this data.
+     */
+    create: XOR<AssistantSuggestionCreateInput, AssistantSuggestionUncheckedCreateInput>
+    /**
+     * In case the AssistantSuggestion was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AssistantSuggestionUpdateInput, AssistantSuggestionUncheckedUpdateInput>
+  }
+
+  /**
+   * AssistantSuggestion delete
+   */
+  export type AssistantSuggestionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantSuggestion
+     */
+    select?: AssistantSuggestionSelect<ExtArgs> | null
+    /**
+     * Filter which AssistantSuggestion to delete.
+     */
+    where: AssistantSuggestionWhereUniqueInput
+  }
+
+  /**
+   * AssistantSuggestion deleteMany
+   */
+  export type AssistantSuggestionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AssistantSuggestions to delete
+     */
+    where?: AssistantSuggestionWhereInput
+  }
+
+  /**
+   * AssistantSuggestion without action
+   */
+  export type AssistantSuggestionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantSuggestion
+     */
+    select?: AssistantSuggestionSelect<ExtArgs> | null
   }
 
 
@@ -188025,6 +189069,24 @@ export namespace Prisma {
   export type AssistantMemoryScalarFieldEnum = (typeof AssistantMemoryScalarFieldEnum)[keyof typeof AssistantMemoryScalarFieldEnum]
 
 
+  export const AssistantSuggestionScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    kind: 'kind',
+    title: 'title',
+    detail: 'detail',
+    tool: 'tool',
+    input: 'input',
+    dedupeKey: 'dedupeKey',
+    status: 'status',
+    result: 'result',
+    createdAt: 'createdAt',
+    resolvedAt: 'resolvedAt'
+  };
+
+  export type AssistantSuggestionScalarFieldEnum = (typeof AssistantSuggestionScalarFieldEnum)[keyof typeof AssistantSuggestionScalarFieldEnum]
+
+
   export const AssistantPendingActionScalarFieldEnum: {
     id: 'id',
     userId: 'userId',
@@ -192522,6 +193584,94 @@ export namespace Prisma {
     source?: StringWithAggregatesFilter<"AssistantMemory"> | string
     createdAt?: DateTimeWithAggregatesFilter<"AssistantMemory"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"AssistantMemory"> | Date | string
+  }
+
+  export type AssistantSuggestionWhereInput = {
+    AND?: AssistantSuggestionWhereInput | AssistantSuggestionWhereInput[]
+    OR?: AssistantSuggestionWhereInput[]
+    NOT?: AssistantSuggestionWhereInput | AssistantSuggestionWhereInput[]
+    id?: StringFilter<"AssistantSuggestion"> | string
+    userId?: StringFilter<"AssistantSuggestion"> | string
+    kind?: StringFilter<"AssistantSuggestion"> | string
+    title?: StringFilter<"AssistantSuggestion"> | string
+    detail?: StringNullableFilter<"AssistantSuggestion"> | string | null
+    tool?: StringFilter<"AssistantSuggestion"> | string
+    input?: JsonFilter<"AssistantSuggestion">
+    dedupeKey?: StringFilter<"AssistantSuggestion"> | string
+    status?: StringFilter<"AssistantSuggestion"> | string
+    result?: StringNullableFilter<"AssistantSuggestion"> | string | null
+    createdAt?: DateTimeFilter<"AssistantSuggestion"> | Date | string
+    resolvedAt?: DateTimeNullableFilter<"AssistantSuggestion"> | Date | string | null
+  }
+
+  export type AssistantSuggestionOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    kind?: SortOrder
+    title?: SortOrder
+    detail?: SortOrderInput | SortOrder
+    tool?: SortOrder
+    input?: SortOrder
+    dedupeKey?: SortOrder
+    status?: SortOrder
+    result?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    resolvedAt?: SortOrderInput | SortOrder
+  }
+
+  export type AssistantSuggestionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId_dedupeKey?: AssistantSuggestionUserIdDedupeKeyCompoundUniqueInput
+    AND?: AssistantSuggestionWhereInput | AssistantSuggestionWhereInput[]
+    OR?: AssistantSuggestionWhereInput[]
+    NOT?: AssistantSuggestionWhereInput | AssistantSuggestionWhereInput[]
+    userId?: StringFilter<"AssistantSuggestion"> | string
+    kind?: StringFilter<"AssistantSuggestion"> | string
+    title?: StringFilter<"AssistantSuggestion"> | string
+    detail?: StringNullableFilter<"AssistantSuggestion"> | string | null
+    tool?: StringFilter<"AssistantSuggestion"> | string
+    input?: JsonFilter<"AssistantSuggestion">
+    dedupeKey?: StringFilter<"AssistantSuggestion"> | string
+    status?: StringFilter<"AssistantSuggestion"> | string
+    result?: StringNullableFilter<"AssistantSuggestion"> | string | null
+    createdAt?: DateTimeFilter<"AssistantSuggestion"> | Date | string
+    resolvedAt?: DateTimeNullableFilter<"AssistantSuggestion"> | Date | string | null
+  }, "id" | "userId_dedupeKey">
+
+  export type AssistantSuggestionOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    kind?: SortOrder
+    title?: SortOrder
+    detail?: SortOrderInput | SortOrder
+    tool?: SortOrder
+    input?: SortOrder
+    dedupeKey?: SortOrder
+    status?: SortOrder
+    result?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    resolvedAt?: SortOrderInput | SortOrder
+    _count?: AssistantSuggestionCountOrderByAggregateInput
+    _max?: AssistantSuggestionMaxOrderByAggregateInput
+    _min?: AssistantSuggestionMinOrderByAggregateInput
+  }
+
+  export type AssistantSuggestionScalarWhereWithAggregatesInput = {
+    AND?: AssistantSuggestionScalarWhereWithAggregatesInput | AssistantSuggestionScalarWhereWithAggregatesInput[]
+    OR?: AssistantSuggestionScalarWhereWithAggregatesInput[]
+    NOT?: AssistantSuggestionScalarWhereWithAggregatesInput | AssistantSuggestionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AssistantSuggestion"> | string
+    userId?: StringWithAggregatesFilter<"AssistantSuggestion"> | string
+    kind?: StringWithAggregatesFilter<"AssistantSuggestion"> | string
+    title?: StringWithAggregatesFilter<"AssistantSuggestion"> | string
+    detail?: StringNullableWithAggregatesFilter<"AssistantSuggestion"> | string | null
+    tool?: StringWithAggregatesFilter<"AssistantSuggestion"> | string
+    input?: JsonWithAggregatesFilter<"AssistantSuggestion">
+    dedupeKey?: StringWithAggregatesFilter<"AssistantSuggestion"> | string
+    status?: StringWithAggregatesFilter<"AssistantSuggestion"> | string
+    result?: StringNullableWithAggregatesFilter<"AssistantSuggestion"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"AssistantSuggestion"> | Date | string
+    resolvedAt?: DateTimeNullableWithAggregatesFilter<"AssistantSuggestion"> | Date | string | null
   }
 
   export type AssistantPendingActionWhereInput = {
@@ -208648,6 +209798,111 @@ export namespace Prisma {
     source?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AssistantSuggestionCreateInput = {
+    id?: string
+    userId: string
+    kind: string
+    title: string
+    detail?: string | null
+    tool: string
+    input: JsonNullValueInput | InputJsonValue
+    dedupeKey: string
+    status?: string
+    result?: string | null
+    createdAt?: Date | string
+    resolvedAt?: Date | string | null
+  }
+
+  export type AssistantSuggestionUncheckedCreateInput = {
+    id?: string
+    userId: string
+    kind: string
+    title: string
+    detail?: string | null
+    tool: string
+    input: JsonNullValueInput | InputJsonValue
+    dedupeKey: string
+    status?: string
+    result?: string | null
+    createdAt?: Date | string
+    resolvedAt?: Date | string | null
+  }
+
+  export type AssistantSuggestionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    detail?: NullableStringFieldUpdateOperationsInput | string | null
+    tool?: StringFieldUpdateOperationsInput | string
+    input?: JsonNullValueInput | InputJsonValue
+    dedupeKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    result?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AssistantSuggestionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    detail?: NullableStringFieldUpdateOperationsInput | string | null
+    tool?: StringFieldUpdateOperationsInput | string
+    input?: JsonNullValueInput | InputJsonValue
+    dedupeKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    result?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AssistantSuggestionCreateManyInput = {
+    id?: string
+    userId: string
+    kind: string
+    title: string
+    detail?: string | null
+    tool: string
+    input: JsonNullValueInput | InputJsonValue
+    dedupeKey: string
+    status?: string
+    result?: string | null
+    createdAt?: Date | string
+    resolvedAt?: Date | string | null
+  }
+
+  export type AssistantSuggestionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    detail?: NullableStringFieldUpdateOperationsInput | string | null
+    tool?: StringFieldUpdateOperationsInput | string
+    input?: JsonNullValueInput | InputJsonValue
+    dedupeKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    result?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AssistantSuggestionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    detail?: NullableStringFieldUpdateOperationsInput | string | null
+    tool?: StringFieldUpdateOperationsInput | string
+    input?: JsonNullValueInput | InputJsonValue
+    dedupeKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    result?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type AssistantPendingActionCreateInput = {
@@ -226845,6 +228100,79 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type AssistantSuggestionUserIdDedupeKeyCompoundUniqueInput = {
+    userId: string
+    dedupeKey: string
+  }
+
+  export type AssistantSuggestionCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    kind?: SortOrder
+    title?: SortOrder
+    detail?: SortOrder
+    tool?: SortOrder
+    input?: SortOrder
+    dedupeKey?: SortOrder
+    status?: SortOrder
+    result?: SortOrder
+    createdAt?: SortOrder
+    resolvedAt?: SortOrder
+  }
+
+  export type AssistantSuggestionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    kind?: SortOrder
+    title?: SortOrder
+    detail?: SortOrder
+    tool?: SortOrder
+    dedupeKey?: SortOrder
+    status?: SortOrder
+    result?: SortOrder
+    createdAt?: SortOrder
+    resolvedAt?: SortOrder
+  }
+
+  export type AssistantSuggestionMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    kind?: SortOrder
+    title?: SortOrder
+    detail?: SortOrder
+    tool?: SortOrder
+    dedupeKey?: SortOrder
+    status?: SortOrder
+    result?: SortOrder
+    createdAt?: SortOrder
+    resolvedAt?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
+  }
+
   export type AssistantPendingActionCountOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
@@ -226880,31 +228208,6 @@ export namespace Prisma {
     expiresAt?: SortOrder
     createdAt?: SortOrder
     resolvedAt?: SortOrder
-  }
-  export type JsonWithAggregatesFilter<$PrismaModel = never> = 
-    | PatchUndefined<
-        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedJsonFilter<$PrismaModel>
-    _max?: NestedJsonFilter<$PrismaModel>
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -382733,6 +384036,10 @@ export namespace Prisma {
      * @deprecated Use AssistantMemoryDefaultArgs instead
      */
     export type AssistantMemoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AssistantMemoryDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use AssistantSuggestionDefaultArgs instead
+     */
+    export type AssistantSuggestionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AssistantSuggestionDefaultArgs<ExtArgs>
     /**
      * @deprecated Use AssistantPendingActionDefaultArgs instead
      */

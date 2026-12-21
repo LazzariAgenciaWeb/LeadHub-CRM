@@ -228,6 +228,28 @@ model AssistantMemory {
   @@index([userId, updatedAt])
 }
 
+// Sugestão do assistente esperando aprovação (proativo). O assistente propõe
+// uma ação já pronta (ferramenta + entrada); só executa quando o usuário aprova,
+// no app ou respondendo no WhatsApp. `dedupeKey` impede sugerir de novo a mesma
+// coisa — inclusive depois de dispensada.
+model AssistantSuggestion {
+  id         String    @id @default(cuid())
+  userId     String
+  kind       String // ACAO (regra sobre a fila) | MEMORIA (rotina aprendida das conversas)
+  title      String
+  detail     String?   @db.Text
+  tool       String // ferramenta que roda ao aprovar
+  input      Json
+  dedupeKey  String
+  status     String    @default("PENDING") // PENDING | APPROVED | DISMISSED | EXPIRED | FAILED
+  result     String?   @db.Text
+  createdAt  DateTime  @default(now())
+  resolvedAt DateTime?
+
+  @@unique([userId, dedupeKey])
+  @@index([userId, status])
+}
+
 // Ação que exige confirmação explícita (ex.: lançar cobrança). O assistente
 // guarda a intenção aqui e só executa quando o usuário confirma ("sim" no
 // WhatsApp ou botão no app).

@@ -48,6 +48,8 @@ export default function OpenAISettings({
   const [anthropicModel, setAnthropicModel] = useState(settings.anthropic_model ?? "claude-opus-5");
   const [assistantProvider, setAssistantProvider] = useState(settings.assistant_provider === "openai" ? "openai" : "anthropic");
   const [assistantOpenAIModel, setAssistantOpenAIModel] = useState(settings.assistant_openai_model ?? "gpt-4o-mini");
+  const [routingOn, setRoutingOn] = useState(settings.assistant_routing !== "off");
+  const [fastModel, setFastModel] = useState(settings.assistant_fast_model ?? "claude-sonnet-5");
   const [freepikKey, setFreepikKey] = useState(settings.freepik_api_key ?? "");
   const [freepikTesting, setFreepikTesting] = useState(false);
   const [freepikResult, setFreepikResult] = useState<{ ok: boolean; error?: string } | null>(null);
@@ -71,6 +73,8 @@ export default function OpenAISettings({
         { key: "anthropic_model",   value: anthropicModel },
         { key: "assistant_provider",     value: assistantProvider },
         { key: "assistant_openai_model", value: assistantOpenAIModel },
+        { key: "assistant_routing",      value: routingOn ? "on" : "off" },
+        { key: "assistant_fast_model",   value: fastModel },
         { key: "freepik_api_key", value: freepikKey },
       ]),
     });
@@ -247,6 +251,33 @@ export default function OpenAISettings({
                 <option value="claude-haiku-4-5">Claude Haiku 4.5 — mais barato e rápido (US$ 1 / 5)</option>
               </select>
             </div>
+          </div>
+
+          {/* Roteamento por dificuldade: simples → modelo barato */}
+          <div className="pt-4 border-t border-[#1e2d45] space-y-3">
+            <label className="flex items-start gap-2 cursor-pointer">
+              <input type="checkbox" checked={routingOn} onChange={(e) => setRoutingOn(e.target.checked)} className="mt-0.5 accent-indigo-500" />
+              <span>
+                <span className="text-white font-bold text-sm block">💸 Economizar nas mensagens simples</span>
+                <span className="text-slate-500 text-xs block mt-0.5">
+                  Anotar, criar lembrete, &ldquo;o que tenho hoje?&rdquo; e &ldquo;feito&rdquo; vão pro modelo mais barato. Análise, texto, financeiro e qualquer coisa que apague ou cancele continuam no modelo do assistente, acima.
+                  Só faz efeito se o modelo abaixo for mais barato que o do assistente.
+                </span>
+              </span>
+            </label>
+            {routingOn && (
+              <div className="sm:max-w-md">
+                <label className="text-slate-400 text-xs font-semibold uppercase tracking-wide block mb-1.5">Modelo das mensagens simples</label>
+                <select
+                  value={fastModel}
+                  onChange={(e) => setFastModel(e.target.value)}
+                  className="w-full bg-[#161f30] border border-[#1e2d45] rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500 appearance-none cursor-pointer"
+                >
+                  <option value="claude-sonnet-5">Claude Sonnet 5 — equilíbrio (US$ 2 / 10)</option>
+                  <option value="claude-haiku-4-5">Claude Haiku 4.5 — o mais barato (US$ 1 / 5)</option>
+                </select>
+              </div>
+            )}
           </div>
 
           {/* Motor do assistente pessoal: qual conta paga a conversa */}

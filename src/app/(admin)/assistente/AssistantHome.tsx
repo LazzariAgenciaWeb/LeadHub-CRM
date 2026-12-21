@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { capFila, FILA_MAX } from "@/lib/assistant-tools/fila-cap";
 import { LinkedText, LinkActions, extractLinks } from "@/components/LinkedText";
 import type { LucideIcon } from "lucide-react";
+import SuggestionsCard from "./SuggestionsCard";
 import { AlarmClock, Archive, ArchiveRestore, Banknote, Bot, CalendarDays, Check, CircleCheck, CircleDashed, CircleX, Ellipsis, ExternalLink, Filter, Flame, Forward, Hourglass, Lightbulb, MessageSquare, Mic, NotebookPen, Pencil, Plug, Plus, RefreshCw, Repeat, RotateCcw, Send, Smartphone, Square, SquareCheck, StickyNote, Trash2, TriangleAlert, Volume2, VolumeX, Wallet, X } from "lucide-react";
 
 /* ── tipos espelhando as APIs ─────────────────────────────────────────────── */
@@ -192,6 +193,8 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
   const [triage, setTriage] = useState(false);
   const [noteMore, setNoteMore] = useState(false);
   const [showLater, setShowLater] = useState(false);
+  /** Muda quando o chat executou algo: o cartão de sugestões recarrega. */
+  const [suggKey, setSuggKey] = useState(0);
 
   const loadFila = useCallback(async () => {
     setFilaLoading(true);
@@ -312,7 +315,7 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
       if (!res.ok) { setChatErr(j.error ?? "Erro ao processar."); return; }
       setHistory((h) => [...h, { role: "assistant", content: j.reply, actions: j.actions }]);
       setPending(j.pending ?? null);
-      if ((j.actions?.length ?? 0) > 0) { loadFila(); loadNotes(); }
+      if ((j.actions?.length ?? 0) > 0) { loadFila(); loadNotes(); setSuggKey((k) => k + 1); }
       if (j.reply && (speakMode === "always" || (speakMode === "voice" && transcribed))) void speak(replyIdx, j.reply);
     } catch { setChatErr("Erro de conexão."); }
     finally { setSending(false); inputRef.current?.focus(); }
@@ -449,6 +452,8 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
         <button onClick={() => { setChatOpen(true); toggleRecording(); }} disabled={sending || transcribing} title="Gravar áudio" className="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-xl bg-[#161f30] border border-[#1e2d45] text-slate-200 hover:border-fuchsia-500/50 disabled:opacity-40"><Mic className="w-4 h-4" /></button>
         <button onClick={() => { setChatOpen(true); if (input.trim()) send(input); }} title="Abrir o assistente (Ctrl/⌘ K)" className="h-10 flex-shrink-0 px-4 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-sm font-semibold whitespace-nowrap inline-flex items-center gap-1.5">{input.trim() ? <>Enviar <Send className="w-4 h-4" /></> : "Abrir"}</button>
       </div>
+
+      <SuggestionsCard refreshKey={suggKey} onChanged={() => { loadFila(); loadNotes(); }} />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* ── Fila / Bloquinho / Entrada ── */}

@@ -7,6 +7,8 @@ import { getTodayAgenda } from "./agenda";
 import { fmtDateTime, appUrl } from "@/lib/assistant-tools/types";
 import { sendAssistantMessage, sendAssistantVoice } from "./whatsapp";
 import { getVoicePrefs } from "./voice";
+import { ensureDailySuggestions, listPendingSuggestions, formatSuggestionsBlock } from "./suggestions";
+import { maybeLearnRoutines } from "./routines";
 import type { FilaDoDia } from "@/lib/assistant-tools/fila";
 import { userCanUseAssistant } from "./access";
 
@@ -77,7 +79,14 @@ export async function sendDailySummaries(force = false): Promise<{ sent: number;
     const agenda = await getTodayAgenda(u.id);
     const head = `Bom dia, ${u.name.split(" ")[0]}! ${total === 0 ? "Nada pendente hoje. ✅" : `Suas *${total}* de hoje:`}`;
     const digest = await takeDigest(u.id);
-    const body = [`${head}\n\n${formatResumo(fila, { agenda })}`, digest?.text, appUrl("/assistente")].filter(Boolean).join("\n\n");
+    // Proativo: rotinas aprendidas (1x/semana) e sugestões do dia entram no
+    // MESMO resumo — nunca em mensagem separada. Falha aqui não derruba o resumo.
+    const sugestoes = await (async () => {
+      await maybeLearnRoutines({ userId: u.id, companyId: u.companyId! });
+      await ensureDailySuggestions({ userId: u.id, companyId: u.companyId!, isManager: u.role !== "CLIENT", fila });
+      return formatSuggestionsBlock(await listPendingSuggestions(u.id));
+    })().catch((e) => { console.error("[reminders] sugestões:", e); return null; });
+    const body = [`${head}\n\n${formatResumo(fila, { agenda })}`, sugestoes, digest?.text, appUrl("/assistente")].filter(Boolean).join("\n\n");
     const ok = await sendAssistantMessage(u.id, body);
     if (ok && digest) await markDigestSent(digest.ids);
     // Resumo falado (opcional, em Meu Perfil → Voz): vai DEPOIS do texto e

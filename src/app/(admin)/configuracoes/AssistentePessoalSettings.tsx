@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MemoryCard, VoiceCard } from "./AssistenteMemoriaVoz";
+import { MemoryCard, VoiceCard, ProactiveCard } from "./AssistenteMemoriaVoz";
 
 /**
  * Meu Perfil → Assistente pessoal:
@@ -107,6 +107,8 @@ export default function AssistentePessoalSettings({
       <MemoryCard />
 
       <VoiceCard whatsappLinked={linked} />
+
+      <ProactiveCard />
 
       <McpAccessCard />
 
