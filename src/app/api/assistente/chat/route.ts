@@ -1,14 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAssistantUser } from "@/lib/personal-assistant/session";
-import { runPersonalAssistant } from "@/lib/personal-assistant/engine";
+import { runPersonalAssistant, historyChannels } from "@/lib/personal-assistant/engine";
 
 /**
  * POST /api/assistente/chat  { text }
  * Porta "app" do assistente pessoal. Devolve resposta + ações executadas +
  * ação pendente de confirmação (se houver).
  *
- * GET /api/assistente/chat → histórico recente do canal APP (pra reabrir o chat).
+ * GET /api/assistente/chat → histórico recente da conversa (app + WhatsApp, que
+ * compartilham o mesmo fio) pra reabrir o chat.
  */
 export async function POST(req: NextRequest) {
   const auth = await requireAssistantUser();
@@ -29,11 +30,12 @@ export async function GET() {
   if (!auth.ok) return auth.response;
   const since = new Date(Date.now() - 24 * 3600_000);
   const rows = await prisma.assistantTurn.findMany({
-    where: { userId: auth.userId, channel: "APP", createdAt: { gte: since } },
-    orderBy: { createdAt: "asc" },
+    where: { userId: auth.userId, channel: { in: historyChannels("APP") }, createdAt: { gte: since } },
+    orderBy: { createdAt: "desc" },
     take: 40,
-    select: { role: true, content: true, createdAt: true },
+    select: { role: true, content: true, channel: true, createdAt: true },
   });
+  rows.reverse();
   const pending = await prisma.assistantPendingAction.findFirst({
     where: { userId: auth.userId, status: "PENDING", expiresAt: { gt: new Date() } },
     select: { id: true, summary: true },

@@ -204,6 +204,16 @@ exports.Prisma.AssistantTurnScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.AssistantMemoryScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  content: 'content',
+  category: 'category',
+  source: 'source',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.AssistantPendingActionScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -3120,6 +3130,7 @@ exports.Prisma.ModelName = {
   AssistantDigestItem: 'AssistantDigestItem',
   AssistantNoteEvent: 'AssistantNoteEvent',
   AssistantTurn: 'AssistantTurn',
+  AssistantMemory: 'AssistantMemory',
   AssistantPendingAction: 'AssistantPendingAction',
   QuickReply: 'QuickReply',
   VaultEmailChallenge: 'VaultEmailChallenge',

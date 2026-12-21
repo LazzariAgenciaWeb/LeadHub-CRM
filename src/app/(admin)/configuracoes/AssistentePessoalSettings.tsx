@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { MemoryCard, VoiceCard } from "./AssistenteMemoriaVoz";
 
 /**
  * Meu Perfil → Assistente pessoal:
  *  1. Vincular grupo do WhatsApp (pareamento por código)
- *  2. Acessos ao MCP: chaves com nome (uma por app) + apps autorizados
- *  3. Lembretes do iPhone (conta CalDAV, sincroniza nos dois sentidos)
+ *  2. Memória de longo prazo e voz (AssistenteMemoriaVoz.tsx)
+ *  3. Acessos ao MCP: chaves com nome (uma por app) + apps autorizados
+ *  4. Lembretes do iPhone (conta CalDAV, sincroniza nos dois sentidos)
  */
 export default function AssistentePessoalSettings({
   initialLinked,
@@ -101,6 +103,10 @@ export default function AssistentePessoalSettings({
           {err && <div className="text-xs px-3 py-2 rounded-lg border text-red-400 bg-red-500/10 border-red-500/20">❌ {err}</div>}
         </div>
       </section>
+
+      <MemoryCard />
+
+      <VoiceCard whatsappLinked={linked} />
 
       <McpAccessCard />
 

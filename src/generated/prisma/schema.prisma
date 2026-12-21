@@ -212,6 +212,22 @@ model AssistantTurn {
   @@index([userId, channel, createdAt])
 }
 
+// Memória de longo prazo do assistente pessoal: fatos duráveis sobre o usuário
+// e a empresa ("prefiro reunião de manhã", "a Kelly cuida do financeiro"). Entra
+// em TODA conversa, em qualquer canal. O próprio assistente grava (ferramenta
+// lembrar_fato); o usuário vê, edita e apaga em Meu Perfil.
+model AssistantMemory {
+  id        String   @id @default(cuid())
+  userId    String
+  content   String   @db.Text
+  category  String   @default("GERAL") // PREFERENCIA | PESSOA | EMPRESA | ROTINA | GERAL
+  source    String   @default("APP") // APP | WHATSAPP | MCP | MANUAL (digitado na tela)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, updatedAt])
+}
+
 // Ação que exige confirmação explícita (ex.: lançar cobrança). O assistente
 // guarda a intenção aqui e só executa quando o usuário confirma ("sim" no
 // WhatsApp ou botão no app).

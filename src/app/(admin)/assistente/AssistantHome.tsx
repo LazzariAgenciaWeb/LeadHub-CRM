@@ -6,11 +6,15 @@ import { useSearchParams } from "next/navigation";
 import { capFila, FILA_MAX } from "@/lib/assistant-tools/fila-cap";
 import { LinkedText, LinkActions, extractLinks } from "@/components/LinkedText";
 import type { LucideIcon } from "lucide-react";
-import { AlarmClock, Archive, ArchiveRestore, Banknote, Bot, CalendarDays, Check, CircleCheck, CircleDashed, CircleX, Ellipsis, ExternalLink, Filter, Flame, Forward, Hourglass, Lightbulb, MessageSquare, Mic, NotebookPen, Pencil, Plug, Plus, RefreshCw, Repeat, RotateCcw, Send, Smartphone, Square, SquareCheck, StickyNote, Trash2, TriangleAlert, Wallet, X } from "lucide-react";
+import { AlarmClock, Archive, ArchiveRestore, Banknote, Bot, CalendarDays, Check, CircleCheck, CircleDashed, CircleX, Ellipsis, ExternalLink, Filter, Flame, Forward, Hourglass, Lightbulb, MessageSquare, Mic, NotebookPen, Pencil, Plug, Plus, RefreshCw, Repeat, RotateCcw, Send, Smartphone, Square, SquareCheck, StickyNote, Trash2, TriangleAlert, Volume2, VolumeX, Wallet, X } from "lucide-react";
 
 /* ── tipos espelhando as APIs ─────────────────────────────────────────────── */
 interface ExecutedAction { tool: string; ok: boolean; message: string; link?: string }
-interface ChatMsg { role: "user" | "assistant"; content: string; actions?: ExecutedAction[]; transcribed?: boolean }
+interface ChatMsg { role: "user" | "assistant"; content: string; actions?: ExecutedAction[]; transcribed?: boolean; channel?: string }
+/** Quando o chat fala a resposta: só se eu falei · sempre · nunca. */
+type SpeakMode = "voice" | "always" | "off";
+const SPEAK_MODE_KEY = "gohub_assistant_speak";
+const SPEAK_MODE_LABEL: Record<SpeakMode, string> = { voice: "Voz: quando eu falar", always: "Voz: sempre", off: "Voz: desligada" };
 interface Pending { id: string; summary: string }
 type Quadrant = "fazer" | "agendar" | "delegar" | "eliminar";
 interface FilaItem { id: string; kind: string; title: string; sub?: string; when?: string | null; overdue?: boolean; link?: string; quadrant?: Quadrant; noteId?: string; fromRoutine?: boolean; tag?: "Oportunidade" | "Lead"; conversationId?: string; leadId?: string; projectTaskId?: string }
@@ -159,6 +163,16 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
   const recRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
 
+  /* ── voz (resposta falada) ── */
+  // Lido já na criação: o chat (único lugar que mostra isso) só abre depois da hidratação.
+  const [speakMode, setSpeakMode] = useState<SpeakMode>(() => {
+    const saved = typeof window !== "undefined" ? window.localStorage.getItem(SPEAK_MODE_KEY) : null;
+    return saved === "always" || saved === "off" ? saved : "voice";
+  });
+  const [speaking, setSpeaking] = useState<{ idx: number; state: "loading" | "playing" } | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const speakSeq = useRef(0);
+
   /* ── fila + bloquinho ── */
   const [fila, setFila] = useState<Fila | null>(null);
   const [filaLoading, setFilaLoading] = useState(true);
@@ -229,7 +243,7 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
     fetch("/api/assistente/chat").then(async (r) => {
       if (!r.ok) return;
       const j = await r.json();
-      setHistory((j.history ?? []).map((t: any) => ({ role: t.role, content: t.content })));
+      setHistory((j.history ?? []).map((t: any) => ({ role: t.role, content: t.content, channel: t.channel })));
       setPending(j.pending ?? null);
     });
     loadFila(); loadNotes();
@@ -247,10 +261,50 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => () => { audioRef.current?.pause(); }, []);
+
+  function stopSpeaking() {
+    speakSeq.current++;
+    audioRef.current?.pause();
+    audioRef.current = null;
+    setSpeaking(null);
+  }
+  function cycleSpeakMode() {
+    const next: SpeakMode = speakMode === "voice" ? "always" : speakMode === "always" ? "off" : "voice";
+    setSpeakMode(next);
+    localStorage.setItem(SPEAK_MODE_KEY, next);
+    if (next === "off") stopSpeaking();
+  }
+  /** Fala a mensagem `idx`. Clicar de novo na mesma para. */
+  async function speak(idx: number, text: string) {
+    if (speaking?.idx === idx) { stopSpeaking(); return; }
+    stopSpeaking();
+    const seq = speakSeq.current;
+    setSpeaking({ idx, state: "loading" });
+    try {
+      const res = await fetch("/api/assistente/falar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+      if (seq !== speakSeq.current) return;
+      if (!res.ok) { setChatErr((await res.json().catch(() => ({}))).error ?? "Não consegui gerar o áudio."); setSpeaking(null); return; }
+      const url = URL.createObjectURL(await res.blob());
+      if (seq !== speakSeq.current) { URL.revokeObjectURL(url); return; }
+      const audio = new Audio(url);
+      audioRef.current = audio;
+      const done = () => { URL.revokeObjectURL(url); if (seq === speakSeq.current) { audioRef.current = null; setSpeaking(null); } };
+      audio.onended = done; audio.onerror = done;
+      setSpeaking({ idx, state: "playing" });
+      await audio.play();
+    } catch {
+      // Navegador bloqueou o autoplay ou a rede caiu: o botão de ouvir continua lá.
+      if (seq === speakSeq.current) setSpeaking(null);
+    }
+  }
+
   async function send(text: string, transcribed = false) {
     const t = text.trim();
     if (!t || sending) return;
     setInput(""); setChatErr(null); setSending(true);
+    stopSpeaking();
+    const replyIdx = history.length + 1;
     setHistory((h) => [...h, { role: "user", content: t, transcribed }]);
     try {
       const res = await fetch("/api/assistente/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: t }) });
@@ -259,6 +313,7 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
       setHistory((h) => [...h, { role: "assistant", content: j.reply, actions: j.actions }]);
       setPending(j.pending ?? null);
       if ((j.actions?.length ?? 0) > 0) { loadFila(); loadNotes(); }
+      if (j.reply && (speakMode === "always" || (speakMode === "voice" && transcribed))) void speak(replyIdx, j.reply);
     } catch { setChatErr("Erro de conexão."); }
     finally { setSending(false); inputRef.current?.focus(); }
   }
@@ -276,6 +331,7 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
 
   async function toggleRecording() {
     if (recording) { recRef.current?.stop(); return; }
+    stopSpeaking(); // senão o microfone grava a própria voz do assistente
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const mime = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : "";
@@ -608,7 +664,13 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
                   <div className="text-[10px] text-slate-500">Esc fecha · Ctrl/⌘ K abre · o que ele criar aparece na hora na lista e na matriz</div>
                 </div>
               </div>
-              <button onClick={() => setChatOpen(false)} className="text-slate-400 hover:text-white px-2"><X className="w-4 h-4" /></button>
+              <div className="flex items-center gap-1">
+                <button onClick={cycleSpeakMode} title="Quando o assistente responde falando (clique pra trocar)" className={`flex items-center gap-1.5 text-[11px] px-2.5 py-1.5 rounded-lg border transition-colors ${speakMode === "off" ? "border-[#1e2d45] text-slate-500 hover:text-slate-300" : "border-fuchsia-500/40 bg-fuchsia-500/10 text-fuchsia-200 hover:bg-fuchsia-500/20"}`}>
+                  {speakMode === "off" ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                  {SPEAK_MODE_LABEL[speakMode]}
+                </button>
+                <button onClick={() => setChatOpen(false)} className="text-slate-400 hover:text-white px-2"><X className="w-4 h-4" /></button>
+              </div>
             </div>
 
             <div className="px-5 py-4 space-y-4 flex-1 overflow-y-auto">
@@ -635,8 +697,15 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
                   <div className={`max-w-[85%] space-y-2`}>
                     <div className={`rounded-xl px-4 py-3 text-sm ${m.role === "user" ? "bg-indigo-600 text-white rounded-tr-sm" : "bg-[#162033] border border-[#1e2d45] text-slate-200 rounded-tl-sm"}`}>
                       {m.transcribed && <div className="text-[10px] text-indigo-200/80 mb-1 flex items-center gap-1"><Mic className="w-3 h-3" /> transcrito do áudio</div>}
+                      {m.channel === "WHATSAPP" && <div className={`text-[10px] mb-1 flex items-center gap-1 ${m.role === "user" ? "text-indigo-200/80" : "text-slate-500"}`}><Smartphone className="w-3 h-3" /> pelo WhatsApp</div>}
                       <RichText text={m.content} />
                     </div>
+                    {m.role === "assistant" && m.content && (
+                      <button onClick={() => speak(i, m.content)} title={speaking?.idx === i ? "Parar" : "Ouvir esta resposta"} className={`flex items-center gap-1 text-[11px] px-2 py-1 rounded-lg transition-colors ${speaking?.idx === i ? "text-fuchsia-200 bg-fuchsia-500/10" : "text-slate-500 hover:text-slate-200"}`}>
+                        {speaking?.idx === i && speaking.state === "playing" ? <Square className="w-3 h-3 fill-current" /> : <Volume2 className="w-3.5 h-3.5" />}
+                        {speaking?.idx === i ? (speaking.state === "loading" ? "gerando áudio…" : "parar") : "ouvir"}
+                      </button>
+                    )}
                     {m.actions && m.actions.length > 0 && (
                       <div className="space-y-1">
                         {m.actions.map((a, j) => (

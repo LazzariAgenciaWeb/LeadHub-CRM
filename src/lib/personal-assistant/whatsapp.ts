@@ -1,9 +1,10 @@
 import { prisma } from "@/lib/prisma";
-import { evolutionSendText, evolutionGetMediaBase64 } from "@/lib/evolution";
+import { evolutionSendText, evolutionSendAudio, evolutionGetMediaBase64 } from "@/lib/evolution";
 import { getOpenAIConfig, transcribeAudio } from "@/lib/openai";
 import { runPersonalAssistant } from "./engine";
 import { userCanUseAssistant } from "./access";
 import { syncGroupsIgnore } from "./groups";
+import { getVoicePrefs, speechText, synthesizeSpeech } from "./voice";
 
 /**
  * Porta WhatsApp do assistente pessoal.
@@ -15,15 +16,24 @@ import { syncGroupsIgnore } from "./groups";
  * Num grupo só com o dono, TODA mensagem chega como fromMe — inclusive a nossa
  * resposta. Por isso: (1) ids das mensagens que enviamos ficam num Set e
  * (2) toda resposta começa com o marcador. Qualquer um dos dois = eco, ignora.
+ *
+ * Resposta em ÁUDIO não tem marcador: o eco é reconhecido só pelo id. Como o
+ * webhook do eco pode chegar antes de a Evolution devolver o id do envio, o
+ * id é conferido de novo dentro da fila (que só anda depois do envio terminar);
+ * e se a Evolution não devolver id nenhum, uma trava curta por grupo engole o
+ * próximo áudio — senão o assistente transcreveria e responderia a si mesmo.
  */
 
 export const ASSISTANT_MARK = "🤖";
 const PAIR_RE = /\bGOHUB-([A-Z0-9]{4,8})\b/i;
 const PAIR_TTL_MIN = 15;
 
-const g = globalThis as unknown as { __paSent?: Set<string>; __paQueue?: Map<string, Promise<void>> };
+const g = globalThis as unknown as { __paSent?: Set<string>; __paQueue?: Map<string, Promise<void>>; __paAudioEcho?: Map<string, number> };
 const sentIds: Set<string> = g.__paSent ?? (g.__paSent = new Set());
 const queues: Map<string, Promise<void>> = g.__paQueue ?? (g.__paQueue = new Map());
+/** groupJid → até quando o próximo áudio recebido é tratado como eco do nosso. */
+const audioEchoUntil: Map<string, number> = g.__paAudioEcho ?? (g.__paAudioEcho = new Map());
+const AUDIO_ECHO_GUARD_MS = 30_000;
 
 function rememberSent(id: string | null | undefined) {
   if (!id) return;
@@ -99,6 +109,43 @@ async function safeSend(instanceName: string, jid: string, text: string, token?:
   } catch (e) {
     console.error("[assistente/wa] falha ao enviar:", e);
   }
+}
+
+/** Manda um áudio de voz (PTT) no grupo e registra o id pra reconhecer o eco. */
+async function safeSendAudio(instanceName: string, jid: string, base64: string, token?: string | null): Promise<boolean> {
+  try {
+    const res = await evolutionSendAudio(instanceName, jid, base64, token);
+    const id = res?.key?.id ?? res?.id ?? null;
+    if (id) rememberSent(id);
+    else audioEchoUntil.set(jid, Date.now() + AUDIO_ECHO_GUARD_MS);
+    return true;
+  } catch (e) {
+    console.error("[assistente/wa] falha ao enviar áudio:", e);
+    return false;
+  }
+}
+
+/** Texto → fala → áudio no grupo. Falha em silêncio: o texto já foi enviado. */
+async function speakToGroup(args: { userId: string; text: string; voice: string; instanceName: string; groupJid: string; token?: string | null }): Promise<boolean> {
+  const text = speechText(args.text);
+  if (!text) return false;
+  const user = await prisma.user.findUnique({ where: { id: args.userId }, select: { companyId: true } });
+  const speech = await synthesizeSpeech({ text, voice: args.voice, format: "mp3", companyId: user?.companyId, userId: args.userId });
+  if (!speech.ok) return false;
+  return safeSendAudio(args.instanceName, args.groupJid, speech.audio.toString("base64"), args.token);
+}
+
+/**
+ * Manda um áudio do assistente no grupo do usuário (resumo da manhã falado).
+ * `text` é o roteiro a ser lido — não precisa do marcador.
+ */
+export async function sendAssistantVoice(userId: string, text: string): Promise<boolean> {
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { assistantGroupJid: true, assistantInstanceId: true } });
+  if (!user?.assistantGroupJid || !user.assistantInstanceId) return false;
+  const inst = await prisma.whatsappInstance.findUnique({ where: { id: user.assistantInstanceId }, select: { instanceName: true, instanceToken: true } });
+  if (!inst) return false;
+  const prefs = await getVoicePrefs(userId);
+  return speakToGroup({ userId, text, voice: prefs.voice, instanceName: inst.instanceName, groupJid: user.assistantGroupJid, token: inst.instanceToken });
 }
 
 /** Envia uma mensagem do assistente pro grupo do usuário (lembretes, resumo das 8h). */
@@ -179,6 +226,16 @@ export async function handlePersonalAssistantWebhook(args: {
   if (!(await userCanUseAssistant(user.id))) return true;
 
   const job = async () => {
+    // Eco do nosso próprio áudio: o id pode ter sido registrado depois de o
+    // webhook chegar (a fila garante que o envio anterior já terminou).
+    if (messageId && sentIds.has(messageId)) return;
+    if (isAudio) {
+      const until = audioEchoUntil.get(groupJid);
+      if (until) {
+        audioEchoUntil.delete(groupJid);
+        if (until > Date.now()) return;
+      }
+    }
     let content: string | null = text;
     if (isAudio) {
       content = await transcribeFromWebhook(instanceName, inst.instanceToken, messageId, groupJid, rawData);
@@ -194,6 +251,14 @@ export async function handlePersonalAssistantWebhook(args: {
     const prefix = isAudio ? `_🎙️ "${content.slice(0, 120)}${content.length > 120 ? "…" : ""}"_\n\n` : "";
     const reply = result.ok ? result.reply : `Ops: ${result.error}`;
     await safeSend(instanceName, groupJid, `${ASSISTANT_MARK} ${prefix}${reply}`, inst.instanceToken);
+
+    // Resposta falada: por padrão só quando o usuário falou (áudio → áudio).
+    if (result.ok && result.reply) {
+      const prefs = await getVoicePrefs(user.id);
+      if (prefs.whatsapp === "always" || (prefs.whatsapp === "audio" && isAudio)) {
+        await speakToGroup({ userId: user.id, text: result.reply, voice: prefs.voice, instanceName, groupJid, token: inst.instanceToken });
+      }
+    }
   };
 
   // Fila por usuário: mensagens em sequência não se atropelam.

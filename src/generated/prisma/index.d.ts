@@ -39,6 +39,11 @@ export type AssistantNoteEvent = $Result.DefaultSelection<Prisma.$AssistantNoteE
  */
 export type AssistantTurn = $Result.DefaultSelection<Prisma.$AssistantTurnPayload>
 /**
+ * Model AssistantMemory
+ * 
+ */
+export type AssistantMemory = $Result.DefaultSelection<Prisma.$AssistantMemoryPayload>
+/**
  * Model AssistantPendingAction
  * 
  */
@@ -1884,6 +1889,16 @@ export class PrismaClient<
     * ```
     */
   get assistantTurn(): Prisma.AssistantTurnDelegate<ExtArgs>;
+
+  /**
+   * `prisma.assistantMemory`: Exposes CRUD operations for the **AssistantMemory** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AssistantMemories
+    * const assistantMemories = await prisma.assistantMemory.findMany()
+    * ```
+    */
+  get assistantMemory(): Prisma.AssistantMemoryDelegate<ExtArgs>;
 
   /**
    * `prisma.assistantPendingAction`: Exposes CRUD operations for the **AssistantPendingAction** model.
@@ -3820,6 +3835,7 @@ export namespace Prisma {
     AssistantDigestItem: 'AssistantDigestItem',
     AssistantNoteEvent: 'AssistantNoteEvent',
     AssistantTurn: 'AssistantTurn',
+    AssistantMemory: 'AssistantMemory',
     AssistantPendingAction: 'AssistantPendingAction',
     QuickReply: 'QuickReply',
     VaultEmailChallenge: 'VaultEmailChallenge',
@@ -3984,7 +4000,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "user" | "assistantNote" | "assistantDigestItem" | "assistantNoteEvent" | "assistantTurn" | "assistantPendingAction" | "quickReply" | "vaultEmailChallenge" | "vaultTrustedSession" | "userGoogleConnection" | "company" | "campaign" | "trackingLink" | "clickEvent" | "lead" | "tag" | "leadTag" | "customFieldDef" | "leadCustomValue" | "companyCustomFieldDef" | "companyCustomValue" | "task" | "leadComment" | "pipelineStageConfig" | "companyContact" | "whatsappInstance" | "message" | "keywordRule" | "setting" | "whatsappQuota" | "conversation" | "conversationNote" | "activity" | "ticket" | "ticketMessage" | "setor" | "setorEmailAccount" | "setorClickupList" | "projectTask" | "projectTaskAdjustment" | "projectService" | "projectTaskEvent" | "ticketAccessUser" | "projectAccessUser" | "projectTaskState" | "projectActivity" | "projectMember" | "projectMaterial" | "setorUser" | "setorInstance" | "companyAsset" | "companyCredential" | "credentialAccessLog" | "companySecureNote" | "secureNoteAccessLog" | "marketingIntegration" | "blingIntegration" | "blingTitulo" | "cpanelIntegration" | "metaConversionConfig" | "metaConversionLog" | "instagramAccount" | "igAutomation" | "igAutomationRun" | "igAiReply" | "igConversation" | "igMessage" | "facebookPage" | "analyticsSnapshot" | "analyticsTopPage" | "analyticsTrafficSource" | "analyticsGeoData" | "analyticsEventDaily" | "analyticsEventParamDaily" | "marketingEventConfig" | "searchConsoleQuery" | "gbpInsight" | "gbpReview" | "gbpSearchKeyword" | "gbpProfileSnapshot" | "adCampaignDaily" | "adSearchTermDaily" | "adCreative" | "adCreativeDaily" | "subscription" | "businessHoursConfig" | "businessHoursInterval" | "reward" | "rewardRedemption" | "userScore" | "userBadge" | "scoreEvent" | "scoreRuleConfig" | "pushSubscription" | "userNotifPreferences" | "companyEmailConfig" | "emailTemplate" | "emailCampaign" | "emailRecipient" | "emailEvent" | "emailUnsubscribe" | "emailAccount" | "inboxEmail" | "emailDraft" | "inboxSenderRule" | "inboxEmailAttachment" | "inboxEmailTag" | "billingEvent" | "subscriptionAddon" | "coupon" | "couponRedemption" | "adminAuditLog" | "assistant" | "scheduledMessage" | "assistantRoute" | "aiUsageLog" | "service" | "clientService" | "billingSkip" | "financeLog" | "clientInvoice" | "clientInvoiceItem" | "sale" | "bonusClosure" | "bonus" | "monthlyTarget" | "videoCategory" | "videoCategoryRelease" | "video" | "timePunch" | "workScheduleDay" | "timeOffEntry" | "punchAdjustRequest" | "timesheetSignature" | "storageObject" | "clientLibraryItem" | "clientDocument" | "mcpOAuthClient" | "mcpOAuthCode" | "mcpAccessKey" | "mcpOAuthToken" | "internalIp" | "assistantRule" | "caldavRequestLog" | "bioPage" | "bioBlock" | "bioQuestion" | "bioSubmission" | "bioProgress" | "bioEvent" | "bioDomain" | "loginHandoff" | "workTimeEstimate" | "taskFlow"
+      modelProps: "user" | "assistantNote" | "assistantDigestItem" | "assistantNoteEvent" | "assistantTurn" | "assistantMemory" | "assistantPendingAction" | "quickReply" | "vaultEmailChallenge" | "vaultTrustedSession" | "userGoogleConnection" | "company" | "campaign" | "trackingLink" | "clickEvent" | "lead" | "tag" | "leadTag" | "customFieldDef" | "leadCustomValue" | "companyCustomFieldDef" | "companyCustomValue" | "task" | "leadComment" | "pipelineStageConfig" | "companyContact" | "whatsappInstance" | "message" | "keywordRule" | "setting" | "whatsappQuota" | "conversation" | "conversationNote" | "activity" | "ticket" | "ticketMessage" | "setor" | "setorEmailAccount" | "setorClickupList" | "projectTask" | "projectTaskAdjustment" | "projectService" | "projectTaskEvent" | "ticketAccessUser" | "projectAccessUser" | "projectTaskState" | "projectActivity" | "projectMember" | "projectMaterial" | "setorUser" | "setorInstance" | "companyAsset" | "companyCredential" | "credentialAccessLog" | "companySecureNote" | "secureNoteAccessLog" | "marketingIntegration" | "blingIntegration" | "blingTitulo" | "cpanelIntegration" | "metaConversionConfig" | "metaConversionLog" | "instagramAccount" | "igAutomation" | "igAutomationRun" | "igAiReply" | "igConversation" | "igMessage" | "facebookPage" | "analyticsSnapshot" | "analyticsTopPage" | "analyticsTrafficSource" | "analyticsGeoData" | "analyticsEventDaily" | "analyticsEventParamDaily" | "marketingEventConfig" | "searchConsoleQuery" | "gbpInsight" | "gbpReview" | "gbpSearchKeyword" | "gbpProfileSnapshot" | "adCampaignDaily" | "adSearchTermDaily" | "adCreative" | "adCreativeDaily" | "subscription" | "businessHoursConfig" | "businessHoursInterval" | "reward" | "rewardRedemption" | "userScore" | "userBadge" | "scoreEvent" | "scoreRuleConfig" | "pushSubscription" | "userNotifPreferences" | "companyEmailConfig" | "emailTemplate" | "emailCampaign" | "emailRecipient" | "emailEvent" | "emailUnsubscribe" | "emailAccount" | "inboxEmail" | "emailDraft" | "inboxSenderRule" | "inboxEmailAttachment" | "inboxEmailTag" | "billingEvent" | "subscriptionAddon" | "coupon" | "couponRedemption" | "adminAuditLog" | "assistant" | "scheduledMessage" | "assistantRoute" | "aiUsageLog" | "service" | "clientService" | "billingSkip" | "financeLog" | "clientInvoice" | "clientInvoiceItem" | "sale" | "bonusClosure" | "bonus" | "monthlyTarget" | "videoCategory" | "videoCategoryRelease" | "video" | "timePunch" | "workScheduleDay" | "timeOffEntry" | "punchAdjustRequest" | "timesheetSignature" | "storageObject" | "clientLibraryItem" | "clientDocument" | "mcpOAuthClient" | "mcpOAuthCode" | "mcpAccessKey" | "mcpOAuthToken" | "internalIp" | "assistantRule" | "caldavRequestLog" | "bioPage" | "bioBlock" | "bioQuestion" | "bioSubmission" | "bioProgress" | "bioEvent" | "bioDomain" | "loginHandoff" | "workTimeEstimate" | "taskFlow"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4335,6 +4351,76 @@ export namespace Prisma {
           count: {
             args: Prisma.AssistantTurnCountArgs<ExtArgs>
             result: $Utils.Optional<AssistantTurnCountAggregateOutputType> | number
+          }
+        }
+      }
+      AssistantMemory: {
+        payload: Prisma.$AssistantMemoryPayload<ExtArgs>
+        fields: Prisma.AssistantMemoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AssistantMemoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantMemoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AssistantMemoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantMemoryPayload>
+          }
+          findFirst: {
+            args: Prisma.AssistantMemoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantMemoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AssistantMemoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantMemoryPayload>
+          }
+          findMany: {
+            args: Prisma.AssistantMemoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantMemoryPayload>[]
+          }
+          create: {
+            args: Prisma.AssistantMemoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantMemoryPayload>
+          }
+          createMany: {
+            args: Prisma.AssistantMemoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AssistantMemoryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantMemoryPayload>[]
+          }
+          delete: {
+            args: Prisma.AssistantMemoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantMemoryPayload>
+          }
+          update: {
+            args: Prisma.AssistantMemoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantMemoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.AssistantMemoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AssistantMemoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.AssistantMemoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AssistantMemoryPayload>
+          }
+          aggregate: {
+            args: Prisma.AssistantMemoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAssistantMemory>
+          }
+          groupBy: {
+            args: Prisma.AssistantMemoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AssistantMemoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AssistantMemoryCountArgs<ExtArgs>
+            result: $Utils.Optional<AssistantMemoryCountAggregateOutputType> | number
           }
         }
       }
@@ -24124,6 +24210,908 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: AssistantTurnInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AssistantMemory
+   */
+
+  export type AggregateAssistantMemory = {
+    _count: AssistantMemoryCountAggregateOutputType | null
+    _min: AssistantMemoryMinAggregateOutputType | null
+    _max: AssistantMemoryMaxAggregateOutputType | null
+  }
+
+  export type AssistantMemoryMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    content: string | null
+    category: string | null
+    source: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AssistantMemoryMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    content: string | null
+    category: string | null
+    source: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AssistantMemoryCountAggregateOutputType = {
+    id: number
+    userId: number
+    content: number
+    category: number
+    source: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AssistantMemoryMinAggregateInputType = {
+    id?: true
+    userId?: true
+    content?: true
+    category?: true
+    source?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AssistantMemoryMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    content?: true
+    category?: true
+    source?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AssistantMemoryCountAggregateInputType = {
+    id?: true
+    userId?: true
+    content?: true
+    category?: true
+    source?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AssistantMemoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AssistantMemory to aggregate.
+     */
+    where?: AssistantMemoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AssistantMemories to fetch.
+     */
+    orderBy?: AssistantMemoryOrderByWithRelationInput | AssistantMemoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AssistantMemoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AssistantMemories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AssistantMemories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AssistantMemories
+    **/
+    _count?: true | AssistantMemoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AssistantMemoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AssistantMemoryMaxAggregateInputType
+  }
+
+  export type GetAssistantMemoryAggregateType<T extends AssistantMemoryAggregateArgs> = {
+        [P in keyof T & keyof AggregateAssistantMemory]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAssistantMemory[P]>
+      : GetScalarType<T[P], AggregateAssistantMemory[P]>
+  }
+
+
+
+
+  export type AssistantMemoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AssistantMemoryWhereInput
+    orderBy?: AssistantMemoryOrderByWithAggregationInput | AssistantMemoryOrderByWithAggregationInput[]
+    by: AssistantMemoryScalarFieldEnum[] | AssistantMemoryScalarFieldEnum
+    having?: AssistantMemoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AssistantMemoryCountAggregateInputType | true
+    _min?: AssistantMemoryMinAggregateInputType
+    _max?: AssistantMemoryMaxAggregateInputType
+  }
+
+  export type AssistantMemoryGroupByOutputType = {
+    id: string
+    userId: string
+    content: string
+    category: string
+    source: string
+    createdAt: Date
+    updatedAt: Date
+    _count: AssistantMemoryCountAggregateOutputType | null
+    _min: AssistantMemoryMinAggregateOutputType | null
+    _max: AssistantMemoryMaxAggregateOutputType | null
+  }
+
+  type GetAssistantMemoryGroupByPayload<T extends AssistantMemoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AssistantMemoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AssistantMemoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AssistantMemoryGroupByOutputType[P]>
+            : GetScalarType<T[P], AssistantMemoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AssistantMemorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    content?: boolean
+    category?: boolean
+    source?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["assistantMemory"]>
+
+  export type AssistantMemorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    content?: boolean
+    category?: boolean
+    source?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["assistantMemory"]>
+
+  export type AssistantMemorySelectScalar = {
+    id?: boolean
+    userId?: boolean
+    content?: boolean
+    category?: boolean
+    source?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+
+  export type $AssistantMemoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AssistantMemory"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      content: string
+      category: string
+      source: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["assistantMemory"]>
+    composites: {}
+  }
+
+  type AssistantMemoryGetPayload<S extends boolean | null | undefined | AssistantMemoryDefaultArgs> = $Result.GetResult<Prisma.$AssistantMemoryPayload, S>
+
+  type AssistantMemoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<AssistantMemoryFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: AssistantMemoryCountAggregateInputType | true
+    }
+
+  export interface AssistantMemoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AssistantMemory'], meta: { name: 'AssistantMemory' } }
+    /**
+     * Find zero or one AssistantMemory that matches the filter.
+     * @param {AssistantMemoryFindUniqueArgs} args - Arguments to find a AssistantMemory
+     * @example
+     * // Get one AssistantMemory
+     * const assistantMemory = await prisma.assistantMemory.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AssistantMemoryFindUniqueArgs>(args: SelectSubset<T, AssistantMemoryFindUniqueArgs<ExtArgs>>): Prisma__AssistantMemoryClient<$Result.GetResult<Prisma.$AssistantMemoryPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one AssistantMemory that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {AssistantMemoryFindUniqueOrThrowArgs} args - Arguments to find a AssistantMemory
+     * @example
+     * // Get one AssistantMemory
+     * const assistantMemory = await prisma.assistantMemory.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AssistantMemoryFindUniqueOrThrowArgs>(args: SelectSubset<T, AssistantMemoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AssistantMemoryClient<$Result.GetResult<Prisma.$AssistantMemoryPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first AssistantMemory that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AssistantMemoryFindFirstArgs} args - Arguments to find a AssistantMemory
+     * @example
+     * // Get one AssistantMemory
+     * const assistantMemory = await prisma.assistantMemory.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AssistantMemoryFindFirstArgs>(args?: SelectSubset<T, AssistantMemoryFindFirstArgs<ExtArgs>>): Prisma__AssistantMemoryClient<$Result.GetResult<Prisma.$AssistantMemoryPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first AssistantMemory that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AssistantMemoryFindFirstOrThrowArgs} args - Arguments to find a AssistantMemory
+     * @example
+     * // Get one AssistantMemory
+     * const assistantMemory = await prisma.assistantMemory.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AssistantMemoryFindFirstOrThrowArgs>(args?: SelectSubset<T, AssistantMemoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__AssistantMemoryClient<$Result.GetResult<Prisma.$AssistantMemoryPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more AssistantMemories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AssistantMemoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AssistantMemories
+     * const assistantMemories = await prisma.assistantMemory.findMany()
+     * 
+     * // Get first 10 AssistantMemories
+     * const assistantMemories = await prisma.assistantMemory.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const assistantMemoryWithIdOnly = await prisma.assistantMemory.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AssistantMemoryFindManyArgs>(args?: SelectSubset<T, AssistantMemoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssistantMemoryPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a AssistantMemory.
+     * @param {AssistantMemoryCreateArgs} args - Arguments to create a AssistantMemory.
+     * @example
+     * // Create one AssistantMemory
+     * const AssistantMemory = await prisma.assistantMemory.create({
+     *   data: {
+     *     // ... data to create a AssistantMemory
+     *   }
+     * })
+     * 
+     */
+    create<T extends AssistantMemoryCreateArgs>(args: SelectSubset<T, AssistantMemoryCreateArgs<ExtArgs>>): Prisma__AssistantMemoryClient<$Result.GetResult<Prisma.$AssistantMemoryPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many AssistantMemories.
+     * @param {AssistantMemoryCreateManyArgs} args - Arguments to create many AssistantMemories.
+     * @example
+     * // Create many AssistantMemories
+     * const assistantMemory = await prisma.assistantMemory.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AssistantMemoryCreateManyArgs>(args?: SelectSubset<T, AssistantMemoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AssistantMemories and returns the data saved in the database.
+     * @param {AssistantMemoryCreateManyAndReturnArgs} args - Arguments to create many AssistantMemories.
+     * @example
+     * // Create many AssistantMemories
+     * const assistantMemory = await prisma.assistantMemory.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AssistantMemories and only return the `id`
+     * const assistantMemoryWithIdOnly = await prisma.assistantMemory.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AssistantMemoryCreateManyAndReturnArgs>(args?: SelectSubset<T, AssistantMemoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssistantMemoryPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a AssistantMemory.
+     * @param {AssistantMemoryDeleteArgs} args - Arguments to delete one AssistantMemory.
+     * @example
+     * // Delete one AssistantMemory
+     * const AssistantMemory = await prisma.assistantMemory.delete({
+     *   where: {
+     *     // ... filter to delete one AssistantMemory
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AssistantMemoryDeleteArgs>(args: SelectSubset<T, AssistantMemoryDeleteArgs<ExtArgs>>): Prisma__AssistantMemoryClient<$Result.GetResult<Prisma.$AssistantMemoryPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one AssistantMemory.
+     * @param {AssistantMemoryUpdateArgs} args - Arguments to update one AssistantMemory.
+     * @example
+     * // Update one AssistantMemory
+     * const assistantMemory = await prisma.assistantMemory.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AssistantMemoryUpdateArgs>(args: SelectSubset<T, AssistantMemoryUpdateArgs<ExtArgs>>): Prisma__AssistantMemoryClient<$Result.GetResult<Prisma.$AssistantMemoryPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more AssistantMemories.
+     * @param {AssistantMemoryDeleteManyArgs} args - Arguments to filter AssistantMemories to delete.
+     * @example
+     * // Delete a few AssistantMemories
+     * const { count } = await prisma.assistantMemory.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AssistantMemoryDeleteManyArgs>(args?: SelectSubset<T, AssistantMemoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AssistantMemories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AssistantMemoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AssistantMemories
+     * const assistantMemory = await prisma.assistantMemory.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AssistantMemoryUpdateManyArgs>(args: SelectSubset<T, AssistantMemoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one AssistantMemory.
+     * @param {AssistantMemoryUpsertArgs} args - Arguments to update or create a AssistantMemory.
+     * @example
+     * // Update or create a AssistantMemory
+     * const assistantMemory = await prisma.assistantMemory.upsert({
+     *   create: {
+     *     // ... data to create a AssistantMemory
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AssistantMemory we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AssistantMemoryUpsertArgs>(args: SelectSubset<T, AssistantMemoryUpsertArgs<ExtArgs>>): Prisma__AssistantMemoryClient<$Result.GetResult<Prisma.$AssistantMemoryPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of AssistantMemories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AssistantMemoryCountArgs} args - Arguments to filter AssistantMemories to count.
+     * @example
+     * // Count the number of AssistantMemories
+     * const count = await prisma.assistantMemory.count({
+     *   where: {
+     *     // ... the filter for the AssistantMemories we want to count
+     *   }
+     * })
+    **/
+    count<T extends AssistantMemoryCountArgs>(
+      args?: Subset<T, AssistantMemoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AssistantMemoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AssistantMemory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AssistantMemoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AssistantMemoryAggregateArgs>(args: Subset<T, AssistantMemoryAggregateArgs>): Prisma.PrismaPromise<GetAssistantMemoryAggregateType<T>>
+
+    /**
+     * Group by AssistantMemory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AssistantMemoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AssistantMemoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AssistantMemoryGroupByArgs['orderBy'] }
+        : { orderBy?: AssistantMemoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AssistantMemoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAssistantMemoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AssistantMemory model
+   */
+  readonly fields: AssistantMemoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AssistantMemory.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AssistantMemoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AssistantMemory model
+   */ 
+  interface AssistantMemoryFieldRefs {
+    readonly id: FieldRef<"AssistantMemory", 'String'>
+    readonly userId: FieldRef<"AssistantMemory", 'String'>
+    readonly content: FieldRef<"AssistantMemory", 'String'>
+    readonly category: FieldRef<"AssistantMemory", 'String'>
+    readonly source: FieldRef<"AssistantMemory", 'String'>
+    readonly createdAt: FieldRef<"AssistantMemory", 'DateTime'>
+    readonly updatedAt: FieldRef<"AssistantMemory", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AssistantMemory findUnique
+   */
+  export type AssistantMemoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantMemory
+     */
+    select?: AssistantMemorySelect<ExtArgs> | null
+    /**
+     * Filter, which AssistantMemory to fetch.
+     */
+    where: AssistantMemoryWhereUniqueInput
+  }
+
+  /**
+   * AssistantMemory findUniqueOrThrow
+   */
+  export type AssistantMemoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantMemory
+     */
+    select?: AssistantMemorySelect<ExtArgs> | null
+    /**
+     * Filter, which AssistantMemory to fetch.
+     */
+    where: AssistantMemoryWhereUniqueInput
+  }
+
+  /**
+   * AssistantMemory findFirst
+   */
+  export type AssistantMemoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantMemory
+     */
+    select?: AssistantMemorySelect<ExtArgs> | null
+    /**
+     * Filter, which AssistantMemory to fetch.
+     */
+    where?: AssistantMemoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AssistantMemories to fetch.
+     */
+    orderBy?: AssistantMemoryOrderByWithRelationInput | AssistantMemoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AssistantMemories.
+     */
+    cursor?: AssistantMemoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AssistantMemories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AssistantMemories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AssistantMemories.
+     */
+    distinct?: AssistantMemoryScalarFieldEnum | AssistantMemoryScalarFieldEnum[]
+  }
+
+  /**
+   * AssistantMemory findFirstOrThrow
+   */
+  export type AssistantMemoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantMemory
+     */
+    select?: AssistantMemorySelect<ExtArgs> | null
+    /**
+     * Filter, which AssistantMemory to fetch.
+     */
+    where?: AssistantMemoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AssistantMemories to fetch.
+     */
+    orderBy?: AssistantMemoryOrderByWithRelationInput | AssistantMemoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AssistantMemories.
+     */
+    cursor?: AssistantMemoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AssistantMemories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AssistantMemories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AssistantMemories.
+     */
+    distinct?: AssistantMemoryScalarFieldEnum | AssistantMemoryScalarFieldEnum[]
+  }
+
+  /**
+   * AssistantMemory findMany
+   */
+  export type AssistantMemoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantMemory
+     */
+    select?: AssistantMemorySelect<ExtArgs> | null
+    /**
+     * Filter, which AssistantMemories to fetch.
+     */
+    where?: AssistantMemoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AssistantMemories to fetch.
+     */
+    orderBy?: AssistantMemoryOrderByWithRelationInput | AssistantMemoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AssistantMemories.
+     */
+    cursor?: AssistantMemoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AssistantMemories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AssistantMemories.
+     */
+    skip?: number
+    distinct?: AssistantMemoryScalarFieldEnum | AssistantMemoryScalarFieldEnum[]
+  }
+
+  /**
+   * AssistantMemory create
+   */
+  export type AssistantMemoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantMemory
+     */
+    select?: AssistantMemorySelect<ExtArgs> | null
+    /**
+     * The data needed to create a AssistantMemory.
+     */
+    data: XOR<AssistantMemoryCreateInput, AssistantMemoryUncheckedCreateInput>
+  }
+
+  /**
+   * AssistantMemory createMany
+   */
+  export type AssistantMemoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AssistantMemories.
+     */
+    data: AssistantMemoryCreateManyInput | AssistantMemoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AssistantMemory createManyAndReturn
+   */
+  export type AssistantMemoryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantMemory
+     */
+    select?: AssistantMemorySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many AssistantMemories.
+     */
+    data: AssistantMemoryCreateManyInput | AssistantMemoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AssistantMemory update
+   */
+  export type AssistantMemoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantMemory
+     */
+    select?: AssistantMemorySelect<ExtArgs> | null
+    /**
+     * The data needed to update a AssistantMemory.
+     */
+    data: XOR<AssistantMemoryUpdateInput, AssistantMemoryUncheckedUpdateInput>
+    /**
+     * Choose, which AssistantMemory to update.
+     */
+    where: AssistantMemoryWhereUniqueInput
+  }
+
+  /**
+   * AssistantMemory updateMany
+   */
+  export type AssistantMemoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AssistantMemories.
+     */
+    data: XOR<AssistantMemoryUpdateManyMutationInput, AssistantMemoryUncheckedUpdateManyInput>
+    /**
+     * Filter which AssistantMemories to update
+     */
+    where?: AssistantMemoryWhereInput
+  }
+
+  /**
+   * AssistantMemory upsert
+   */
+  export type AssistantMemoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantMemory
+     */
+    select?: AssistantMemorySelect<ExtArgs> | null
+    /**
+     * The filter to search for the AssistantMemory to update in case it exists.
+     */
+    where: AssistantMemoryWhereUniqueInput
+    /**
+     * In case the AssistantMemory found by the `where` argument doesn't exist, create a new AssistantMemory with this data.
+     */
+    create: XOR<AssistantMemoryCreateInput, AssistantMemoryUncheckedCreateInput>
+    /**
+     * In case the AssistantMemory was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AssistantMemoryUpdateInput, AssistantMemoryUncheckedUpdateInput>
+  }
+
+  /**
+   * AssistantMemory delete
+   */
+  export type AssistantMemoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantMemory
+     */
+    select?: AssistantMemorySelect<ExtArgs> | null
+    /**
+     * Filter which AssistantMemory to delete.
+     */
+    where: AssistantMemoryWhereUniqueInput
+  }
+
+  /**
+   * AssistantMemory deleteMany
+   */
+  export type AssistantMemoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AssistantMemories to delete
+     */
+    where?: AssistantMemoryWhereInput
+  }
+
+  /**
+   * AssistantMemory without action
+   */
+  export type AssistantMemoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantMemory
+     */
+    select?: AssistantMemorySelect<ExtArgs> | null
   }
 
 
@@ -187024,6 +188012,19 @@ export namespace Prisma {
   export type AssistantTurnScalarFieldEnum = (typeof AssistantTurnScalarFieldEnum)[keyof typeof AssistantTurnScalarFieldEnum]
 
 
+  export const AssistantMemoryScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    content: 'content',
+    category: 'category',
+    source: 'source',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AssistantMemoryScalarFieldEnum = (typeof AssistantMemoryScalarFieldEnum)[keyof typeof AssistantMemoryScalarFieldEnum]
+
+
   export const AssistantPendingActionScalarFieldEnum: {
     id: 'id',
     userId: 'userId',
@@ -191459,6 +192460,68 @@ export namespace Prisma {
     role?: StringWithAggregatesFilter<"AssistantTurn"> | string
     content?: StringWithAggregatesFilter<"AssistantTurn"> | string
     createdAt?: DateTimeWithAggregatesFilter<"AssistantTurn"> | Date | string
+  }
+
+  export type AssistantMemoryWhereInput = {
+    AND?: AssistantMemoryWhereInput | AssistantMemoryWhereInput[]
+    OR?: AssistantMemoryWhereInput[]
+    NOT?: AssistantMemoryWhereInput | AssistantMemoryWhereInput[]
+    id?: StringFilter<"AssistantMemory"> | string
+    userId?: StringFilter<"AssistantMemory"> | string
+    content?: StringFilter<"AssistantMemory"> | string
+    category?: StringFilter<"AssistantMemory"> | string
+    source?: StringFilter<"AssistantMemory"> | string
+    createdAt?: DateTimeFilter<"AssistantMemory"> | Date | string
+    updatedAt?: DateTimeFilter<"AssistantMemory"> | Date | string
+  }
+
+  export type AssistantMemoryOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    content?: SortOrder
+    category?: SortOrder
+    source?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AssistantMemoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AssistantMemoryWhereInput | AssistantMemoryWhereInput[]
+    OR?: AssistantMemoryWhereInput[]
+    NOT?: AssistantMemoryWhereInput | AssistantMemoryWhereInput[]
+    userId?: StringFilter<"AssistantMemory"> | string
+    content?: StringFilter<"AssistantMemory"> | string
+    category?: StringFilter<"AssistantMemory"> | string
+    source?: StringFilter<"AssistantMemory"> | string
+    createdAt?: DateTimeFilter<"AssistantMemory"> | Date | string
+    updatedAt?: DateTimeFilter<"AssistantMemory"> | Date | string
+  }, "id">
+
+  export type AssistantMemoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    content?: SortOrder
+    category?: SortOrder
+    source?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AssistantMemoryCountOrderByAggregateInput
+    _max?: AssistantMemoryMaxOrderByAggregateInput
+    _min?: AssistantMemoryMinOrderByAggregateInput
+  }
+
+  export type AssistantMemoryScalarWhereWithAggregatesInput = {
+    AND?: AssistantMemoryScalarWhereWithAggregatesInput | AssistantMemoryScalarWhereWithAggregatesInput[]
+    OR?: AssistantMemoryScalarWhereWithAggregatesInput[]
+    NOT?: AssistantMemoryScalarWhereWithAggregatesInput | AssistantMemoryScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AssistantMemory"> | string
+    userId?: StringWithAggregatesFilter<"AssistantMemory"> | string
+    content?: StringWithAggregatesFilter<"AssistantMemory"> | string
+    category?: StringWithAggregatesFilter<"AssistantMemory"> | string
+    source?: StringWithAggregatesFilter<"AssistantMemory"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"AssistantMemory"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"AssistantMemory"> | Date | string
   }
 
   export type AssistantPendingActionWhereInput = {
@@ -207515,6 +208578,76 @@ export namespace Prisma {
     role?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AssistantMemoryCreateInput = {
+    id?: string
+    userId: string
+    content: string
+    category?: string
+    source?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AssistantMemoryUncheckedCreateInput = {
+    id?: string
+    userId: string
+    content: string
+    category?: string
+    source?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AssistantMemoryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AssistantMemoryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AssistantMemoryCreateManyInput = {
+    id?: string
+    userId: string
+    content: string
+    category?: string
+    source?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AssistantMemoryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AssistantMemoryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AssistantPendingActionCreateInput = {
@@ -225658,6 +226791,36 @@ export namespace Prisma {
     role?: SortOrder
     content?: SortOrder
     createdAt?: SortOrder
+  }
+
+  export type AssistantMemoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    content?: SortOrder
+    category?: SortOrder
+    source?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AssistantMemoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    content?: SortOrder
+    category?: SortOrder
+    source?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AssistantMemoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    content?: SortOrder
+    category?: SortOrder
+    source?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
   export type JsonFilter<$PrismaModel = never> = 
     | PatchUndefined<
@@ -381566,6 +382729,10 @@ export namespace Prisma {
      * @deprecated Use AssistantTurnDefaultArgs instead
      */
     export type AssistantTurnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AssistantTurnDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use AssistantMemoryDefaultArgs instead
+     */
+    export type AssistantMemoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AssistantMemoryDefaultArgs<ExtArgs>
     /**
      * @deprecated Use AssistantPendingActionDefaultArgs instead
      */

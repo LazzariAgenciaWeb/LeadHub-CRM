@@ -4,6 +4,7 @@ import { getAnthropicConfig, anthropicClient } from "@/lib/anthropic";
 import { getOpenAIConfig } from "@/lib/openai";
 import { getAiUsage } from "@/lib/assistant";
 import { ALL_TOOLS, anthropicToolDefs, getTool, type ToolChannel, type ToolContext, type ToolResult } from "@/lib/assistant-tools/registry";
+import { memoryPromptBlock } from "./memory";
 
 /**
  * Engine do assistente pessoal — o mesmo motor atrás das três portas (chat do
@@ -66,7 +67,7 @@ function nowInTz(): { iso: string; human: string; weekday: string } {
   return { iso, human, weekday };
 }
 
-function buildSystemPrompt(ctx: ToolContext, companyName: string, pending: { summary: string } | null): string {
+function buildSystemPrompt(ctx: ToolContext, companyName: string, pending: { summary: string } | null, memory = ""): string {
   const t = nowInTz();
   const channelHints: Record<ToolChannel, string> = {
     WHATSAPP: "Canal: WhatsApp. Formatação do WhatsApp: *negrito* com asteriscos simples, sem markdown (#, **, tabelas). Mensagens curtas. Emojis com moderação.",
@@ -91,21 +92,36 @@ function buildSystemPrompt(ctx: ToolContext, companyName: string, pending: { sum
     `- Depois de executar, confirme em UMA linha o que foi criado, com o link quando houver. Não repita o id.`,
     `- Perguntas sobre "o que tenho hoje", "resumo", "estou esquecendo algo" → fila_do_dia e responda priorizando: atrasados primeiro, depois hoje.`,
     `- Ações financeiras exigem confirmação: a ferramenta devolve PENDENTE_CONFIRMACAO. Aí resuma a ação e peça "confirma?". Quando o usuário confirmar ("sim", "confirma", "pode"), chame ${CONFIRM_TOOL}; se recusar, ${CANCEL_TOOL}.`,
+    `- Memória de longo prazo: fatos DURÁVEIS sobre o usuário ou a empresa (preferência, quem cuida do quê, decisão tomada, hábito) → lembrar_fato, sem pedir permissão, e avise em poucas palavras ("🧠 Guardei."). Vale quando ele disser "lembra que", "sempre", "eu prefiro", "a partir de agora", ou revelar algo estável que muda como você deve agir. Coisa a FAZER, com data ou ideia é bloquinho, não memória. Se um fato mudou → atualizar_memoria; "esquece isso" → esquecer_memoria. Nunca guarde senha, chave, token ou dado de cartão.`,
+    `- Use o que está em "O que você já sabe" abaixo sem comentar que está usando e sem perguntar de novo o que já está lá.`,
+    `- A conversa continua entre o app e o WhatsApp: o histórico abaixo junta os dois canais (o que veio do outro canal aparece marcado). Trate como uma conversa só.`,
     `- Nunca invente dados. Se a ferramenta falhar, diga o erro em linguagem simples.`,
     `- Responda em português do Brasil, direto, sem preâmbulo ("Claro!", "Com certeza!").`,
     ``,
     channelHints[ctx.channel],
+    memory ? `\nO QUE VOCÊ JÁ SABE (memória de longo prazo; os ids servem pra atualizar_memoria/esquecer_memoria):\n${memory}` : "",
     pending ? `\nAÇÃO PENDENTE DE CONFIRMAÇÃO: ${pending.summary}. Se o usuário confirmar, chame ${CONFIRM_TOOL}. Se disser outra coisa não relacionada, cancele com ${CANCEL_TOOL} e siga o novo pedido.` : "",
   ].join("\n");
 }
 
+/**
+ * Canais que compartilham a mesma conversa. App e WhatsApp são a mesma pessoa
+ * falando com o mesmo assistente — o que foi dito num vale no outro. O MCP fica
+ * à parte: lá quem conversa é o Claude, não o usuário.
+ */
+export function historyChannels(channel: ToolChannel): ToolChannel[] {
+  return channel === "MCP" ? ["MCP"] : ["APP", "WHATSAPP"];
+}
+
+const CHANNEL_TAG: Record<string, string> = { APP: "pelo app", WHATSAPP: "pelo WhatsApp" };
+
 async function loadHistory(userId: string, channel: ToolChannel): Promise<Anthropic.MessageParam[]> {
   const since = new Date(Date.now() - HISTORY_HOURS * 3600_000);
   const rows = await prisma.assistantTurn.findMany({
-    where: { userId, channel, createdAt: { gte: since } },
+    where: { userId, channel: { in: historyChannels(channel) }, createdAt: { gte: since } },
     orderBy: { createdAt: "desc" },
     take: HISTORY_TURNS,
-    select: { role: true, content: true },
+    select: { role: true, content: true, channel: true },
   });
   const ordered = rows.reverse();
   // A API exige começar com user e alternar; consolida turnos repetidos.
@@ -113,11 +129,14 @@ async function loadHistory(userId: string, channel: ToolChannel): Promise<Anthro
   for (const r of ordered) {
     const role = r.role === "assistant" ? "assistant" : "user";
     if (out.length === 0 && role === "assistant") continue;
+    // Fala do usuário vinda do OUTRO canal leva a marca — o modelo entende a
+    // troca de contexto e não estranha a formatação diferente da resposta.
+    const content = role === "user" && r.channel !== channel && CHANNEL_TAG[r.channel] ? `[${CHANNEL_TAG[r.channel]}] ${r.content}` : r.content;
     const last = out[out.length - 1];
     if (last && last.role === role) {
-      last.content = `${last.content}\n${r.content}`;
+      last.content = `${last.content}\n${content}`;
     } else {
-      out.push({ role, content: r.content });
+      out.push({ role, content });
     }
   }
   if (out.length && out[out.length - 1].role === "user") {
@@ -175,7 +194,8 @@ export async function runPersonalAssistant(params: {
 
   const company = await prisma.company.findUnique({ where: { id: ctx.companyId }, select: { name: true } });
   const pending = await loadPending(userId);
-  const system = buildSystemPrompt(ctx, company?.name ?? "empresa", pending ? { summary: pending.summary } : null);
+  const memory = await memoryPromptBlock(userId).catch((e) => { console.error("[assistente] memória:", e); return ""; });
+  const system = buildSystemPrompt(ctx, company?.name ?? "empresa", pending ? { summary: pending.summary } : null, memory);
   const history = await loadHistory(userId, channel);
   const tools: Anthropic.Tool[] = [...anthropicToolDefs(), ...extraToolDefs()];
 

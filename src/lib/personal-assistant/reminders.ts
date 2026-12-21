@@ -5,7 +5,9 @@ import { buildFilaDoDia } from "@/lib/assistant-tools/registry";
 import { formatResumo, FILA_MAX } from "@/lib/assistant-tools/fila";
 import { getTodayAgenda } from "./agenda";
 import { fmtDateTime, appUrl } from "@/lib/assistant-tools/types";
-import { sendAssistantMessage } from "./whatsapp";
+import { sendAssistantMessage, sendAssistantVoice } from "./whatsapp";
+import { getVoicePrefs } from "./voice";
+import type { FilaDoDia } from "@/lib/assistant-tools/fila";
 import { userCanUseAssistant } from "./access";
 
 /**
@@ -78,10 +80,58 @@ export async function sendDailySummaries(force = false): Promise<{ sent: number;
     const body = [`${head}\n\n${formatResumo(fila, { agenda })}`, digest?.text, appUrl("/assistente")].filter(Boolean).join("\n\n");
     const ok = await sendAssistantMessage(u.id, body);
     if (ok && digest) await markDigestSent(digest.ids);
+    // Resumo falado (opcional, em Meu Perfil → Voz): vai DEPOIS do texto e
+    // nunca derruba o envio — se a voz falhar, o texto já chegou.
+    if (ok) {
+      try {
+        if ((await getVoicePrefs(u.id)).daily) await sendAssistantVoice(u.id, spokenResumo(u.name.split(" ")[0], fila, agenda));
+      } catch (e) { console.error("[reminders] resumo em áudio:", e); }
+    }
     await prisma.setting.upsert({ where: { key }, update: { value: today }, create: { key, value: today } });
     if (ok) sent++;
   }
   return { sent, skipped };
+}
+
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+/**
+ * Roteiro do resumo da manhã pra ser OUVIDO: contagens e os primeiros itens,
+ * em frases. A lista completa (com links) é a mensagem de texto.
+ */
+export function spokenResumo(firstName: string, f: FilaDoDia, agenda?: { time: string | null; title: string; meet: boolean }[] | null): string {
+  const conversas = f.esperandoPorMim.filter((i) => i.kind === "whatsapp");
+  const chamados = f.esperandoPorMim.filter((i) => i.kind !== "whatsapp");
+  const parts: string[] = [`Bom dia, ${firstName}.`];
+
+  if (agenda?.length) {
+    const first = agenda.slice(0, 3).map((e) => `${e.time ? `às ${e.time}` : "o dia todo"}, ${e.title}`).join("; ");
+    parts.push(`Na agenda de hoje: ${first}${agenda.length > 3 ? `, e mais ${agenda.length - 3}` : ""}.`);
+  } else if (agenda) {
+    parts.push("Sem reunião marcada hoje.");
+  }
+
+  const counts = [
+    conversas.length ? plural(conversas.length, "conversa esperando resposta", "conversas esperando resposta") : null,
+    chamados.length ? plural(chamados.length, "chamado", "chamados") : null,
+    f.hoje.length ? plural(f.hoje.length, "tarefa pra hoje", "tarefas pra hoje") : null,
+    f.followUps.length ? plural(f.followUps.length, "negociação pra retomar", "negociações pra retomar") : null,
+    f.financeiro.length ? plural(f.financeiro.length, "pendência no financeiro", "pendências no financeiro") : null,
+  ].filter(Boolean) as string[];
+
+  if (!counts.length) {
+    parts.push("Nada pendente na sua fila. Dia limpo.");
+  } else {
+    const list = counts.length > 1 ? `${counts.slice(0, -1).join(", ")} e ${counts[counts.length - 1]}` : counts[0];
+    parts.push(`Você tem ${list}.`);
+    const atrasadas = f.hoje.filter((i) => i.overdue).length;
+    if (atrasadas) parts.push(`${plural(atrasadas, "tarefa já está atrasada", "tarefas já estão atrasadas")}.`);
+    const top = [...conversas, ...f.hoje, ...chamados, ...f.followUps].slice(0, 3).map((i) => i.title.trim()).filter(Boolean);
+    if (top.length) parts.push(`Pra começar: ${top.join("; ")}.`);
+  }
+  if (f.atrasadosAntigos.length) parts.push(`Tem também ${plural(f.atrasadosAntigos.length, "item atrasado", "itens atrasados")} há mais de uma semana, esperando triagem.`);
+  parts.push("A lista completa está na mensagem de texto.");
+  return parts.join(" ");
 }
 
 /** Avisos de rotina pendentes, num bloco só ("📬 Das rotinas"). */
