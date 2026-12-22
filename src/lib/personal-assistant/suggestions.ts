@@ -60,8 +60,10 @@ export interface ProactivePrefs {
   learn: boolean;
   /** Pesquisar sozinho o contexto de cada item anotado no bloquinho (context.ts). Em teste: nasce desligado. */
   context: boolean;
+  /** Concluir o item sozinho quando a prova for clara (senão, só "parece resolvido" com 1 toque). Nasce desligado. */
+  autoResolve: boolean;
 }
-export const DEFAULT_PROACTIVE_PREFS: ProactivePrefs = { suggestions: true, learn: true, context: false };
+export const DEFAULT_PROACTIVE_PREFS: ProactivePrefs = { suggestions: true, learn: true, context: false, autoResolve: false };
 /** Desde quando a pesquisa de contexto está ligada — itens mais antigos não entram sozinhos. */
 export const contextSinceKey = (userId: string) => `assistant_context_since:${userId}`;
 const prefsKey = (userId: string) => `assistant_proactive:${userId}`;
@@ -72,6 +74,7 @@ export function cleanProactivePrefs(input: unknown, base: ProactivePrefs = DEFAU
     suggestions: typeof raw.suggestions === "boolean" ? raw.suggestions : base.suggestions,
     learn: typeof raw.learn === "boolean" ? raw.learn : base.learn,
     context: typeof raw.context === "boolean" ? raw.context : base.context,
+    autoResolve: typeof raw.autoResolve === "boolean" ? raw.autoResolve : base.autoResolve,
   };
 }
 export async function getProactivePrefs(userId: string): Promise<ProactivePrefs> {

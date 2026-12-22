@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Check, Copy, ExternalLink, Loader2, RefreshCw, Search, Sparkles, X } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Check, CircleCheck, Copy, ExternalLink, Loader2, RefreshCw, RotateCcw, Search, Sparkles, X } from "lucide-react";
 
 /**
  * "O que encontrei" — o que o assistente pesquisou sozinho sobre o item do
@@ -20,6 +20,8 @@ export interface CtxBlock {
   proposta: { tipo: "TAREFA" | "EMAIL" | "MENSAGEM"; titulo: string; texto: string; para: string | null; suggestionId: string | null } | null;
   matriz: { important: boolean; urgent: boolean; motivo: string | null } | null;
   tarefa: { id: string; titulo: string; link: string; vinculada: boolean } | null;
+  /** Prova de que o item foi resolvido (reavaliação por evento). */
+  resolucao?: { texto: string; fonte: string; dataISO: string; tipo: string; rejeitada?: boolean } | null;
 }
 export interface CtxNote {
   id: string; kind: string; source?: string; done: boolean; archivedAt?: string | null; createdAt: string;
@@ -43,6 +45,9 @@ export function isResearching(n: CtxNote, contextOn: boolean): boolean {
 export function ContextSeal({ note, contextOn }: { note: CtxNote; contextOn: boolean }) {
   if (isResearching(note, contextOn)) return <span title="O assistente está pesquisando o que o GoHub já sabe sobre isso" className="flex-shrink-0 mt-0.5 text-[10px] px-1.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-300 inline-flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" /> pesquisando</span>;
   if (note.ctxStatus !== "DONE") return null;
+  if (note.ctxSeal === "LIKELY_RESOLVED" && !note.done) return <span title="Achei um sinal de que isso já foi resolvido: abra pra confirmar" className="flex-shrink-0 mt-0.5 text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 inline-flex items-center gap-1"><CircleCheck className="w-3 h-3" /> parece resolvido</span>;
+  if (note.ctxSeal === "AUTO_RESOLVED" && note.done) return <span title="O assistente achou a prova e concluiu o item" className="flex-shrink-0 mt-0.5 text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 inline-flex items-center gap-1"><CircleCheck className="w-3 h-3" /> resolvido sozinho</span>;
+  if (note.done) return null;
   if (note.ctxSeal === "CONTEXT") return <span title="O assistente já pesquisou: abra pra ver o que encontrou" className="flex-shrink-0 mt-0.5 text-[10px] px-1.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-300 inline-flex items-center gap-1"><Sparkles className="w-3 h-3" /> com contexto</span>;
   if (note.ctxSeal === "OPTIONS") return <span title="Achei mais de uma possibilidade: abra pra escolher" className="flex-shrink-0 mt-0.5 text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 inline-flex items-center gap-1"><Sparkles className="w-3 h-3" /> qual deles?</span>;
   return null;
@@ -79,6 +84,7 @@ export default function NoteContext({ note, contextOn, onChanged, onApplyMatrix 
   }
   const search = () => call("search", `/api/assistente/notas/${note.id}/contexto`);
   const resolveProposal = (action: "approve" | "dismiss") => b?.proposta?.suggestionId && call(action, `/api/assistente/sugestoes/${b.proposta.suggestionId}`, { action });
+  const answer = (action: "confirm" | "reject") => call(action === "confirm" ? "res-yes" : "res-no", `/api/assistente/notas/${note.id}/resolucao`, { action });
   const unlink = () => call("unlink", `/api/assistente/notas/${note.id}`, { _method: "PATCH", unlinkTasks: true });
 
   // Sem bloco: só o convite pra pesquisar (quando a função está ligada).
@@ -109,7 +115,20 @@ export default function NoteContext({ note, contextOn, onChanged, onApplyMatrix 
         {!closed && contextOn && <button onClick={search} disabled={!!busy} title="Pesquisar de novo" className="text-slate-500 hover:text-sky-200 disabled:opacity-50">{researching ? <Loader2 className="w-3 h-3 animate-spin" /> : <RefreshCw className="w-3 h-3" />}</button>}
       </div>
 
-      {empty && <div className="text-xs text-slate-400">Não achei nada no GoHub sobre esse assunto.</div>}
+      {b.resolucao && !b.resolucao.rejeitada && note.ctxSeal === "LIKELY_RESOLVED" && !closed && (
+        <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-2 space-y-1.5">
+          <div className="text-xs text-emerald-100"><span className="text-[10px] uppercase tracking-wide text-emerald-400/90 mr-1">Parece resolvido</span>{b.resolucao.texto}<span className="text-[10px] text-emerald-300/70"> — {b.resolucao.fonte}, {when(b.resolucao.dataISO)}</span></div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button onClick={() => answer("confirm")} disabled={!!busy} className="text-[10px] px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white inline-flex items-center gap-1 disabled:opacity-50">{busy === "res-yes" ? <Loader2 className="w-3 h-3 animate-spin" /> : <Check className="w-3 h-3" />} Sim, concluir</button>
+            <button onClick={() => answer("reject")} disabled={!!busy} className="text-[10px] px-2 py-1 rounded-lg bg-[#1a2535] text-slate-300 hover:text-white inline-flex items-center gap-1 disabled:opacity-50"><X className="w-3 h-3" /> Ainda não</button>
+          </div>
+        </div>
+      )}
+      {b.resolucao && note.done && (note.ctxSeal === "AUTO_RESOLVED" || note.ctxSeal === "CONFIRMED_RESOLVED") && (
+        <div className="text-[10px] text-emerald-300 inline-flex items-center gap-1"><CircleCheck className="w-3 h-3" /> {note.ctxSeal === "AUTO_RESOLVED" ? "Concluído sozinho pelo assistente, com a prova abaixo." : "Concluído com a sua confirmação."}</div>
+      )}
+
+      {empty && !b.resolucao && <div className="text-xs text-slate-400">Não achei nada no GoHub sobre esse assunto.</div>}
 
       {b.opcoes.length >= 2 && (
         <div className="space-y-1">
@@ -186,6 +205,61 @@ export default function NoteContext({ note, contextOn, onChanged, onApplyMatrix 
       )}
 
       {msg && <div className={`text-[10px] ${msg.ok ? "text-emerald-300" : "text-red-300"}`}>{msg.text}</div>}
+    </div>
+  );
+}
+
+/**
+ * "Resolvidos hoje": o que saiu do bloquinho sem o usuário concluir na mão
+ * (prova achada pelo assistente ou tarefa de projeto concluída), com a prova
+ * de cada um e a opção de reabrir. Some quando não há nenhum.
+ */
+type Resolved = { id: string; title: string; doneAt: string | null; proof: string | null; how: "sozinho" | "confirmado" | "tarefa" };
+const HOW: Record<Resolved["how"], string> = { sozinho: "resolvido sozinho", confirmado: "você confirmou", tarefa: "tarefa concluída" };
+
+export function ResolvedToday({ refreshKey, onChanged }: { refreshKey: unknown; onChanged: () => void }) {
+  const [items, setItems] = useState<Resolved[]>([]);
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState<string | null>(null);
+  const load = useCallback(() => fetch("/api/assistente/notas/resolvidos")
+    .then((r) => (r.ok ? r.json() : { items: [] }))
+    .then((j: { items?: Resolved[] }) => setItems(j.items ?? []))
+    .catch(() => {}), []);
+  useEffect(() => { void load(); }, [load, refreshKey]);
+
+  async function reopen(id: string) {
+    if (busy) return;
+    setBusy(id);
+    try {
+      await fetch(`/api/assistente/notas/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ done: false }) });
+      await load();
+      onChanged();
+    } finally { setBusy(null); }
+  }
+
+  if (!items.length) return null;
+  return (
+    <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/5">
+      <button onClick={() => setOpen(!open)} className="w-full flex items-center gap-2 px-3 py-2 text-left">
+        <CircleCheck className="w-3.5 h-3.5 text-emerald-400" />
+        <span className="text-xs text-emerald-200">Resolvidos hoje</span>
+        <span className="text-[10px] px-1.5 rounded-full bg-emerald-500/15 text-emerald-300">{items.length}</span>
+        <span className="flex-1" />
+        <span className="text-[10px] text-slate-500">{open ? "fechar" : "ver a prova de cada um"}</span>
+      </button>
+      {open && (
+        <ul className="px-3 pb-2.5 space-y-1.5">
+          {items.map((it) => (
+            <li key={it.id} className="flex items-start gap-2 text-xs">
+              <div className="flex-1 min-w-0">
+                <div className="text-slate-300 line-through decoration-slate-600">{it.title}</div>
+                <div className="text-[10px] text-emerald-300/90 break-words">{it.proof ?? "Sem detalhe."} <span className="text-slate-500">· {HOW[it.how]}</span></div>
+              </div>
+              <button onClick={() => reopen(it.id)} disabled={!!busy} title="Não estava resolvido: volta pro bloquinho" className="flex-shrink-0 text-[10px] px-2 py-0.5 rounded-full bg-[#1a2535] border border-[#253449] text-slate-300 hover:text-white inline-flex items-center gap-1 disabled:opacity-50">{busy === it.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <RotateCcw className="w-3 h-3" />} reabrir</button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

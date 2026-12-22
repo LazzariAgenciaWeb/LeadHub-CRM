@@ -5,7 +5,7 @@ import { getProactivePrefs, setProactivePrefs } from "@/lib/personal-assistant/s
 
 /**
  * Preferências do proativo (Meu Perfil).
- * GET → { prefs, canContext }  ·  PUT { suggestions?, learn?, context? }
+ * GET → { prefs, canContext }  ·  PUT { suggestions?, learn?, context?, autoResolve? }
  *
  * `context` (pesquisa de contexto do bloquinho) está em teste: só gestor da
  * empresa liga — e precisa ter empresa, porque a pesquisa roda no escopo dela.
@@ -28,6 +28,6 @@ export async function PUT(req: NextRequest) {
   try { body = await req.json(); } catch { return NextResponse.json({ error: "JSON inválido" }, { status: 400 }); }
   const canContext = await canUseContext(auth.userId);
   const patch = body && typeof body === "object" ? { ...(body as Record<string, unknown>) } : {};
-  if (!canContext) delete patch.context;
+  if (!canContext) { delete patch.context; delete patch.autoResolve; }
   return NextResponse.json({ prefs: await setProactivePrefs(auth.userId, patch), canContext });
 }

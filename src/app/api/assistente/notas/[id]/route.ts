@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { requireAssistantUser } from "@/lib/personal-assistant/session";
 import { parseTags } from "@/lib/personal-assistant/tags";
 import { logNoteEvent, describeEdit } from "@/lib/personal-assistant/note-events";
+import { onReopen } from "@/lib/personal-assistant/context";
 
 /** PATCH { done?, title?, body?, dueAt? } · DELETE — item do bloquinho. */
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -36,7 +37,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   }
   const row = await prisma.assistantNote.update({ where: { id }, data });
   if (data.done === true) await logNoteEvent(id, "DONE", "APP", data.doneNote ?? null);
-  else if (data.done === false) await logNoteEvent(id, "REOPENED", "APP");
+  else if (data.done === false) { await logNoteEvent(id, "REOPENED", "APP"); await onReopen(id).catch(() => {}); }
   else if (typeof body?.archived === "boolean") await logNoteEvent(id, "EDITED", "APP", body.archived ? "arquivado" : "desarquivado");
   else await logNoteEvent(id, "EDITED", "APP", describeEdit(data));
   return NextResponse.json(row);

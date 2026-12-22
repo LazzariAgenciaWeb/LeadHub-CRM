@@ -225,7 +225,7 @@ export function VoiceCard({ whatsappLinked }: { whatsappLinked: boolean }) {
   );
 }
 
-type ProactivePrefs = { suggestions: boolean; learn: boolean; context?: boolean };
+type ProactivePrefs = { suggestions: boolean; learn: boolean; context?: boolean; autoResolve?: boolean };
 
 export function ProactiveCard() {
   const [prefs, setPrefs] = useState<ProactivePrefs | null>(null);
@@ -280,6 +280,15 @@ export function ProactiveCard() {
                 <span>
                   <span className="text-white font-semibold block">Pesquisar o contexto do que eu anoto <span className="text-[10px] font-normal px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 align-middle">em teste</span></span>
                   <span className="text-slate-500">Quando você anota algo no bloquinho, ele procura sozinho o que o GoHub já sabe (tarefas, grupos, emails, cobranças) e deixa dentro do item, em &ldquo;O que encontrei&rdquo;. Só lê: não envia mensagem, não mexe em financeiro e não manda notificação. Vale para o que for anotado a partir de agora.</span>
+                </span>
+              </label>
+            )}
+            {canContext && prefs.context && (
+              <label className="flex items-start gap-2 text-xs text-slate-300 cursor-pointer ml-6">
+                <input type="checkbox" checked={!!prefs.autoResolve} onChange={(e) => update({ autoResolve: e.target.checked })} className="mt-0.5 accent-indigo-500" />
+                <span>
+                  <span className="text-white font-semibold block">Concluir sozinho quando a prova for clara</span>
+                  <span className="text-slate-500">Desligado, ele só marca &ldquo;parece resolvido&rdquo; e você confirma com um toque. Ligado, conclui o item quando há prova clara e posterior à anotação (cliente aprovou, tarefa concluída, pagamento registrado). Nunca conclui sozinho o que pede uma decisão sua nem assunto de dinheiro sem pagamento registrado. Tudo aparece em &ldquo;Resolvidos hoje&rdquo;, com a prova e a opção de reabrir.</span>
                 </span>
               </label>
             )}

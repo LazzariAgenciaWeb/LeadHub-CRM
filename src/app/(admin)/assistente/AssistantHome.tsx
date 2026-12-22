@@ -7,7 +7,7 @@ import { capFila, FILA_MAX } from "@/lib/assistant-tools/fila-cap";
 import { LinkedText, LinkActions, extractLinks } from "@/components/LinkedText";
 import type { LucideIcon } from "lucide-react";
 import SuggestionsCard from "./SuggestionsCard";
-import NoteContext, { ContextSeal, isResearching, type CtxBlock } from "./NoteContext";
+import NoteContext, { ContextSeal, ResolvedToday, isResearching, type CtxBlock } from "./NoteContext";
 import { AlarmClock, Archive, ArchiveRestore, Banknote, Bot, CalendarDays, Check, CircleCheck, CircleDashed, CircleX, Ellipsis, ExternalLink, Filter, Flame, Forward, Hourglass, Lightbulb, MessageSquare, Mic, NotebookPen, Pencil, Plug, Plus, RefreshCw, Repeat, RotateCcw, Send, Smartphone, Square, SquareCheck, StickyNote, Trash2, TriangleAlert, Volume2, VolumeX, Wallet, X } from "lucide-react";
 
 /* ── tipos espelhando as APIs ─────────────────────────────────────────────── */
@@ -218,6 +218,13 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
     const t = setInterval(() => { void loadNotes(); }, 20_000);
     return () => clearInterval(t);
   }, [anyResearching, loadNotes]);
+  // Itens com contexto podem mudar sozinhos (cliente respondeu, pagamento entrou): confere a cada 2 min.
+  const anyWatched = contextOn && notes.some((n) => n.ctxStatus === "DONE" && !n.done);
+  useEffect(() => {
+    if (!anyWatched) return;
+    const t = setInterval(() => { if (document.visibilityState === "visible") void loadNotes(); }, 120_000);
+    return () => clearInterval(t);
+  }, [anyWatched, loadNotes]);
   useEffect(() => { fetch("/api/assistente/usuarios").then(async (r) => { if (r.ok) setUsers(await r.json()); }).catch(() => {}); }, []);
 
   /** Ações rápidas de um item (lista, entrada, fila e triagem). */
@@ -576,6 +583,8 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
                 showArchived={showArchived} onShowArchived={setShowArchived}
                 shown={visibleNotes.length}
               />
+
+              {tab !== "entrada" && <ResolvedToday refreshKey={notes} onChanged={() => { void loadNotes(); loadFila(); }} />}
 
               <div className="bg-[#0f1623] border border-[#1e2d45] rounded-xl p-2 space-y-1 max-h-[600px] overflow-y-auto">
                 {visibleNotes.length === 0 && <div className="text-xs text-slate-500 px-2 py-3">{tab === "entrada" ? "Nada chegou das rotinas." : quadFilter || tagFilter || kindFilter ? "Nada com esse filtro." : "Bloquinho vazio. Anote acima ou mande \"anota: …\" no WhatsApp."}</div>}
@@ -1077,7 +1086,7 @@ function NoteItem({ note, users, open, onToggleOpen, onToggleDone, onDelete, onS
         {/* Links de referência (site, post do Instagram…): copiar e abrir sem entrar no item.
             Aberto, os do corpo já aparecem no texto; fechado, mostra os do título e do corpo. */}
         {extractLinks(open ? note.title : `${note.title}\n${note.body ?? ""}`).slice(0, 2).map((h) => <span key={h} className="mt-0.5"><LinkActions href={h} /></span>)}
-        {!open && <ContextSeal note={note} contextOn={contextOn} />}
+        <span className={open ? "hidden" : "contents"}><ContextSeal note={note} contextOn={contextOn} /></span>
         {!open && <DelegatedChip d={note.delegated} compact />}
         {!open && <OpenTaskButton tasks={note.projectTasks} compact />}
         {!note.done && !note.archivedAt && (

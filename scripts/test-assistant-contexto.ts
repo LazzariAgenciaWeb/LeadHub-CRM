@@ -7,9 +7,13 @@
  *  - link de fora, senha ou fato sem fonte entrarem no bloco;
  *  - item ambíguo virar "com contexto" em vez de listar opções;
  *  - pesquisar item de rotina, ideia, item concluído, ou repetir a cada edição mínima;
- *  - a função nascer ligada pra todo mundo.
+ *  - a função nascer ligada pra todo mundo;
+ *  - item sumir da vista sem prova: concluir sozinho com a função desligada, com
+ *    prova anterior à anotação, em item que pede decisão, em assunto de dinheiro
+ *    sem pagamento registrado, ou insistir numa prova que o usuário já recusou;
+ *  - reavaliar sem parar (custo): sem referência, cedo demais ou acima do teto.
  */
-import { READ_TOOLS, USER_SOURCES, MAX_PER_DAY, cleanLink, cleanRawContext, sealOf, changedEnough, eligible, needsResearch, noteText, parseDayCount, type ContextNote } from "@/lib/personal-assistant/context";
+import { READ_TOOLS, USER_SOURCES, MAX_PER_DAY, REEVAL_MAX_PER_DAY, cleanLink, cleanRawContext, sealOf, changedEnough, eligible, needsResearch, noteText, parseDayCount, decideResolution, isMoneyNote, resolutionNote, canReevaluate, type ContextNote, type RawContext, type WatchNote } from "@/lib/personal-assistant/context";
 import { CONTEXT_TOOLS, CONTEXT_KIND, SUGGESTABLE_TOOLS, cleanProactivePrefs, DEFAULT_PROACTIVE_PREFS } from "@/lib/personal-assistant/suggestions";
 import { getTool } from "@/lib/assistant-tools/registry";
 
@@ -39,7 +43,7 @@ console.log("Preferência — nasce desligada");
 check("padrão desligado", DEFAULT_PROACTIVE_PREFS.context === false);
 check("preferência antiga (sem o campo) continua desligada", cleanProactivePrefs({ suggestions: true, learn: false }).context === false);
 check("liga só com true explícito", cleanProactivePrefs({ context: true }).context === true && cleanProactivePrefs({ context: "sim" }).context === false);
-check("mexer em outra chave não desliga", cleanProactivePrefs({ learn: false }, { suggestions: true, learn: true, context: true }).context === true);
+check("mexer em outra chave não desliga", cleanProactivePrefs({ learn: false }, { suggestions: true, learn: true, context: true, autoResolve: false }).context === true);
 
 console.log("Links — só do próprio GoHub");
 const BASE = "https://app.exemplo.com.br";
@@ -129,6 +133,53 @@ check("teto definido", MAX_PER_DAY > 0 && MAX_PER_DAY <= 50);
 check("conta do dia", parseDayCount("2026-12-21:7", "2026-12-21") === 7);
 check("dia novo zera", parseDayCount("2026-12-20:30", "2026-12-21") === 0);
 check("valor torto vira zero", parseDayCount("abc", "2026-12-21") === 0 && parseDayCount(null, "2026-12-21") === 0);
+
+console.log("Resolvido? — leitura do veredito");
+const noted = new Date("2026-12-21T14:00:00Z");
+const nowR = new Date("2026-12-22T15:00:00Z");
+const res = (over: Record<string, unknown> = {}, extra: Record<string, unknown> = {}) => cleanRawContext({ situacao: [], resolucao: { estado: "RESOLVIDO", oQueAconteceu: "Marina aprovou o calendário no grupo.", fonte: "Grupo do WhatsApp", dataISO: "2026-12-22T10:15:00-03:00", tipoProva: "MENSAGEM", ...over }, ...extra }, BASE);
+check("veredito completo é lido", res().resolucao?.estado === "RESOLVIDO" && res().resolucao?.tipo === "MENSAGEM");
+check("sem data legível não é prova", res({ dataISO: "ontem" }).resolucao === null);
+check("sem fonte não é prova", res({ fonte: "" }).resolucao === null);
+check("estado inventado é descartado", res({ estado: "FEITO" }).resolucao === null);
+check("tipo de prova inventado vira OUTRO", res({ tipoProva: "TELEPATIA" }).resolucao?.tipo === "OUTRO");
+check("pedeDecisao só com true explícito", res({}, { pedeDecisao: true }).pedeDecisao === true && res({}, { pedeDecisao: "sim" }).pedeDecisao === false);
+check("referências: ids limpos e sem repetição", JSON.stringify(cleanRawContext({ situacao: [], ancoras: { clienteId: "c1", tarefaIds: ["t1", "t1", 5, "t2"] } }, BASE).ancoras) === JSON.stringify({ clienteId: "c1", tarefaIds: ["t1", "t2"] }));
+
+console.log("Resolvido? — decisão");
+const decide = (raw: RawContext, o: Partial<Parameters<typeof decideResolution>[0]> = {}) => decideResolution({ raw, noteText: "ver se a DEMAC aprovou o calendário de janeiro", createdAt: noted, autoResolve: true, now: nowR, ...o });
+check("sem veredito → nada", decide(cleanRawContext({ situacao: [] }, BASE)) === null);
+check("prova clara + função ligada → conclui sozinho", decide(res()) === "AUTO");
+check("função DESLIGADA → só 'parece resolvido'", decide(res(), { autoResolve: false }) === "LIKELY");
+check("padrão do sistema é desligado", DEFAULT_PROACTIVE_PREFS.autoResolve === false);
+check("PARECE_RESOLVIDO nunca conclui sozinho", decide(res({ estado: "PARECE_RESOLVIDO" })) === "LIKELY");
+check("prova ANTERIOR à anotação → nada", decide(res({ dataISO: "2026-12-21T10:00:00-03:00" })) === null);
+check("prova na mesma hora da anotação → nada", decide(res({ dataISO: noted.toISOString() })) === null);
+check("prova com data no futuro → nada", decide(res({ dataISO: "2026-12-25T10:00:00-03:00" })) === null);
+check("item que pede decisão → nunca sozinho", decide(res({}, { pedeDecisao: true })) === "LIKELY");
+check("ambíguo → nem sugere", decide(res({}, { opcoes: [{ rotulo: "DEMAC Indústria" }, { rotulo: "DEMAC Serviços" }] })) === null);
+check("dinheiro + 'já paguei' na mensagem → só parece", decide(res(), { noteText: "conferir boleto do cliente Alfa" }) === "LIKELY");
+check("dinheiro + pagamento registrado → pode concluir", decide(res({ tipoProva: "PAGAMENTO", fonte: "Pagamento registrado" }), { noteText: "conferir boleto do cliente Alfa" }) === "AUTO");
+check("prova já recusada não volta", decide(res(), { rejectedISO: "2026-12-22T10:15:00-03:00" }) === null);
+check("prova NOVA depois da recusa volta", decide(res({ dataISO: "2026-12-22T11:30:00-03:00" }), { rejectedISO: "2026-12-22T10:15:00-03:00" }) === "AUTO");
+for (const t of ["conferir boleto do cliente X", "ver se a fatura foi paga", "cobrança da Semear", "cliente pagou o pix?", "emitir nota fiscal"]) check(`dinheiro: "${t}"`, isMoneyNote(t));
+for (const t of ["ver se a DEMAC aprovou o calendário", "ligar pra Marina sobre o site", "revisar pauta de janeiro"]) check(`não é dinheiro: "${t}"`, !isMoneyNote(t));
+const rn = resolutionNote({ texto: "Marina aprovou o calendário no grupo.", fonte: "Grupo do WhatsApp", dataISO: "2026-12-22T10:15:00-03:00" });
+check("resultado no formato combinado", /^Resolvido: Marina aprovou o calendário no grupo \(Grupo do WhatsApp, 22\/12/.test(rn), rn);
+
+console.log("Reavaliar — calma e teto");
+const wn = (p: Partial<WatchNote> = {}, block: Record<string, unknown> = {}): WatchNote => ({ done: false, archivedAt: null, ctxStatus: "DONE", ctxSeal: "CONTEXT", ctxAt: new Date(nowR.getTime() - 30 * 60_000), ctxBlock: { ancoras: { clienteId: "c1", tarefaIds: [] }, ...block }, ...p });
+check("item com contexto e referência pode ser reavaliado", canReevaluate(wn(), nowR, "2026-12-22"));
+check("só com tarefa de referência também", canReevaluate(wn({}, { ancoras: { clienteId: null, tarefaIds: ["t1"] } }), nowR, "2026-12-22"));
+check("sem referência não vigia", !canReevaluate(wn({}, { ancoras: { clienteId: null, tarefaIds: [] } }), nowR, "2026-12-22"));
+check("bloco antigo (fase 1, sem referência) não vigia", !canReevaluate(wn({ ctxBlock: { situacao: [] } }), nowR, "2026-12-22"));
+check("pesquisado há 2 min espera", !canReevaluate(wn({ ctxAt: new Date(nowR.getTime() - 2 * 60_000) }), nowR, "2026-12-22"));
+check("esperando resposta do usuário não repesquisa", !canReevaluate(wn({ ctxSeal: "LIKELY_RESOLVED" }), nowR, "2026-12-22"));
+check("ambíguo não vigia", !canReevaluate(wn({ ctxSeal: "OPTIONS" }), nowR, "2026-12-22"));
+check("concluído não vigia", !canReevaluate(wn({ done: true }), nowR, "2026-12-22"));
+check("arquivado não vigia", !canReevaluate(wn({ archivedAt: nowR }), nowR, "2026-12-22"));
+check("teto do dia por item", !canReevaluate(wn({}, { reavaliacoes: `2026-12-22:${REEVAL_MAX_PER_DAY}` }), nowR, "2026-12-22"));
+check("dia novo zera o teto", canReevaluate(wn({}, { reavaliacoes: `2026-12-21:${REEVAL_MAX_PER_DAY}` }), nowR, "2026-12-22"));
 
 if (failed) { console.error(`\n${failed} falha(s).`); process.exit(1); }
 console.log("\nTudo certo.");

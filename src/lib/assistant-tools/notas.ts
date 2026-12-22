@@ -135,6 +135,10 @@ function ctxLine(r: { ctxStatus: string | null; ctxSeal: string | null; ctxBlock
   if (r.ctxStatus === "RUNNING") return " · contexto: pesquisando";
   if (r.ctxStatus !== "DONE" || !r.ctxBlock || typeof r.ctxBlock !== "object") return "";
   const b = r.ctxBlock as { situacao?: { texto: string; fonte: string; data?: string | null }[]; opcoes?: { rotulo: string }[]; proximoPasso?: string | null };
+  const res = (r.ctxBlock as { resolucao?: { texto: string; fonte: string; rejeitada?: boolean } | null }).resolucao;
+  if (r.ctxSeal === "LIKELY_RESOLVED" && res) return ` · contexto [PARECE RESOLVIDO, esperando o usuário confirmar: ${res.texto} (${res.fonte})]`;
+  if (r.ctxSeal === "AUTO_RESOLVED" && res) return ` · contexto [resolvido sozinho: ${res.texto} (${res.fonte})]`;
+  if (r.ctxSeal === "CONFIRMED_RESOLVED" && res) return ` · contexto [resolvido, confirmado pelo usuário: ${res.texto} (${res.fonte})]`;
   if (r.ctxSeal === "OPTIONS") return ` · contexto [ambíguo — opções: ${(b.opcoes ?? []).map((o) => o.rotulo).join(" | ").slice(0, 200)}]`;
   if (r.ctxSeal === "EMPTY") return " · contexto [nada encontrado]";
   const facts = (b.situacao ?? []).map((f) => `${f.texto} (${f.fonte}${f.data ? `, ${f.data}` : ""})`).join("; ").slice(0, 400);
@@ -144,7 +148,7 @@ function ctxLine(r: { ctxStatus: string | null; ctxSeal: string | null; ctxBlock
 export const listarAnotacoes: ToolDef<{ kind?: Kind; incluirConcluidas?: boolean; incluirArquivadas?: boolean; query?: string; tag?: string; quadrante?: Quadrant; origem?: "meu" | "rotinas"; atrasadas?: boolean }> = {
   name: "listar_anotacoes",
   description:
-    "Lista o bloquinho do usuário (pendentes, não arquivados). Filtros: kind, trecho de texto, etiqueta, quadrante da matriz de Eisenhower (fazer/agendar/delegar/eliminar), origem ('meu' = anotado pelo usuário no app/WhatsApp; 'rotinas' = veio de rotinas/Claude/webhook), atrasadas (prazo vencido). Retorna id de cada item. Quando o assistente já pesquisou o assunto do item, a linha traz 'contexto [...]' (situação com fonte e data, próximo passo, ou as opções quando ficou ambíguo) e `data` traz o bloco completo em ctxBlock, com ctxSeal: CONTEXT | OPTIONS | EMPTY.",
+    "Lista o bloquinho do usuário (pendentes, não arquivados). Filtros: kind, trecho de texto, etiqueta, quadrante da matriz de Eisenhower (fazer/agendar/delegar/eliminar), origem ('meu' = anotado pelo usuário no app/WhatsApp; 'rotinas' = veio de rotinas/Claude/webhook), atrasadas (prazo vencido). Retorna id de cada item. Quando o assistente já pesquisou o assunto do item, a linha traz 'contexto [...]' (situação com fonte e data, próximo passo, ou as opções quando ficou ambíguo) e `data` traz o bloco completo em ctxBlock, com ctxSeal: CONTEXT | OPTIONS | EMPTY | LIKELY_RESOLVED (parece resolvido, falta o usuário confirmar) | CONFIRMED_RESOLVED | AUTO_RESOLVED, e a prova em ctxBlock.resolucao.",
   input_schema: {
     type: "object",
     properties: {

@@ -99,7 +99,7 @@ check("sem sugestão, sem bloco no resumo", formatSuggestionsBlock([]) === null 
 check("bloco numerado no resumo", formatSuggestionsBlock([{ title: "A" }, { title: "B" }])!.includes("1. A\n2. B"));
 check("prompt leva os ids", suggestionsPromptBlock([{ id: "abc", title: "A" }]).includes("(id=abc)"));
 check("padrão: sugestões e rotinas ligadas", DEFAULT_PROACTIVE_PREFS.suggestions && DEFAULT_PROACTIVE_PREFS.learn);
-check("patch parcial preserva o resto", JSON.stringify(cleanProactivePrefs({ learn: false })) === JSON.stringify({ suggestions: true, learn: false, context: false }));
+check("patch parcial preserva o resto", JSON.stringify(cleanProactivePrefs({ learn: false })) === JSON.stringify({ suggestions: true, learn: false, context: false, autoResolve: false }));
 check("lixo cai no padrão", JSON.stringify(cleanProactivePrefs("xx")) === JSON.stringify(DEFAULT_PROACTIVE_PREFS));
 
 console.log("Rotinas — leitura da resposta da IA");
