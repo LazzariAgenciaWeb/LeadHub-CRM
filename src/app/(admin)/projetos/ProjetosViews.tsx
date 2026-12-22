@@ -608,7 +608,7 @@ function ListaView({ rows, today, users }: { rows: Row[]; today: number; users: 
                 <div className="text-sm text-white font-medium truncate group-hover/nome:text-indigo-200 group-hover/nome:underline underline-offset-2">{p.name}</div>
                 <div className="text-[11px] text-slate-500 truncate">{p.client?.name ?? "Sem cliente"} · {p.setor.name}</div>
               </Link>
-              <span className="w-20 sm:w-24 shrink-0"><LeadPicker projectId={p.id} lead={p.lead} users={users} /></span>
+              <span className="w-24 sm:w-28 shrink-0"><LeadPicker projectId={p.id} lead={p.lead} users={users} /></span>
               <span className="hidden min-[1400px]:flex items-center gap-1 shrink-0 max-w-[14rem]"><VigChip status={p.status} /><ContractChips p={p} max={2} /></span>
               <span className={`hidden md:inline px-1.5 py-0.5 rounded border text-[10px] font-semibold shrink-0 ${seg.cls}`}>{seg.label}</span>
               <div className="hidden lg:block w-32 shrink-0"><Progress s={s} /></div>
