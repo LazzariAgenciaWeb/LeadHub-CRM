@@ -3,6 +3,7 @@ import { getEffectiveSession } from "@/lib/effective-session";
 import { prisma } from "@/lib/prisma";
 import { assertModule } from "@/lib/billing";
 import { getViewer, projectVisibilityWhere } from "@/lib/visibility";
+import { isValidLead } from "@/lib/project-lead";
 
 // GET /api/projetos — lista todos os projetos visíveis ao usuário
 export async function GET(req: NextRequest) {
@@ -78,7 +79,7 @@ export async function POST(req: NextRequest) {
   const userCompanyId = (session.user as any).companyId as string | undefined;
 
   const body = await req.json();
-  const { setorId, name, clickupListId, type, description, clientCompanyId, dueDate, startDate, memberIds } = body;
+  const { setorId, name, clickupListId, type, description, clientCompanyId, dueDate, startDate, memberIds, leadUserId } = body;
   if (!setorId || !name) {
     return NextResponse.json({ error: "setorId e name obrigatórios" }, { status: 400 });
   }
@@ -91,6 +92,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Sem permissão pra criar nesse setor" }, { status: 403 });
   }
 
+  const lead = typeof leadUserId === "string" && leadUserId ? leadUserId : null;
+  if (lead && !(await isValidLead(lead, setor.companyId))) {
+    return NextResponse.json({ error: "Responsável inválido" }, { status: 400 });
+  }
+
   const project = await prisma.setorClickupList.create({
     data: {
       setorId,
@@ -101,13 +107,15 @@ export async function POST(req: NextRequest) {
       clientCompanyId: clientCompanyId ?? null,
       dueDate:         dueDate         ? new Date(dueDate)   : null,
       startDate:       startDate       ? new Date(startDate) : null,
+      leadUserId:      lead,
     },
   });
 
-  // Vincula responsáveis selecionados
-  if (Array.isArray(memberIds) && memberIds.length > 0) {
+  // Equipe do projeto — o responsável sempre faz parte dela.
+  const team = [...new Set<string>([...(Array.isArray(memberIds) ? memberIds : []), ...(lead ? [lead] : [])])];
+  if (team.length > 0) {
     await prisma.projectMember.createMany({
-      data: memberIds.map((userId: string) => ({
+      data: team.map((userId) => ({
         projectId: project.id,
         userId,
         role: "MEMBER",

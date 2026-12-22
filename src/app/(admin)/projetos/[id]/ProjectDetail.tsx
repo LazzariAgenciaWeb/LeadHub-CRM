@@ -34,6 +34,8 @@ import { normalizeTags, sameTag, tagTone, TAG_MAX } from "@/lib/task-tags";
 import { effectiveFlowStatus, colorCls, DEFAULT_FLOW, type Flow } from "@/lib/task-flow-shared";
 import { taskCode } from "@/lib/drive-match";
 import DriveArtes from "./DriveArtes";
+import LeadPicker from "../LeadPicker";
+import { resolveLead } from "@/lib/project-lead-shared";
 
 type Project = {
   id:                  string;
@@ -60,6 +62,7 @@ type Project = {
   setor:               { id: string; name: string };
   clientCompany:       { id: string; name: string } | null;
   members:             { user: { id: string; name: string; email: string } }[];
+  leadUser:            { id: string; name: string } | null;
 };
 
 
@@ -426,6 +429,8 @@ export default function ProjectDetail({
   const dueDate = project.dueDate ? new Date(project.dueDate) : null;
   const isOverdue = dueDate && dueDate < new Date() && project.status !== "ENTREGUE";
 
+  const lead = resolveLead(project);
+
   function toggleMember(uid: string) {
     setMemberIds((prev) => prev.includes(uid) ? prev.filter((x) => x !== uid) : [...prev, uid]);
   }
@@ -445,7 +450,9 @@ export default function ProjectDetail({
             onBlur={() => save()}
             className="text-white font-bold text-xl bg-transparent border-0 focus:outline-none focus:bg-[#0a0f1a] rounded px-1 -mx-1 w-full"
           />
-          <div className="flex items-center gap-2 mt-1">
+          <div className="flex items-center gap-2 mt-1 flex-wrap">
+            <LeadPicker projectId={project.id} lead={lead} users={companyUsers} />
+            <span className="text-slate-700">·</span>
             <span className="text-slate-500 text-xs">{project.setor.name}</span>
             {project.clientCompany && <>
               <span className="text-slate-700">·</span>
@@ -823,26 +830,32 @@ export default function ProjectDetail({
             </div>
           </div>
 
-          {/* Membros */}
+          {/* Responsável (um só, coordena) + equipe */}
           <div className="bg-[#0a0f1a] border border-[#1e2d45] rounded-xl p-5">
+            <span className="text-slate-500 text-xs uppercase tracking-wider block mb-2">Responsável</span>
+            <LeadPicker projectId={project.id} lead={lead} users={companyUsers} />
+            <p className="text-[11px] text-slate-600 mt-1.5 mb-4">Quem puxa e coordena o projeto. Só essa pessoa aparece na lista de projetos; as outras podem ter tarefas normalmente.</p>
             <span className="text-slate-500 text-xs uppercase tracking-wider block mb-3">
-              Equipe ({memberIds.length})
+              Equipe ({new Set([...memberIds, ...(project.leadUser ? [project.leadUser.id] : [])]).size})
             </span>
             {availableUsers.length === 0 ? (
               <p className="text-slate-600 text-xs">Setor sem usuários cadastrados.</p>
             ) : (
               <div className="space-y-1.5">
                 {availableUsers.map((u) => {
-                  const checked = memberIds.includes(u.id);
+                  const isLead = project.leadUser?.id === u.id;
+                  const checked = isLead || memberIds.includes(u.id);
                   return (
                     <label key={u.id} className="flex items-center gap-2 cursor-pointer text-sm">
                       <input
                         type="checkbox"
                         checked={checked}
+                        disabled={isLead}
                         onChange={() => toggleMember(u.id)}
                         className="w-4 h-4 rounded accent-indigo-500"
                       />
                       <span className={checked ? "text-white" : "text-slate-400"}>{u.name}</span>
+                      {isLead && <span className="text-[10px] text-indigo-300">responsável</span>}
                     </label>
                   );
                 })}

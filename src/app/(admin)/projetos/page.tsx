@@ -6,6 +6,7 @@ import { Plus } from "lucide-react";
 import ProjetosViews, { type PV } from "./ProjetosViews";
 import { readPref } from "@/lib/projetos-view-pref";
 import SyncAllButton from "./SyncAllButton";
+import { resolveLead } from "@/lib/project-lead-shared";
 import SuperAdminCompanyGate from "@/components/SuperAdminCompanyGate";
 
 export const dynamic = "force-dynamic";
@@ -44,6 +45,7 @@ export default async function ProjetosPage({
       setor:         { select: { id: true, name: true } },
       clientCompany: { select: { id: true, name: true } },
       members:       { include: { user: { select: { id: true, name: true } } } },
+      leadUser:      { select: { id: true, name: true } },
       contracts:     { select: { id: true, label: true, status: true, isRecurring: true, billingCycle: true } },
     },
     orderBy: [{ dueDate: "asc" }, { createdAt: "desc" }],
@@ -52,7 +54,7 @@ export default async function ProjetosPage({
   // Etapas e tarefas de cada projeto — o que importa é o andamento das TAREFAS
   // (o status do projeto é só a pasta). Campos leves: nada de comentários/anexos.
   const ids = projects.map((p) => p.id);
-  const [steps, tasks, pref] = await Promise.all([
+  const [steps, tasks, pref, users] = await Promise.all([
     ids.length
       ? prisma.projectService.findMany({
           where:   { projectId: { in: ids } },
@@ -72,6 +74,12 @@ export default async function ProjetosPage({
         })
       : Promise.resolve([]),
     readPref(userId ?? ""),
+    // Quem pode ser responsável (SUPER_ADMIN não atende cliente).
+    prisma.user.findMany({
+      where:   { companyId: filterCompanyId || "-", role: { not: "SUPER_ADMIN" } },
+      select:  { id: true, name: true },
+      orderBy: { name: "asc" },
+    }),
   ]);
 
   const views: PV[] = projects.map((p) => {
@@ -83,8 +91,7 @@ export default async function ProjetosPage({
       setor: p.setor, client: p.clientCompany,
       dueDate: p.dueDate?.toISOString() ?? null,
       lastActivity: new Date(last).toISOString(),
-      memberIds: p.members.map((m) => m.user.id),
-      members: p.members.map((m) => m.user.name),
+      lead: resolveLead(p),
       steps: steps.filter((s) => s.projectId === p.id).map((s) => ({ id: s.id, name: s.name || s.service?.name || "Etapa" })),
       tasks: pt.map((t) => ({
         id: t.id, title: t.title, status: t.status, done: t.done,
@@ -126,6 +133,7 @@ export default async function ProjetosPage({
         items={views}
         pref={pref}
         currentUserId={userId ?? ""}
+        users={users}
       />
     </div>
   );

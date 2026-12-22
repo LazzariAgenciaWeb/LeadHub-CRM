@@ -15113,6 +15113,7 @@ export namespace Prisma {
     scoreEvents: number
     bonuses: number
     projectMemberships: number
+    projectsLed: number
     rewardRedemptions: number
     messagesSent: number
     tasksAssigned: number
@@ -15155,6 +15156,7 @@ export namespace Prisma {
     scoreEvents?: boolean | UserCountOutputTypeCountScoreEventsArgs
     bonuses?: boolean | UserCountOutputTypeCountBonusesArgs
     projectMemberships?: boolean | UserCountOutputTypeCountProjectMembershipsArgs
+    projectsLed?: boolean | UserCountOutputTypeCountProjectsLedArgs
     rewardRedemptions?: boolean | UserCountOutputTypeCountRewardRedemptionsArgs
     messagesSent?: boolean | UserCountOutputTypeCountMessagesSentArgs
     tasksAssigned?: boolean | UserCountOutputTypeCountTasksAssignedArgs
@@ -15277,6 +15279,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountProjectMembershipsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProjectMemberWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountProjectsLedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SetorClickupListWhereInput
   }
 
   /**
@@ -18498,6 +18507,7 @@ export namespace Prisma {
     scoreEvents?: boolean | User$scoreEventsArgs<ExtArgs>
     bonuses?: boolean | User$bonusesArgs<ExtArgs>
     projectMemberships?: boolean | User$projectMembershipsArgs<ExtArgs>
+    projectsLed?: boolean | User$projectsLedArgs<ExtArgs>
     rewardRedemptions?: boolean | User$rewardRedemptionsArgs<ExtArgs>
     messagesSent?: boolean | User$messagesSentArgs<ExtArgs>
     tasksAssigned?: boolean | User$tasksAssignedArgs<ExtArgs>
@@ -18597,6 +18607,7 @@ export namespace Prisma {
     scoreEvents?: boolean | User$scoreEventsArgs<ExtArgs>
     bonuses?: boolean | User$bonusesArgs<ExtArgs>
     projectMemberships?: boolean | User$projectMembershipsArgs<ExtArgs>
+    projectsLed?: boolean | User$projectsLedArgs<ExtArgs>
     rewardRedemptions?: boolean | User$rewardRedemptionsArgs<ExtArgs>
     messagesSent?: boolean | User$messagesSentArgs<ExtArgs>
     tasksAssigned?: boolean | User$tasksAssignedArgs<ExtArgs>
@@ -18648,6 +18659,7 @@ export namespace Prisma {
       scoreEvents: Prisma.$ScoreEventPayload<ExtArgs>[]
       bonuses: Prisma.$BonusPayload<ExtArgs>[]
       projectMemberships: Prisma.$ProjectMemberPayload<ExtArgs>[]
+      projectsLed: Prisma.$SetorClickupListPayload<ExtArgs>[]
       rewardRedemptions: Prisma.$RewardRedemptionPayload<ExtArgs>[]
       messagesSent: Prisma.$MessagePayload<ExtArgs>[]
       tasksAssigned: Prisma.$TaskPayload<ExtArgs>[]
@@ -19079,6 +19091,7 @@ export namespace Prisma {
     scoreEvents<T extends User$scoreEventsArgs<ExtArgs> = {}>(args?: Subset<T, User$scoreEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ScoreEventPayload<ExtArgs>, T, "findMany"> | Null>
     bonuses<T extends User$bonusesArgs<ExtArgs> = {}>(args?: Subset<T, User$bonusesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BonusPayload<ExtArgs>, T, "findMany"> | Null>
     projectMemberships<T extends User$projectMembershipsArgs<ExtArgs> = {}>(args?: Subset<T, User$projectMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectMemberPayload<ExtArgs>, T, "findMany"> | Null>
+    projectsLed<T extends User$projectsLedArgs<ExtArgs> = {}>(args?: Subset<T, User$projectsLedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SetorClickupListPayload<ExtArgs>, T, "findMany"> | Null>
     rewardRedemptions<T extends User$rewardRedemptionsArgs<ExtArgs> = {}>(args?: Subset<T, User$rewardRedemptionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RewardRedemptionPayload<ExtArgs>, T, "findMany"> | Null>
     messagesSent<T extends User$messagesSentArgs<ExtArgs> = {}>(args?: Subset<T, User$messagesSentArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany"> | Null>
     tasksAssigned<T extends User$tasksAssignedArgs<ExtArgs> = {}>(args?: Subset<T, User$tasksAssignedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany"> | Null>
@@ -19744,6 +19757,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ProjectMemberScalarFieldEnum | ProjectMemberScalarFieldEnum[]
+  }
+
+  /**
+   * User.projectsLed
+   */
+  export type User$projectsLedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SetorClickupList
+     */
+    select?: SetorClickupListSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SetorClickupListInclude<ExtArgs> | null
+    where?: SetorClickupListWhereInput
+    orderBy?: SetorClickupListOrderByWithRelationInput | SetorClickupListOrderByWithRelationInput[]
+    cursor?: SetorClickupListWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SetorClickupListScalarFieldEnum | SetorClickupListScalarFieldEnum[]
   }
 
   /**
@@ -63992,6 +64025,7 @@ export namespace Prisma {
     startDate: Date | null
     dueDate: Date | null
     deliveredAt: Date | null
+    leadUserId: string | null
     visibility: string | null
     publicToken: string | null
     taskCount: number | null
@@ -64023,6 +64057,7 @@ export namespace Prisma {
     startDate: Date | null
     dueDate: Date | null
     deliveredAt: Date | null
+    leadUserId: string | null
     visibility: string | null
     publicToken: string | null
     taskCount: number | null
@@ -64054,6 +64089,7 @@ export namespace Prisma {
     startDate: number
     dueDate: number
     deliveredAt: number
+    leadUserId: number
     visibility: number
     publicToken: number
     taskCount: number
@@ -64107,6 +64143,7 @@ export namespace Prisma {
     startDate?: true
     dueDate?: true
     deliveredAt?: true
+    leadUserId?: true
     visibility?: true
     publicToken?: true
     taskCount?: true
@@ -64138,6 +64175,7 @@ export namespace Prisma {
     startDate?: true
     dueDate?: true
     deliveredAt?: true
+    leadUserId?: true
     visibility?: true
     publicToken?: true
     taskCount?: true
@@ -64169,6 +64207,7 @@ export namespace Prisma {
     startDate?: true
     dueDate?: true
     deliveredAt?: true
+    leadUserId?: true
     visibility?: true
     publicToken?: true
     taskCount?: true
@@ -64287,6 +64326,7 @@ export namespace Prisma {
     startDate: Date | null
     dueDate: Date | null
     deliveredAt: Date | null
+    leadUserId: string | null
     visibility: string
     publicToken: string | null
     taskCount: number
@@ -64337,6 +64377,7 @@ export namespace Prisma {
     startDate?: boolean
     dueDate?: boolean
     deliveredAt?: boolean
+    leadUserId?: boolean
     visibility?: boolean
     publicToken?: boolean
     taskCount?: boolean
@@ -64356,6 +64397,7 @@ export namespace Prisma {
     setor?: boolean | SetorDefaultArgs<ExtArgs>
     clientCompany?: boolean | SetorClickupList$clientCompanyArgs<ExtArgs>
     service?: boolean | SetorClickupList$serviceArgs<ExtArgs>
+    leadUser?: boolean | SetorClickupList$leadUserArgs<ExtArgs>
     members?: boolean | SetorClickupList$membersArgs<ExtArgs>
     taskStates?: boolean | SetorClickupList$taskStatesArgs<ExtArgs>
     activities?: boolean | SetorClickupList$activitiesArgs<ExtArgs>
@@ -64383,6 +64425,7 @@ export namespace Prisma {
     startDate?: boolean
     dueDate?: boolean
     deliveredAt?: boolean
+    leadUserId?: boolean
     visibility?: boolean
     publicToken?: boolean
     taskCount?: boolean
@@ -64402,6 +64445,7 @@ export namespace Prisma {
     setor?: boolean | SetorDefaultArgs<ExtArgs>
     clientCompany?: boolean | SetorClickupList$clientCompanyArgs<ExtArgs>
     service?: boolean | SetorClickupList$serviceArgs<ExtArgs>
+    leadUser?: boolean | SetorClickupList$leadUserArgs<ExtArgs>
   }, ExtArgs["result"]["setorClickupList"]>
 
   export type SetorClickupListSelectScalar = {
@@ -64417,6 +64461,7 @@ export namespace Prisma {
     startDate?: boolean
     dueDate?: boolean
     deliveredAt?: boolean
+    leadUserId?: boolean
     visibility?: boolean
     publicToken?: boolean
     taskCount?: boolean
@@ -64439,6 +64484,7 @@ export namespace Prisma {
     setor?: boolean | SetorDefaultArgs<ExtArgs>
     clientCompany?: boolean | SetorClickupList$clientCompanyArgs<ExtArgs>
     service?: boolean | SetorClickupList$serviceArgs<ExtArgs>
+    leadUser?: boolean | SetorClickupList$leadUserArgs<ExtArgs>
     members?: boolean | SetorClickupList$membersArgs<ExtArgs>
     taskStates?: boolean | SetorClickupList$taskStatesArgs<ExtArgs>
     activities?: boolean | SetorClickupList$activitiesArgs<ExtArgs>
@@ -64456,6 +64502,7 @@ export namespace Prisma {
     setor?: boolean | SetorDefaultArgs<ExtArgs>
     clientCompany?: boolean | SetorClickupList$clientCompanyArgs<ExtArgs>
     service?: boolean | SetorClickupList$serviceArgs<ExtArgs>
+    leadUser?: boolean | SetorClickupList$leadUserArgs<ExtArgs>
   }
 
   export type $SetorClickupListPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -64464,6 +64511,7 @@ export namespace Prisma {
       setor: Prisma.$SetorPayload<ExtArgs>
       clientCompany: Prisma.$CompanyPayload<ExtArgs> | null
       service: Prisma.$ServicePayload<ExtArgs> | null
+      leadUser: Prisma.$UserPayload<ExtArgs> | null
       members: Prisma.$ProjectMemberPayload<ExtArgs>[]
       taskStates: Prisma.$ProjectTaskStatePayload<ExtArgs>[]
       activities: Prisma.$ProjectActivityPayload<ExtArgs>[]
@@ -64489,6 +64537,7 @@ export namespace Prisma {
       startDate: Date | null
       dueDate: Date | null
       deliveredAt: Date | null
+      leadUserId: string | null
       visibility: string
       publicToken: string | null
       taskCount: number
@@ -64872,6 +64921,7 @@ export namespace Prisma {
     setor<T extends SetorDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SetorDefaultArgs<ExtArgs>>): Prisma__SetorClient<$Result.GetResult<Prisma.$SetorPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     clientCompany<T extends SetorClickupList$clientCompanyArgs<ExtArgs> = {}>(args?: Subset<T, SetorClickupList$clientCompanyArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     service<T extends SetorClickupList$serviceArgs<ExtArgs> = {}>(args?: Subset<T, SetorClickupList$serviceArgs<ExtArgs>>): Prisma__ServiceClient<$Result.GetResult<Prisma.$ServicePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    leadUser<T extends SetorClickupList$leadUserArgs<ExtArgs> = {}>(args?: Subset<T, SetorClickupList$leadUserArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     members<T extends SetorClickupList$membersArgs<ExtArgs> = {}>(args?: Subset<T, SetorClickupList$membersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectMemberPayload<ExtArgs>, T, "findMany"> | Null>
     taskStates<T extends SetorClickupList$taskStatesArgs<ExtArgs> = {}>(args?: Subset<T, SetorClickupList$taskStatesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectTaskStatePayload<ExtArgs>, T, "findMany"> | Null>
     activities<T extends SetorClickupList$activitiesArgs<ExtArgs> = {}>(args?: Subset<T, SetorClickupList$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectActivityPayload<ExtArgs>, T, "findMany"> | Null>
@@ -64924,6 +64974,7 @@ export namespace Prisma {
     readonly startDate: FieldRef<"SetorClickupList", 'DateTime'>
     readonly dueDate: FieldRef<"SetorClickupList", 'DateTime'>
     readonly deliveredAt: FieldRef<"SetorClickupList", 'DateTime'>
+    readonly leadUserId: FieldRef<"SetorClickupList", 'String'>
     readonly visibility: FieldRef<"SetorClickupList", 'String'>
     readonly publicToken: FieldRef<"SetorClickupList", 'String'>
     readonly taskCount: FieldRef<"SetorClickupList", 'Int'>
@@ -65285,6 +65336,21 @@ export namespace Prisma {
      */
     include?: ServiceInclude<ExtArgs> | null
     where?: ServiceWhereInput
+  }
+
+  /**
+   * SetorClickupList.leadUser
+   */
+  export type SetorClickupList$leadUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
   }
 
   /**
@@ -189814,6 +189880,7 @@ export namespace Prisma {
     startDate: 'startDate',
     dueDate: 'dueDate',
     deliveredAt: 'deliveredAt',
+    leadUserId: 'leadUserId',
     visibility: 'visibility',
     publicToken: 'publicToken',
     taskCount: 'taskCount',
@@ -193031,6 +193098,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventListRelationFilter
     bonuses?: BonusListRelationFilter
     projectMemberships?: ProjectMemberListRelationFilter
+    projectsLed?: SetorClickupListListRelationFilter
     rewardRedemptions?: RewardRedemptionListRelationFilter
     messagesSent?: MessageListRelationFilter
     tasksAssigned?: TaskListRelationFilter
@@ -193099,6 +193167,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventOrderByRelationAggregateInput
     bonuses?: BonusOrderByRelationAggregateInput
     projectMemberships?: ProjectMemberOrderByRelationAggregateInput
+    projectsLed?: SetorClickupListOrderByRelationAggregateInput
     rewardRedemptions?: RewardRedemptionOrderByRelationAggregateInput
     messagesSent?: MessageOrderByRelationAggregateInput
     tasksAssigned?: TaskOrderByRelationAggregateInput
@@ -193170,6 +193239,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventListRelationFilter
     bonuses?: BonusListRelationFilter
     projectMemberships?: ProjectMemberListRelationFilter
+    projectsLed?: SetorClickupListListRelationFilter
     rewardRedemptions?: RewardRedemptionListRelationFilter
     messagesSent?: MessageListRelationFilter
     tasksAssigned?: TaskListRelationFilter
@@ -197552,6 +197622,7 @@ export namespace Prisma {
     startDate?: DateTimeNullableFilter<"SetorClickupList"> | Date | string | null
     dueDate?: DateTimeNullableFilter<"SetorClickupList"> | Date | string | null
     deliveredAt?: DateTimeNullableFilter<"SetorClickupList"> | Date | string | null
+    leadUserId?: StringNullableFilter<"SetorClickupList"> | string | null
     visibility?: StringFilter<"SetorClickupList"> | string
     publicToken?: StringNullableFilter<"SetorClickupList"> | string | null
     taskCount?: IntFilter<"SetorClickupList"> | number
@@ -197571,6 +197642,7 @@ export namespace Prisma {
     setor?: XOR<SetorRelationFilter, SetorWhereInput>
     clientCompany?: XOR<CompanyNullableRelationFilter, CompanyWhereInput> | null
     service?: XOR<ServiceNullableRelationFilter, ServiceWhereInput> | null
+    leadUser?: XOR<UserNullableRelationFilter, UserWhereInput> | null
     members?: ProjectMemberListRelationFilter
     taskStates?: ProjectTaskStateListRelationFilter
     activities?: ProjectActivityListRelationFilter
@@ -197597,6 +197669,7 @@ export namespace Prisma {
     startDate?: SortOrderInput | SortOrder
     dueDate?: SortOrderInput | SortOrder
     deliveredAt?: SortOrderInput | SortOrder
+    leadUserId?: SortOrderInput | SortOrder
     visibility?: SortOrder
     publicToken?: SortOrderInput | SortOrder
     taskCount?: SortOrder
@@ -197616,6 +197689,7 @@ export namespace Prisma {
     setor?: SetorOrderByWithRelationInput
     clientCompany?: CompanyOrderByWithRelationInput
     service?: ServiceOrderByWithRelationInput
+    leadUser?: UserOrderByWithRelationInput
     members?: ProjectMemberOrderByRelationAggregateInput
     taskStates?: ProjectTaskStateOrderByRelationAggregateInput
     activities?: ProjectActivityOrderByRelationAggregateInput
@@ -197647,6 +197721,7 @@ export namespace Prisma {
     startDate?: DateTimeNullableFilter<"SetorClickupList"> | Date | string | null
     dueDate?: DateTimeNullableFilter<"SetorClickupList"> | Date | string | null
     deliveredAt?: DateTimeNullableFilter<"SetorClickupList"> | Date | string | null
+    leadUserId?: StringNullableFilter<"SetorClickupList"> | string | null
     visibility?: StringFilter<"SetorClickupList"> | string
     taskCount?: IntFilter<"SetorClickupList"> | number
     taskCompleted?: IntFilter<"SetorClickupList"> | number
@@ -197665,6 +197740,7 @@ export namespace Prisma {
     setor?: XOR<SetorRelationFilter, SetorWhereInput>
     clientCompany?: XOR<CompanyNullableRelationFilter, CompanyWhereInput> | null
     service?: XOR<ServiceNullableRelationFilter, ServiceWhereInput> | null
+    leadUser?: XOR<UserNullableRelationFilter, UserWhereInput> | null
     members?: ProjectMemberListRelationFilter
     taskStates?: ProjectTaskStateListRelationFilter
     activities?: ProjectActivityListRelationFilter
@@ -197691,6 +197767,7 @@ export namespace Prisma {
     startDate?: SortOrderInput | SortOrder
     dueDate?: SortOrderInput | SortOrder
     deliveredAt?: SortOrderInput | SortOrder
+    leadUserId?: SortOrderInput | SortOrder
     visibility?: SortOrder
     publicToken?: SortOrderInput | SortOrder
     taskCount?: SortOrder
@@ -197730,6 +197807,7 @@ export namespace Prisma {
     startDate?: DateTimeNullableWithAggregatesFilter<"SetorClickupList"> | Date | string | null
     dueDate?: DateTimeNullableWithAggregatesFilter<"SetorClickupList"> | Date | string | null
     deliveredAt?: DateTimeNullableWithAggregatesFilter<"SetorClickupList"> | Date | string | null
+    leadUserId?: StringNullableWithAggregatesFilter<"SetorClickupList"> | string | null
     visibility?: StringWithAggregatesFilter<"SetorClickupList"> | string
     publicToken?: StringNullableWithAggregatesFilter<"SetorClickupList"> | string | null
     taskCount?: IntWithAggregatesFilter<"SetorClickupList"> | number
@@ -209133,6 +209211,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -209200,6 +209279,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -209267,6 +209347,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -209334,6 +209415,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -214389,6 +214471,7 @@ export namespace Prisma {
     setor: SetorCreateNestedOneWithoutClickupListsInput
     clientCompany?: CompanyCreateNestedOneWithoutSetorClickupListsAsClientInput
     service?: ServiceCreateNestedOneWithoutProjectsInput
+    leadUser?: UserCreateNestedOneWithoutProjectsLedInput
     members?: ProjectMemberCreateNestedManyWithoutProjectInput
     taskStates?: ProjectTaskStateCreateNestedManyWithoutProjectInput
     activities?: ProjectActivityCreateNestedManyWithoutProjectInput
@@ -214415,6 +214498,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -214473,6 +214557,7 @@ export namespace Prisma {
     setor?: SetorUpdateOneRequiredWithoutClickupListsNestedInput
     clientCompany?: CompanyUpdateOneWithoutSetorClickupListsAsClientNestedInput
     service?: ServiceUpdateOneWithoutProjectsNestedInput
+    leadUser?: UserUpdateOneWithoutProjectsLedNestedInput
     members?: ProjectMemberUpdateManyWithoutProjectNestedInput
     taskStates?: ProjectTaskStateUpdateManyWithoutProjectNestedInput
     activities?: ProjectActivityUpdateManyWithoutProjectNestedInput
@@ -214499,6 +214584,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number
@@ -214541,6 +214627,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -214600,6 +214687,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number
@@ -227545,6 +227633,12 @@ export namespace Prisma {
     none?: ProjectMemberWhereInput
   }
 
+  export type SetorClickupListListRelationFilter = {
+    every?: SetorClickupListWhereInput
+    some?: SetorClickupListWhereInput
+    none?: SetorClickupListWhereInput
+  }
+
   export type RewardRedemptionListRelationFilter = {
     every?: RewardRedemptionWhereInput
     some?: RewardRedemptionWhereInput
@@ -227728,6 +227822,10 @@ export namespace Prisma {
   }
 
   export type ProjectMemberOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SetorClickupListOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -228613,12 +228711,6 @@ export namespace Prisma {
     none?: ScoreRuleConfigWhereInput
   }
 
-  export type SetorClickupListListRelationFilter = {
-    every?: SetorClickupListWhereInput
-    some?: SetorClickupListWhereInput
-    none?: SetorClickupListWhereInput
-  }
-
   export type RewardListRelationFilter = {
     every?: RewardWhereInput
     some?: RewardWhereInput
@@ -229056,10 +229148,6 @@ export namespace Prisma {
   }
 
   export type ScoreRuleConfigOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type SetorClickupListOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -231590,6 +231678,7 @@ export namespace Prisma {
     startDate?: SortOrder
     dueDate?: SortOrder
     deliveredAt?: SortOrder
+    leadUserId?: SortOrder
     visibility?: SortOrder
     publicToken?: SortOrder
     taskCount?: SortOrder
@@ -231631,6 +231720,7 @@ export namespace Prisma {
     startDate?: SortOrder
     dueDate?: SortOrder
     deliveredAt?: SortOrder
+    leadUserId?: SortOrder
     visibility?: SortOrder
     publicToken?: SortOrder
     taskCount?: SortOrder
@@ -231662,6 +231752,7 @@ export namespace Prisma {
     startDate?: SortOrder
     dueDate?: SortOrder
     deliveredAt?: SortOrder
+    leadUserId?: SortOrder
     visibility?: SortOrder
     publicToken?: SortOrder
     taskCount?: SortOrder
@@ -239250,6 +239341,13 @@ export namespace Prisma {
     connect?: ProjectMemberWhereUniqueInput | ProjectMemberWhereUniqueInput[]
   }
 
+  export type SetorClickupListCreateNestedManyWithoutLeadUserInput = {
+    create?: XOR<SetorClickupListCreateWithoutLeadUserInput, SetorClickupListUncheckedCreateWithoutLeadUserInput> | SetorClickupListCreateWithoutLeadUserInput[] | SetorClickupListUncheckedCreateWithoutLeadUserInput[]
+    connectOrCreate?: SetorClickupListCreateOrConnectWithoutLeadUserInput | SetorClickupListCreateOrConnectWithoutLeadUserInput[]
+    createMany?: SetorClickupListCreateManyLeadUserInputEnvelope
+    connect?: SetorClickupListWhereUniqueInput | SetorClickupListWhereUniqueInput[]
+  }
+
   export type RewardRedemptionCreateNestedManyWithoutUserInput = {
     create?: XOR<RewardRedemptionCreateWithoutUserInput, RewardRedemptionUncheckedCreateWithoutUserInput> | RewardRedemptionCreateWithoutUserInput[] | RewardRedemptionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: RewardRedemptionCreateOrConnectWithoutUserInput | RewardRedemptionCreateOrConnectWithoutUserInput[]
@@ -239533,6 +239631,13 @@ export namespace Prisma {
     connectOrCreate?: ProjectMemberCreateOrConnectWithoutUserInput | ProjectMemberCreateOrConnectWithoutUserInput[]
     createMany?: ProjectMemberCreateManyUserInputEnvelope
     connect?: ProjectMemberWhereUniqueInput | ProjectMemberWhereUniqueInput[]
+  }
+
+  export type SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput = {
+    create?: XOR<SetorClickupListCreateWithoutLeadUserInput, SetorClickupListUncheckedCreateWithoutLeadUserInput> | SetorClickupListCreateWithoutLeadUserInput[] | SetorClickupListUncheckedCreateWithoutLeadUserInput[]
+    connectOrCreate?: SetorClickupListCreateOrConnectWithoutLeadUserInput | SetorClickupListCreateOrConnectWithoutLeadUserInput[]
+    createMany?: SetorClickupListCreateManyLeadUserInputEnvelope
+    connect?: SetorClickupListWhereUniqueInput | SetorClickupListWhereUniqueInput[]
   }
 
   export type RewardRedemptionUncheckedCreateNestedManyWithoutUserInput = {
@@ -239949,6 +240054,20 @@ export namespace Prisma {
     update?: ProjectMemberUpdateWithWhereUniqueWithoutUserInput | ProjectMemberUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: ProjectMemberUpdateManyWithWhereWithoutUserInput | ProjectMemberUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: ProjectMemberScalarWhereInput | ProjectMemberScalarWhereInput[]
+  }
+
+  export type SetorClickupListUpdateManyWithoutLeadUserNestedInput = {
+    create?: XOR<SetorClickupListCreateWithoutLeadUserInput, SetorClickupListUncheckedCreateWithoutLeadUserInput> | SetorClickupListCreateWithoutLeadUserInput[] | SetorClickupListUncheckedCreateWithoutLeadUserInput[]
+    connectOrCreate?: SetorClickupListCreateOrConnectWithoutLeadUserInput | SetorClickupListCreateOrConnectWithoutLeadUserInput[]
+    upsert?: SetorClickupListUpsertWithWhereUniqueWithoutLeadUserInput | SetorClickupListUpsertWithWhereUniqueWithoutLeadUserInput[]
+    createMany?: SetorClickupListCreateManyLeadUserInputEnvelope
+    set?: SetorClickupListWhereUniqueInput | SetorClickupListWhereUniqueInput[]
+    disconnect?: SetorClickupListWhereUniqueInput | SetorClickupListWhereUniqueInput[]
+    delete?: SetorClickupListWhereUniqueInput | SetorClickupListWhereUniqueInput[]
+    connect?: SetorClickupListWhereUniqueInput | SetorClickupListWhereUniqueInput[]
+    update?: SetorClickupListUpdateWithWhereUniqueWithoutLeadUserInput | SetorClickupListUpdateWithWhereUniqueWithoutLeadUserInput[]
+    updateMany?: SetorClickupListUpdateManyWithWhereWithoutLeadUserInput | SetorClickupListUpdateManyWithWhereWithoutLeadUserInput[]
+    deleteMany?: SetorClickupListScalarWhereInput | SetorClickupListScalarWhereInput[]
   }
 
   export type RewardRedemptionUpdateManyWithoutUserNestedInput = {
@@ -240515,6 +240634,20 @@ export namespace Prisma {
     update?: ProjectMemberUpdateWithWhereUniqueWithoutUserInput | ProjectMemberUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: ProjectMemberUpdateManyWithWhereWithoutUserInput | ProjectMemberUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: ProjectMemberScalarWhereInput | ProjectMemberScalarWhereInput[]
+  }
+
+  export type SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput = {
+    create?: XOR<SetorClickupListCreateWithoutLeadUserInput, SetorClickupListUncheckedCreateWithoutLeadUserInput> | SetorClickupListCreateWithoutLeadUserInput[] | SetorClickupListUncheckedCreateWithoutLeadUserInput[]
+    connectOrCreate?: SetorClickupListCreateOrConnectWithoutLeadUserInput | SetorClickupListCreateOrConnectWithoutLeadUserInput[]
+    upsert?: SetorClickupListUpsertWithWhereUniqueWithoutLeadUserInput | SetorClickupListUpsertWithWhereUniqueWithoutLeadUserInput[]
+    createMany?: SetorClickupListCreateManyLeadUserInputEnvelope
+    set?: SetorClickupListWhereUniqueInput | SetorClickupListWhereUniqueInput[]
+    disconnect?: SetorClickupListWhereUniqueInput | SetorClickupListWhereUniqueInput[]
+    delete?: SetorClickupListWhereUniqueInput | SetorClickupListWhereUniqueInput[]
+    connect?: SetorClickupListWhereUniqueInput | SetorClickupListWhereUniqueInput[]
+    update?: SetorClickupListUpdateWithWhereUniqueWithoutLeadUserInput | SetorClickupListUpdateWithWhereUniqueWithoutLeadUserInput[]
+    updateMany?: SetorClickupListUpdateManyWithWhereWithoutLeadUserInput | SetorClickupListUpdateManyWithWhereWithoutLeadUserInput[]
+    deleteMany?: SetorClickupListScalarWhereInput | SetorClickupListScalarWhereInput[]
   }
 
   export type RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput = {
@@ -247934,6 +248067,12 @@ export namespace Prisma {
     connect?: ServiceWhereUniqueInput
   }
 
+  export type UserCreateNestedOneWithoutProjectsLedInput = {
+    create?: XOR<UserCreateWithoutProjectsLedInput, UserUncheckedCreateWithoutProjectsLedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutProjectsLedInput
+    connect?: UserWhereUniqueInput
+  }
+
   export type ProjectMemberCreateNestedManyWithoutProjectInput = {
     create?: XOR<ProjectMemberCreateWithoutProjectInput, ProjectMemberUncheckedCreateWithoutProjectInput> | ProjectMemberCreateWithoutProjectInput[] | ProjectMemberUncheckedCreateWithoutProjectInput[]
     connectOrCreate?: ProjectMemberCreateOrConnectWithoutProjectInput | ProjectMemberCreateOrConnectWithoutProjectInput[]
@@ -248118,6 +248257,16 @@ export namespace Prisma {
     delete?: ServiceWhereInput | boolean
     connect?: ServiceWhereUniqueInput
     update?: XOR<XOR<ServiceUpdateToOneWithWhereWithoutProjectsInput, ServiceUpdateWithoutProjectsInput>, ServiceUncheckedUpdateWithoutProjectsInput>
+  }
+
+  export type UserUpdateOneWithoutProjectsLedNestedInput = {
+    create?: XOR<UserCreateWithoutProjectsLedInput, UserUncheckedCreateWithoutProjectsLedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutProjectsLedInput
+    upsert?: UserUpsertWithoutProjectsLedInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutProjectsLedInput, UserUpdateWithoutProjectsLedInput>, UserUncheckedUpdateWithoutProjectsLedInput>
   }
 
   export type ProjectMemberUpdateManyWithoutProjectNestedInput = {
@@ -256108,6 +256257,100 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type SetorClickupListCreateWithoutLeadUserInput = {
+    id?: string
+    clickupListId?: string | null
+    name: string
+    description?: string | null
+    type?: string | null
+    status?: $Enums.ProjectStatus
+    startDate?: Date | string | null
+    dueDate?: Date | string | null
+    deliveredAt?: Date | string | null
+    visibility?: string
+    publicToken?: string | null
+    taskCount?: number
+    taskCompleted?: number
+    taskOverdue?: number
+    taskNoDueDate?: number
+    taskNoAssignee?: number
+    lastSyncedAt?: Date | string | null
+    clientExpectedAt?: Date | string | null
+    clientLastContactAt?: Date | string | null
+    approvalGroupJid?: string | null
+    approvalGroupName?: string | null
+    approvalReminderDays?: number
+    approvalMaxReminders?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    setor: SetorCreateNestedOneWithoutClickupListsInput
+    clientCompany?: CompanyCreateNestedOneWithoutSetorClickupListsAsClientInput
+    service?: ServiceCreateNestedOneWithoutProjectsInput
+    members?: ProjectMemberCreateNestedManyWithoutProjectInput
+    taskStates?: ProjectTaskStateCreateNestedManyWithoutProjectInput
+    activities?: ProjectActivityCreateNestedManyWithoutProjectInput
+    tickets?: TicketCreateNestedManyWithoutProjetoInput
+    internalTasks?: ProjectTaskCreateNestedManyWithoutProjectInput
+    accessUsers?: ProjectAccessUserCreateNestedManyWithoutProjectInput
+    taskEvents?: ProjectTaskEventCreateNestedManyWithoutProjectInput
+    materials?: ProjectMaterialCreateNestedManyWithoutProjectInput
+    serviceSteps?: ProjectServiceCreateNestedManyWithoutProjectInput
+    sales?: SaleCreateNestedManyWithoutProjectInput
+    contracts?: ClientServiceCreateNestedManyWithoutProjectInput
+  }
+
+  export type SetorClickupListUncheckedCreateWithoutLeadUserInput = {
+    id?: string
+    setorId: string
+    clickupListId?: string | null
+    name: string
+    description?: string | null
+    type?: string | null
+    clientCompanyId?: string | null
+    serviceId?: string | null
+    status?: $Enums.ProjectStatus
+    startDate?: Date | string | null
+    dueDate?: Date | string | null
+    deliveredAt?: Date | string | null
+    visibility?: string
+    publicToken?: string | null
+    taskCount?: number
+    taskCompleted?: number
+    taskOverdue?: number
+    taskNoDueDate?: number
+    taskNoAssignee?: number
+    lastSyncedAt?: Date | string | null
+    clientExpectedAt?: Date | string | null
+    clientLastContactAt?: Date | string | null
+    approvalGroupJid?: string | null
+    approvalGroupName?: string | null
+    approvalReminderDays?: number
+    approvalMaxReminders?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    members?: ProjectMemberUncheckedCreateNestedManyWithoutProjectInput
+    taskStates?: ProjectTaskStateUncheckedCreateNestedManyWithoutProjectInput
+    activities?: ProjectActivityUncheckedCreateNestedManyWithoutProjectInput
+    tickets?: TicketUncheckedCreateNestedManyWithoutProjetoInput
+    internalTasks?: ProjectTaskUncheckedCreateNestedManyWithoutProjectInput
+    accessUsers?: ProjectAccessUserUncheckedCreateNestedManyWithoutProjectInput
+    taskEvents?: ProjectTaskEventUncheckedCreateNestedManyWithoutProjectInput
+    materials?: ProjectMaterialUncheckedCreateNestedManyWithoutProjectInput
+    serviceSteps?: ProjectServiceUncheckedCreateNestedManyWithoutProjectInput
+    sales?: SaleUncheckedCreateNestedManyWithoutProjectInput
+    contracts?: ClientServiceUncheckedCreateNestedManyWithoutProjectInput
+  }
+
+  export type SetorClickupListCreateOrConnectWithoutLeadUserInput = {
+    where: SetorClickupListWhereUniqueInput
+    create: XOR<SetorClickupListCreateWithoutLeadUserInput, SetorClickupListUncheckedCreateWithoutLeadUserInput>
+  }
+
+  export type SetorClickupListCreateManyLeadUserInputEnvelope = {
+    data: SetorClickupListCreateManyLeadUserInput | SetorClickupListCreateManyLeadUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type RewardRedemptionCreateWithoutUserInput = {
     id?: string
     rewardName: string
@@ -258198,6 +258441,57 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"ProjectMember"> | Date | string
   }
 
+  export type SetorClickupListUpsertWithWhereUniqueWithoutLeadUserInput = {
+    where: SetorClickupListWhereUniqueInput
+    update: XOR<SetorClickupListUpdateWithoutLeadUserInput, SetorClickupListUncheckedUpdateWithoutLeadUserInput>
+    create: XOR<SetorClickupListCreateWithoutLeadUserInput, SetorClickupListUncheckedCreateWithoutLeadUserInput>
+  }
+
+  export type SetorClickupListUpdateWithWhereUniqueWithoutLeadUserInput = {
+    where: SetorClickupListWhereUniqueInput
+    data: XOR<SetorClickupListUpdateWithoutLeadUserInput, SetorClickupListUncheckedUpdateWithoutLeadUserInput>
+  }
+
+  export type SetorClickupListUpdateManyWithWhereWithoutLeadUserInput = {
+    where: SetorClickupListScalarWhereInput
+    data: XOR<SetorClickupListUpdateManyMutationInput, SetorClickupListUncheckedUpdateManyWithoutLeadUserInput>
+  }
+
+  export type SetorClickupListScalarWhereInput = {
+    AND?: SetorClickupListScalarWhereInput | SetorClickupListScalarWhereInput[]
+    OR?: SetorClickupListScalarWhereInput[]
+    NOT?: SetorClickupListScalarWhereInput | SetorClickupListScalarWhereInput[]
+    id?: StringFilter<"SetorClickupList"> | string
+    setorId?: StringFilter<"SetorClickupList"> | string
+    clickupListId?: StringNullableFilter<"SetorClickupList"> | string | null
+    name?: StringFilter<"SetorClickupList"> | string
+    description?: StringNullableFilter<"SetorClickupList"> | string | null
+    type?: StringNullableFilter<"SetorClickupList"> | string | null
+    clientCompanyId?: StringNullableFilter<"SetorClickupList"> | string | null
+    serviceId?: StringNullableFilter<"SetorClickupList"> | string | null
+    status?: EnumProjectStatusFilter<"SetorClickupList"> | $Enums.ProjectStatus
+    startDate?: DateTimeNullableFilter<"SetorClickupList"> | Date | string | null
+    dueDate?: DateTimeNullableFilter<"SetorClickupList"> | Date | string | null
+    deliveredAt?: DateTimeNullableFilter<"SetorClickupList"> | Date | string | null
+    leadUserId?: StringNullableFilter<"SetorClickupList"> | string | null
+    visibility?: StringFilter<"SetorClickupList"> | string
+    publicToken?: StringNullableFilter<"SetorClickupList"> | string | null
+    taskCount?: IntFilter<"SetorClickupList"> | number
+    taskCompleted?: IntFilter<"SetorClickupList"> | number
+    taskOverdue?: IntFilter<"SetorClickupList"> | number
+    taskNoDueDate?: IntFilter<"SetorClickupList"> | number
+    taskNoAssignee?: IntFilter<"SetorClickupList"> | number
+    lastSyncedAt?: DateTimeNullableFilter<"SetorClickupList"> | Date | string | null
+    clientExpectedAt?: DateTimeNullableFilter<"SetorClickupList"> | Date | string | null
+    clientLastContactAt?: DateTimeNullableFilter<"SetorClickupList"> | Date | string | null
+    approvalGroupJid?: StringNullableFilter<"SetorClickupList"> | string | null
+    approvalGroupName?: StringNullableFilter<"SetorClickupList"> | string | null
+    approvalReminderDays?: IntFilter<"SetorClickupList"> | number
+    approvalMaxReminders?: IntFilter<"SetorClickupList"> | number
+    createdAt?: DateTimeFilter<"SetorClickupList"> | Date | string
+    updatedAt?: DateTimeFilter<"SetorClickupList"> | Date | string
+  }
+
   export type RewardRedemptionUpsertWithWhereUniqueWithoutUserInput = {
     where: RewardRedemptionWhereUniqueInput
     update: XOR<RewardRedemptionUpdateWithoutUserInput, RewardRedemptionUncheckedUpdateWithoutUserInput>
@@ -259156,6 +259450,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -259222,6 +259517,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -259330,6 +259626,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -259396,6 +259693,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -259650,6 +259948,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -259716,6 +260015,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -259798,6 +260098,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -259864,6 +260165,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -259930,6 +260232,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -259996,6 +260299,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -260078,6 +260382,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -260144,6 +260449,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -260521,6 +260827,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -260587,6 +260894,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -260986,6 +261294,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -261052,6 +261361,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -261117,6 +261427,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -261183,6 +261494,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -261265,6 +261577,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -261331,6 +261644,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -261397,6 +261711,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -261463,6 +261778,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -261545,6 +261861,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -261611,6 +261928,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -261677,6 +261995,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -261743,6 +262062,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -261825,6 +262145,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -261891,6 +262212,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -262718,6 +263040,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -262784,6 +263107,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -262974,6 +263298,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     setor: SetorCreateNestedOneWithoutClickupListsInput
     service?: ServiceCreateNestedOneWithoutProjectsInput
+    leadUser?: UserCreateNestedOneWithoutProjectsLedInput
     members?: ProjectMemberCreateNestedManyWithoutProjectInput
     taskStates?: ProjectTaskStateCreateNestedManyWithoutProjectInput
     activities?: ProjectActivityCreateNestedManyWithoutProjectInput
@@ -262999,6 +263324,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -267851,40 +268177,6 @@ export namespace Prisma {
   export type SetorClickupListUpdateManyWithWhereWithoutClientCompanyInput = {
     where: SetorClickupListScalarWhereInput
     data: XOR<SetorClickupListUpdateManyMutationInput, SetorClickupListUncheckedUpdateManyWithoutClientCompanyInput>
-  }
-
-  export type SetorClickupListScalarWhereInput = {
-    AND?: SetorClickupListScalarWhereInput | SetorClickupListScalarWhereInput[]
-    OR?: SetorClickupListScalarWhereInput[]
-    NOT?: SetorClickupListScalarWhereInput | SetorClickupListScalarWhereInput[]
-    id?: StringFilter<"SetorClickupList"> | string
-    setorId?: StringFilter<"SetorClickupList"> | string
-    clickupListId?: StringNullableFilter<"SetorClickupList"> | string | null
-    name?: StringFilter<"SetorClickupList"> | string
-    description?: StringNullableFilter<"SetorClickupList"> | string | null
-    type?: StringNullableFilter<"SetorClickupList"> | string | null
-    clientCompanyId?: StringNullableFilter<"SetorClickupList"> | string | null
-    serviceId?: StringNullableFilter<"SetorClickupList"> | string | null
-    status?: EnumProjectStatusFilter<"SetorClickupList"> | $Enums.ProjectStatus
-    startDate?: DateTimeNullableFilter<"SetorClickupList"> | Date | string | null
-    dueDate?: DateTimeNullableFilter<"SetorClickupList"> | Date | string | null
-    deliveredAt?: DateTimeNullableFilter<"SetorClickupList"> | Date | string | null
-    visibility?: StringFilter<"SetorClickupList"> | string
-    publicToken?: StringNullableFilter<"SetorClickupList"> | string | null
-    taskCount?: IntFilter<"SetorClickupList"> | number
-    taskCompleted?: IntFilter<"SetorClickupList"> | number
-    taskOverdue?: IntFilter<"SetorClickupList"> | number
-    taskNoDueDate?: IntFilter<"SetorClickupList"> | number
-    taskNoAssignee?: IntFilter<"SetorClickupList"> | number
-    lastSyncedAt?: DateTimeNullableFilter<"SetorClickupList"> | Date | string | null
-    clientExpectedAt?: DateTimeNullableFilter<"SetorClickupList"> | Date | string | null
-    clientLastContactAt?: DateTimeNullableFilter<"SetorClickupList"> | Date | string | null
-    approvalGroupJid?: StringNullableFilter<"SetorClickupList"> | string | null
-    approvalGroupName?: StringNullableFilter<"SetorClickupList"> | string | null
-    approvalReminderDays?: IntFilter<"SetorClickupList"> | number
-    approvalMaxReminders?: IntFilter<"SetorClickupList"> | number
-    createdAt?: DateTimeFilter<"SetorClickupList"> | Date | string
-    updatedAt?: DateTimeFilter<"SetorClickupList"> | Date | string
   }
 
   export type RewardUpsertWithWhereUniqueWithoutCompanyInput = {
@@ -278763,6 +279055,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksCreated?: TaskCreateNestedManyWithoutCreatedByInput
@@ -278829,6 +279122,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksCreated?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
@@ -278900,6 +279194,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -278966,6 +279261,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -279510,6 +279806,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksCreated?: TaskUpdateManyWithoutCreatedByNestedInput
@@ -279576,6 +279873,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksCreated?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -279653,6 +279951,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -279719,6 +280018,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -281007,6 +281307,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -281073,6 +281374,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -281472,6 +281774,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -281538,6 +281841,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -281605,6 +281909,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -281671,6 +281976,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -282386,6 +282692,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -282452,6 +282759,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -283542,6 +283850,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
     tasksCreated?: TaskCreateNestedManyWithoutCreatedByInput
@@ -283608,6 +283917,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     tasksCreated?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
@@ -284339,6 +284649,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
     tasksCreated?: TaskUpdateManyWithoutCreatedByNestedInput
@@ -284405,6 +284716,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     tasksCreated?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -285186,6 +285498,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -285252,6 +285565,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -286045,6 +286359,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -286111,6 +286426,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -288436,6 +288752,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -288502,6 +288819,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -288884,6 +289202,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -288950,6 +289269,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -289087,6 +289407,7 @@ export namespace Prisma {
     setor: SetorCreateNestedOneWithoutClickupListsInput
     clientCompany?: CompanyCreateNestedOneWithoutSetorClickupListsAsClientInput
     service?: ServiceCreateNestedOneWithoutProjectsInput
+    leadUser?: UserCreateNestedOneWithoutProjectsLedInput
     members?: ProjectMemberCreateNestedManyWithoutProjectInput
     taskStates?: ProjectTaskStateCreateNestedManyWithoutProjectInput
     activities?: ProjectActivityCreateNestedManyWithoutProjectInput
@@ -289112,6 +289433,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -289784,6 +290106,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -289850,6 +290173,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -290244,6 +290568,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -290310,6 +290635,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -290459,6 +290785,7 @@ export namespace Prisma {
     setor?: SetorUpdateOneRequiredWithoutClickupListsNestedInput
     clientCompany?: CompanyUpdateOneWithoutSetorClickupListsAsClientNestedInput
     service?: ServiceUpdateOneWithoutProjectsNestedInput
+    leadUser?: UserUpdateOneWithoutProjectsLedNestedInput
     members?: ProjectMemberUpdateManyWithoutProjectNestedInput
     taskStates?: ProjectTaskStateUpdateManyWithoutProjectNestedInput
     activities?: ProjectActivityUpdateManyWithoutProjectNestedInput
@@ -290484,6 +290811,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number
@@ -291463,6 +291791,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     clientCompany?: CompanyCreateNestedOneWithoutSetorClickupListsAsClientInput
     service?: ServiceCreateNestedOneWithoutProjectsInput
+    leadUser?: UserCreateNestedOneWithoutProjectsLedInput
     members?: ProjectMemberCreateNestedManyWithoutProjectInput
     taskStates?: ProjectTaskStateCreateNestedManyWithoutProjectInput
     activities?: ProjectActivityCreateNestedManyWithoutProjectInput
@@ -291488,6 +291817,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -292738,6 +293068,145 @@ export namespace Prisma {
     create: XOR<ServiceCreateWithoutProjectsInput, ServiceUncheckedCreateWithoutProjectsInput>
   }
 
+  export type UserCreateWithoutProjectsLedInput = {
+    id?: string
+    name: string
+    email: string
+    password: string
+    role?: $Enums.UserRole
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    whatsappSignature?: string | null
+    whatsappSignatureDefault?: boolean
+    hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
+    linkedSuperAdminId?: string | null
+    rankingCategory?: $Enums.RankingCategory
+    lastBadgeSeenAt?: Date | string | null
+    assistantGroupJid?: string | null
+    assistantInstanceId?: string | null
+    mcpTokenHash?: string | null
+    caldavPasswordHash?: string | null
+    caldavProps?: NullableJsonNullValueInput | InputJsonValue
+    mcpTokenCreatedAt?: Date | string | null
+    mcpTokenLastUsedAt?: Date | string | null
+    company?: CompanyCreateNestedOneWithoutUsersInput
+    ticketsCreated?: TicketCreateNestedManyWithoutCreatedByInput
+    ticketsAssigned?: TicketCreateNestedManyWithoutAssigneeInput
+    companyContact?: CompanyContactCreateNestedOneWithoutUserInput
+    setores?: SetorUserCreateNestedManyWithoutUserInput
+    conversationsAssigned?: ConversationCreateNestedManyWithoutAssigneeInput
+    googleConnections?: UserGoogleConnectionCreateNestedManyWithoutUserInput
+    vaultChallenges?: VaultEmailChallengeCreateNestedManyWithoutUserInput
+    vaultTrustedSessions?: VaultTrustedSessionCreateNestedManyWithoutUserInput
+    userScores?: UserScoreCreateNestedManyWithoutUserInput
+    userBadges?: UserBadgeCreateNestedManyWithoutUserInput
+    scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
+    bonuses?: BonusCreateNestedManyWithoutUserInput
+    projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
+    messagesSent?: MessageCreateNestedManyWithoutSentByInput
+    tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
+    tasksCreated?: TaskCreateNestedManyWithoutCreatedByInput
+    projectTasksAssigned?: ProjectTaskCreateNestedManyWithoutAssigneeInput
+    projectTasksCreated?: ProjectTaskCreateNestedManyWithoutCreatedByInput
+    ticketAccess?: TicketAccessUserCreateNestedManyWithoutUserInput
+    projectAccess?: ProjectAccessUserCreateNestedManyWithoutUserInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
+    notifPreferences?: UserNotifPreferencesCreateNestedOneWithoutUserInput
+    emailCampaignsCreated?: EmailCampaignCreateNestedManyWithoutCreatedByInput
+    assistantsCreated?: AssistantCreateNestedManyWithoutCreatedByInput
+    assistantCalendars?: AssistantCreateNestedManyWithoutCalendarUserInput
+    quickReplies?: QuickReplyCreateNestedManyWithoutUserInput
+    timePunches?: TimePunchCreateNestedManyWithoutUserInput
+    workScheduleDays?: WorkScheduleDayCreateNestedManyWithoutUserInput
+    timeOffEntries?: TimeOffEntryCreateNestedManyWithoutUserInput
+    timeOffsCreated?: TimeOffEntryCreateNestedManyWithoutCreatedByInput
+    punchAdjustRequests?: PunchAdjustRequestCreateNestedManyWithoutUserInput
+    punchAdjustsReviewed?: PunchAdjustRequestCreateNestedManyWithoutReviewedByInput
+    timesheetSignatures?: TimesheetSignatureCreateNestedManyWithoutUserInput
+    ownedInstances?: WhatsappInstanceCreateNestedManyWithoutOwnerInput
+    uploadedFiles?: StorageObjectCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyCreateNestedManyWithoutUserInput
+    assistantNotes?: AssistantNoteCreateNestedManyWithoutUserInput
+    assistantTurns?: AssistantTurnCreateNestedManyWithoutUserInput
+    assistantPending?: AssistantPendingActionCreateNestedManyWithoutUserInput
+    assistantRules?: AssistantRuleCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutProjectsLedInput = {
+    id?: string
+    name: string
+    email: string
+    password: string
+    role?: $Enums.UserRole
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    whatsappSignature?: string | null
+    whatsappSignatureDefault?: boolean
+    companyId?: string | null
+    hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
+    linkedSuperAdminId?: string | null
+    rankingCategory?: $Enums.RankingCategory
+    lastBadgeSeenAt?: Date | string | null
+    assistantGroupJid?: string | null
+    assistantInstanceId?: string | null
+    mcpTokenHash?: string | null
+    caldavPasswordHash?: string | null
+    caldavProps?: NullableJsonNullValueInput | InputJsonValue
+    mcpTokenCreatedAt?: Date | string | null
+    mcpTokenLastUsedAt?: Date | string | null
+    ticketsCreated?: TicketUncheckedCreateNestedManyWithoutCreatedByInput
+    ticketsAssigned?: TicketUncheckedCreateNestedManyWithoutAssigneeInput
+    companyContact?: CompanyContactUncheckedCreateNestedOneWithoutUserInput
+    setores?: SetorUserUncheckedCreateNestedManyWithoutUserInput
+    conversationsAssigned?: ConversationUncheckedCreateNestedManyWithoutAssigneeInput
+    googleConnections?: UserGoogleConnectionUncheckedCreateNestedManyWithoutUserInput
+    vaultChallenges?: VaultEmailChallengeUncheckedCreateNestedManyWithoutUserInput
+    vaultTrustedSessions?: VaultTrustedSessionUncheckedCreateNestedManyWithoutUserInput
+    userScores?: UserScoreUncheckedCreateNestedManyWithoutUserInput
+    userBadges?: UserBadgeUncheckedCreateNestedManyWithoutUserInput
+    scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
+    bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
+    projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
+    messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
+    tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
+    tasksCreated?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
+    projectTasksAssigned?: ProjectTaskUncheckedCreateNestedManyWithoutAssigneeInput
+    projectTasksCreated?: ProjectTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    ticketAccess?: TicketAccessUserUncheckedCreateNestedManyWithoutUserInput
+    projectAccess?: ProjectAccessUserUncheckedCreateNestedManyWithoutUserInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+    notifPreferences?: UserNotifPreferencesUncheckedCreateNestedOneWithoutUserInput
+    emailCampaignsCreated?: EmailCampaignUncheckedCreateNestedManyWithoutCreatedByInput
+    assistantsCreated?: AssistantUncheckedCreateNestedManyWithoutCreatedByInput
+    assistantCalendars?: AssistantUncheckedCreateNestedManyWithoutCalendarUserInput
+    quickReplies?: QuickReplyUncheckedCreateNestedManyWithoutUserInput
+    timePunches?: TimePunchUncheckedCreateNestedManyWithoutUserInput
+    workScheduleDays?: WorkScheduleDayUncheckedCreateNestedManyWithoutUserInput
+    timeOffEntries?: TimeOffEntryUncheckedCreateNestedManyWithoutUserInput
+    timeOffsCreated?: TimeOffEntryUncheckedCreateNestedManyWithoutCreatedByInput
+    punchAdjustRequests?: PunchAdjustRequestUncheckedCreateNestedManyWithoutUserInput
+    punchAdjustsReviewed?: PunchAdjustRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    timesheetSignatures?: TimesheetSignatureUncheckedCreateNestedManyWithoutUserInput
+    ownedInstances?: WhatsappInstanceUncheckedCreateNestedManyWithoutOwnerInput
+    uploadedFiles?: StorageObjectUncheckedCreateNestedManyWithoutUploadedByInput
+    mcpAccessKeys?: McpAccessKeyUncheckedCreateNestedManyWithoutUserInput
+    assistantNotes?: AssistantNoteUncheckedCreateNestedManyWithoutUserInput
+    assistantTurns?: AssistantTurnUncheckedCreateNestedManyWithoutUserInput
+    assistantPending?: AssistantPendingActionUncheckedCreateNestedManyWithoutUserInput
+    assistantRules?: AssistantRuleUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutProjectsLedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutProjectsLedInput, UserUncheckedCreateWithoutProjectsLedInput>
+  }
+
   export type ProjectMemberCreateWithoutProjectInput = {
     role?: string
     createdAt?: Date | string
@@ -293797,6 +294266,151 @@ export namespace Prisma {
     projectSteps?: ProjectServiceUncheckedUpdateManyWithoutServiceNestedInput
   }
 
+  export type UserUpsertWithoutProjectsLedInput = {
+    update: XOR<UserUpdateWithoutProjectsLedInput, UserUncheckedUpdateWithoutProjectsLedInput>
+    create: XOR<UserCreateWithoutProjectsLedInput, UserUncheckedCreateWithoutProjectsLedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutProjectsLedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutProjectsLedInput, UserUncheckedUpdateWithoutProjectsLedInput>
+  }
+
+  export type UserUpdateWithoutProjectsLedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
+    hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
+    linkedSuperAdminId?: NullableStringFieldUpdateOperationsInput | string | null
+    rankingCategory?: EnumRankingCategoryFieldUpdateOperationsInput | $Enums.RankingCategory
+    lastBadgeSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assistantGroupJid?: NullableStringFieldUpdateOperationsInput | string | null
+    assistantInstanceId?: NullableStringFieldUpdateOperationsInput | string | null
+    mcpTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
+    caldavPasswordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    caldavProps?: NullableJsonNullValueInput | InputJsonValue
+    mcpTokenCreatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    mcpTokenLastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    company?: CompanyUpdateOneWithoutUsersNestedInput
+    ticketsCreated?: TicketUpdateManyWithoutCreatedByNestedInput
+    ticketsAssigned?: TicketUpdateManyWithoutAssigneeNestedInput
+    companyContact?: CompanyContactUpdateOneWithoutUserNestedInput
+    setores?: SetorUserUpdateManyWithoutUserNestedInput
+    conversationsAssigned?: ConversationUpdateManyWithoutAssigneeNestedInput
+    googleConnections?: UserGoogleConnectionUpdateManyWithoutUserNestedInput
+    vaultChallenges?: VaultEmailChallengeUpdateManyWithoutUserNestedInput
+    vaultTrustedSessions?: VaultTrustedSessionUpdateManyWithoutUserNestedInput
+    userScores?: UserScoreUpdateManyWithoutUserNestedInput
+    userBadges?: UserBadgeUpdateManyWithoutUserNestedInput
+    scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
+    bonuses?: BonusUpdateManyWithoutUserNestedInput
+    projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
+    messagesSent?: MessageUpdateManyWithoutSentByNestedInput
+    tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
+    tasksCreated?: TaskUpdateManyWithoutCreatedByNestedInput
+    projectTasksAssigned?: ProjectTaskUpdateManyWithoutAssigneeNestedInput
+    projectTasksCreated?: ProjectTaskUpdateManyWithoutCreatedByNestedInput
+    ticketAccess?: TicketAccessUserUpdateManyWithoutUserNestedInput
+    projectAccess?: ProjectAccessUserUpdateManyWithoutUserNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
+    notifPreferences?: UserNotifPreferencesUpdateOneWithoutUserNestedInput
+    emailCampaignsCreated?: EmailCampaignUpdateManyWithoutCreatedByNestedInput
+    assistantsCreated?: AssistantUpdateManyWithoutCreatedByNestedInput
+    assistantCalendars?: AssistantUpdateManyWithoutCalendarUserNestedInput
+    quickReplies?: QuickReplyUpdateManyWithoutUserNestedInput
+    timePunches?: TimePunchUpdateManyWithoutUserNestedInput
+    workScheduleDays?: WorkScheduleDayUpdateManyWithoutUserNestedInput
+    timeOffEntries?: TimeOffEntryUpdateManyWithoutUserNestedInput
+    timeOffsCreated?: TimeOffEntryUpdateManyWithoutCreatedByNestedInput
+    punchAdjustRequests?: PunchAdjustRequestUpdateManyWithoutUserNestedInput
+    punchAdjustsReviewed?: PunchAdjustRequestUpdateManyWithoutReviewedByNestedInput
+    timesheetSignatures?: TimesheetSignatureUpdateManyWithoutUserNestedInput
+    ownedInstances?: WhatsappInstanceUpdateManyWithoutOwnerNestedInput
+    uploadedFiles?: StorageObjectUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUpdateManyWithoutUserNestedInput
+    assistantNotes?: AssistantNoteUpdateManyWithoutUserNestedInput
+    assistantTurns?: AssistantTurnUpdateManyWithoutUserNestedInput
+    assistantPending?: AssistantPendingActionUpdateManyWithoutUserNestedInput
+    assistantRules?: AssistantRuleUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutProjectsLedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
+    linkedSuperAdminId?: NullableStringFieldUpdateOperationsInput | string | null
+    rankingCategory?: EnumRankingCategoryFieldUpdateOperationsInput | $Enums.RankingCategory
+    lastBadgeSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assistantGroupJid?: NullableStringFieldUpdateOperationsInput | string | null
+    assistantInstanceId?: NullableStringFieldUpdateOperationsInput | string | null
+    mcpTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
+    caldavPasswordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    caldavProps?: NullableJsonNullValueInput | InputJsonValue
+    mcpTokenCreatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    mcpTokenLastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ticketsCreated?: TicketUncheckedUpdateManyWithoutCreatedByNestedInput
+    ticketsAssigned?: TicketUncheckedUpdateManyWithoutAssigneeNestedInput
+    companyContact?: CompanyContactUncheckedUpdateOneWithoutUserNestedInput
+    setores?: SetorUserUncheckedUpdateManyWithoutUserNestedInput
+    conversationsAssigned?: ConversationUncheckedUpdateManyWithoutAssigneeNestedInput
+    googleConnections?: UserGoogleConnectionUncheckedUpdateManyWithoutUserNestedInput
+    vaultChallenges?: VaultEmailChallengeUncheckedUpdateManyWithoutUserNestedInput
+    vaultTrustedSessions?: VaultTrustedSessionUncheckedUpdateManyWithoutUserNestedInput
+    userScores?: UserScoreUncheckedUpdateManyWithoutUserNestedInput
+    userBadges?: UserBadgeUncheckedUpdateManyWithoutUserNestedInput
+    scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
+    bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
+    projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
+    messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
+    tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    tasksCreated?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    projectTasksAssigned?: ProjectTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    projectTasksCreated?: ProjectTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    ticketAccess?: TicketAccessUserUncheckedUpdateManyWithoutUserNestedInput
+    projectAccess?: ProjectAccessUserUncheckedUpdateManyWithoutUserNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+    notifPreferences?: UserNotifPreferencesUncheckedUpdateOneWithoutUserNestedInput
+    emailCampaignsCreated?: EmailCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
+    assistantsCreated?: AssistantUncheckedUpdateManyWithoutCreatedByNestedInput
+    assistantCalendars?: AssistantUncheckedUpdateManyWithoutCalendarUserNestedInput
+    quickReplies?: QuickReplyUncheckedUpdateManyWithoutUserNestedInput
+    timePunches?: TimePunchUncheckedUpdateManyWithoutUserNestedInput
+    workScheduleDays?: WorkScheduleDayUncheckedUpdateManyWithoutUserNestedInput
+    timeOffEntries?: TimeOffEntryUncheckedUpdateManyWithoutUserNestedInput
+    timeOffsCreated?: TimeOffEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+    punchAdjustRequests?: PunchAdjustRequestUncheckedUpdateManyWithoutUserNestedInput
+    punchAdjustsReviewed?: PunchAdjustRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    timesheetSignatures?: TimesheetSignatureUncheckedUpdateManyWithoutUserNestedInput
+    ownedInstances?: WhatsappInstanceUncheckedUpdateManyWithoutOwnerNestedInput
+    uploadedFiles?: StorageObjectUncheckedUpdateManyWithoutUploadedByNestedInput
+    mcpAccessKeys?: McpAccessKeyUncheckedUpdateManyWithoutUserNestedInput
+    assistantNotes?: AssistantNoteUncheckedUpdateManyWithoutUserNestedInput
+    assistantTurns?: AssistantTurnUncheckedUpdateManyWithoutUserNestedInput
+    assistantPending?: AssistantPendingActionUncheckedUpdateManyWithoutUserNestedInput
+    assistantRules?: AssistantRuleUncheckedUpdateManyWithoutUserNestedInput
+  }
+
   export type ProjectMemberUpsertWithWhereUniqueWithoutProjectInput = {
     where: ProjectMemberWhereUniqueInput
     update: XOR<ProjectMemberUpdateWithoutProjectInput, ProjectMemberUncheckedUpdateWithoutProjectInput>
@@ -294092,6 +294706,7 @@ export namespace Prisma {
     setor: SetorCreateNestedOneWithoutClickupListsInput
     clientCompany?: CompanyCreateNestedOneWithoutSetorClickupListsAsClientInput
     service?: ServiceCreateNestedOneWithoutProjectsInput
+    leadUser?: UserCreateNestedOneWithoutProjectsLedInput
     members?: ProjectMemberCreateNestedManyWithoutProjectInput
     taskStates?: ProjectTaskStateCreateNestedManyWithoutProjectInput
     activities?: ProjectActivityCreateNestedManyWithoutProjectInput
@@ -294117,6 +294732,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -294224,6 +294840,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -294290,6 +294907,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -294361,6 +294979,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -294427,6 +295046,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -294679,6 +295299,7 @@ export namespace Prisma {
     setor?: SetorUpdateOneRequiredWithoutClickupListsNestedInput
     clientCompany?: CompanyUpdateOneWithoutSetorClickupListsAsClientNestedInput
     service?: ServiceUpdateOneWithoutProjectsNestedInput
+    leadUser?: UserUpdateOneWithoutProjectsLedNestedInput
     members?: ProjectMemberUpdateManyWithoutProjectNestedInput
     taskStates?: ProjectTaskStateUpdateManyWithoutProjectNestedInput
     activities?: ProjectActivityUpdateManyWithoutProjectNestedInput
@@ -294704,6 +295325,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number
@@ -294823,6 +295445,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -294889,6 +295512,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -294966,6 +295590,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -295032,6 +295657,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -295402,6 +296028,7 @@ export namespace Prisma {
     setor: SetorCreateNestedOneWithoutClickupListsInput
     clientCompany?: CompanyCreateNestedOneWithoutSetorClickupListsAsClientInput
     service?: ServiceCreateNestedOneWithoutProjectsInput
+    leadUser?: UserCreateNestedOneWithoutProjectsLedInput
     members?: ProjectMemberCreateNestedManyWithoutProjectInput
     taskStates?: ProjectTaskStateCreateNestedManyWithoutProjectInput
     activities?: ProjectActivityCreateNestedManyWithoutProjectInput
@@ -295427,6 +296054,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -295778,6 +296406,7 @@ export namespace Prisma {
     setor?: SetorUpdateOneRequiredWithoutClickupListsNestedInput
     clientCompany?: CompanyUpdateOneWithoutSetorClickupListsAsClientNestedInput
     service?: ServiceUpdateOneWithoutProjectsNestedInput
+    leadUser?: UserUpdateOneWithoutProjectsLedNestedInput
     members?: ProjectMemberUpdateManyWithoutProjectNestedInput
     taskStates?: ProjectTaskStateUpdateManyWithoutProjectNestedInput
     activities?: ProjectActivityUpdateManyWithoutProjectNestedInput
@@ -295803,6 +296432,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number
@@ -296091,6 +296721,7 @@ export namespace Prisma {
     setor: SetorCreateNestedOneWithoutClickupListsInput
     clientCompany?: CompanyCreateNestedOneWithoutSetorClickupListsAsClientInput
     service?: ServiceCreateNestedOneWithoutProjectsInput
+    leadUser?: UserCreateNestedOneWithoutProjectsLedInput
     members?: ProjectMemberCreateNestedManyWithoutProjectInput
     taskStates?: ProjectTaskStateCreateNestedManyWithoutProjectInput
     activities?: ProjectActivityCreateNestedManyWithoutProjectInput
@@ -296116,6 +296747,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -296306,6 +296938,7 @@ export namespace Prisma {
     setor?: SetorUpdateOneRequiredWithoutClickupListsNestedInput
     clientCompany?: CompanyUpdateOneWithoutSetorClickupListsAsClientNestedInput
     service?: ServiceUpdateOneWithoutProjectsNestedInput
+    leadUser?: UserUpdateOneWithoutProjectsLedNestedInput
     members?: ProjectMemberUpdateManyWithoutProjectNestedInput
     taskStates?: ProjectTaskStateUpdateManyWithoutProjectNestedInput
     activities?: ProjectActivityUpdateManyWithoutProjectNestedInput
@@ -296331,6 +296964,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number
@@ -296477,6 +297111,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -296543,6 +297178,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -296712,6 +297348,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -296778,6 +297415,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -296836,6 +297474,7 @@ export namespace Prisma {
     setor: SetorCreateNestedOneWithoutClickupListsInput
     clientCompany?: CompanyCreateNestedOneWithoutSetorClickupListsAsClientInput
     service?: ServiceCreateNestedOneWithoutProjectsInput
+    leadUser?: UserCreateNestedOneWithoutProjectsLedInput
     members?: ProjectMemberCreateNestedManyWithoutProjectInput
     taskStates?: ProjectTaskStateCreateNestedManyWithoutProjectInput
     activities?: ProjectActivityCreateNestedManyWithoutProjectInput
@@ -296861,6 +297500,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -296931,6 +297571,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -296997,6 +297638,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -297071,6 +297713,7 @@ export namespace Prisma {
     setor?: SetorUpdateOneRequiredWithoutClickupListsNestedInput
     clientCompany?: CompanyUpdateOneWithoutSetorClickupListsAsClientNestedInput
     service?: ServiceUpdateOneWithoutProjectsNestedInput
+    leadUser?: UserUpdateOneWithoutProjectsLedNestedInput
     members?: ProjectMemberUpdateManyWithoutProjectNestedInput
     taskStates?: ProjectTaskStateUpdateManyWithoutProjectNestedInput
     activities?: ProjectActivityUpdateManyWithoutProjectNestedInput
@@ -297096,6 +297739,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number
@@ -297172,6 +297816,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -297238,6 +297883,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -297296,6 +297942,7 @@ export namespace Prisma {
     setor: SetorCreateNestedOneWithoutClickupListsInput
     clientCompany?: CompanyCreateNestedOneWithoutSetorClickupListsAsClientInput
     service?: ServiceCreateNestedOneWithoutProjectsInput
+    leadUser?: UserCreateNestedOneWithoutProjectsLedInput
     members?: ProjectMemberCreateNestedManyWithoutProjectInput
     activities?: ProjectActivityCreateNestedManyWithoutProjectInput
     tickets?: TicketCreateNestedManyWithoutProjetoInput
@@ -297321,6 +297968,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -297394,6 +298042,7 @@ export namespace Prisma {
     setor?: SetorUpdateOneRequiredWithoutClickupListsNestedInput
     clientCompany?: CompanyUpdateOneWithoutSetorClickupListsAsClientNestedInput
     service?: ServiceUpdateOneWithoutProjectsNestedInput
+    leadUser?: UserUpdateOneWithoutProjectsLedNestedInput
     members?: ProjectMemberUpdateManyWithoutProjectNestedInput
     activities?: ProjectActivityUpdateManyWithoutProjectNestedInput
     tickets?: TicketUpdateManyWithoutProjetoNestedInput
@@ -297419,6 +298068,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number
@@ -297476,6 +298126,7 @@ export namespace Prisma {
     setor: SetorCreateNestedOneWithoutClickupListsInput
     clientCompany?: CompanyCreateNestedOneWithoutSetorClickupListsAsClientInput
     service?: ServiceCreateNestedOneWithoutProjectsInput
+    leadUser?: UserCreateNestedOneWithoutProjectsLedInput
     members?: ProjectMemberCreateNestedManyWithoutProjectInput
     taskStates?: ProjectTaskStateCreateNestedManyWithoutProjectInput
     tickets?: TicketCreateNestedManyWithoutProjetoInput
@@ -297501,6 +298152,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -297574,6 +298226,7 @@ export namespace Prisma {
     setor?: SetorUpdateOneRequiredWithoutClickupListsNestedInput
     clientCompany?: CompanyUpdateOneWithoutSetorClickupListsAsClientNestedInput
     service?: ServiceUpdateOneWithoutProjectsNestedInput
+    leadUser?: UserUpdateOneWithoutProjectsLedNestedInput
     members?: ProjectMemberUpdateManyWithoutProjectNestedInput
     taskStates?: ProjectTaskStateUpdateManyWithoutProjectNestedInput
     tickets?: TicketUpdateManyWithoutProjetoNestedInput
@@ -297599,6 +298252,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number
@@ -297656,6 +298310,7 @@ export namespace Prisma {
     setor: SetorCreateNestedOneWithoutClickupListsInput
     clientCompany?: CompanyCreateNestedOneWithoutSetorClickupListsAsClientInput
     service?: ServiceCreateNestedOneWithoutProjectsInput
+    leadUser?: UserCreateNestedOneWithoutProjectsLedInput
     taskStates?: ProjectTaskStateCreateNestedManyWithoutProjectInput
     activities?: ProjectActivityCreateNestedManyWithoutProjectInput
     tickets?: TicketCreateNestedManyWithoutProjetoInput
@@ -297681,6 +298336,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -297750,6 +298406,7 @@ export namespace Prisma {
     userBadges?: UserBadgeCreateNestedManyWithoutUserInput
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -297816,6 +298473,7 @@ export namespace Prisma {
     userBadges?: UserBadgeUncheckedCreateNestedManyWithoutUserInput
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -297891,6 +298549,7 @@ export namespace Prisma {
     setor?: SetorUpdateOneRequiredWithoutClickupListsNestedInput
     clientCompany?: CompanyUpdateOneWithoutSetorClickupListsAsClientNestedInput
     service?: ServiceUpdateOneWithoutProjectsNestedInput
+    leadUser?: UserUpdateOneWithoutProjectsLedNestedInput
     taskStates?: ProjectTaskStateUpdateManyWithoutProjectNestedInput
     activities?: ProjectActivityUpdateManyWithoutProjectNestedInput
     tickets?: TicketUpdateManyWithoutProjetoNestedInput
@@ -297916,6 +298575,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number
@@ -297991,6 +298651,7 @@ export namespace Prisma {
     userBadges?: UserBadgeUpdateManyWithoutUserNestedInput
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -298057,6 +298718,7 @@ export namespace Prisma {
     userBadges?: UserBadgeUncheckedUpdateManyWithoutUserNestedInput
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -298116,6 +298778,7 @@ export namespace Prisma {
     setor: SetorCreateNestedOneWithoutClickupListsInput
     clientCompany?: CompanyCreateNestedOneWithoutSetorClickupListsAsClientInput
     service?: ServiceCreateNestedOneWithoutProjectsInput
+    leadUser?: UserCreateNestedOneWithoutProjectsLedInput
     members?: ProjectMemberCreateNestedManyWithoutProjectInput
     taskStates?: ProjectTaskStateCreateNestedManyWithoutProjectInput
     activities?: ProjectActivityCreateNestedManyWithoutProjectInput
@@ -298141,6 +298804,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -298325,6 +298989,7 @@ export namespace Prisma {
     setor?: SetorUpdateOneRequiredWithoutClickupListsNestedInput
     clientCompany?: CompanyUpdateOneWithoutSetorClickupListsAsClientNestedInput
     service?: ServiceUpdateOneWithoutProjectsNestedInput
+    leadUser?: UserUpdateOneWithoutProjectsLedNestedInput
     members?: ProjectMemberUpdateManyWithoutProjectNestedInput
     taskStates?: ProjectTaskStateUpdateManyWithoutProjectNestedInput
     activities?: ProjectActivityUpdateManyWithoutProjectNestedInput
@@ -298350,6 +299015,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number
@@ -298604,6 +299270,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -298670,6 +299337,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -298831,6 +299499,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -298897,6 +299566,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -323470,6 +324140,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
     tasksCreated?: TaskCreateNestedManyWithoutCreatedByInput
@@ -323536,6 +324207,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     tasksCreated?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
@@ -323960,6 +324632,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
     tasksCreated?: TaskUpdateManyWithoutCreatedByNestedInput
@@ -324026,6 +324699,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     tasksCreated?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -324445,6 +325119,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -324511,6 +325186,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -324904,6 +325580,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -324970,6 +325647,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -325353,6 +326031,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -325419,6 +326098,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -325812,6 +326492,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -325878,6 +326559,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -326261,6 +326943,7 @@ export namespace Prisma {
     userBadges?: UserBadgeCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -326327,6 +327010,7 @@ export namespace Prisma {
     userBadges?: UserBadgeUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -326720,6 +327404,7 @@ export namespace Prisma {
     userBadges?: UserBadgeUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -326786,6 +327471,7 @@ export namespace Prisma {
     userBadges?: UserBadgeUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -327798,6 +328484,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -327864,6 +328551,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -327946,6 +328634,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -328012,6 +328701,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -328078,6 +328768,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -328144,6 +328835,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -328226,6 +328918,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -328292,6 +328985,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -330030,6 +330724,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -330096,6 +330791,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -330718,6 +331414,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -330784,6 +331481,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -339263,6 +339961,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -339329,6 +340028,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -339560,6 +340260,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -339626,6 +340327,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -340025,6 +340727,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -340091,6 +340794,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -340306,6 +341010,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -340372,6 +341077,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -342737,6 +343443,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     setor: SetorCreateNestedOneWithoutClickupListsInput
     clientCompany?: CompanyCreateNestedOneWithoutSetorClickupListsAsClientInput
+    leadUser?: UserCreateNestedOneWithoutProjectsLedInput
     members?: ProjectMemberCreateNestedManyWithoutProjectInput
     taskStates?: ProjectTaskStateCreateNestedManyWithoutProjectInput
     activities?: ProjectActivityCreateNestedManyWithoutProjectInput
@@ -342762,6 +343469,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -343630,6 +344338,7 @@ export namespace Prisma {
     setor: SetorCreateNestedOneWithoutClickupListsInput
     clientCompany?: CompanyCreateNestedOneWithoutSetorClickupListsAsClientInput
     service?: ServiceCreateNestedOneWithoutProjectsInput
+    leadUser?: UserCreateNestedOneWithoutProjectsLedInput
     members?: ProjectMemberCreateNestedManyWithoutProjectInput
     taskStates?: ProjectTaskStateCreateNestedManyWithoutProjectInput
     activities?: ProjectActivityCreateNestedManyWithoutProjectInput
@@ -343655,6 +344364,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -344270,6 +344980,7 @@ export namespace Prisma {
     setor?: SetorUpdateOneRequiredWithoutClickupListsNestedInput
     clientCompany?: CompanyUpdateOneWithoutSetorClickupListsAsClientNestedInput
     service?: ServiceUpdateOneWithoutProjectsNestedInput
+    leadUser?: UserUpdateOneWithoutProjectsLedNestedInput
     members?: ProjectMemberUpdateManyWithoutProjectNestedInput
     taskStates?: ProjectTaskStateUpdateManyWithoutProjectNestedInput
     activities?: ProjectActivityUpdateManyWithoutProjectNestedInput
@@ -344295,6 +345006,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number
@@ -346846,6 +347558,7 @@ export namespace Prisma {
     setor: SetorCreateNestedOneWithoutClickupListsInput
     clientCompany?: CompanyCreateNestedOneWithoutSetorClickupListsAsClientInput
     service?: ServiceCreateNestedOneWithoutProjectsInput
+    leadUser?: UserCreateNestedOneWithoutProjectsLedInput
     members?: ProjectMemberCreateNestedManyWithoutProjectInput
     taskStates?: ProjectTaskStateCreateNestedManyWithoutProjectInput
     activities?: ProjectActivityCreateNestedManyWithoutProjectInput
@@ -346871,6 +347584,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -347816,6 +348530,7 @@ export namespace Prisma {
     setor?: SetorUpdateOneRequiredWithoutClickupListsNestedInput
     clientCompany?: CompanyUpdateOneWithoutSetorClickupListsAsClientNestedInput
     service?: ServiceUpdateOneWithoutProjectsNestedInput
+    leadUser?: UserUpdateOneWithoutProjectsLedNestedInput
     members?: ProjectMemberUpdateManyWithoutProjectNestedInput
     taskStates?: ProjectTaskStateUpdateManyWithoutProjectNestedInput
     activities?: ProjectActivityUpdateManyWithoutProjectNestedInput
@@ -347841,6 +348556,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number
@@ -349010,6 +349726,7 @@ export namespace Prisma {
     userBadges?: UserBadgeCreateNestedManyWithoutUserInput
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -349076,6 +349793,7 @@ export namespace Prisma {
     userBadges?: UserBadgeUncheckedCreateNestedManyWithoutUserInput
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -349653,6 +350371,7 @@ export namespace Prisma {
     userBadges?: UserBadgeUpdateManyWithoutUserNestedInput
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -349719,6 +350438,7 @@ export namespace Prisma {
     userBadges?: UserBadgeUncheckedUpdateManyWithoutUserNestedInput
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -352248,6 +352968,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -352314,6 +353035,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -352713,6 +353435,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -352779,6 +353502,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -353156,6 +353880,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -353222,6 +353947,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -353621,6 +354347,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -353687,6 +354414,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -354064,6 +354792,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -354130,6 +354859,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -354201,6 +354931,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -354267,6 +354998,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -354666,6 +355398,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -354732,6 +355465,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -354809,6 +355543,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -354875,6 +355610,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -355252,6 +355988,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -355318,6 +356055,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -355389,6 +356127,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -355455,6 +356194,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -355854,6 +356594,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -355920,6 +356661,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -355997,6 +356739,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -356063,6 +356806,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -356440,6 +357184,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -356506,6 +357251,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -356905,6 +357651,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -356971,6 +357718,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -357647,6 +358395,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -357713,6 +358462,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -358441,6 +359191,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -358507,6 +359258,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -360546,6 +361298,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -360612,6 +361365,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -360694,6 +361448,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -360760,6 +361515,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -360874,6 +361630,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventCreateNestedManyWithoutUserInput
     bonuses?: BonusCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionCreateNestedManyWithoutUserInput
     messagesSent?: MessageCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssigneeInput
@@ -360940,6 +361697,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedCreateNestedManyWithoutUserInput
     bonuses?: BonusUncheckedCreateNestedManyWithoutUserInput
     projectMemberships?: ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+    projectsLed?: SetorClickupListUncheckedCreateNestedManyWithoutLeadUserInput
     rewardRedemptions?: RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
     messagesSent?: MessageUncheckedCreateNestedManyWithoutSentByInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
@@ -361022,6 +361780,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -361088,6 +361847,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -365450,6 +366210,37 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type SetorClickupListCreateManyLeadUserInput = {
+    id?: string
+    setorId: string
+    clickupListId?: string | null
+    name: string
+    description?: string | null
+    type?: string | null
+    clientCompanyId?: string | null
+    serviceId?: string | null
+    status?: $Enums.ProjectStatus
+    startDate?: Date | string | null
+    dueDate?: Date | string | null
+    deliveredAt?: Date | string | null
+    visibility?: string
+    publicToken?: string | null
+    taskCount?: number
+    taskCompleted?: number
+    taskOverdue?: number
+    taskNoDueDate?: number
+    taskNoAssignee?: number
+    lastSyncedAt?: Date | string | null
+    clientExpectedAt?: Date | string | null
+    clientLastContactAt?: Date | string | null
+    approvalGroupJid?: string | null
+    approvalGroupName?: string | null
+    approvalReminderDays?: number
+    approvalMaxReminders?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type RewardRedemptionCreateManyUserInput = {
     id?: string
     companyId: string
@@ -366551,6 +367342,121 @@ export namespace Prisma {
     projectId?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SetorClickupListUpdateWithoutLeadUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clickupListId?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    visibility?: StringFieldUpdateOperationsInput | string
+    publicToken?: NullableStringFieldUpdateOperationsInput | string | null
+    taskCount?: IntFieldUpdateOperationsInput | number
+    taskCompleted?: IntFieldUpdateOperationsInput | number
+    taskOverdue?: IntFieldUpdateOperationsInput | number
+    taskNoDueDate?: IntFieldUpdateOperationsInput | number
+    taskNoAssignee?: IntFieldUpdateOperationsInput | number
+    lastSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientExpectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientLastContactAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    approvalGroupJid?: NullableStringFieldUpdateOperationsInput | string | null
+    approvalGroupName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvalReminderDays?: IntFieldUpdateOperationsInput | number
+    approvalMaxReminders?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    setor?: SetorUpdateOneRequiredWithoutClickupListsNestedInput
+    clientCompany?: CompanyUpdateOneWithoutSetorClickupListsAsClientNestedInput
+    service?: ServiceUpdateOneWithoutProjectsNestedInput
+    members?: ProjectMemberUpdateManyWithoutProjectNestedInput
+    taskStates?: ProjectTaskStateUpdateManyWithoutProjectNestedInput
+    activities?: ProjectActivityUpdateManyWithoutProjectNestedInput
+    tickets?: TicketUpdateManyWithoutProjetoNestedInput
+    internalTasks?: ProjectTaskUpdateManyWithoutProjectNestedInput
+    accessUsers?: ProjectAccessUserUpdateManyWithoutProjectNestedInput
+    taskEvents?: ProjectTaskEventUpdateManyWithoutProjectNestedInput
+    materials?: ProjectMaterialUpdateManyWithoutProjectNestedInput
+    serviceSteps?: ProjectServiceUpdateManyWithoutProjectNestedInput
+    sales?: SaleUpdateManyWithoutProjectNestedInput
+    contracts?: ClientServiceUpdateManyWithoutProjectNestedInput
+  }
+
+  export type SetorClickupListUncheckedUpdateWithoutLeadUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    setorId?: StringFieldUpdateOperationsInput | string
+    clickupListId?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    clientCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    visibility?: StringFieldUpdateOperationsInput | string
+    publicToken?: NullableStringFieldUpdateOperationsInput | string | null
+    taskCount?: IntFieldUpdateOperationsInput | number
+    taskCompleted?: IntFieldUpdateOperationsInput | number
+    taskOverdue?: IntFieldUpdateOperationsInput | number
+    taskNoDueDate?: IntFieldUpdateOperationsInput | number
+    taskNoAssignee?: IntFieldUpdateOperationsInput | number
+    lastSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientExpectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientLastContactAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    approvalGroupJid?: NullableStringFieldUpdateOperationsInput | string | null
+    approvalGroupName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvalReminderDays?: IntFieldUpdateOperationsInput | number
+    approvalMaxReminders?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    members?: ProjectMemberUncheckedUpdateManyWithoutProjectNestedInput
+    taskStates?: ProjectTaskStateUncheckedUpdateManyWithoutProjectNestedInput
+    activities?: ProjectActivityUncheckedUpdateManyWithoutProjectNestedInput
+    tickets?: TicketUncheckedUpdateManyWithoutProjetoNestedInput
+    internalTasks?: ProjectTaskUncheckedUpdateManyWithoutProjectNestedInput
+    accessUsers?: ProjectAccessUserUncheckedUpdateManyWithoutProjectNestedInput
+    taskEvents?: ProjectTaskEventUncheckedUpdateManyWithoutProjectNestedInput
+    materials?: ProjectMaterialUncheckedUpdateManyWithoutProjectNestedInput
+    serviceSteps?: ProjectServiceUncheckedUpdateManyWithoutProjectNestedInput
+    sales?: SaleUncheckedUpdateManyWithoutProjectNestedInput
+    contracts?: ClientServiceUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
+  export type SetorClickupListUncheckedUpdateManyWithoutLeadUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    setorId?: StringFieldUpdateOperationsInput | string
+    clickupListId?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    clientCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    visibility?: StringFieldUpdateOperationsInput | string
+    publicToken?: NullableStringFieldUpdateOperationsInput | string | null
+    taskCount?: IntFieldUpdateOperationsInput | number
+    taskCompleted?: IntFieldUpdateOperationsInput | number
+    taskOverdue?: IntFieldUpdateOperationsInput | number
+    taskNoDueDate?: IntFieldUpdateOperationsInput | number
+    taskNoAssignee?: IntFieldUpdateOperationsInput | number
+    lastSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientExpectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientLastContactAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    approvalGroupJid?: NullableStringFieldUpdateOperationsInput | string | null
+    approvalGroupName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvalReminderDays?: IntFieldUpdateOperationsInput | number
+    approvalMaxReminders?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RewardRedemptionUpdateWithoutUserInput = {
@@ -368330,6 +369236,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -370353,6 +371260,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUpdateManyWithoutUserNestedInput
     bonuses?: BonusUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssigneeNestedInput
@@ -370419,6 +371327,7 @@ export namespace Prisma {
     scoreEvents?: ScoreEventUncheckedUpdateManyWithoutUserNestedInput
     bonuses?: BonusUncheckedUpdateManyWithoutUserNestedInput
     projectMemberships?: ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+    projectsLed?: SetorClickupListUncheckedUpdateManyWithoutLeadUserNestedInput
     rewardRedemptions?: RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
     messagesSent?: MessageUncheckedUpdateManyWithoutSentByNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
@@ -370625,6 +371534,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     setor?: SetorUpdateOneRequiredWithoutClickupListsNestedInput
     service?: ServiceUpdateOneWithoutProjectsNestedInput
+    leadUser?: UserUpdateOneWithoutProjectsLedNestedInput
     members?: ProjectMemberUpdateManyWithoutProjectNestedInput
     taskStates?: ProjectTaskStateUpdateManyWithoutProjectNestedInput
     activities?: ProjectActivityUpdateManyWithoutProjectNestedInput
@@ -370650,6 +371560,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number
@@ -370691,6 +371602,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number
@@ -378336,6 +379248,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -378657,6 +379570,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientCompany?: CompanyUpdateOneWithoutSetorClickupListsAsClientNestedInput
     service?: ServiceUpdateOneWithoutProjectsNestedInput
+    leadUser?: UserUpdateOneWithoutProjectsLedNestedInput
     members?: ProjectMemberUpdateManyWithoutProjectNestedInput
     taskStates?: ProjectTaskStateUpdateManyWithoutProjectNestedInput
     activities?: ProjectActivityUpdateManyWithoutProjectNestedInput
@@ -378682,6 +379596,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number
@@ -378723,6 +379638,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number
@@ -382321,6 +383237,7 @@ export namespace Prisma {
     startDate?: Date | string | null
     dueDate?: Date | string | null
     deliveredAt?: Date | string | null
+    leadUserId?: string | null
     visibility?: string
     publicToken?: string | null
     taskCount?: number
@@ -382467,6 +383384,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     setor?: SetorUpdateOneRequiredWithoutClickupListsNestedInput
     clientCompany?: CompanyUpdateOneWithoutSetorClickupListsAsClientNestedInput
+    leadUser?: UserUpdateOneWithoutProjectsLedNestedInput
     members?: ProjectMemberUpdateManyWithoutProjectNestedInput
     taskStates?: ProjectTaskStateUpdateManyWithoutProjectNestedInput
     activities?: ProjectActivityUpdateManyWithoutProjectNestedInput
@@ -382492,6 +383410,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number
@@ -382533,6 +383452,7 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    leadUserId?: NullableStringFieldUpdateOperationsInput | string | null
     visibility?: StringFieldUpdateOperationsInput | string
     publicToken?: NullableStringFieldUpdateOperationsInput | string | null
     taskCount?: IntFieldUpdateOperationsInput | number

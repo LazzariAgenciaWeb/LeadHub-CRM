@@ -60,6 +60,7 @@ model User {
   scoreEvents           ScoreEvent[]
   bonuses               Bonus[]
   projectMemberships    ProjectMember[]
+  projectsLed           SetorClickupList[]     @relation("ProjectLead")
   rankingCategory       RankingCategory        @default(PRODUCAO)
   // Timestamp da última vez que o user "viu" os badges — pra toast de novidades
   lastBadgeSeenAt       DateTime?
@@ -1792,6 +1793,11 @@ model SetorClickupList {
   dueDate     DateTime?
   deliveredAt DateTime?
 
+  // Responsável: UMA pessoa que puxa e coordena o projeto. Os demais podem ter
+  // tarefas ou estar na equipe (members). Vazio = ver src/lib/project-lead-shared.ts.
+  leadUserId String?
+  leadUser   User?   @relation("ProjectLead", fields: [leadUserId], references: [id], onDelete: SetNull)
+
   // Visibilidade: "OPEN" (toda a empresa vê) | "RESTRICTED" (só setor do projeto
   // + membros + pessoas extras em accessUsers). ADMIN/SUPER_ADMIN sempre veem.
   visibility String @default("OPEN")
@@ -1839,6 +1845,7 @@ model SetorClickupList {
   @@index([clientCompanyId])
   @@index([status])
   @@index([dueDate])
+  @@index([leadUserId])
 }
 
 // Tarefa NATIVA do LeadHub dentro de um projeto — não vive no ClickUp.
@@ -4598,7 +4605,7 @@ model AiUsageLog {
   @@index([assistantId])
 }
 
-// ─── Catálogo de Serviços ─────────────────────────────────────────────────────
+// ─── Catálogo de Serviços ───────────��─────────────────────────────────────────
 // Serviço = CONHECIMENTO que os agentes consultam (não é um agente). O agente de
 // Vendas/Pré-atendente usa o catálogo pra reconhecer o que o contato quer e fazer
 // as perguntas de qualificação certas. priceRange é de USO INTERNO — NÃO é

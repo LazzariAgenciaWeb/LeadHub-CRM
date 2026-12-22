@@ -792,6 +792,7 @@ exports.Prisma.SetorClickupListScalarFieldEnum = {
   startDate: 'startDate',
   dueDate: 'dueDate',
   deliveredAt: 'deliveredAt',
+  leadUserId: 'leadUserId',
   visibility: 'visibility',
   publicToken: 'publicToken',
   taskCount: 'taskCount',

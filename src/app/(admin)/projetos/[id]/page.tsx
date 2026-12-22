@@ -27,6 +27,7 @@ export default async function ProjectDetailPage({
       setor:         { select: { id: true, name: true, companyId: true } },
       clientCompany: { select: { id: true, name: true } },
       members:       { include: { user: { select: { id: true, name: true, email: true } } } },
+      leadUser:      { select: { id: true, name: true } },
       accessUsers:   { select: { userId: true } },
     },
   });

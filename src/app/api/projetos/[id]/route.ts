@@ -6,6 +6,7 @@ import { awardProjectDelivery, syncProjectStatus } from "@/lib/project-vigencia"
 import { assertModule } from "@/lib/billing";
 import { getViewer, canSeeProject } from "@/lib/visibility";
 import { normalizeSegment } from "@/lib/project-segments";
+import { isValidLead } from "@/lib/project-lead";
 
 // GET /api/projetos/[id]
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -48,7 +49,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
 }
 
 // PATCH /api/projetos/[id]
-// Body: { name?, description?, type?, status?, startDate?, dueDate?, clientCompanyId?, memberIds? }
+// Body: { name?, description?, type?, status?, startDate?, dueDate?, clientCompanyId?, memberIds?, leadUserId? }
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getEffectiveSession();
   if (!session) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
@@ -84,7 +85,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   }
 
   const body = await req.json();
-  const { name, description, type, status, startDate, dueDate, clientCompanyId, serviceId, memberIds, clickupListId, visibility, accessUserIds, setorId, approvalGroupJid, approvalGroupName, approvalReminderDays, approvalMaxReminders } = body;
+  const { name, description, type, status, startDate, dueDate, clientCompanyId, serviceId, memberIds, leadUserId, clickupListId, visibility, accessUserIds, setorId, approvalGroupJid, approvalGroupName, approvalReminderDays, approvalMaxReminders } = body;
 
   // Detecta transição pra ENTREGUE — gera pontos pros membros
   const movingToDelivered = status === "ProjectStatus" || status === "ENTREGUE";
@@ -98,6 +99,12 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   if (status      !== undefined) data.status = status as ProjectStatus;
   if (startDate   !== undefined) data.startDate = startDate ? new Date(startDate) : null;
   if (dueDate     !== undefined) data.dueDate = dueDate ? new Date(dueDate) : null;
+  if (leadUserId !== undefined) {
+    if (leadUserId && !(await isValidLead(String(leadUserId), existing.setor.companyId))) {
+      return NextResponse.json({ error: "Responsável inválido" }, { status: 400 });
+    }
+    data.leadUserId = leadUserId ? String(leadUserId) : null;
+  }
   if (clientCompanyId !== undefined) data.clientCompanyId = clientCompanyId ?? null;
   if (serviceId !== undefined) data.serviceId = serviceId || null;
   if (visibility !== undefined) data.visibility = visibility === "RESTRICTED" ? "RESTRICTED" : "OPEN";
@@ -171,6 +178,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       select: { userId: true },
     });
     const permitidos = new Set(doNovoSetor.map((su) => su.userId));
+    if (project.leadUserId) permitidos.add(project.leadUserId); // o responsável segue com o projeto
     const atuais = await prisma.projectMember.findMany({
       where:  { projectId: id },
       select: { userId: true },
@@ -190,6 +198,15 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
         skipDuplicates: true,
       });
     }
+  }
+
+  // O responsável sempre faz parte da equipe (acesso a projeto restrito e pontos).
+  if (project.leadUserId && (leadUserId !== undefined || Array.isArray(memberIds))) {
+    await prisma.projectMember.upsert({
+      where:  { projectId_userId: { projectId: id, userId: project.leadUserId } },
+      create: { projectId: id, userId: project.leadUserId },
+      update: {},
+    });
   }
 
   // Pessoas extras autorizadas (visibilidade restrita). Substitui o conjunto;

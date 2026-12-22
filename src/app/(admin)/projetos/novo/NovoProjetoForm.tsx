@@ -21,6 +21,7 @@ export default function NovoProjetoForm({
     startDate:       "",
   });
   const [memberIds, setMemberIds] = useState<string[]>([]);
+  const [leadUserId, setLeadUserId] = useState("");
   const [useClickup, setUseClickup] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError]   = useState<string | null>(null);
@@ -50,6 +51,7 @@ export default function NovoProjetoForm({
           dueDate:         form.dueDate || null,
           startDate:       form.startDate || null,
           memberIds,
+          leadUserId: leadUserId || null,
         }),
       });
       if (!res.ok) {
@@ -68,7 +70,7 @@ export default function NovoProjetoForm({
   function set<K extends keyof typeof form>(key: K, value: (typeof form)[K]) {
     setForm((p) => ({ ...p, [key]: value }));
     // Quando muda setor, limpa membros (eles podem não pertencer ao novo setor)
-    if (key === "setorId") setMemberIds([]);
+    if (key === "setorId") { setMemberIds([]); setLeadUserId(""); }
   }
 
   return (
@@ -152,9 +154,17 @@ export default function NovoProjetoForm({
         </Select>
       </div>
 
-      {/* Responsáveis (multi-select) */}
       <div>
-        <Label>Responsáveis ({memberIds.length} selecionado{memberIds.length !== 1 ? "s" : ""})</Label>
+        <Label>Responsável (quem puxa e coordena)</Label>
+        <Select value={leadUserId} onChange={setLeadUserId}>
+          <option value="">— definir depois —</option>
+          {availableUsers.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
+        </Select>
+      </div>
+
+      {/* Equipe (multi-select) */}
+      <div>
+        <Label>Equipe ({memberIds.length} selecionado{memberIds.length !== 1 ? "s" : ""})</Label>
         {availableUsers.length === 0 ? (
           <p className="text-slate-600 text-xs italic">Nenhum usuário cadastrado neste setor.</p>
         ) : (
