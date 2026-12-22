@@ -141,6 +141,46 @@ function ContractChips({ p, max = 3 }: { p: PV; max?: number }) {
   );
 }
 
+// Quem cuida do projeto. Não existe "responsável" único: é a Equipe marcada no
+// projeto (bolinha cheia) + quem só tem tarefa aberta nele (tracejada). São as
+// mesmas pessoas que o filtro "Meus" considera.
+type Pessoa = { id: string; name: string; equipe: boolean };
+function pessoasDe(p: PV): Pessoa[] {
+  const map = new Map<string, Pessoa>();
+  p.memberIds.forEach((id, i) => map.set(id, { id, name: p.members[i] ?? "?", equipe: true }));
+  for (const t of p.tasks) {
+    if (!t.done && t.assigneeId && !map.has(t.assigneeId)) map.set(t.assigneeId, { id: t.assigneeId, name: t.assignee ?? "?", equipe: false });
+  }
+  return [...map.values()];
+}
+
+const AVATAR = [
+  "bg-indigo-500 text-white", "bg-emerald-600 text-white", "bg-amber-500 text-slate-950", "bg-rose-500 text-white",
+  "bg-sky-500 text-slate-950", "bg-fuchsia-600 text-white", "bg-teal-500 text-slate-950", "bg-orange-500 text-slate-950",
+];
+// Cor fixa por pessoa (sai do id), igual em todas as visões.
+const avatarCls = (id: string) => AVATAR[[...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 0) % AVATAR.length];
+
+function Pessoas({ p, max = 3 }: { p: PV; max?: number }) {
+  const list = pessoasDe(p);
+  if (!list.length) return <span className="text-[11px] text-slate-600" title="Ninguém na equipe nem com tarefa aberta">—</span>;
+  const rest = list.slice(max);
+  return (
+    <span className="inline-flex items-center gap-1">
+      {list.slice(0, max).map((x) => {
+        const label = `${x.name} · ${x.equipe ? "equipe do projeto" : "tem tarefa aberta (não está na equipe)"}`;
+        return (
+          <span key={x.id} title={label} aria-label={label} role="img"
+            className={`w-6 h-6 shrink-0 rounded-full text-[9px] font-bold flex items-center justify-center ${x.equipe ? avatarCls(x.id) : "border border-dashed border-slate-500 text-slate-300"}`}>
+            {initials(x.name)}
+          </span>
+        );
+      })}
+      {rest.length > 0 && <span className="text-[10px] text-slate-500" title={rest.map((x) => x.name).join(", ")}>+{rest.length}</span>}
+    </span>
+  );
+}
+
 function VigChip({ status }: { status: string }) {
   const v = vigOf(status);
   if (v === "ATIVO") return null;
@@ -296,11 +336,11 @@ export default function ProjetosViews({
             </div>
             {([
               { k: "todos", label: "Todos" },
-              { k: "meus", label: "Meus", n: counts.meus },
+              { k: "meus", label: "Meus", n: counts.meus, tip: "Projetos em que você está na equipe ou tem tarefa aberta" },
               { k: "atraso", label: "Com atraso", n: counts.atraso },
               { k: "aguardando", label: "Aguardando cliente", n: counts.aguardando },
-            ] as { k: Quick; label: string; n?: number }[]).map((b) => (
-              <button key={b.k} type="button" onClick={() => setQuick(b.k)}
+            ] as { k: Quick; label: string; n?: number; tip?: string }[]).map((b) => (
+              <button key={b.k} type="button" title={b.tip} onClick={() => setQuick(b.k)}
                 className={`px-2.5 py-1 rounded-full text-xs border ${quick === b.k ? "border-indigo-500 text-indigo-200 bg-indigo-500/15" : "border-[#1e2d45] text-slate-400 hover:text-white"}`}>
                 {b.label}{b.n !== undefined && <span className="ml-1 opacity-70">{b.n}</span>}
               </button>
@@ -366,7 +406,8 @@ function KanbanView({ rows, today }: { rows: Row[]; today: number }) {
                     className={`block rounded-lg border border-[#1e2d45] border-l-4 ${seg.bar} bg-[#0a0f1a] hover:bg-[#0d1424] p-3`}>
                     <div className="flex items-center gap-1.5 mb-1">
                       {v !== "ENCERRADO" && <span className={`w-2 h-2 rounded-full ${HEALTH[s.health].dot}`} title={HEALTH[s.health].label} />}
-                      <span className="text-sm text-white font-medium truncate">{p.name}</span>
+                      <span className="text-sm text-white font-medium truncate flex-1">{p.name}</span>
+                      <Pessoas p={p} max={2} />
                     </div>
                     <div className="text-[11px] text-slate-500 truncate">{p.client?.name ?? "Sem cliente"} · {seg.label}</div>
                     <div className="mt-1.5"><ContractChips p={p} max={2} /></div>
@@ -441,11 +482,7 @@ function CardsView({ rows, today }: { rows: Row[]; today: number }) {
             </div>
             <div className="mt-2 flex items-center gap-1.5 flex-wrap">
               <Badges s={s} />
-              <span className="ml-auto flex -space-x-1.5">
-                {p.members.slice(0, 4).map((m) => (
-                  <span key={m} title={m} className="w-6 h-6 rounded-full bg-indigo-500/20 border border-[#0a0f1a] text-[9px] font-bold text-indigo-200 flex items-center justify-center">{initials(m)}</span>
-                ))}
-              </span>
+              <span className="ml-auto"><Pessoas p={p} /></span>
             </div>
           </Link>
         );
@@ -596,14 +633,15 @@ function ListaView({ rows, today }: { rows: Row[]; today: number }) {
                 {isOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
               </button>
               <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${HEALTH[s.health].dot}`} title={HEALTH[s.health].label} />
-              <button type="button" onClick={() => toggle(p.id)} className="flex-1 min-w-0 text-left">
-                <div className="text-sm text-white font-medium truncate">{p.name}</div>
+              <Link href={`/projetos/${p.id}`} className="group/nome flex-1 min-w-0" title="Abrir projeto">
+                <div className="text-sm text-white font-medium truncate group-hover/nome:text-indigo-200 group-hover/nome:underline underline-offset-2">{p.name}</div>
                 <div className="text-[11px] text-slate-500 truncate">{p.client?.name ?? "Sem cliente"} · {p.setor.name}</div>
-              </button>
+              </Link>
+              <span className="sm:w-20 shrink-0"><Pessoas p={p} max={2} /></span>
               <span className="hidden lg:flex items-center gap-1 shrink-0 max-w-[16rem]"><VigChip status={p.status} /><ContractChips p={p} max={2} /></span>
               <span className={`hidden md:inline px-1.5 py-0.5 rounded border text-[10px] font-semibold shrink-0 ${seg.cls}`}>{seg.label}</span>
               <div className="hidden md:block w-36 shrink-0"><Progress s={s} /></div>
-              <span className={`hidden sm:block w-32 shrink-0 text-xs text-right ${due.cls}`}>{due.text}</span>
+              <span className={`hidden sm:block w-28 shrink-0 text-xs text-right ${due.cls}`}>{due.text}</span>
               <div className="hidden lg:flex items-center gap-1 w-44 shrink-0 justify-end"><Badges s={s} /></div>
               <span className="hidden xl:block w-16 shrink-0 text-[11px] text-slate-600 text-right">{agoLabel(p.lastActivity)}</span>
               <Link href={`/projetos/${p.id}`} className="text-[11px] text-indigo-300 hover:text-indigo-200 shrink-0">Abrir →</Link>
@@ -677,15 +715,19 @@ function MapaView({ rows, today }: { rows: Row[]; today: number }) {
               key={p.id}
               open={pOpen}
               node={
-                <button type="button" onClick={() => flip(setOpenP, p.id)}
-                  className={`shrink-0 w-64 text-left rounded-xl border border-[#1e2d45] border-l-4 ${seg.bar} bg-[#0f1623] hover:border-indigo-500/50 px-3 py-2`}>
+                <div className={`shrink-0 w-64 rounded-xl border border-[#1e2d45] border-l-4 ${seg.bar} bg-[#0f1623] hover:border-indigo-500/50 px-3 py-2`}>
                   <div className="flex items-center gap-1.5">
-                    <span className={`w-2 h-2 rounded-full ${HEALTH[s.health].dot}`} />
-                    <span className="text-sm text-white font-semibold truncate flex-1">{p.name}</span>
-                    {steps.length > 0 && (pOpen ? <ChevronDown className="w-3.5 h-3.5 text-slate-500" /> : <ChevronRight className="w-3.5 h-3.5 text-slate-500" />)}
+                    <span className={`w-2 h-2 rounded-full shrink-0 ${HEALTH[s.health].dot}`} />
+                    <Link href={`/projetos/${p.id}`} title={`Abrir ${p.name}`}
+                      className="text-sm text-white font-semibold truncate flex-1 min-w-0 hover:text-indigo-200 hover:underline underline-offset-2">{p.name}</Link>
+                    <Pessoas p={p} max={2} />
                   </div>
-                  <div className="text-[11px] text-slate-500 truncate">{p.client?.name ?? "Sem cliente"} · {s.done}/{s.total}</div>
-                </button>
+                  <button type="button" onClick={() => flip(setOpenP, p.id)} disabled={steps.length === 0} aria-expanded={pOpen}
+                    className="mt-0.5 w-full flex items-center gap-1.5 text-left text-[11px] text-slate-500 enabled:hover:text-slate-300">
+                    <span className="truncate flex-1">{p.client?.name ?? "Sem cliente"} · {s.done}/{s.total}</span>
+                    {steps.length > 0 && <>{pOpen ? "recolher" : "etapas"}{pOpen ? <ChevronDown className="w-3.5 h-3.5 shrink-0" /> : <ChevronRight className="w-3.5 h-3.5 shrink-0" />}</>}
+                  </button>
+                </div>
               }
               kids={steps.map((st) => {
                 const sOpen = openS.has(st.id);
