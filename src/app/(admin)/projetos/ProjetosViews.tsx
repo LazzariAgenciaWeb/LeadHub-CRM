@@ -452,7 +452,7 @@ function CardsView({ rows, today }: { rows: Row[]; today: number }) {
             </div>
             <div className="mt-2 flex items-center gap-1.5 flex-wrap">
               <Badges s={s} />
-              <span className="ml-auto"><LeadAvatar lead={p.lead} showName /></span>
+              <span className="ml-auto"><LeadAvatar lead={p.lead} /></span>
             </div>
           </Link>
         );
@@ -604,13 +604,16 @@ function ListaView({ rows, today, users }: { rows: Row[]; today: number; users: 
                 {isOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
               </button>
               <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${HEALTH[s.health].dot}`} title={HEALTH[s.health].label} />
-              <Link href={`/projetos/${p.id}`} className="group/nome flex-1 min-w-0" title="Abrir projeto">
-                <div className="text-sm text-white font-medium truncate group-hover/nome:text-indigo-200 group-hover/nome:underline underline-offset-2">{p.name}</div>
-                <div className="text-[11px] text-slate-500 truncate">{p.client?.name ?? "Sem cliente"} · {p.setor.name}</div>
-              </Link>
-              <span className="w-24 sm:w-28 shrink-0"><LeadPicker projectId={p.id} lead={p.lead} users={users} /></span>
-              <span className="hidden min-[1400px]:flex items-center gap-1 shrink-0 max-w-[14rem]"><VigChip status={p.status} /><ContractChips p={p} max={2} /></span>
-              <span className={`hidden md:inline px-1.5 py-0.5 rounded border text-[10px] font-semibold shrink-0 ${seg.cls}`}>{seg.label}</span>
+              {/* Contrato divide o espaço do nome: só ocupa quando existe, e as colunas seguintes ficam alinhadas. */}
+              <div className="flex-1 min-w-0 flex items-center gap-3">
+                <Link href={`/projetos/${p.id}`} className="group/nome flex-1 min-w-0" title="Abrir projeto">
+                  <div className="text-sm text-white font-medium truncate group-hover/nome:text-indigo-200 group-hover/nome:underline underline-offset-2">{p.name}</div>
+                  <div className="text-[11px] text-slate-500 truncate">{p.client?.name ?? "Sem cliente"} · {p.setor.name}</div>
+                </Link>
+                <span className="hidden min-[1400px]:flex items-center gap-1 shrink-0 max-w-[14rem]"><VigChip status={p.status} /><ContractChips p={p} max={2} /></span>
+              </div>
+              <span className="w-8 shrink-0 flex justify-center"><LeadPicker projectId={p.id} lead={p.lead} users={users} compact /></span>
+              <span className="hidden md:flex w-24 shrink-0 justify-center"><span className={`px-1.5 py-0.5 rounded border text-[10px] font-semibold truncate ${seg.cls}`} title={seg.label}>{seg.label}</span></span>
               <div className="hidden lg:block w-32 shrink-0"><Progress s={s} /></div>
               <span className={`hidden sm:block w-28 shrink-0 text-xs text-right ${due.cls}`}>{due.text}</span>
               <div className="hidden xl:flex items-center gap-1 w-44 shrink-0 justify-end"><Badges s={s} /></div>
