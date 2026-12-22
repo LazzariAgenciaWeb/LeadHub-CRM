@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { dispatchDueReminders, sendDailySummaries, sendEveningDigests } from "@/lib/personal-assistant/reminders";
 import { expireStaleHotTasks } from "@/lib/leads/expire-hot-tasks";
+import { runContextQueue } from "@/lib/personal-assistant/context";
 
 /**
  * GET/POST /api/cron/assistente
  *
  * Assistente pessoal:
  *   - (sempre) dispara lembretes vencidos (AssistantNote) → WhatsApp + push
+ *   - (sem mode) pesquisa de contexto dos itens recém-anotados ("O que encontrei")
  *   - (?mode=daily) resumo do dia por usuário, 1x/dia a partir das 8h (fuso do
  *     sistema); idempotente via Setting `assistant_daily_sent:<userId>`.
  *   - (?mode=daily) a partir das 17h, os avisos de rotina que sobraram na fila.
@@ -29,7 +31,9 @@ async function handle(req: NextRequest) {
     const daily = mode === "daily" ? await sendDailySummaries(force) : null;
     const evening = mode === "daily" ? await sendEveningDigests() : null;
     const hotTasks = mode === "daily" ? await expireStaleHotTasks() : null;
-    return NextResponse.json({ ok: true, reminders, daily, evening, hotTasks });
+    // Só na chamada de 60s: a de 5 min rodaria em paralelo com ela.
+    const context = mode ? null : await runContextQueue().catch((e) => { console.error("[cron/assistente] contexto:", e); return null; });
+    return NextResponse.json({ ok: true, reminders, daily, evening, hotTasks, context });
   } catch (e: any) {
     console.error("[cron/assistente]", e);
     return NextResponse.json({ ok: false, error: e?.message }, { status: 500 });

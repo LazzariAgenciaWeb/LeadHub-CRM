@@ -22,6 +22,10 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   if (typeof body?.important === "boolean") data.important = body.important;
   if (typeof body?.urgent === "boolean") data.urgent = body.urgent;
   if (typeof body?.inMatrix === "boolean") data.inMatrix = body.inMatrix;
+  // Quadrante mexido pelo usuário: a sugestão da pesquisa de contexto não sobrescreve mais.
+  if (typeof body?.important === "boolean" || typeof body?.urgent === "boolean" || typeof body?.inMatrix === "boolean") data.matrixByUser = true;
+  // Desfaz o vínculo com tarefa de projeto (o item deixa de se concluir junto com ela).
+  if (body?.unlinkTasks === true) data.projectTaskIds = [];
   if (typeof body?.archived === "boolean") data.archivedAt = body.archived ? new Date() : null;
   if (typeof body?.kind === "string" && ["IDEA", "NOTE", "REMINDER", "TASK"].includes(body.kind)) data.kind = body.kind;
   if (body?.tags !== undefined) data.tags = parseTags(body.tags);

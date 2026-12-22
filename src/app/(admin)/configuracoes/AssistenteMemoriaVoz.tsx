@@ -225,15 +225,16 @@ export function VoiceCard({ whatsappLinked }: { whatsappLinked: boolean }) {
   );
 }
 
-type ProactivePrefs = { suggestions: boolean; learn: boolean };
+type ProactivePrefs = { suggestions: boolean; learn: boolean; context?: boolean };
 
 export function ProactiveCard() {
   const [prefs, setPrefs] = useState<ProactivePrefs | null>(null);
+  const [canContext, setCanContext] = useState(false);
   const [saved, setSaved] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch("/api/assistente/proativo").then(async (r) => { if (r.ok) setPrefs((await r.json()).prefs); }).catch(() => {});
+    fetch("/api/assistente/proativo").then(async (r) => { if (r.ok) { const j = await r.json(); setPrefs(j.prefs); setCanContext(!!j.canContext); } }).catch(() => {});
   }, []);
 
   async function update(patch: Partial<ProactivePrefs>) {
@@ -273,6 +274,15 @@ export function ProactiveCard() {
                 <span className="text-slate-500">Uma vez por semana ele relê o que você pediu a ele e, se notar um hábito ou preferência que se repete, pergunta se pode guardar na memória.</span>
               </span>
             </label>
+            {canContext && (
+              <label className="flex items-start gap-2 text-xs text-slate-300 cursor-pointer">
+                <input type="checkbox" checked={!!prefs.context} onChange={(e) => update({ context: e.target.checked })} className="mt-0.5 accent-indigo-500" />
+                <span>
+                  <span className="text-white font-semibold block">Pesquisar o contexto do que eu anoto <span className="text-[10px] font-normal px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 align-middle">em teste</span></span>
+                  <span className="text-slate-500">Quando você anota algo no bloquinho, ele procura sozinho o que o GoHub já sabe (tarefas, grupos, emails, cobranças) e deixa dentro do item, em &ldquo;O que encontrei&rdquo;. Só lê: não envia mensagem, não mexe em financeiro e não manda notificação. Vale para o que for anotado a partir de agora.</span>
+                </span>
+              </label>
+            )}
             {saved && <div className="text-[11px] text-emerald-400">salvo</div>}
           </>
         )}

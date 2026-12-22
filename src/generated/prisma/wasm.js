@@ -174,6 +174,12 @@ exports.Prisma.AssistantNoteScalarFieldEnum = {
   delegatedTicketId: 'delegatedTicketId',
   delegatedToName: 'delegatedToName',
   delegatedAt: 'delegatedAt',
+  ctxStatus: 'ctxStatus',
+  ctxSeal: 'ctxSeal',
+  ctxBlock: 'ctxBlock',
+  ctxText: 'ctxText',
+  ctxAt: 'ctxAt',
+  matrixByUser: 'matrixByUser',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

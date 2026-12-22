@@ -39,8 +39,14 @@ export async function GET(req: NextRequest) {
   const tIds = rows.map((r) => r.delegatedTicketId).filter((x): x is string => !!x);
   const tickets = tIds.length ? await prisma.ticket.findMany({ where: { id: { in: tIds } }, select: { id: true, status: true } }) : [];
   const tStatus = new Map(tickets.map((t) => [t.id, t.status]));
+  // "O que encontrei": estado da proposta guardada (aprovada, dispensada…).
+  const sIds = rows.map((r) => (r.ctxBlock as { proposta?: { suggestionId?: string | null } | null } | null)?.proposta?.suggestionId).filter((x): x is string => !!x);
+  const sRows = sIds.length ? await prisma.assistantSuggestion.findMany({ where: { id: { in: sIds }, userId: auth.userId }, select: { id: true, status: true, result: true } }) : [];
+  const sMap = new Map(sRows.map((s) => [s.id, { status: s.status, result: s.result }]));
   return NextResponse.json(rows.map((r) => ({
     ...r,
+    ctxText: undefined, // interno: só serve pra saber se a edição mudou o assunto
+    ctxProposal: sMap.get((r.ctxBlock as { proposta?: { suggestionId?: string | null } | null } | null)?.proposta?.suggestionId ?? "") ?? null,
     projectTasks: r.projectTaskIds.map((id) => info.get(id)).filter(Boolean),
     delegated: r.delegatedTicketId ? { ticketId: r.delegatedTicketId, link: `/chamados/${r.delegatedTicketId}`, to: r.delegatedToName, at: r.delegatedAt, status: tStatus.get(r.delegatedTicketId) ?? null }
       // Tarefa de projeto reatribuída (sem chamado): acompanha pela própria tarefa.

@@ -7,6 +7,7 @@ import { capFila, FILA_MAX } from "@/lib/assistant-tools/fila-cap";
 import { LinkedText, LinkActions, extractLinks } from "@/components/LinkedText";
 import type { LucideIcon } from "lucide-react";
 import SuggestionsCard from "./SuggestionsCard";
+import NoteContext, { ContextSeal, isResearching, type CtxBlock } from "./NoteContext";
 import { AlarmClock, Archive, ArchiveRestore, Banknote, Bot, CalendarDays, Check, CircleCheck, CircleDashed, CircleX, Ellipsis, ExternalLink, Filter, Flame, Forward, Hourglass, Lightbulb, MessageSquare, Mic, NotebookPen, Pencil, Plug, Plus, RefreshCw, Repeat, RotateCcw, Send, Smartphone, Square, SquareCheck, StickyNote, Trash2, TriangleAlert, Volume2, VolumeX, Wallet, X } from "lucide-react";
 
 /* ── tipos espelhando as APIs ─────────────────────────────────────────────── */
@@ -54,7 +55,7 @@ function dragNote(e: React.DragEvent, id: string) { e.dataTransfer.setData(DND_N
 function dragProjTask(e: React.DragEvent, id: string) { e.dataTransfer.setData(DND_PROJTASK, id); e.dataTransfer.effectAllowed = "move"; }
 function plusDays(d: number, hour = 9): string { const x = new Date(); x.setDate(x.getDate() + d); x.setHours(hour, 0, 0, 0); return x.toISOString(); }
 interface NoteEvent { id: string; type: "CREATED" | "EDITED" | "DONE" | "REOPENED" | string; detail: string | null; source: string; createdAt: string }
-interface Note { id: string; kind: string; title: string; body: string | null; dueAt: string | null; done: boolean; doneAt?: string | null; doneNote?: string | null; createdAt: string; tags: string[]; events?: NoteEvent[]; important?: boolean; urgent?: boolean; inMatrix?: boolean; archivedAt?: string | null; source?: string; projectTasks?: ProjectTaskRef[]; delegated?: Delegation | null }
+interface Note { id: string; kind: string; title: string; body: string | null; dueAt: string | null; done: boolean; doneAt?: string | null; doneNote?: string | null; createdAt: string; tags: string[]; events?: NoteEvent[]; important?: boolean; urgent?: boolean; inMatrix?: boolean; archivedAt?: string | null; source?: string; projectTasks?: ProjectTaskRef[]; delegated?: Delegation | null; ctxStatus?: string | null; ctxSeal?: string | null; ctxBlock?: CtxBlock | null; ctxAt?: string | null; matrixByUser?: boolean; ctxProposal?: { status: string; result: string | null } | null }
 /** Item delegado: chamado interno do responsável; fica em Delegar até o chamado fechar. */
 interface Delegation { ticketId: string | null; link: string; to: string | null; at: string | null; status: string | null; task?: boolean }
 const TICKET_STATUS: Record<string, string> = { OPEN: "aberto", IN_PROGRESS: "em andamento", RESOLVED: "resolvido", CLOSED: "fechado", TASK: "tarefa do projeto" };
@@ -207,6 +208,16 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
     const r = await fetch(`/api/assistente/notas?${qs}`); if (r.ok) setNotes(await r.json());
   }, [showDone, showArchived]);
   useEffect(() => { loadNotes(); }, [loadNotes]);
+  // Pesquisa de contexto ("O que encontrei"): ligada em Meu Perfil → Sugestões e rotinas.
+  const [contextOn, setContextOn] = useState(false);
+  useEffect(() => { fetch("/api/assistente/proativo").then((r) => (r.ok ? r.json() : null)).then((j) => setContextOn(!!j?.prefs?.context)).catch(() => {}); }, []);
+  // Enquanto algum item estiver sendo pesquisado, recarrega sozinho até o resultado chegar.
+  const anyResearching = notes.some((n) => isResearching(n, contextOn));
+  useEffect(() => {
+    if (!anyResearching) return;
+    const t = setInterval(() => { void loadNotes(); }, 20_000);
+    return () => clearInterval(t);
+  }, [anyResearching, loadNotes]);
   useEffect(() => { fetch("/api/assistente/usuarios").then(async (r) => { if (r.ok) setUsers(await r.json()); }).catch(() => {}); }, []);
 
   /** Ações rápidas de um item (lista, entrada, fila e triagem). */
@@ -578,6 +589,8 @@ export default function AssistantHome({ userName, whatsappLinked, aiConfigured, 
                     onDelete={() => { if (confirm("Excluir este item?")) deleteNote(n); }}
                     onSave={(patch) => saveNote(n.id, patch)}
                     onQuick={(op) => quick(n.id, op)}
+                    contextOn={contextOn}
+                    onChanged={() => { void loadNotes(); }}
                   /></div>
                 ))}
               </div>
@@ -1024,7 +1037,8 @@ function AfterDrop({ note, q, users, onQuick, onClose }: { note?: Note; q: Quadr
 /** Item do bloquinho: fechado mostra resumo; aberto mostra tudo e permite editar. */
 type QuickOp = "done" | "reopen" | "tomorrow" | "week" | "nodate" | "archive" | "unarchive" | "delete" | { set: Partial<{ important: boolean; urgent: boolean; inMatrix: boolean }> } | { delegate: string };
 
-function NoteItem({ note, users, open, onToggleOpen, onToggleDone, onDelete, onSave, onQuick }: {
+function NoteItem({ note, users, open, onToggleOpen, onToggleDone, onDelete, onSave, onQuick, contextOn, onChanged }: {
+  contextOn: boolean; onChanged: () => void;
   note: Note; users: CompanyUser[]; open: boolean; onToggleOpen: () => void; onToggleDone: (doneNote?: string) => void; onDelete: () => void;
   onSave: (patch: Partial<Pick<Note, "title" | "body" | "dueAt" | "kind" | "tags">>) => Promise<boolean>;
   onQuick: (op: QuickOp) => void;
@@ -1063,6 +1077,7 @@ function NoteItem({ note, users, open, onToggleOpen, onToggleDone, onDelete, onS
         {/* Links de referência (site, post do Instagram…): copiar e abrir sem entrar no item.
             Aberto, os do corpo já aparecem no texto; fechado, mostra os do título e do corpo. */}
         {extractLinks(open ? note.title : `${note.title}\n${note.body ?? ""}`).slice(0, 2).map((h) => <span key={h} className="mt-0.5"><LinkActions href={h} /></span>)}
+        {!open && <ContextSeal note={note} contextOn={contextOn} />}
         {!open && <DelegatedChip d={note.delegated} compact />}
         {!open && <OpenTaskButton tasks={note.projectTasks} compact />}
         {!note.done && !note.archivedAt && (
@@ -1115,6 +1130,7 @@ function NoteItem({ note, users, open, onToggleOpen, onToggleDone, onDelete, onS
             </div>
           ) : null}
           {note.body && <LinkedText text={note.body} className="text-xs text-slate-300 whitespace-pre-wrap break-words bg-[#0f1623] border border-[#1e2d45] rounded-lg px-3 py-2" linkClass="text-indigo-300 hover:text-indigo-200" />}
+          <NoteContext note={note} contextOn={contextOn} onChanged={onChanged} onApplyMatrix={(m) => onQuick({ set: { ...m, inMatrix: true } })} />
           {note.done && note.doneNote && (
             <div className="text-xs text-emerald-200 whitespace-pre-wrap break-words bg-emerald-500/10 border border-emerald-500/25 rounded-lg px-3 py-2">
               <span className="text-[10px] uppercase tracking-wide text-emerald-400/80 block mb-0.5">O que foi feito</span><LinkedText text={note.doneNote} linkClass="text-emerald-100" />

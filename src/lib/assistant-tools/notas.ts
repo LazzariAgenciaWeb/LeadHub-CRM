@@ -127,10 +127,24 @@ export const acrescentarAoItem: ToolDef<{ id: string; texto: string; tags?: stri
   },
 };
 
+/**
+ * "O que encontrei" (pesquisa de contexto, context.ts) resumido numa linha, pras
+ * rotinas do Claude lerem. O bloco inteiro vai em `data` (ctxBlock).
+ */
+function ctxLine(r: { ctxStatus: string | null; ctxSeal: string | null; ctxBlock: unknown }): string {
+  if (r.ctxStatus === "RUNNING") return " · contexto: pesquisando";
+  if (r.ctxStatus !== "DONE" || !r.ctxBlock || typeof r.ctxBlock !== "object") return "";
+  const b = r.ctxBlock as { situacao?: { texto: string; fonte: string; data?: string | null }[]; opcoes?: { rotulo: string }[]; proximoPasso?: string | null };
+  if (r.ctxSeal === "OPTIONS") return ` · contexto [ambíguo — opções: ${(b.opcoes ?? []).map((o) => o.rotulo).join(" | ").slice(0, 200)}]`;
+  if (r.ctxSeal === "EMPTY") return " · contexto [nada encontrado]";
+  const facts = (b.situacao ?? []).map((f) => `${f.texto} (${f.fonte}${f.data ? `, ${f.data}` : ""})`).join("; ").slice(0, 400);
+  return ` · contexto [com contexto: ${facts}${b.proximoPasso ? ` → próximo passo: ${b.proximoPasso.slice(0, 160)}` : ""}]`;
+}
+
 export const listarAnotacoes: ToolDef<{ kind?: Kind; incluirConcluidas?: boolean; incluirArquivadas?: boolean; query?: string; tag?: string; quadrante?: Quadrant; origem?: "meu" | "rotinas"; atrasadas?: boolean }> = {
   name: "listar_anotacoes",
   description:
-    "Lista o bloquinho do usuário (pendentes, não arquivados). Filtros: kind, trecho de texto, etiqueta, quadrante da matriz de Eisenhower (fazer/agendar/delegar/eliminar), origem ('meu' = anotado pelo usuário no app/WhatsApp; 'rotinas' = veio de rotinas/Claude/webhook), atrasadas (prazo vencido). Retorna id de cada item.",
+    "Lista o bloquinho do usuário (pendentes, não arquivados). Filtros: kind, trecho de texto, etiqueta, quadrante da matriz de Eisenhower (fazer/agendar/delegar/eliminar), origem ('meu' = anotado pelo usuário no app/WhatsApp; 'rotinas' = veio de rotinas/Claude/webhook), atrasadas (prazo vencido). Retorna id de cada item. Quando o assistente já pesquisou o assunto do item, a linha traz 'contexto [...]' (situação com fonte e data, próximo passo, ou as opções quando ficou ambíguo) e `data` traz o bloco completo em ctxBlock, com ctxSeal: CONTEXT | OPTIONS | EMPTY.",
   input_schema: {
     type: "object",
     properties: {
@@ -160,11 +174,11 @@ export const listarAnotacoes: ToolDef<{ kind?: Kind; incluirConcluidas?: boolean
       },
       orderBy: [{ done: "asc" }, { dueAt: { sort: "asc", nulls: "last" } }, { createdAt: "desc" }],
       take: 60,
-      select: { id: true, kind: true, title: true, body: true, dueAt: true, done: true, createdAt: true, tags: true, doneNote: true, important: true, urgent: true, source: true, projectTaskIds: true },
+      select: { id: true, kind: true, title: true, body: true, dueAt: true, done: true, createdAt: true, tags: true, doneNote: true, important: true, urgent: true, source: true, projectTaskIds: true, ctxStatus: true, ctxSeal: true, ctxBlock: true, ctxAt: true },
     });
     if (rows.length === 0) return ok("Nada encontrado no bloquinho.", { data: [] });
     const lines = rows.map((r) =>
-      `- ${QUAD_ICON[quadrantOf(r.important, r.urgent)]} ${KIND_LABEL[r.kind as Kind] ?? r.kind} ${r.done ? "✅ " : ""}"${r.title}"${r.dueAt ? ` · ${fmtDateTime(r.dueAt)}${r.dueAt < ctx.now && !r.done ? " ⚠️" : ""}` : ""}${r.body ? ` — ${r.body.slice(0, 60)}` : ""}${r.tags.length ? ` [${r.tags.join(", ")}]` : ""}${r.source === "MCP" || r.source === "WEBHOOK" ? " (rotina)" : ""}${r.done && r.doneNote ? ` (feito: ${r.doneNote.slice(0, 60)})` : ""}${r.projectTaskIds.length ? ` · acompanha ${r.projectTaskIds.length} tarefa(s) de projeto` : ""} · id=${r.id}`
+      `- ${QUAD_ICON[quadrantOf(r.important, r.urgent)]} ${KIND_LABEL[r.kind as Kind] ?? r.kind} ${r.done ? "✅ " : ""}"${r.title}"${r.dueAt ? ` · ${fmtDateTime(r.dueAt)}${r.dueAt < ctx.now && !r.done ? " ⚠️" : ""}` : ""}${r.body ? ` — ${r.body.slice(0, 60)}` : ""}${r.tags.length ? ` [${r.tags.join(", ")}]` : ""}${r.source === "MCP" || r.source === "WEBHOOK" ? " (rotina)" : ""}${r.done && r.doneNote ? ` (feito: ${r.doneNote.slice(0, 60)})` : ""}${r.projectTaskIds.length ? ` · acompanha ${r.projectTaskIds.length} tarefa(s) de projeto` : ""}${ctxLine(r)} · id=${r.id}`
     );
     return ok(`${rows.length} item(ns) (🔥 fazer · 📅 agendar · 👉 delegar · 🗑️ eliminar):\n${lines.join("\n")}`, { data: rows });
   },

@@ -20350,6 +20350,11 @@ export namespace Prisma {
     delegatedTicketId: string | null
     delegatedToName: string | null
     delegatedAt: Date | null
+    ctxStatus: string | null
+    ctxSeal: string | null
+    ctxText: string | null
+    ctxAt: Date | null
+    matrixByUser: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -20378,6 +20383,11 @@ export namespace Prisma {
     delegatedTicketId: string | null
     delegatedToName: string | null
     delegatedAt: Date | null
+    ctxStatus: string | null
+    ctxSeal: string | null
+    ctxText: string | null
+    ctxAt: Date | null
+    matrixByUser: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -20408,6 +20418,12 @@ export namespace Prisma {
     delegatedTicketId: number
     delegatedToName: number
     delegatedAt: number
+    ctxStatus: number
+    ctxSeal: number
+    ctxBlock: number
+    ctxText: number
+    ctxAt: number
+    matrixByUser: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -20438,6 +20454,11 @@ export namespace Prisma {
     delegatedTicketId?: true
     delegatedToName?: true
     delegatedAt?: true
+    ctxStatus?: true
+    ctxSeal?: true
+    ctxText?: true
+    ctxAt?: true
+    matrixByUser?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -20466,6 +20487,11 @@ export namespace Prisma {
     delegatedTicketId?: true
     delegatedToName?: true
     delegatedAt?: true
+    ctxStatus?: true
+    ctxSeal?: true
+    ctxText?: true
+    ctxAt?: true
+    matrixByUser?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -20496,6 +20522,12 @@ export namespace Prisma {
     delegatedTicketId?: true
     delegatedToName?: true
     delegatedAt?: true
+    ctxStatus?: true
+    ctxSeal?: true
+    ctxBlock?: true
+    ctxText?: true
+    ctxAt?: true
+    matrixByUser?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -20599,6 +20631,12 @@ export namespace Prisma {
     delegatedTicketId: string | null
     delegatedToName: string | null
     delegatedAt: Date | null
+    ctxStatus: string | null
+    ctxSeal: string | null
+    ctxBlock: JsonValue | null
+    ctxText: string | null
+    ctxAt: Date | null
+    matrixByUser: boolean
     createdAt: Date
     updatedAt: Date
     _count: AssistantNoteCountAggregateOutputType | null
@@ -20646,6 +20684,12 @@ export namespace Prisma {
     delegatedTicketId?: boolean
     delegatedToName?: boolean
     delegatedAt?: boolean
+    ctxStatus?: boolean
+    ctxSeal?: boolean
+    ctxBlock?: boolean
+    ctxText?: boolean
+    ctxAt?: boolean
+    matrixByUser?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -20679,6 +20723,12 @@ export namespace Prisma {
     delegatedTicketId?: boolean
     delegatedToName?: boolean
     delegatedAt?: boolean
+    ctxStatus?: boolean
+    ctxSeal?: boolean
+    ctxBlock?: boolean
+    ctxText?: boolean
+    ctxAt?: boolean
+    matrixByUser?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -20710,6 +20760,12 @@ export namespace Prisma {
     delegatedTicketId?: boolean
     delegatedToName?: boolean
     delegatedAt?: boolean
+    ctxStatus?: boolean
+    ctxSeal?: boolean
+    ctxBlock?: boolean
+    ctxText?: boolean
+    ctxAt?: boolean
+    matrixByUser?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -20755,6 +20811,12 @@ export namespace Prisma {
       delegatedTicketId: string | null
       delegatedToName: string | null
       delegatedAt: Date | null
+      ctxStatus: string | null
+      ctxSeal: string | null
+      ctxBlock: Prisma.JsonValue | null
+      ctxText: string | null
+      ctxAt: Date | null
+      matrixByUser: boolean
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["assistantNote"]>
@@ -21177,6 +21239,12 @@ export namespace Prisma {
     readonly delegatedTicketId: FieldRef<"AssistantNote", 'String'>
     readonly delegatedToName: FieldRef<"AssistantNote", 'String'>
     readonly delegatedAt: FieldRef<"AssistantNote", 'DateTime'>
+    readonly ctxStatus: FieldRef<"AssistantNote", 'String'>
+    readonly ctxSeal: FieldRef<"AssistantNote", 'String'>
+    readonly ctxBlock: FieldRef<"AssistantNote", 'Json'>
+    readonly ctxText: FieldRef<"AssistantNote", 'String'>
+    readonly ctxAt: FieldRef<"AssistantNote", 'DateTime'>
+    readonly matrixByUser: FieldRef<"AssistantNote", 'Boolean'>
     readonly createdAt: FieldRef<"AssistantNote", 'DateTime'>
     readonly updatedAt: FieldRef<"AssistantNote", 'DateTime'>
   }
@@ -189014,6 +189082,12 @@ export namespace Prisma {
     delegatedTicketId: 'delegatedTicketId',
     delegatedToName: 'delegatedToName',
     delegatedAt: 'delegatedAt',
+    ctxStatus: 'ctxStatus',
+    ctxSeal: 'ctxSeal',
+    ctxBlock: 'ctxBlock',
+    ctxText: 'ctxText',
+    ctxAt: 'ctxAt',
+    matrixByUser: 'matrixByUser',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -193213,6 +193287,12 @@ export namespace Prisma {
     delegatedTicketId?: StringNullableFilter<"AssistantNote"> | string | null
     delegatedToName?: StringNullableFilter<"AssistantNote"> | string | null
     delegatedAt?: DateTimeNullableFilter<"AssistantNote"> | Date | string | null
+    ctxStatus?: StringNullableFilter<"AssistantNote"> | string | null
+    ctxSeal?: StringNullableFilter<"AssistantNote"> | string | null
+    ctxBlock?: JsonNullableFilter<"AssistantNote">
+    ctxText?: StringNullableFilter<"AssistantNote"> | string | null
+    ctxAt?: DateTimeNullableFilter<"AssistantNote"> | Date | string | null
+    matrixByUser?: BoolFilter<"AssistantNote"> | boolean
     createdAt?: DateTimeFilter<"AssistantNote"> | Date | string
     updatedAt?: DateTimeFilter<"AssistantNote"> | Date | string
     user?: XOR<UserRelationFilter, UserWhereInput>
@@ -193245,6 +193325,12 @@ export namespace Prisma {
     delegatedTicketId?: SortOrderInput | SortOrder
     delegatedToName?: SortOrderInput | SortOrder
     delegatedAt?: SortOrderInput | SortOrder
+    ctxStatus?: SortOrderInput | SortOrder
+    ctxSeal?: SortOrderInput | SortOrder
+    ctxBlock?: SortOrderInput | SortOrder
+    ctxText?: SortOrderInput | SortOrder
+    ctxAt?: SortOrderInput | SortOrder
+    matrixByUser?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
@@ -193280,6 +193366,12 @@ export namespace Prisma {
     delegatedTicketId?: StringNullableFilter<"AssistantNote"> | string | null
     delegatedToName?: StringNullableFilter<"AssistantNote"> | string | null
     delegatedAt?: DateTimeNullableFilter<"AssistantNote"> | Date | string | null
+    ctxStatus?: StringNullableFilter<"AssistantNote"> | string | null
+    ctxSeal?: StringNullableFilter<"AssistantNote"> | string | null
+    ctxBlock?: JsonNullableFilter<"AssistantNote">
+    ctxText?: StringNullableFilter<"AssistantNote"> | string | null
+    ctxAt?: DateTimeNullableFilter<"AssistantNote"> | Date | string | null
+    matrixByUser?: BoolFilter<"AssistantNote"> | boolean
     createdAt?: DateTimeFilter<"AssistantNote"> | Date | string
     updatedAt?: DateTimeFilter<"AssistantNote"> | Date | string
     user?: XOR<UserRelationFilter, UserWhereInput>
@@ -193312,6 +193404,12 @@ export namespace Prisma {
     delegatedTicketId?: SortOrderInput | SortOrder
     delegatedToName?: SortOrderInput | SortOrder
     delegatedAt?: SortOrderInput | SortOrder
+    ctxStatus?: SortOrderInput | SortOrder
+    ctxSeal?: SortOrderInput | SortOrder
+    ctxBlock?: SortOrderInput | SortOrder
+    ctxText?: SortOrderInput | SortOrder
+    ctxAt?: SortOrderInput | SortOrder
+    matrixByUser?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: AssistantNoteCountOrderByAggregateInput
@@ -193348,6 +193446,12 @@ export namespace Prisma {
     delegatedTicketId?: StringNullableWithAggregatesFilter<"AssistantNote"> | string | null
     delegatedToName?: StringNullableWithAggregatesFilter<"AssistantNote"> | string | null
     delegatedAt?: DateTimeNullableWithAggregatesFilter<"AssistantNote"> | Date | string | null
+    ctxStatus?: StringNullableWithAggregatesFilter<"AssistantNote"> | string | null
+    ctxSeal?: StringNullableWithAggregatesFilter<"AssistantNote"> | string | null
+    ctxBlock?: JsonNullableWithAggregatesFilter<"AssistantNote">
+    ctxText?: StringNullableWithAggregatesFilter<"AssistantNote"> | string | null
+    ctxAt?: DateTimeNullableWithAggregatesFilter<"AssistantNote"> | Date | string | null
+    matrixByUser?: BoolWithAggregatesFilter<"AssistantNote"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"AssistantNote"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"AssistantNote"> | Date | string
   }
@@ -209362,6 +209466,12 @@ export namespace Prisma {
     delegatedTicketId?: string | null
     delegatedToName?: string | null
     delegatedAt?: Date | string | null
+    ctxStatus?: string | null
+    ctxSeal?: string | null
+    ctxBlock?: NullableJsonNullValueInput | InputJsonValue
+    ctxText?: string | null
+    ctxAt?: Date | string | null
+    matrixByUser?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutAssistantNotesInput
@@ -209394,6 +209504,12 @@ export namespace Prisma {
     delegatedTicketId?: string | null
     delegatedToName?: string | null
     delegatedAt?: Date | string | null
+    ctxStatus?: string | null
+    ctxSeal?: string | null
+    ctxBlock?: NullableJsonNullValueInput | InputJsonValue
+    ctxText?: string | null
+    ctxAt?: Date | string | null
+    matrixByUser?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: AssistantNoteEventUncheckedCreateNestedManyWithoutNoteInput
@@ -209424,6 +209540,12 @@ export namespace Prisma {
     delegatedTicketId?: NullableStringFieldUpdateOperationsInput | string | null
     delegatedToName?: NullableStringFieldUpdateOperationsInput | string | null
     delegatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ctxStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxSeal?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxBlock?: NullableJsonNullValueInput | InputJsonValue
+    ctxText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    matrixByUser?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutAssistantNotesNestedInput
@@ -209456,6 +209578,12 @@ export namespace Prisma {
     delegatedTicketId?: NullableStringFieldUpdateOperationsInput | string | null
     delegatedToName?: NullableStringFieldUpdateOperationsInput | string | null
     delegatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ctxStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxSeal?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxBlock?: NullableJsonNullValueInput | InputJsonValue
+    ctxText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    matrixByUser?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: AssistantNoteEventUncheckedUpdateManyWithoutNoteNestedInput
@@ -209487,6 +209615,12 @@ export namespace Prisma {
     delegatedTicketId?: string | null
     delegatedToName?: string | null
     delegatedAt?: Date | string | null
+    ctxStatus?: string | null
+    ctxSeal?: string | null
+    ctxBlock?: NullableJsonNullValueInput | InputJsonValue
+    ctxText?: string | null
+    ctxAt?: Date | string | null
+    matrixByUser?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -209516,6 +209650,12 @@ export namespace Prisma {
     delegatedTicketId?: NullableStringFieldUpdateOperationsInput | string | null
     delegatedToName?: NullableStringFieldUpdateOperationsInput | string | null
     delegatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ctxStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxSeal?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxBlock?: NullableJsonNullValueInput | InputJsonValue
+    ctxText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    matrixByUser?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -209546,6 +209686,12 @@ export namespace Prisma {
     delegatedTicketId?: NullableStringFieldUpdateOperationsInput | string | null
     delegatedToName?: NullableStringFieldUpdateOperationsInput | string | null
     delegatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ctxStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxSeal?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxBlock?: NullableJsonNullValueInput | InputJsonValue
+    ctxText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    matrixByUser?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -227905,6 +228051,12 @@ export namespace Prisma {
     delegatedTicketId?: SortOrder
     delegatedToName?: SortOrder
     delegatedAt?: SortOrder
+    ctxStatus?: SortOrder
+    ctxSeal?: SortOrder
+    ctxBlock?: SortOrder
+    ctxText?: SortOrder
+    ctxAt?: SortOrder
+    matrixByUser?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -227933,6 +228085,11 @@ export namespace Prisma {
     delegatedTicketId?: SortOrder
     delegatedToName?: SortOrder
     delegatedAt?: SortOrder
+    ctxStatus?: SortOrder
+    ctxSeal?: SortOrder
+    ctxText?: SortOrder
+    ctxAt?: SortOrder
+    matrixByUser?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -227961,6 +228118,11 @@ export namespace Prisma {
     delegatedTicketId?: SortOrder
     delegatedToName?: SortOrder
     delegatedAt?: SortOrder
+    ctxStatus?: SortOrder
+    ctxSeal?: SortOrder
+    ctxText?: SortOrder
+    ctxAt?: SortOrder
+    matrixByUser?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -257136,6 +257298,12 @@ export namespace Prisma {
     delegatedTicketId?: string | null
     delegatedToName?: string | null
     delegatedAt?: Date | string | null
+    ctxStatus?: string | null
+    ctxSeal?: string | null
+    ctxBlock?: NullableJsonNullValueInput | InputJsonValue
+    ctxText?: string | null
+    ctxAt?: Date | string | null
+    matrixByUser?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: AssistantNoteEventCreateNestedManyWithoutNoteInput
@@ -257166,6 +257334,12 @@ export namespace Prisma {
     delegatedTicketId?: string | null
     delegatedToName?: string | null
     delegatedAt?: Date | string | null
+    ctxStatus?: string | null
+    ctxSeal?: string | null
+    ctxBlock?: NullableJsonNullValueInput | InputJsonValue
+    ctxText?: string | null
+    ctxAt?: Date | string | null
+    matrixByUser?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: AssistantNoteEventUncheckedCreateNestedManyWithoutNoteInput
@@ -258841,6 +259015,12 @@ export namespace Prisma {
     delegatedTicketId?: StringNullableFilter<"AssistantNote"> | string | null
     delegatedToName?: StringNullableFilter<"AssistantNote"> | string | null
     delegatedAt?: DateTimeNullableFilter<"AssistantNote"> | Date | string | null
+    ctxStatus?: StringNullableFilter<"AssistantNote"> | string | null
+    ctxSeal?: StringNullableFilter<"AssistantNote"> | string | null
+    ctxBlock?: JsonNullableFilter<"AssistantNote">
+    ctxText?: StringNullableFilter<"AssistantNote"> | string | null
+    ctxAt?: DateTimeNullableFilter<"AssistantNote"> | Date | string | null
+    matrixByUser?: BoolFilter<"AssistantNote"> | boolean
     createdAt?: DateTimeFilter<"AssistantNote"> | Date | string
     updatedAt?: DateTimeFilter<"AssistantNote"> | Date | string
   }
@@ -259298,6 +259478,12 @@ export namespace Prisma {
     delegatedTicketId?: string | null
     delegatedToName?: string | null
     delegatedAt?: Date | string | null
+    ctxStatus?: string | null
+    ctxSeal?: string | null
+    ctxBlock?: NullableJsonNullValueInput | InputJsonValue
+    ctxText?: string | null
+    ctxAt?: Date | string | null
+    matrixByUser?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutAssistantNotesInput
@@ -259329,6 +259515,12 @@ export namespace Prisma {
     delegatedTicketId?: string | null
     delegatedToName?: string | null
     delegatedAt?: Date | string | null
+    ctxStatus?: string | null
+    ctxSeal?: string | null
+    ctxBlock?: NullableJsonNullValueInput | InputJsonValue
+    ctxText?: string | null
+    ctxAt?: Date | string | null
+    matrixByUser?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -259374,6 +259566,12 @@ export namespace Prisma {
     delegatedTicketId?: NullableStringFieldUpdateOperationsInput | string | null
     delegatedToName?: NullableStringFieldUpdateOperationsInput | string | null
     delegatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ctxStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxSeal?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxBlock?: NullableJsonNullValueInput | InputJsonValue
+    ctxText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    matrixByUser?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutAssistantNotesNestedInput
@@ -259405,6 +259603,12 @@ export namespace Prisma {
     delegatedTicketId?: NullableStringFieldUpdateOperationsInput | string | null
     delegatedToName?: NullableStringFieldUpdateOperationsInput | string | null
     delegatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ctxStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxSeal?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxBlock?: NullableJsonNullValueInput | InputJsonValue
+    ctxText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    matrixByUser?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -365707,6 +365911,12 @@ export namespace Prisma {
     delegatedTicketId?: string | null
     delegatedToName?: string | null
     delegatedAt?: Date | string | null
+    ctxStatus?: string | null
+    ctxSeal?: string | null
+    ctxBlock?: NullableJsonNullValueInput | InputJsonValue
+    ctxText?: string | null
+    ctxAt?: Date | string | null
+    matrixByUser?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -367718,6 +367928,12 @@ export namespace Prisma {
     delegatedTicketId?: NullableStringFieldUpdateOperationsInput | string | null
     delegatedToName?: NullableStringFieldUpdateOperationsInput | string | null
     delegatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ctxStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxSeal?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxBlock?: NullableJsonNullValueInput | InputJsonValue
+    ctxText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    matrixByUser?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: AssistantNoteEventUpdateManyWithoutNoteNestedInput
@@ -367748,6 +367964,12 @@ export namespace Prisma {
     delegatedTicketId?: NullableStringFieldUpdateOperationsInput | string | null
     delegatedToName?: NullableStringFieldUpdateOperationsInput | string | null
     delegatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ctxStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxSeal?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxBlock?: NullableJsonNullValueInput | InputJsonValue
+    ctxText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    matrixByUser?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: AssistantNoteEventUncheckedUpdateManyWithoutNoteNestedInput
@@ -367778,6 +368000,12 @@ export namespace Prisma {
     delegatedTicketId?: NullableStringFieldUpdateOperationsInput | string | null
     delegatedToName?: NullableStringFieldUpdateOperationsInput | string | null
     delegatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ctxStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxSeal?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxBlock?: NullableJsonNullValueInput | InputJsonValue
+    ctxText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctxAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    matrixByUser?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

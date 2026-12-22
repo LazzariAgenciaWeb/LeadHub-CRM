@@ -162,6 +162,17 @@ model AssistantNote {
   delegatedTicketId String?
   delegatedToName   String?
   delegatedAt       DateTime?
+  // "O que encontrei": o assistente pesquisa sozinho o que o GoHub já sabe do
+  // assunto (context.ts) e grava aqui, sem tocar no texto do usuário.
+  // ctxStatus: null (nunca pesquisado) | RUNNING | DONE | FAILED
+  // ctxSeal:   CONTEXT (com contexto) | OPTIONS (ambíguo: listou opções) | EMPTY (nada achado)
+  ctxStatus         String?
+  ctxSeal           String?
+  ctxBlock          Json?
+  ctxText           String?              @db.Text // texto pesquisado (pra saber se a edição mudou de verdade)
+  ctxAt             DateTime?
+  // true = o usuário mexeu no quadrante; a sugestão da pesquisa nunca sobrescreve.
+  matrixByUser      Boolean              @default(false)
   createdAt         DateTime             @default(now())
   updatedAt         DateTime             @updatedAt
   events            AssistantNoteEvent[]

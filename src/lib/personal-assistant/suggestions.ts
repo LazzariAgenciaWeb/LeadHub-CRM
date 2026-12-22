@@ -31,6 +31,14 @@ const ARCHIVE_CAP = 20;
 export const SUGGESTABLE_TOOLS = ["arquivar_itens", "adiar_itens", "criar_tarefa_lead", "criar_tarefa_projeto", "lembrar_fato"] as const;
 
 /** Marcador de data resolvido na hora de aprovar (a sugestão pode ficar dias parada). */
+/**
+ * Propostas que nascem dentro de um item do bloquinho ("O que encontrei").
+ * Ficam no próprio item: não entram no cartão de sugestões nem no resumo da manhã.
+ * Rascunho de email só deixa o texto na gaveta — não envia.
+ */
+export const CONTEXT_KIND = "CONTEXTO";
+export const CONTEXT_TOOLS = ["criar_tarefa_projeto", "criar_rascunho_email"] as const;
+
 export const NEXT_WORKDAY_9H = "@proximo_dia_util_9h";
 
 export type SuggestionKind = "ACAO" | "MEMORIA";
@@ -50,8 +58,12 @@ export interface ProactivePrefs {
   suggestions: boolean;
   /** Aprender rotinas das conversas (1x por semana). */
   learn: boolean;
+  /** Pesquisar sozinho o contexto de cada item anotado no bloquinho (context.ts). Em teste: nasce desligado. */
+  context: boolean;
 }
-export const DEFAULT_PROACTIVE_PREFS: ProactivePrefs = { suggestions: true, learn: true };
+export const DEFAULT_PROACTIVE_PREFS: ProactivePrefs = { suggestions: true, learn: true, context: false };
+/** Desde quando a pesquisa de contexto está ligada — itens mais antigos não entram sozinhos. */
+export const contextSinceKey = (userId: string) => `assistant_context_since:${userId}`;
 const prefsKey = (userId: string) => `assistant_proactive:${userId}`;
 
 export function cleanProactivePrefs(input: unknown, base: ProactivePrefs = DEFAULT_PROACTIVE_PREFS): ProactivePrefs {
@@ -59,6 +71,7 @@ export function cleanProactivePrefs(input: unknown, base: ProactivePrefs = DEFAU
   return {
     suggestions: typeof raw.suggestions === "boolean" ? raw.suggestions : base.suggestions,
     learn: typeof raw.learn === "boolean" ? raw.learn : base.learn,
+    context: typeof raw.context === "boolean" ? raw.context : base.context,
   };
 }
 export async function getProactivePrefs(userId: string): Promise<ProactivePrefs> {
@@ -67,7 +80,12 @@ export async function getProactivePrefs(userId: string): Promise<ProactivePrefs>
   try { return cleanProactivePrefs(JSON.parse(row.value)); } catch { return DEFAULT_PROACTIVE_PREFS; }
 }
 export async function setProactivePrefs(userId: string, patch: unknown): Promise<ProactivePrefs> {
-  const next = cleanProactivePrefs(patch, await getProactivePrefs(userId));
+  const prev = await getProactivePrefs(userId);
+  const next = cleanProactivePrefs(patch, prev);
+  if (next.context && !prev.context) {
+    const since = new Date().toISOString();
+    await prisma.setting.upsert({ where: { key: contextSinceKey(userId) }, update: { value: since }, create: { key: contextSinceKey(userId), value: since } });
+  }
   const value = JSON.stringify(next);
   await prisma.setting.upsert({ where: { key: prefsKey(userId) }, update: { value }, create: { key: prefsKey(userId), value } });
   return next;
@@ -180,7 +198,7 @@ export type SuggestionRow = { id: string; kind: string; title: string; detail: s
 
 export async function listPendingSuggestions(userId: string): Promise<SuggestionRow[]> {
   return prisma.assistantSuggestion.findMany({
-    where: { userId, status: "PENDING" },
+    where: { userId, status: "PENDING", kind: { not: CONTEXT_KIND } },
     orderBy: { createdAt: "asc" },
     take: MAX_PENDING,
     select: { id: true, kind: true, title: true, detail: true, tool: true, createdAt: true },
@@ -193,7 +211,7 @@ export async function listPendingSuggestions(userId: string): Promise<Suggestion
  */
 export async function storeCandidates(userId: string, candidates: SuggestionCandidate[], maxNew = MAX_NEW_PER_DAY): Promise<number> {
   if (!candidates.length) return 0;
-  const pending = await prisma.assistantSuggestion.count({ where: { userId, status: "PENDING" } });
+  const pending = await prisma.assistantSuggestion.count({ where: { userId, status: "PENDING", kind: { not: CONTEXT_KIND } } });
   let room = Math.min(maxNew, MAX_PENDING - pending);
   if (room <= 0) return 0;
   const known = new Set(
@@ -230,7 +248,7 @@ export async function ensureDailySuggestions(args: { userId: string; companyId: 
 
   const now = new Date();
   await prisma.assistantSuggestion.updateMany({
-    where: { userId, status: "PENDING", createdAt: { lt: new Date(now.getTime() - EXPIRE_DAYS * 86_400_000) } },
+    where: { userId, status: "PENDING", kind: { not: CONTEXT_KIND }, createdAt: { lt: new Date(now.getTime() - EXPIRE_DAYS * 86_400_000) } },
     data: { status: "EXPIRED", resolvedAt: now },
   });
   if (!(await getProactivePrefs(userId)).suggestions) return { created: 0 };
@@ -257,7 +275,8 @@ export async function approveSuggestion(userId: string, id: string, channel: Too
   const s = await prisma.assistantSuggestion.findFirst({ where: { id, userId } });
   if (!s) return { ok: false, error: "Sugestão não encontrada." };
   if (s.status !== "PENDING") return { ok: false, error: "Essa sugestão já foi resolvida." };
-  if (!(SUGGESTABLE_TOOLS as readonly string[]).includes(s.tool)) return { ok: false, error: "Essa sugestão não pode ser executada." };
+  const allowed: readonly string[] = s.kind === CONTEXT_KIND ? CONTEXT_TOOLS : SUGGESTABLE_TOOLS;
+  if (!allowed.includes(s.tool)) return { ok: false, error: "Essa sugestão não pode ser executada." };
   // Trava antes de executar: dois cliques não rodam a ação duas vezes.
   const lock = await prisma.assistantSuggestion.updateMany({ where: { id, status: "PENDING" }, data: { status: "APPROVED", resolvedAt: new Date() } });
   if (!lock.count) return { ok: false, error: "Essa sugestão já foi resolvida." };

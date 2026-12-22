@@ -302,21 +302,24 @@ export async function getAssistantProvider(): Promise<AssistantProvider> {
   return { name, model: name === "openai" ? (map.assistant_openai_model?.trim() || ASSISTANT_OPENAI_DEFAULT_MODEL) : null };
 }
 
-type LoopIO = {
+export type LoopIO = {
+  /** Teto de idas e voltas com ferramentas (padrão MAX_ITERATIONS). */
+  maxIterations?: number;
   system: string;
   history: Anthropic.MessageParam[];
   text: string;
   tools: Anthropic.Tool[];
   executeTool: (name: string, input: Record<string, unknown>) => Promise<{ content: string; isError: boolean }>;
 };
-type LoopOut = { text: string; tokensIn: number; tokensOut: number };
+export type LoopOut = { text: string; tokensIn: number; tokensOut: number };
 
-async function runAnthropicLoop(p: LoopIO & { config: { apiKey: string; model: string } }): Promise<LoopOut> {
+export async function runAnthropicLoop(p: LoopIO & { config: { apiKey: string; model: string } }): Promise<LoopOut> {
   const client = anthropicClient(p.config);
   const messages: Anthropic.MessageParam[] = [...p.history, { role: "user", content: p.text }];
   let finalText = "", tokensIn = 0, tokensOut = 0;
 
-  for (let i = 0; i < MAX_ITERATIONS; i++) {
+  const maxIter = p.maxIterations ?? MAX_ITERATIONS;
+  for (let i = 0; i < maxIter; i++) {
     const res = await client.messages.create({
       model: p.config.model,
       max_tokens: 4096,
@@ -356,7 +359,7 @@ async function runAnthropicLoop(p: LoopIO & { config: { apiKey: string; model: s
  * Loop equivalente na OpenAI (chat completions + function calling). Sem SDK:
  * o projeto já fala com a OpenAI por fetch (lib/openai.ts).
  */
-async function runOpenAILoop(p: LoopIO & { apiKey: string; model: string }): Promise<LoopOut> {
+export async function runOpenAILoop(p: LoopIO & { apiKey: string; model: string }): Promise<LoopOut> {
   type Msg = { role: "system" | "user" | "assistant" | "tool"; content: string | null; tool_calls?: any[]; tool_call_id?: string };
   const messages: Msg[] = [{ role: "system", content: p.system }];
   for (const h of p.history) messages.push({ role: h.role, content: typeof h.content === "string" ? h.content : "" });
@@ -364,8 +367,9 @@ async function runOpenAILoop(p: LoopIO & { apiKey: string; model: string }): Pro
   const tools = p.tools.map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.input_schema } }));
 
   let finalText = "", tokensIn = 0, tokensOut = 0;
-  for (let i = 0; i < MAX_ITERATIONS + 1; i++) {
-    const last = i === MAX_ITERATIONS;
+  const maxIter = p.maxIterations ?? MAX_ITERATIONS;
+  for (let i = 0; i < maxIter + 1; i++) {
+    const last = i === maxIter;
     const res = await fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${p.apiKey}` },
