@@ -25,6 +25,10 @@ model User {
   createdAt            DateTime  @default(now())
   updatedAt            DateTime  @updatedAt
 
+  // Cor da bolinha com as iniciais (chave da paleta em src/lib/person-color.ts).
+  // Null = cor automática, sem repetir dentro da empresa.
+  avatarColor String?
+
   // Assinatura exibida no início das mensagens WhatsApp enviadas pelo usuário
   whatsappSignature        String?
   // Se true (default), o checkbox "Assinar como X" no compositor de mensagem

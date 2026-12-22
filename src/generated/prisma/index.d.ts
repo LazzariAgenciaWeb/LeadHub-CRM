@@ -18213,6 +18213,7 @@ export namespace Prisma {
     passwordResetExpires: Date | null
     createdAt: Date | null
     updatedAt: Date | null
+    avatarColor: string | null
     whatsappSignature: string | null
     whatsappSignatureDefault: boolean | null
     companyId: string | null
@@ -18237,6 +18238,7 @@ export namespace Prisma {
     passwordResetExpires: Date | null
     createdAt: Date | null
     updatedAt: Date | null
+    avatarColor: string | null
     whatsappSignature: string | null
     whatsappSignatureDefault: boolean | null
     companyId: string | null
@@ -18261,6 +18263,7 @@ export namespace Prisma {
     passwordResetExpires: number
     createdAt: number
     updatedAt: number
+    avatarColor: number
     whatsappSignature: number
     whatsappSignatureDefault: number
     companyId: number
@@ -18289,6 +18292,7 @@ export namespace Prisma {
     passwordResetExpires?: true
     createdAt?: true
     updatedAt?: true
+    avatarColor?: true
     whatsappSignature?: true
     whatsappSignatureDefault?: true
     companyId?: true
@@ -18313,6 +18317,7 @@ export namespace Prisma {
     passwordResetExpires?: true
     createdAt?: true
     updatedAt?: true
+    avatarColor?: true
     whatsappSignature?: true
     whatsappSignatureDefault?: true
     companyId?: true
@@ -18337,6 +18342,7 @@ export namespace Prisma {
     passwordResetExpires?: true
     createdAt?: true
     updatedAt?: true
+    avatarColor?: true
     whatsappSignature?: true
     whatsappSignatureDefault?: true
     companyId?: true
@@ -18436,6 +18442,7 @@ export namespace Prisma {
     passwordResetExpires: Date | null
     createdAt: Date
     updatedAt: Date
+    avatarColor: string | null
     whatsappSignature: string | null
     whatsappSignatureDefault: boolean
     companyId: string | null
@@ -18479,6 +18486,7 @@ export namespace Prisma {
     passwordResetExpires?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    avatarColor?: boolean
     whatsappSignature?: boolean
     whatsappSignatureDefault?: boolean
     companyId?: boolean
@@ -18549,6 +18557,7 @@ export namespace Prisma {
     passwordResetExpires?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    avatarColor?: boolean
     whatsappSignature?: boolean
     whatsappSignatureDefault?: boolean
     companyId?: boolean
@@ -18576,6 +18585,7 @@ export namespace Prisma {
     passwordResetExpires?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    avatarColor?: boolean
     whatsappSignature?: boolean
     whatsappSignatureDefault?: boolean
     companyId?: boolean
@@ -18699,6 +18709,7 @@ export namespace Prisma {
       passwordResetExpires: Date | null
       createdAt: Date
       updatedAt: Date
+      avatarColor: string | null
       whatsappSignature: string | null
       whatsappSignatureDefault: boolean
       companyId: string | null
@@ -19158,6 +19169,7 @@ export namespace Prisma {
     readonly passwordResetExpires: FieldRef<"User", 'DateTime'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
+    readonly avatarColor: FieldRef<"User", 'String'>
     readonly whatsappSignature: FieldRef<"User", 'String'>
     readonly whatsappSignatureDefault: FieldRef<"User", 'Boolean'>
     readonly companyId: FieldRef<"User", 'String'>
@@ -189103,6 +189115,7 @@ export namespace Prisma {
     passwordResetExpires: 'passwordResetExpires',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
+    avatarColor: 'avatarColor',
     whatsappSignature: 'whatsappSignature',
     whatsappSignatureDefault: 'whatsappSignatureDefault',
     companyId: 'companyId',
@@ -193070,6 +193083,7 @@ export namespace Prisma {
     passwordResetExpires?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
+    avatarColor?: StringNullableFilter<"User"> | string | null
     whatsappSignature?: StringNullableFilter<"User"> | string | null
     whatsappSignatureDefault?: BoolFilter<"User"> | boolean
     companyId?: StringNullableFilter<"User"> | string | null
@@ -193139,6 +193153,7 @@ export namespace Prisma {
     passwordResetExpires?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    avatarColor?: SortOrderInput | SortOrder
     whatsappSignature?: SortOrderInput | SortOrder
     whatsappSignatureDefault?: SortOrder
     companyId?: SortOrderInput | SortOrder
@@ -193213,6 +193228,7 @@ export namespace Prisma {
     passwordResetExpires?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
+    avatarColor?: StringNullableFilter<"User"> | string | null
     whatsappSignature?: StringNullableFilter<"User"> | string | null
     whatsappSignatureDefault?: BoolFilter<"User"> | boolean
     companyId?: StringNullableFilter<"User"> | string | null
@@ -193280,6 +193296,7 @@ export namespace Prisma {
     passwordResetExpires?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    avatarColor?: SortOrderInput | SortOrder
     whatsappSignature?: SortOrderInput | SortOrder
     whatsappSignatureDefault?: SortOrder
     companyId?: SortOrderInput | SortOrder
@@ -193312,6 +193329,7 @@ export namespace Prisma {
     passwordResetExpires?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
+    avatarColor?: StringNullableWithAggregatesFilter<"User"> | string | null
     whatsappSignature?: StringNullableWithAggregatesFilter<"User"> | string | null
     whatsappSignatureDefault?: BoolWithAggregatesFilter<"User"> | boolean
     companyId?: StringNullableWithAggregatesFilter<"User"> | string | null
@@ -209184,6 +209202,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -209252,6 +209271,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -209320,6 +209340,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -209388,6 +209409,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -209456,6 +209478,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -209482,6 +209505,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -209507,6 +209531,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -227927,6 +227952,7 @@ export namespace Prisma {
     passwordResetExpires?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    avatarColor?: SortOrder
     whatsappSignature?: SortOrder
     whatsappSignatureDefault?: SortOrder
     companyId?: SortOrder
@@ -227953,6 +227979,7 @@ export namespace Prisma {
     passwordResetExpires?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    avatarColor?: SortOrder
     whatsappSignature?: SortOrder
     whatsappSignatureDefault?: SortOrder
     companyId?: SortOrder
@@ -227977,6 +228004,7 @@ export namespace Prisma {
     passwordResetExpires?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    avatarColor?: SortOrder
     whatsappSignature?: SortOrder
     whatsappSignatureDefault?: SortOrder
     companyId?: SortOrder
@@ -259423,6 +259451,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -259490,6 +259519,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -259599,6 +259629,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -259666,6 +259697,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -259921,6 +259953,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -259988,6 +260021,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -260071,6 +260105,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -260138,6 +260173,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -260205,6 +260241,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -260272,6 +260309,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -260355,6 +260393,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -260422,6 +260461,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -260800,6 +260840,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -260867,6 +260908,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -261267,6 +261309,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -261334,6 +261377,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -261401,6 +261445,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -261468,6 +261513,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -261551,6 +261597,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -261618,6 +261665,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -261685,6 +261733,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -261752,6 +261801,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -261835,6 +261885,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -261902,6 +261953,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -261969,6 +262021,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -262036,6 +262089,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -262119,6 +262173,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -262186,6 +262241,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -263014,6 +263070,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -263081,6 +263138,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -268070,6 +268128,7 @@ export namespace Prisma {
     passwordResetExpires?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
+    avatarColor?: StringNullableFilter<"User"> | string | null
     whatsappSignature?: StringNullableFilter<"User"> | string | null
     whatsappSignatureDefault?: BoolFilter<"User"> | boolean
     companyId?: StringNullableFilter<"User"> | string | null
@@ -279028,6 +279087,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -279095,6 +279155,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -279167,6 +279228,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -279234,6 +279296,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -279779,6 +279842,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -279846,6 +279910,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -279924,6 +279989,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -279991,6 +280057,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -281281,6 +281348,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -281348,6 +281416,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -281748,6 +281817,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -281815,6 +281885,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -281882,6 +281953,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -281949,6 +282021,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -282665,6 +282738,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -282732,6 +282806,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -283823,6 +283898,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -283890,6 +283966,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -284622,6 +284699,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -284689,6 +284767,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -285472,6 +285551,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -285539,6 +285619,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -286333,6 +286414,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -286400,6 +286482,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -288726,6 +288809,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -288793,6 +288877,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -289176,6 +289261,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -289243,6 +289329,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -290080,6 +290167,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -290147,6 +290235,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -290542,6 +290631,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -290609,6 +290699,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -293078,6 +293169,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -293145,6 +293237,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -294287,6 +294380,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -294354,6 +294448,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -294813,6 +294908,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -294880,6 +294976,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -294952,6 +295049,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -295019,6 +295117,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -295418,6 +295517,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -295485,6 +295585,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -295563,6 +295664,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -295630,6 +295732,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -297084,6 +297187,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -297151,6 +297255,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -297321,6 +297426,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -297388,6 +297494,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -297544,6 +297651,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -297611,6 +297719,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -297789,6 +297898,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -297856,6 +297966,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -298380,6 +298491,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -298447,6 +298559,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -298625,6 +298738,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -298692,6 +298806,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -299244,6 +299359,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -299311,6 +299427,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -299473,6 +299590,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -299540,6 +299658,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -324113,6 +324232,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -324180,6 +324300,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -324605,6 +324726,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -324672,6 +324794,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -325093,6 +325216,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -325160,6 +325284,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -325554,6 +325679,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -325621,6 +325747,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -326005,6 +326132,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -326072,6 +326200,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -326466,6 +326595,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -326533,6 +326663,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -326917,6 +327048,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -326984,6 +327116,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -327378,6 +327511,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -327445,6 +327579,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -328457,6 +328592,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -328524,6 +328660,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -328607,6 +328744,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -328674,6 +328812,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -328741,6 +328880,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -328808,6 +328948,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -328891,6 +329032,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -328958,6 +329100,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -330697,6 +330840,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -330764,6 +330908,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -331387,6 +331532,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -331454,6 +331600,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -339934,6 +340081,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -340001,6 +340149,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -340233,6 +340382,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -340300,6 +340450,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -340700,6 +340851,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -340767,6 +340919,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -340983,6 +341136,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -341050,6 +341204,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -349700,6 +349855,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -349767,6 +349923,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -350345,6 +350502,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -350412,6 +350570,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -352941,6 +353100,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -353008,6 +353168,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -353408,6 +353569,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -353475,6 +353637,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -353853,6 +354016,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -353920,6 +354084,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -354320,6 +354485,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -354387,6 +354553,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -354765,6 +354932,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -354832,6 +355000,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -354904,6 +355073,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -354971,6 +355141,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -355371,6 +355542,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -355438,6 +355610,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -355516,6 +355689,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -355583,6 +355757,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -355961,6 +356136,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -356028,6 +356204,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -356100,6 +356277,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -356167,6 +356345,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -356567,6 +356746,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -356634,6 +356814,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -356712,6 +356893,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -356779,6 +356961,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -357157,6 +357340,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -357224,6 +357408,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -357624,6 +357809,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -357691,6 +357877,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -358368,6 +358555,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -358435,6 +358623,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -359164,6 +359353,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -359231,6 +359421,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -361271,6 +361462,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -361338,6 +361530,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -361421,6 +361614,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -361488,6 +361682,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -361603,6 +361798,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -361670,6 +361866,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     companyId?: string | null
@@ -361753,6 +361950,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -361820,6 +362018,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -369168,6 +369367,7 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    avatarColor?: string | null
     whatsappSignature?: string | null
     whatsappSignatureDefault?: boolean
     hiddenWaInstanceIds?: UserCreatehiddenWaInstanceIdsInput | string[]
@@ -371234,6 +371434,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -371301,6 +371502,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]
@@ -371368,6 +371570,7 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avatarColor?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignature?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappSignatureDefault?: BoolFieldUpdateOperationsInput | boolean
     hiddenWaInstanceIds?: UserUpdatehiddenWaInstanceIdsInput | string[]

@@ -132,6 +132,7 @@ exports.Prisma.UserScalarFieldEnum = {
   passwordResetExpires: 'passwordResetExpires',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
+  avatarColor: 'avatarColor',
   whatsappSignature: 'whatsappSignature',
   whatsappSignatureDefault: 'whatsappSignatureDefault',
   companyId: 'companyId',

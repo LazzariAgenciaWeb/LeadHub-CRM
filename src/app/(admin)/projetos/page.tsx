@@ -6,6 +6,8 @@ import { Plus } from "lucide-react";
 import ProjetosViews, { type PV } from "./ProjetosViews";
 import { readPref } from "@/lib/projetos-view-pref";
 import SyncAllButton from "./SyncAllButton";
+import TeamColorsButton, { TeamColorsProvider } from "./TeamColors";
+import { teamColors } from "@/lib/person-color";
 import { resolveLead } from "@/lib/project-lead-shared";
 import SuperAdminCompanyGate from "@/components/SuperAdminCompanyGate";
 
@@ -77,7 +79,7 @@ export default async function ProjetosPage({
     // Quem pode ser responsável (SUPER_ADMIN não atende cliente).
     prisma.user.findMany({
       where:   { companyId: filterCompanyId || "-", role: { not: "SUPER_ADMIN" } },
-      select:  { id: true, name: true },
+      select:  { id: true, name: true, avatarColor: true },
       orderBy: { name: "asc" },
     }),
   ]);
@@ -103,7 +105,11 @@ export default async function ProjetosPage({
     };
   });
 
+  const canManageUsers = role === "ADMIN"
+    || !!(session.user as { permissions?: { canManageUsers?: boolean } }).permissions?.canManageUsers;
+
   return (
+    <TeamColorsProvider colors={teamColors(users)}>
     <div className="p-6">
       <div className="flex items-center justify-between mb-6">
         <div>
@@ -119,6 +125,7 @@ export default async function ProjetosPage({
           <Link href="/projetos/tempo-estimado" className="text-slate-400 hover:text-white text-sm" title="Tempo médio por tipo de trabalho, usado no relatório do cliente">
             ⏱ Tempo estimado
           </Link>
+          {canManageUsers && <TeamColorsButton users={users} />}
           <SyncAllButton />
           <Link
             href="/projetos/novo"
@@ -136,5 +143,6 @@ export default async function ProjetosPage({
         users={users}
       />
     </div>
+    </TeamColorsProvider>
   );
 }

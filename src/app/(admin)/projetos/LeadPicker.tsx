@@ -4,24 +4,18 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import type { ProjectLead } from "@/lib/project-lead-shared";
+import { initials, usePersonColorCls } from "./TeamColors";
 
 type Person = { id: string; name: string };
-
-const AVATAR = [
-  "bg-indigo-500 text-white", "bg-emerald-600 text-white", "bg-amber-500 text-slate-950", "bg-rose-500 text-white",
-  "bg-sky-500 text-slate-950", "bg-fuchsia-600 text-white", "bg-teal-500 text-slate-950", "bg-orange-500 text-slate-950",
-];
-// Cor fixa por pessoa (sai do id), igual em todas as telas.
-const avatarCls = (id: string) => AVATAR[[...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 0) % AVATAR.length];
-const initials = (n: string) => n.split(/\s+/).filter((x) => /^\p{L}/u.test(x)).slice(0, 2).map((x) => x[0]!.toUpperCase()).join("") || "?";
 
 /** Bolinha com as iniciais do responsável (só mostra). */
 export function LeadAvatar({ lead, showName = false }: { lead: Person | null; showName?: boolean }) {
   const label = lead ? `Responsável: ${lead.name}` : "Sem responsável";
+  const color = usePersonColorCls(lead?.id);
   return (
     <span className="inline-flex items-center gap-1.5 min-w-0" title={label}>
       <span role="img" aria-label={label}
-        className={`w-6 h-6 shrink-0 rounded-full text-[9px] font-bold flex items-center justify-center ${lead ? avatarCls(lead.id) : "border border-dashed border-slate-500 text-slate-400"}`}>
+        className={`w-6 h-6 shrink-0 rounded-full text-[9px] font-bold flex items-center justify-center ${lead ? color : "border border-dashed border-slate-500 text-slate-400"}`}>
         {lead ? initials(lead.name) : "?"}
       </span>
       {showName && <span className={`text-xs truncate ${lead ? "text-slate-300" : "text-slate-500"}`}>{lead ? lead.name.split(/\s+/)[0] : "Definir"}</span>}

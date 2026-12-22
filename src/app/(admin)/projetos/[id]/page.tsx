@@ -8,6 +8,8 @@ import ProjectMateriais from "./ProjectMateriais";
 import { CLAUDE_ASSIGNEE, CLAUDE_LABEL } from "@/lib/project-ai";
 import { estimateTaskMinutes, loadWorkEstimates } from "@/lib/work-estimates";
 import { flowsForSteps } from "@/lib/task-flow";
+import { TeamColorsProvider } from "../TeamColors";
+import { teamColors } from "@/lib/person-color";
 
 export const dynamic = "force-dynamic";
 
@@ -89,7 +91,7 @@ export default async function ProjectDetailPage({
   // Exclui SUPER_ADMIN (dono da plataforma, não atendente).
   const companyUsers = await prisma.user.findMany({
     where:   { companyId: project.setor.companyId, role: { not: "SUPER_ADMIN" } },
-    select:  { id: true, name: true },
+    select:  { id: true, name: true, avatarColor: true },
     orderBy: { name: "asc" },
   });
 
@@ -306,7 +308,7 @@ export default async function ProjectDetailPage({
 
   // Materiais do projeto (documentos/links/vídeos/anexos), opcionalmente por tarefa.
   return (
-    <>
+    <TeamColorsProvider colors={teamColors(companyUsers)}>
     <ProjectDetail
       project={project as any}
       availableUsers={setorUsers.map((su) => su.user)}
@@ -336,6 +338,6 @@ export default async function ProjectDetailPage({
       publicToken={project.publicToken ?? null}
       contracts={contracts}
     />
-    </>
+    </TeamColorsProvider>
   );
 }
