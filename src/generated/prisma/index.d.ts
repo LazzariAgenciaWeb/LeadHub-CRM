@@ -51516,10 +51516,12 @@ export namespace Prisma {
 
   export type MessageAvgAggregateOutputType = {
     ack: number | null
+    fileSize: number | null
   }
 
   export type MessageSumAggregateOutputType = {
     ack: number | null
+    fileSize: number | null
   }
 
   export type MessageMinAggregateOutputType = {
@@ -51547,6 +51549,8 @@ export namespace Prisma {
     sentByAI: boolean | null
     transcript: string | null
     transcriptAt: Date | null
+    fileName: string | null
+    fileSize: number | null
     linkThumb: string | null
     deletedAt: Date | null
   }
@@ -51576,6 +51580,8 @@ export namespace Prisma {
     sentByAI: boolean | null
     transcript: string | null
     transcriptAt: Date | null
+    fileName: string | null
+    fileSize: number | null
     linkThumb: string | null
     deletedAt: Date | null
   }
@@ -51606,6 +51612,8 @@ export namespace Prisma {
     sentByAI: number
     transcript: number
     transcriptAt: number
+    fileName: number
+    fileSize: number
     linkPreview: number
     linkThumb: number
     deletedAt: number
@@ -51617,10 +51625,12 @@ export namespace Prisma {
 
   export type MessageAvgAggregateInputType = {
     ack?: true
+    fileSize?: true
   }
 
   export type MessageSumAggregateInputType = {
     ack?: true
+    fileSize?: true
   }
 
   export type MessageMinAggregateInputType = {
@@ -51648,6 +51658,8 @@ export namespace Prisma {
     sentByAI?: true
     transcript?: true
     transcriptAt?: true
+    fileName?: true
+    fileSize?: true
     linkThumb?: true
     deletedAt?: true
   }
@@ -51677,6 +51689,8 @@ export namespace Prisma {
     sentByAI?: true
     transcript?: true
     transcriptAt?: true
+    fileName?: true
+    fileSize?: true
     linkThumb?: true
     deletedAt?: true
   }
@@ -51707,6 +51721,8 @@ export namespace Prisma {
     sentByAI?: true
     transcript?: true
     transcriptAt?: true
+    fileName?: true
+    fileSize?: true
     linkPreview?: true
     linkThumb?: true
     deletedAt?: true
@@ -51827,6 +51843,8 @@ export namespace Prisma {
     sentByAI: boolean
     transcript: string | null
     transcriptAt: Date | null
+    fileName: string | null
+    fileSize: number | null
     linkPreview: JsonValue | null
     linkThumb: string | null
     deletedAt: Date | null
@@ -51879,6 +51897,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: boolean
     transcriptAt?: boolean
+    fileName?: boolean
+    fileSize?: boolean
     linkPreview?: boolean
     linkThumb?: boolean
     deletedAt?: boolean
@@ -51918,6 +51938,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: boolean
     transcriptAt?: boolean
+    fileName?: boolean
+    fileSize?: boolean
     linkPreview?: boolean
     linkThumb?: boolean
     deletedAt?: boolean
@@ -51957,6 +51979,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: boolean
     transcriptAt?: boolean
+    fileName?: boolean
+    fileSize?: boolean
     linkPreview?: boolean
     linkThumb?: boolean
     deletedAt?: boolean
@@ -52017,6 +52041,8 @@ export namespace Prisma {
       sentByAI: boolean
       transcript: string | null
       transcriptAt: Date | null
+      fileName: string | null
+      fileSize: number | null
       linkPreview: Prisma.JsonValue | null
       linkThumb: string | null
       deletedAt: Date | null
@@ -52446,6 +52472,8 @@ export namespace Prisma {
     readonly sentByAI: FieldRef<"Message", 'Boolean'>
     readonly transcript: FieldRef<"Message", 'String'>
     readonly transcriptAt: FieldRef<"Message", 'DateTime'>
+    readonly fileName: FieldRef<"Message", 'String'>
+    readonly fileSize: FieldRef<"Message", 'Int'>
     readonly linkPreview: FieldRef<"Message", 'Json'>
     readonly linkThumb: FieldRef<"Message", 'String'>
     readonly deletedAt: FieldRef<"Message", 'DateTime'>
@@ -189671,6 +189699,8 @@ export namespace Prisma {
     sentByAI: 'sentByAI',
     transcript: 'transcript',
     transcriptAt: 'transcriptAt',
+    fileName: 'fileName',
+    fileSize: 'fileSize',
     linkPreview: 'linkPreview',
     linkThumb: 'linkThumb',
     deletedAt: 'deletedAt',
@@ -196363,6 +196393,8 @@ export namespace Prisma {
     sentByAI?: BoolFilter<"Message"> | boolean
     transcript?: StringNullableFilter<"Message"> | string | null
     transcriptAt?: DateTimeNullableFilter<"Message"> | Date | string | null
+    fileName?: StringNullableFilter<"Message"> | string | null
+    fileSize?: IntNullableFilter<"Message"> | number | null
     linkPreview?: JsonNullableFilter<"Message">
     linkThumb?: StringNullableFilter<"Message"> | string | null
     deletedAt?: DateTimeNullableFilter<"Message"> | Date | string | null
@@ -196402,6 +196434,8 @@ export namespace Prisma {
     sentByAI?: SortOrder
     transcript?: SortOrderInput | SortOrder
     transcriptAt?: SortOrderInput | SortOrder
+    fileName?: SortOrderInput | SortOrder
+    fileSize?: SortOrderInput | SortOrder
     linkPreview?: SortOrderInput | SortOrder
     linkThumb?: SortOrderInput | SortOrder
     deletedAt?: SortOrderInput | SortOrder
@@ -196444,6 +196478,8 @@ export namespace Prisma {
     sentByAI?: BoolFilter<"Message"> | boolean
     transcript?: StringNullableFilter<"Message"> | string | null
     transcriptAt?: DateTimeNullableFilter<"Message"> | Date | string | null
+    fileName?: StringNullableFilter<"Message"> | string | null
+    fileSize?: IntNullableFilter<"Message"> | number | null
     linkPreview?: JsonNullableFilter<"Message">
     linkThumb?: StringNullableFilter<"Message"> | string | null
     deletedAt?: DateTimeNullableFilter<"Message"> | Date | string | null
@@ -196483,6 +196519,8 @@ export namespace Prisma {
     sentByAI?: SortOrder
     transcript?: SortOrderInput | SortOrder
     transcriptAt?: SortOrderInput | SortOrder
+    fileName?: SortOrderInput | SortOrder
+    fileSize?: SortOrderInput | SortOrder
     linkPreview?: SortOrderInput | SortOrder
     linkThumb?: SortOrderInput | SortOrder
     deletedAt?: SortOrderInput | SortOrder
@@ -196524,6 +196562,8 @@ export namespace Prisma {
     sentByAI?: BoolWithAggregatesFilter<"Message"> | boolean
     transcript?: StringNullableWithAggregatesFilter<"Message"> | string | null
     transcriptAt?: DateTimeNullableWithAggregatesFilter<"Message"> | Date | string | null
+    fileName?: StringNullableWithAggregatesFilter<"Message"> | string | null
+    fileSize?: IntNullableWithAggregatesFilter<"Message"> | number | null
     linkPreview?: JsonNullableWithAggregatesFilter<"Message">
     linkThumb?: StringNullableWithAggregatesFilter<"Message"> | string | null
     deletedAt?: DateTimeNullableWithAggregatesFilter<"Message"> | Date | string | null
@@ -213033,6 +213073,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -213072,6 +213114,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -213099,6 +213143,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -213138,6 +213184,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -213171,6 +213219,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -213198,6 +213248,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -213231,6 +213283,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -230780,6 +230834,8 @@ export namespace Prisma {
     sentByAI?: SortOrder
     transcript?: SortOrder
     transcriptAt?: SortOrder
+    fileName?: SortOrder
+    fileSize?: SortOrder
     linkPreview?: SortOrder
     linkThumb?: SortOrder
     deletedAt?: SortOrder
@@ -230789,6 +230845,7 @@ export namespace Prisma {
 
   export type MessageAvgOrderByAggregateInput = {
     ack?: SortOrder
+    fileSize?: SortOrder
   }
 
   export type MessageMaxOrderByAggregateInput = {
@@ -230816,6 +230873,8 @@ export namespace Prisma {
     sentByAI?: SortOrder
     transcript?: SortOrder
     transcriptAt?: SortOrder
+    fileName?: SortOrder
+    fileSize?: SortOrder
     linkThumb?: SortOrder
     deletedAt?: SortOrder
   }
@@ -230845,12 +230904,15 @@ export namespace Prisma {
     sentByAI?: SortOrder
     transcript?: SortOrder
     transcriptAt?: SortOrder
+    fileName?: SortOrder
+    fileSize?: SortOrder
     linkThumb?: SortOrder
     deletedAt?: SortOrder
   }
 
   export type MessageSumOrderByAggregateInput = {
     ack?: SortOrder
+    fileSize?: SortOrder
   }
 
   export type EnumMessageDirWithAggregatesFilter<$PrismaModel = never> = {
@@ -256435,6 +256497,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -256472,6 +256536,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -258598,6 +258664,8 @@ export namespace Prisma {
     sentByAI?: BoolFilter<"Message"> | boolean
     transcript?: StringNullableFilter<"Message"> | string | null
     transcriptAt?: DateTimeNullableFilter<"Message"> | Date | string | null
+    fileName?: StringNullableFilter<"Message"> | string | null
+    fileSize?: IntNullableFilter<"Message"> | number | null
     linkPreview?: JsonNullableFilter<"Message">
     linkThumb?: StringNullableFilter<"Message"> | string | null
     deletedAt?: DateTimeNullableFilter<"Message"> | Date | string | null
@@ -264361,6 +264429,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -264398,6 +264468,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -271660,6 +271732,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -271697,6 +271771,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -273983,6 +274059,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -274020,6 +274098,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -282415,6 +282495,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -282452,6 +282534,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -286131,6 +286215,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -286168,6 +286254,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -366478,6 +366566,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -367717,6 +367807,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -367754,6 +367846,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -367786,6 +367880,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -369792,6 +369888,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -372846,6 +372944,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -372883,6 +372983,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -372915,6 +373017,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -376404,6 +376508,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -376652,6 +376758,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -376689,6 +376797,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -376721,6 +376831,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -377169,6 +377281,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -377428,6 +377542,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -377465,6 +377581,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -377497,6 +377615,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -377934,6 +378054,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -378059,6 +378181,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -378096,6 +378220,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -378128,6 +378254,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -378466,6 +378594,8 @@ export namespace Prisma {
     sentByAI?: boolean
     transcript?: string | null
     transcriptAt?: Date | string | null
+    fileName?: string | null
+    fileSize?: number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: string | null
     deletedAt?: Date | string | null
@@ -378571,6 +378701,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -378608,6 +378740,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -378640,6 +378774,8 @@ export namespace Prisma {
     sentByAI?: BoolFieldUpdateOperationsInput | boolean
     transcript?: NullableStringFieldUpdateOperationsInput | string | null
     transcriptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fileName?: NullableStringFieldUpdateOperationsInput | string | null
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     linkPreview?: NullableJsonNullValueInput | InputJsonValue
     linkThumb?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null

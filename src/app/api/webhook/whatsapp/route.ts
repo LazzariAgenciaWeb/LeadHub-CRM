@@ -527,11 +527,31 @@ export async function POST(request: NextRequest) {
     // mensagem recebida quanto pro eco do celular da equipe.
     const { preview: linkPreview, thumb: linkThumb } = extractLinkPreview(message);
 
+    // Documento (PDF, planilha, zip...). Baileys às vezes embrulha num
+    // documentWithCaptionMessage quando veio com legenda.
+    const docMsg =
+      message?.documentMessage ??
+      message?.documentWithCaptionMessage?.message?.documentMessage ??
+      null;
+    const isDocMsg = !!docMsg;
+    const fileName: string | null = isDocMsg ? (docMsg.fileName ?? "arquivo") : null;
+    // fileLength vem como string ou Long serializado dependendo da versão.
+    const fileSize: number | null = (() => {
+      if (!isDocMsg) return null;
+      const n = Number(docMsg.fileLength?.low ?? docMsg.fileLength ?? 0);
+      return Number.isFinite(n) && n > 0 ? n : null;
+    })();
+
     const mediaType: string | null = (isImageMsg || isAudioMsg)
       ? (message?.imageMessage?.mimetype ??
          message?.audioMessage?.mimetype ??
          message?.pttMessage?.mimetype ??
          (isImageMsg ? "image/jpeg" : "audio/ogg; codecs=opus"))
+      // Documento entra só com o MIME: é ele que liga o `hasMedia` da UI e o
+      // download sob demanda. O base64 continua FORA do banco (nada de PDF de
+      // 8MB no Postgres) — nunca somar isDocMsg ao gate do mediaBase64 acima.
+      : isDocMsg
+      ? (docMsg.mimetype ?? "application/octet-stream")
       : null;
 
     console.log(`[Webhook WA] mediaBase64=${mediaBase64 ? `present(${mediaBase64.length} chars)` : "null(on-demand)"} mediaType=${mediaType} messageType=${messageType}`);
@@ -674,6 +694,8 @@ export async function POST(request: NextRequest) {
                 conversationId: conv.id,
                 ...(mediaType ? { mediaType } : {}),
                 ...(mediaBase64 ? { mediaBase64 } : {}),
+                ...(fileName ? { fileName } : {}),
+                ...(fileSize ? { fileSize } : {}),
                 ...(linkPreview ? { linkPreview: linkPreview as any } : {}),
                 ...(linkThumb ? { linkThumb } : {}),
                 ...(quotedId ? { quotedId, quotedBody } : {}),
@@ -714,6 +736,8 @@ export async function POST(request: NextRequest) {
       quotedBody,
       mediaBase64,
       mediaType,
+      fileName,
+      fileSize,
       linkPreview,
       linkThumb,
       fromMe,

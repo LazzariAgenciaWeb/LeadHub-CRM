@@ -604,6 +604,8 @@ exports.Prisma.MessageScalarFieldEnum = {
   sentByAI: 'sentByAI',
   transcript: 'transcript',
   transcriptAt: 'transcriptAt',
+  fileName: 'fileName',
+  fileSize: 'fileSize',
   linkPreview: 'linkPreview',
   linkThumb: 'linkThumb',
   deletedAt: 'deletedAt',

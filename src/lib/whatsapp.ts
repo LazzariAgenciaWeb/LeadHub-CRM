@@ -748,6 +748,10 @@ export async function processInboundMessage(payload: {
   quotedBody?: string | null;
   mediaBase64?: string | null;
   mediaType?: string | null;
+  // Documento (PDF, planilha...): nome e tamanho. O binário NÃO vem — é
+  // buscado na Evolution na hora do download.
+  fileName?: string | null;
+  fileSize?: number | null;
   // Preview de link já pronto, vindo do WhatsApp de quem mandou (ver
   // src/lib/link-preview.ts). Metadado leve + miniatura em coluna separada.
   linkPreview?: unknown | null;
@@ -756,7 +760,7 @@ export async function processInboundMessage(payload: {
   // nossa mesmo que a detecção por participantPhone/nome falhe (ex: @lid).
   fromMe?: boolean;
 }) {
-  const { instanceName, phone, body, externalId, rawPayload, contactName, participantPhone, participantName, receivedAt, quotedId, quotedBody, mediaBase64, mediaType, linkPreview, linkThumb, fromMe } = payload;
+  const { instanceName, phone, body, externalId, rawPayload, contactName, participantPhone, participantName, receivedAt, quotedId, quotedBody, mediaBase64, mediaType, fileName, fileSize, linkPreview, linkThumb, fromMe } = payload;
 
   // Log de entrada — visível nos logs do servidor (Railway/Vercel)
   console.log(`[WA inbound] instance=${instanceName} phone=${phone} externalId=${externalId ?? "?"} body="${body.slice(0, 60)}"`);
@@ -878,6 +882,8 @@ export async function processInboundMessage(payload: {
       ...(quotedId ? { quotedId, quotedBody: quotedBody ?? null } : {}),
       ...(mediaType ? { mediaType } : {}),
       ...(mediaBase64 ? { mediaBase64 } : {}),
+      ...(fileName ? { fileName } : {}),
+      ...(fileSize ? { fileSize } : {}),
       ...(linkPreview ? { linkPreview: linkPreview as any } : {}),
       ...(linkThumb ? { linkThumb } : {}),
     });
@@ -962,6 +968,8 @@ export async function processInboundMessage(payload: {
           ...(quotedId ? { quotedId, quotedBody: quotedBody ?? null } : {}),
           ...(mediaType ? { mediaType } : {}),
       ...(mediaBase64 ? { mediaBase64 } : {}),
+      ...(fileName ? { fileName } : {}),
+      ...(fileSize ? { fileSize } : {}),
       ...(linkPreview ? { linkPreview: linkPreview as any } : {}),
       ...(linkThumb ? { linkThumb } : {}),
         });
@@ -1057,6 +1065,8 @@ export async function processInboundMessage(payload: {
       ...(quotedId ? { quotedId, quotedBody: quotedBody ?? null } : {}),
       ...(mediaType ? { mediaType } : {}),
       ...(mediaBase64 ? { mediaBase64 } : {}),
+      ...(fileName ? { fileName } : {}),
+      ...(fileSize ? { fileSize } : {}),
       ...(linkPreview ? { linkPreview: linkPreview as any } : {}),
       ...(linkThumb ? { linkThumb } : {}),
     });
@@ -1168,6 +1178,8 @@ export async function processInboundMessage(payload: {
     ...(quotedId ? { quotedId, quotedBody: quotedBody ?? null } : {}),
     ...(mediaType ? { mediaType } : {}),
     ...(mediaBase64 ? { mediaBase64 } : {}),
+    ...(fileName ? { fileName } : {}),
+    ...(fileSize ? { fileSize } : {}),
     ...(linkPreview ? { linkPreview: linkPreview as any } : {}),
     ...(linkThumb ? { linkThumb } : {}),
   });

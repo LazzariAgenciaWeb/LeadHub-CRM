@@ -10,7 +10,7 @@ import {
   Sparkles, Users, Star, Inbox, CheckCircle2, ChevronUp,
   Send, StickyNote, Target, DollarSign, Search, Bot, BotOff, Pause, Building2, Link2,
   ArrowRightLeft, ArrowRight, Ticket, User, Trophy, Ban, XCircle, Zap, Eye, EyeOff, RefreshCw, Trash2,
-  Copy, ExternalLink, MoreVertical,
+  Copy, ExternalLink, MoreVertical, Download, Paperclip, FileText,
   type LucideIcon,
 } from "lucide-react";
 import { phoneSearchVariants } from "@/lib/phone-search";
@@ -116,6 +116,37 @@ const CONV_STATUS_META: Record<ConvStatus, { label: string; dot: string; chip: s
  * - Brasil (+55): +55 (XX) XXXXX-XXXX
  * - Outros: exibe com + e separadores
  */
+// Ícone do documento por MIME/extensão — mesmo vocabulário dos anexos de
+// chamado (src/components/attachments/upload.ts), pra não ter dois padrões.
+function docIcon(mime: string, name: string): string {
+  const ext = name.split(".").pop()?.toLowerCase() ?? "";
+  if (mime === "application/pdf" || ext === "pdf") return "📕";
+  if (["xls", "xlsx", "csv", "ods"].includes(ext)) return "📊";
+  if (["doc", "docx", "odt", "rtf", "txt"].includes(ext)) return "📄";
+  if (["ppt", "pptx", "key", "odp"].includes(ext)) return "📽️";
+  if (["zip", "rar", "7z", "gz", "tar"].includes(ext)) return "🗜️";
+  return "📎";
+}
+
+// Teto do documento enviado pelo painel. O base64 passa pelo Next (não é o
+// upload direto pro MinIO dos chamados), então é proposital ser conservador.
+const DOC_MAX_BYTES = 10 * 1024 * 1024;
+
+function fileToBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).replace(/^data:[^;]+;base64,/, ""));
+    r.onerror = () => reject(new Error("Falha ao ler o arquivo."));
+    r.readAsDataURL(file);
+  });
+}
+
+function formatFileSize(n: number): string {
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(0)} KB`;
+  return `${(n / 1024 / 1024).toFixed(1)} MB`;
+}
+
 function formatPhone(phone: string): string {
   if (phone.includes("@g.us")) return "(grupo)";
   if (phone.includes("@lid")) return "(id interno)";
@@ -293,6 +324,10 @@ interface WaMessage {
   // se tem mídia e busca via /api/whatsapp/messages/[id]/media (browser cacheia).
   hasMedia?: boolean;
   mediaType?: string | null;
+  // Documento (PDF, planilha...): nome e tamanho originais. O binário nunca
+  // vem no JSON — o botão "Baixar" bate em /media?download=1.
+  fileName?: string | null;
+  fileSize?: number | null;
   // Transcrição do áudio — uso interno, nunca volta pro WhatsApp.
   transcript?: string | null;
   // Preview de link pronto do WhatsApp (title/description/host). A miniatura
@@ -740,9 +775,16 @@ export default function WhatsappManager({
 
   const [pendingMedia, setPendingMedia] = useState<{
     base64: string;       // sem prefixo data:...
-    mimeType: string;     // sempre "image/jpeg" após compressão
-    previewUrl: string;   // dataURL pra <img src>
+    mimeType: string;     // "image/jpeg" após compressão, ou o MIME do documento
+    previewUrl: string;   // dataURL pra <img src> (vazio em documento)
     sizeKB: number;
+    // Documento (PDF, planilha...) vai inteiro, sem compressão, e precisa do
+    // nome original — é ele que o cliente vê no WhatsApp.
+    kind?: "image" | "document";
+    fileName?: string;
+    // Bytes exatos do documento — sizeKB arredonda e arquivo pequeno viraria
+    // "0 B" no card.
+    sizeBytes?: number;
   } | null>(null);
   const [mediaError, setMediaError] = useState<string | null>(null);
   const mediaInputRef = useRef<HTMLInputElement>(null);
@@ -2775,10 +2817,37 @@ export default function WhatsappManager({
   async function handlePickMedia(file: File | null) {
     setMediaError(null);
     if (!file) return;
+
+    // Documento (PDF, planilha, zip...). Vai inteiro, sem compressão — e o
+    // base64 trafega pelo Next, por isso o teto baixo: 10MB de arquivo já
+    // viram ~13,5MB de JSON. Acima disso o caminho certo é o MinIO, não
+    // engrossar a requisição.
     if (!file.type.startsWith("image/")) {
-      setMediaError("Por enquanto só imagens (PNG/JPEG/WEBP).");
+      if (file.type.startsWith("video/")) {
+        setMediaError("Vídeo ainda não — por enquanto imagem e documento (PDF, planilha, zip).");
+        return;
+      }
+      if (file.size > DOC_MAX_BYTES) {
+        setMediaError(`Arquivo muito grande (${formatFileSize(file.size)}). O limite é ${formatFileSize(DOC_MAX_BYTES)}.`);
+        return;
+      }
+      try {
+        const base64 = await fileToBase64(file);
+        setPendingMedia({
+          base64,
+          mimeType: file.type || "application/octet-stream",
+          previewUrl: "",
+          sizeKB: Math.round(file.size / 1024),
+          sizeBytes: file.size,
+          kind: "document",
+          fileName: file.name,
+        });
+      } catch (err: any) {
+        setMediaError(err?.message ?? "Falha ao ler o arquivo.");
+      }
       return;
     }
+
     // Limite generoso pré-compressão (40MB): protege contra arrastar vídeo por engano.
     if (file.size > 40 * 1024 * 1024) {
       setMediaError("Imagem muito grande (>40MB).");
@@ -2786,7 +2855,7 @@ export default function WhatsappManager({
     }
     try {
       const result = await compressImageFile(file);
-      setPendingMedia(result);
+      setPendingMedia({ ...result, kind: "image" });
     } catch (err: any) {
       setMediaError(err?.message ?? "Falha ao processar imagem.");
     }
@@ -2823,7 +2892,8 @@ export default function WhatsappManager({
     if (pendingMedia) {
       payload.media = pendingMedia.base64;
       payload.mediaMimeType = pendingMedia.mimeType;
-      payload.mediaType = "image";
+      payload.mediaType = pendingMedia.kind === "document" ? "document" : "image";
+      if (pendingMedia.kind === "document") payload.fileName = pendingMedia.fileName;
     }
     if (replyingTo?.externalId) {
       payload.quotedExternalId = replyingTo.externalId;
@@ -2855,7 +2925,7 @@ export default function WhatsappManager({
         ...prev,
         data.message ?? {
           id: `tmp-${Date.now()}`,
-          body: finalText || (pendingMedia ? "[imagem]" : ""),
+          body: finalText || (pendingMedia ? (pendingMedia.kind === "document" ? "[documento]" : "[imagem]") : ""),
           direction: "OUTBOUND",
           receivedAt: new Date().toISOString(),
           participantPhone: null,
@@ -2867,6 +2937,8 @@ export default function WhatsappManager({
           quotedBody: replyingTo?.body ?? null,
           hasMedia: !!pendingMedia,
           mediaType: pendingMedia?.mimeType ?? null,
+          fileName: pendingMedia?.fileName ?? null,
+          fileSize: pendingMedia?.sizeBytes ?? (pendingMedia ? pendingMedia.sizeKB * 1024 : null),
         },
       ]);
       // Retorno cumprido: a conversa estava "Aguardando retorno" e nós retornamos.
@@ -5726,6 +5798,42 @@ export default function WhatsappManager({
                                   </button>
                                 )}
                               </>
+                            ) : msg.hasMedia ? (
+                              /* Documento (PDF, planilha, zip...). O arquivo
+                                 NÃO mora no banco — "Baixar" busca na Evolution
+                                 na hora e entrega com o nome original.
+                                 LEGENDA: quando veio com comentário junto, o
+                                 body é a legenda (não o "📎 nome") — mostra
+                                 abaixo do card. */
+                              <>
+                                <a
+                                  href={`/api/whatsapp/messages/${msg.id}/media?download=1`}
+                                  download={msg.fileName ?? undefined}
+                                  title={`Baixar ${msg.fileName ?? "arquivo"}`}
+                                  className={`mt-0.5 flex items-center gap-2.5 rounded-lg border px-2.5 py-2 transition-colors ${isOut || isOursInGroup ? "bg-black/15 border-white/15 hover:bg-black/30" : "bg-black/20 border-white/10 hover:bg-black/35"}`}
+                                  style={{ minWidth: 190, maxWidth: 300 }}
+                                >
+                                  <span className="text-xl leading-none flex-shrink-0">
+                                    {docIcon(msg.mediaType ?? "", msg.fileName ?? "")}
+                                  </span>
+                                  <span className="min-w-0 flex-1">
+                                    <span className={`block text-xs font-semibold truncate ${isOut || isOursInGroup ? "text-white" : "text-slate-200"}`}>
+                                      {msg.fileName ?? "Arquivo"}
+                                    </span>
+                                    <span className={`block text-[10px] ${isOut || isOursInGroup ? "text-indigo-200/80" : "text-slate-500"}`}>
+                                      {msg.fileSize ? `${formatFileSize(msg.fileSize)} · ` : ""}Baixar
+                                    </span>
+                                  </span>
+                                  <Download size={14} className={`flex-shrink-0 ${isOut || isOursInGroup ? "text-indigo-200" : "text-slate-400"}`} />
+                                </a>
+                                {msg.body && !isMedia && msg.body !== "[documento]" && (
+                                  <LinkedText
+                                    text={msg.body}
+                                    className="text-sm whitespace-pre-wrap break-words mt-1.5"
+                                    linkClass={isOut || isOursInGroup ? "text-indigo-100 decoration-indigo-200/60" : "text-cyan-300 decoration-cyan-400/50"}
+                                  />
+                                )}
+                              </>
                             ) : (
                               <LinkedText
                                 text={msg.body}
@@ -6264,14 +6372,24 @@ export default function WhatsappManager({
                 {/* Preview do anexo de imagem (acima do form) */}
                 {pendingMedia && (
                   <div className="mb-2 bg-[#0f1623] border border-indigo-500/30 rounded-xl p-2 flex items-center gap-3">
-                    <img
-                      src={pendingMedia.previewUrl}
-                      alt="Preview"
-                      className="w-14 h-14 object-cover rounded-lg flex-shrink-0"
-                    />
+                    {pendingMedia.kind === "document" ? (
+                      <span className="w-14 h-14 flex items-center justify-center rounded-lg bg-black/30 text-2xl flex-shrink-0">
+                        {docIcon(pendingMedia.mimeType, pendingMedia.fileName ?? "")}
+                      </span>
+                    ) : (
+                      <img
+                        src={pendingMedia.previewUrl}
+                        alt="Preview"
+                        className="w-14 h-14 object-cover rounded-lg flex-shrink-0"
+                      />
+                    )}
                     <div className="flex-1 min-w-0">
-                      <p className="text-white text-xs font-semibold">Imagem anexada</p>
-                      <p className="text-slate-500 text-[10px]">JPEG · {pendingMedia.sizeKB} KB · vai com a legenda do campo abaixo</p>
+                      <p className="text-white text-xs font-semibold truncate">
+                        {pendingMedia.kind === "document" ? (pendingMedia.fileName ?? "Arquivo anexado") : "Imagem anexada"}
+                      </p>
+                      <p className="text-slate-500 text-[10px]">
+                        {pendingMedia.kind === "document" ? "" : "JPEG · "}{formatFileSize(pendingMedia.sizeBytes ?? pendingMedia.sizeKB * 1024)} · vai com a legenda do campo abaixo
+                      </p>
                     </div>
                     <button
                       type="button"
@@ -6280,7 +6398,7 @@ export default function WhatsappManager({
                         setMediaError(null);
                         if (mediaInputRef.current) mediaInputRef.current.value = "";
                       }}
-                      title="Remover imagem"
+                      title={pendingMedia.kind === "document" ? "Remover arquivo" : "Remover imagem"}
                       className="text-slate-500 hover:text-red-400 text-lg leading-none px-2"
                     >×</button>
                   </div>
@@ -6664,7 +6782,7 @@ export default function WhatsappManager({
                   <input
                     ref={mediaInputRef}
                     type="file"
-                    accept="image/png,image/jpeg,image/webp"
+                    accept="image/png,image/jpeg,image/webp,.pdf,.doc,.docx,.xls,.xlsx,.csv,.ppt,.pptx,.odt,.ods,.txt,.zip,.rar,.7z,application/pdf"
                     className="hidden"
                     onChange={(e) => handlePickMedia(e.target.files?.[0] ?? null)}
                   />
@@ -6673,7 +6791,7 @@ export default function WhatsappManager({
                     type="button"
                     onClick={() => mediaInputRef.current?.click()}
                     disabled={sendingReply || !!pendingMedia}
-                    title={pendingMedia ? "Remova a imagem atual antes de anexar outra" : "Anexar imagem (também aceita Ctrl+V)"}
+                    title={pendingMedia ? "Remova o anexo atual antes de anexar outro" : "Anexar imagem ou documento (PDF, planilha, zip)"}
                     className="px-3 rounded-xl bg-[#0f1623] border border-[#1e2d45] text-slate-400 text-sm hover:text-white hover:border-indigo-500/40 disabled:opacity-40 transition-colors flex-shrink-0"
                     style={{ height: "42px" }}
                   >

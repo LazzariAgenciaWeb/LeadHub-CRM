@@ -1274,6 +1274,13 @@ model Message {
   transcript   String?   @db.Text
   transcriptAt DateTime?
 
+  // Documento (PDF, planilha, zip...): nome e tamanho originais. O BINÁRIO
+  // NÃO fica no banco — um contrato de 8MB em base64 no Postgres é o OOM que
+  // já custou caro aqui. O arquivo é buscado na Evolution na hora do download
+  // (/api/whatsapp/messages/[id]/media?download=1).
+  fileName String?
+  fileSize Int?
+
   // Preview de link (YouTube, Instagram, qualquer site): o WhatsApp de quem
   // mandou já entrega título/descrição/miniatura dentro de extendedTextMessage.
   // linkPreview guarda só o METADADO (pequeno, vai na listagem); a miniatura

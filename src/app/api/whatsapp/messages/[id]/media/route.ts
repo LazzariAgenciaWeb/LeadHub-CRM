@@ -36,11 +36,13 @@ export async function GET(
 
   const { id } = await params;
   const wantFull = req.nextUrl.searchParams.get("full") === "1";
+  // ?download=1 → força "salvar como" com o nome original (documentos).
+  const wantDownload = req.nextUrl.searchParams.get("download") === "1";
 
   const msg = await prisma.message.findUnique({
     where:  { id },
     select: {
-      mediaBase64: true, mediaType: true, companyId: true,
+      mediaBase64: true, mediaType: true, companyId: true, fileName: true,
       externalId: true, phone: true, direction: true, participantPhone: true,
       rawPayload: true, // key+message completos → Evolution descriptografa a mídia
       instance: { select: { instanceName: true, instanceToken: true } },
@@ -93,7 +95,12 @@ export async function GET(
       // Cache best-effort no DB — SÓ se couber no cap (não reintroduzir blob
       // gigante no Postgres). Sempre melhora o que está armazenado (thumb→full
       // pequena, nada→algo); nunca substitui por algo pior.
-      if (fetched.base64.length <= CACHE_MAX_B64_CHARS) {
+      // Só imagem/áudio entram no cache do banco. Documento (PDF, planilha,
+      // zip) fica SEMPRE fora: é o blob grande que derruba o Postgres, e o
+      // ganho seria pequeno — documento se baixa uma vez, não a cada abertura
+      // da conversa como a miniatura.
+      const cacheable = !!mime && (mime.startsWith("image/") || mime.startsWith("audio/"));
+      if (cacheable && fetched.base64.length <= CACHE_MAX_B64_CHARS) {
         void prisma.message.update({
           where: { id },
           data: { mediaBase64: fetched.base64, ...(fetched.mimetype ? { mediaType: fetched.mimetype } : {}) },
@@ -113,8 +120,11 @@ export async function GET(
       // Immutable por variante: a thumb muda pra full no DB, mas cada URL
       // (com/sem ?full=1) devolve conteúdo estável o bastante pro cache local.
       "Cache-Control":  "private, max-age=31536000, immutable",
-      // Nova guia mostra a imagem inline (não força download)
-      "Content-Disposition": "inline",
+      // Imagem/áudio abrem na guia; documento com ?download=1 salva com o
+      // nome original que o WhatsApp mandou.
+      "Content-Disposition": wantDownload
+        ? `attachment; filename*=UTF-8''${encodeURIComponent(msg.fileName ?? "arquivo")}`
+        : "inline",
     },
   });
 }

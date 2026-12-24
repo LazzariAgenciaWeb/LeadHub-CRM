@@ -123,6 +123,25 @@ export async function POST(
 
     console.log(`[Send] externalId=${externalId} result.key.id=${result?.key?.id} result.id=${result?.id}`);
 
+    // Só pro documento: guarda { key, message } do retorno da Evolution — é o
+    // que evolutionGetMediaBase64 precisa pra buscar o arquivo depois (o
+    // binário não fica no banco). Sanitizado: qualquer campo com blob grande
+    // é removido antes de gravar, pra não reintroduzir o base64 pelos fundos.
+    const sendRawPayload = (() => {
+      if (!hasMedia || mediaType !== "document") return null;
+      const key = result?.key;
+      const msg = result?.message;
+      if (!key || !msg) return null;
+      try {
+        const clone = JSON.parse(JSON.stringify({ key, message: msg }), (_k, v) =>
+          typeof v === "string" && v.length > 4096 ? undefined : v,
+        );
+        return clone?.message ? clone : null;
+      } catch {
+        return null;
+      }
+    })();
+
     // Phone para salvar a mensagem: usar o phone da conversa (parâmetro recebido) para manter
     // consistência com as demais mensagens do histórico.
     // canonicalPhone (do remoteJid da Evolution) é usado apenas para lookup de lead, pois pode
@@ -206,7 +225,19 @@ export async function POST(
         conversationId: conv.id,
         ack: 1,
         sentByUserId: userId ?? null,
-        ...(hasMedia
+        ...(hasMedia && mediaType === "document"
+          ? {
+              // DOCUMENTO: só o metadado. O binário NÃO entra no Postgres —
+              // um contrato de 8MB em base64 aqui é o OOM que já custou caro.
+              // "Baixar" no painel busca na Evolution na hora, usando o
+              // rawPayload abaixo (key + message = mediaKey/directPath, o que
+              // ela precisa pra descriptografar).
+              mediaType: mediaMimeType,
+              fileName: fileName ?? "arquivo",
+              fileSize: Math.round(media.replace(/^data:[^;]+;base64,/, "").length * 0.75),
+              ...(sendRawPayload ? { rawPayload: sendRawPayload as any } : {}),
+            }
+          : hasMedia
           ? {
               // Mesma convenção da recepção: base64 puro (sem prefixo data:) no DB.
               // É servido por /api/whatsapp/messages/[id]/media com Content-Type.

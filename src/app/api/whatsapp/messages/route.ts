@@ -90,6 +90,8 @@ export async function GET(req: NextRequest) {
     quotedId:          true,
     quotedBody:        true,
     mediaType:         true, // tipo MIME — UI usa pra decidir entre img/audio/etc.
+    fileName:          true, // documento: nome original, mostrado no card
+    fileSize:          true, // documento: bytes, mostrado no card
     transcript:        true, // texto do áudio (interno) — mostrado abaixo do player
     companyId:         true,
     instanceId:        true,
