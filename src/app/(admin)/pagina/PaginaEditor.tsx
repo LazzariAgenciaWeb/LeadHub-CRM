@@ -2,11 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowDown, ArrowUp, Check, Copy, ExternalLink, Eye, EyeOff, ImagePlus, Loader2,
+  ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, Copy, ExternalLink, Eye, EyeOff, ImagePlus, Loader2,
   Monitor, Plus, Smartphone, Trash2, X,
 } from "lucide-react";
 import BioPageView, { type BioViewData } from "@/app/p/[slug]/BioPageView";
 import DominioProprio from "./DominioProprio";
+import PlanoPagina, { type PlanoPaginaInfo } from "./PlanoPagina";
 import {
   BIO_DEFAULT_BOOKING_TEXT, BIO_DEFAULT_QUIZ_CTA, BIO_DEFAULT_QUIZ_TITLE, BIO_DEFAULT_THANK_YOU, BIO_FREE, BIO_LIMITS, BIO_NETWORKS,
   bioAccent, bioAutosaveInput, bioFreeView, bioViewExtras, parseBioEditorInput, safeBioHref,
@@ -28,7 +29,14 @@ const NETWORK_LABEL: Record<(typeof BIO_NETWORKS)[number], string> = {
 
 const COLORS = ["#4f46e5", "#0f766e", "#16a34a", "#e11d48", "#ea580c", "#9333ea", "#0369a1", "#111827"];
 
-const STEPS = ["Sua página", "Itens", "Perguntas", "Publicar"] as const;
+type StepId = "basics" | "blocks" | "quiz" | "publish";
+const STEP_LABEL: Record<StepId, string> = {
+  basics: "Sua página", blocks: "Botões e contato", quiz: "Perguntas", publish: "Publicar",
+};
+// Grátis: só o que dá pra preencher de graça. O formulário entra depois, como
+// sugestão de upgrade (PlanoPagina), quando a página já está no ar.
+const STEPS_FREE: StepId[] = ["basics", "blocks", "publish"];
+const STEPS_PAID: StepId[] = ["basics", "blocks", "quiz", "publish"];
 
 let keySeq = 0;
 const newKey = () => `k${++keySeq}`;
@@ -75,16 +83,6 @@ function toPreview(d: Draft, defaultConsent: string, freePlan: boolean): BioView
   };
   // A prévia mostra o que o visitante vai ver: no Grátis, a versão Grátis.
   return freePlan ? bioFreeView(view) : view;
-}
-
-/** Aviso de recurso do Pro, no lugar do campo bloqueado. */
-function ProNote({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="rounded-lg border border-fuchsia-500/30 bg-fuchsia-500/10 px-3 py-2 text-xs text-fuchsia-100">
-      <span className="mr-1.5 rounded bg-fuchsia-500 px-1.5 py-0.5 text-[10px] font-bold text-white">PRO</span>
-      {children} No plano Organization (R$ 49,90/mês).
-    </p>
-  );
 }
 
 /** _key é só da tela (chave do React); o servidor usa o id. */
@@ -230,7 +228,7 @@ function ImageField({
 // ─── Editor ──────────────────────────────────────────────────────────────────
 
 export default function PaginaEditor({
-  initial, publicBase, uploadsEnabled, defaultConsent, hasBottomNav, results, freePlan = false, planLabel = "Grátis",
+  initial, publicBase, uploadsEnabled, defaultConsent, hasBottomNav, results, plan, freePlan = false, planLabel = "Grátis",
 }: {
   /** Empresa no plano Grátis: editor mostra o que é do Pro e a prévia já vem limitada. */
   freePlan?: boolean;
@@ -242,12 +240,21 @@ export default function PaginaEditor({
   defaultConsent: string;
   /** Barra inferior do sistema no celular (o cliente da linha Página não tem). */
   hasBottomNav: boolean;
+  /** Plano da página: no Grátis, as ofertas só aparecem com a página já publicada. */
+  plan: PlanoPaginaInfo;
   /** Resultados do mês (renderizados no servidor), acima dos passos. */
   results?: React.ReactNode;
 }) {
   const [draft, setDraft] = useState<Draft>(() => toDraft(initial));
   const [saved, setSaved] = useState<Draft>(() => toDraft(initial));
   const [step, setStep] = useState(0);
+  const steps = freePlan ? STEPS_FREE : STEPS_PAID;
+  const current = steps[step];
+  const topRef = useRef<HTMLDivElement>(null);
+  function goTo(i: number) {
+    setStep(i);
+    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -365,7 +372,9 @@ export default function PaginaEditor({
         <div>
           <h1 className="text-white font-bold text-xl">Página do Negócio</h1>
           <p className="text-slate-500 text-sm mt-0.5">
-            Seu link na bio: apresentação, serviços e perguntas que transformam visita em contato.
+            {freePlan && !saved.published
+              ? "Preencha, publique e coloque o link na bio. É grátis."
+              : "Seu link na bio: apresentação, serviços e contato num lugar só."}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -384,19 +393,21 @@ export default function PaginaEditor({
 
       <div className="flex gap-6 items-start">
         <div className="flex-1 min-w-0 max-w-2xl">
-          {/* Página nunca publicada: o editor vem primeiro; plano e resultados
-              ficam embaixo. Decide pelo carregamento, para não pular ao publicar. */}
+          {/* Página nunca publicada: só o preenchimento, sem plano nem resultados.
+              Decide pelo carregamento, para não pular ao publicar. */}
+          {!freePlan && <PlanoPagina plan={plan} />}
           {initial.publishedAt && results}
           {/* Passos */}
-          <div className="flex bg-[#0f1623] border border-[#1e2d45] rounded-lg p-0.5 mb-4 overflow-x-auto">
-            {STEPS.map((label, i) => (
+          <div ref={topRef} className="scroll-mt-20 flex bg-[#0f1623] border border-[#1e2d45] rounded-lg p-0.5 mb-4 overflow-x-auto">
+            {steps.map((id, i) => (
               <button
-                key={label}
+                key={id}
                 type="button"
-                onClick={() => setStep(i)}
+                aria-current={step === i ? "step" : undefined}
+                onClick={() => goTo(i)}
                 className={`flex-1 whitespace-nowrap px-2 sm:px-3 py-2 sm:py-1.5 rounded-md text-xs font-medium transition-colors ${step === i ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-white"}`}
               >
-                {i + 1}. {label}
+                {i + 1}. {STEP_LABEL[id]}
               </button>
             ))}
           </div>
@@ -405,10 +416,10 @@ export default function PaginaEditor({
             className="bg-[#0f1623] border border-[#1e2d45] rounded-xl p-4 space-y-4"
             onBlur={() => setBlurTick((n) => n + 1)}
           >
-            {step === 0 && <StepBasics draft={draft} set={set} uploadsEnabled={uploadsEnabled} />}
-            {step === 1 && <StepBlocks draft={draft} set={set} uploadsEnabled={uploadsEnabled} freePlan={freePlan} />}
-            {step === 2 && <StepQuiz draft={draft} set={set} defaultConsent={defaultConsent} freePlan={freePlan} />}
-            {step === 3 && (
+            {current === "basics" && <StepBasics draft={draft} set={set} uploadsEnabled={uploadsEnabled} />}
+            {current === "blocks" && <StepBlocks draft={draft} set={set} uploadsEnabled={uploadsEnabled} freePlan={freePlan} />}
+            {current === "quiz" && <StepQuiz draft={draft} set={set} defaultConsent={defaultConsent} />}
+            {current === "publish" && (
               <StepPublish
                 draft={draft}
                 saved={saved}
@@ -424,26 +435,19 @@ export default function PaginaEditor({
                 }}
                 onPublish={(published) => save({ published })}
                 planLabel={planLabel}
+                freePlan={freePlan}
               />
             )}
           </div>
 
-          <div className="flex justify-between mt-3">
-            <button
-              type="button"
-              disabled={step === 0}
-              onClick={() => setStep((s) => s - 1)}
-              className="px-3 py-1.5 text-xs text-slate-400 hover:text-white disabled:opacity-0"
-            >
-              ← Voltar
-            </button>
-            {step < STEPS.length - 1 && (
-              <button type="button" onClick={() => setStep((s) => s + 1)} className="px-3 py-1.5 text-xs text-indigo-300 hover:text-white">
-                Próximo: {STEPS[step + 1]} →
-              </button>
-            )}
-          </div>
-          {!initial.publishedAt && <div className="mt-6">{results}</div>}
+          {!initial.publishedAt && saved.published && <div className="mt-6">{results}</div>}
+          {/* Fica montado mesmo escondido: é ele que abre o pagamento de quem já
+              escolheu o plano no site (?assinar=…). */}
+          {freePlan && (
+            <div className="mt-6">
+              <PlanoPagina plan={plan} showOffers={saved.published} />
+            </div>
+          )}
         </div>
 
         {/* Prévia (na tela grande, ao lado do editor) */}
@@ -452,8 +456,18 @@ export default function PaginaEditor({
         </div>
       </div>
 
-      {/* Barra de salvar */}
-      <div className={`fixed ${hasBottomNav ? "bottom-16" : "bottom-0"} lg:bottom-0 left-0 lg:left-[220px] right-0 z-20 bg-[#0b111c]/95 backdrop-blur border-t border-[#1e2d45] px-4 py-3 flex items-center gap-3`}>
+      {/* Barra fixa: situação do salvamento e o próximo passo, sempre à vista */}
+      <div className={`fixed ${hasBottomNav ? "bottom-16" : "bottom-0"} lg:bottom-0 left-0 lg:left-[220px] right-0 z-20 bg-[#0b111c]/95 backdrop-blur border-t border-[#1e2d45] px-4 py-3 flex items-center gap-2 sm:gap-3`}>
+        {step > 0 && (
+          <button
+            type="button"
+            onClick={() => goTo(step - 1)}
+            aria-label="Voltar"
+            className="inline-flex flex-shrink-0 items-center gap-1.5 px-3 py-2.5 rounded-lg border border-[#1e2d45] text-slate-300 text-sm hover:text-white"
+          >
+            <ArrowLeft className="w-4 h-4" /> <span className="hidden sm:inline">Voltar</span>
+          </button>
+        )}
         <p className="flex-1 min-w-0 text-xs truncate">
           {error ? <span className="text-red-400">{error}</span>
             : saving ? <span className="text-slate-400">Salvando…</span>
@@ -466,15 +480,35 @@ export default function PaginaEditor({
             : notice ? <span className="text-emerald-300">{notice}</span>
             : <span className="text-slate-500">Tudo salvo</span>}
         </p>
-        <button
-          type="button"
-          onClick={() => save()}
-          disabled={!dirty || saving}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold disabled:opacity-50"
-        >
-          {saving && <Loader2 className="w-4 h-4 animate-spin" />}
-          Salvar
-        </button>
+        {(dirty || saving) && (
+          <button
+            type="button"
+            onClick={() => save()}
+            disabled={!dirty || saving}
+            className="inline-flex flex-shrink-0 items-center gap-2 px-3 py-2.5 rounded-lg border border-[#2a3a55] text-slate-200 text-sm hover:bg-[#161f30] disabled:opacity-50"
+          >
+            {saving && <Loader2 className="w-4 h-4 animate-spin" />}
+            Salvar
+          </button>
+        )}
+        {step < steps.length - 1 ? (
+          <button
+            type="button"
+            onClick={() => goTo(step + 1)}
+            className="inline-flex flex-shrink-0 items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold"
+          >
+            Continuar <ArrowRight className="w-4 h-4" />
+          </button>
+        ) : !saved.published && (
+          <button
+            type="button"
+            onClick={() => save({ published: true })}
+            disabled={saving}
+            className="inline-flex flex-shrink-0 items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold disabled:opacity-50"
+          >
+            Publicar <Check className="w-4 h-4" />
+          </button>
+        )}
       </div>
 
       {/* Prévia em tela cheia (quando não cabe ao lado do editor) */}
@@ -666,13 +700,12 @@ function StepBlocks({ draft, set, uploadsEnabled, freePlan }: { draft: Draft; se
   return (
     <div className="space-y-6">
       {freePlan && (
-        <div className="space-y-2">
-          <p className={`text-xs ${buttonsFull ? "text-amber-300" : "text-slate-400"}`}>
-            Botões (links e serviços): {buttons} de {BIO_FREE.buttons} no plano Grátis.
-            {buttons > BIO_FREE.buttons && " Só os 5 primeiros aparecem na página."}
-          </p>
-          {buttonsFull && <ProNote>Botões ilimitados.</ProNote>}
-        </div>
+        <p className="text-xs text-slate-400">
+          Botões (links e serviços): {buttons} de {BIO_FREE.buttons}.
+          {buttons > BIO_FREE.buttons
+            ? ` Só os ${BIO_FREE.buttons} primeiros aparecem na página.`
+            : buttonsFull && " Para colocar outro, apague ou oculte um deles."}
+        </p>
       )}
       {SECTIONS.map((sec) => {
         const items = blocks.filter((b) => b.type === sec.type);
@@ -727,9 +760,7 @@ function StepBlocks({ draft, set, uploadsEnabled, freePlan }: { draft: Draft; se
                         <input className={inputCls} placeholder="Preço (opcional)" maxLength={BIO_LIMITS.priceLabel} value={b.priceLabel ?? ""} onChange={(e) => update(b._key, { priceLabel: e.target.value || null })} />
                       </div>
                       <textarea className={`${inputCls} resize-y`} rows={2} placeholder="Descrição" maxLength={BIO_LIMITS.blockDescription} value={b.description ?? ""} onChange={(e) => update(b._key, { description: e.target.value || null })} />
-                      {freePlan
-                        ? <ProNote>Serviço com imagem.</ProNote>
-                        : <ImageField label="Imagem" value={b.imageUrl} onChange={(v) => update(b._key, { imageUrl: v })} uploadsEnabled={uploadsEnabled} maxSide={900} />}
+                      {!freePlan && <ImageField label="Imagem" value={b.imageUrl} onChange={(v) => update(b._key, { imageUrl: v })} uploadsEnabled={uploadsEnabled} maxSide={900} />}
                       <input className={inputCls} placeholder="Link para saber mais (opcional)" value={b.url ?? ""} onChange={(e) => update(b._key, { url: e.target.value || null })} />
                     </>
                   )}
@@ -745,20 +776,16 @@ function StepBlocks({ draft, set, uploadsEnabled, freePlan }: { draft: Draft; se
         );
       })}
 
-      <section>
+      {!freePlan && <section>
         <h3 className="text-white text-sm font-semibold">Agenda</h3>
         <p className="text-slate-500 text-xs mb-2">
           Tem agenda online (Calendly, Google Agenda, sistema da clínica…)? Cole o link e a página ganha um botão &quot;Ver horários&quot; depois dos serviços.
         </p>
-        {freePlan ? (
-          <ProNote>Botão de agenda na página.</ProNote>
-        ) : (
           <div className="space-y-2">
             <input className={inputCls} placeholder="Link da agenda (opcional)" value={draft.bookingUrl ?? ""} onChange={(e) => set("bookingUrl", e.target.value || null)} />
             <input className={inputCls} maxLength={BIO_LIMITS.bookingText} placeholder={BIO_DEFAULT_BOOKING_TEXT} value={draft.bookingText ?? ""} onChange={(e) => set("bookingText", e.target.value || null)} />
           </div>
-        )}
-      </section>
+      </section>}
 
       <section>
         <h3 className="text-white text-sm font-semibold">Contato</h3>
@@ -795,17 +822,9 @@ function IconBtn({ label, onClick, disabled, danger, children }: {
 
 // ─── Passo 3: perguntas ──────────────────────────────────────────────────────
 
-function StepQuiz({ draft, set, defaultConsent, freePlan }: { draft: Draft; set: Setter; defaultConsent: string; freePlan: boolean }) {
+function StepQuiz({ draft, set, defaultConsent }: { draft: Draft; set: Setter; defaultConsent: string }) {
   const L = BIO_LIMITS;
   const qs = draft.questions;
-  if (freePlan) {
-    return (
-      <div className="space-y-2">
-        <ProNote>Formulário de atendimento: perguntas em etapas e o contato do cliente direto na sua lista.</ProNote>
-        <p className="text-slate-500 text-xs">No plano Grátis, o cliente fala com você pelos botões, como o do WhatsApp.</p>
-      </div>
-    );
-  }
 
   function update(key: string, patch: Partial<Question>) {
     set("questions", qs.map((q) => (q._key === key ? { ...q, ...patch } : q)));
@@ -922,7 +941,7 @@ function typingSlug(raw: string): string {
 }
 
 function StepPublish({
-  draft, saved, set, publicBase, publicUrl, saving, copied, onCopy, onPublish, planLabel,
+  draft, saved, set, publicBase, publicUrl, saving, copied, onCopy, onPublish, planLabel, freePlan,
 }: {
   draft: Draft;
   saved: Draft;
@@ -934,6 +953,7 @@ function StepPublish({
   onCopy: () => void;
   onPublish: (published: boolean) => void;
   planLabel: string;
+  freePlan: boolean;
 }) {
   const [check, setCheck] = useState<{ slug: string; available: boolean; problem: string | null } | null>(null);
 
@@ -1010,8 +1030,9 @@ function StepPublish({
       </div>
 
       {/* Domínio próprio: o endereço do GoHub acima continua valendo; aqui o
-          cliente do plano com site próprio aponta o domínio dele. */}
-      <DominioProprio planLabel={planLabel} />
+          cliente do plano com site próprio aponta o domínio dele. No Grátis o
+          convite vem junto dos outros recursos, em PlanoPagina. */}
+      {!freePlan && <DominioProprio planLabel={planLabel} />}
     </>
   );
 }

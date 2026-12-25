@@ -106,7 +106,7 @@ export default function ComecarForm({
             {[
               [Store, "Seus serviços e redes num link só"],
               [MessageCircle, "Botão de WhatsApp a um toque"],
-              [MousePointerClick, "No Pro: formulário que qualifica o cliente antes da conversa"],
+              [MousePointerClick, "Veja quantas pessoas clicaram e chamaram"],
             ].map(([Icon, text]) => {
               const I = Icon as typeof Store;
               return (

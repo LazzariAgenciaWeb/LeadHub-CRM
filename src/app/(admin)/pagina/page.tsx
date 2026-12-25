@@ -9,7 +9,6 @@ import { getCompanyPlan } from "@/lib/limits";
 import { prisma } from "@/lib/prisma";
 import PaginaEditor from "./PaginaEditor";
 import PaginaResultados from "./PaginaResultados";
-import PlanoPagina from "./PlanoPagina";
 import { PAGE_LINE_PAID, PLANS } from "@/lib/plans";
 import { getOwnerSummary } from "@/lib/bio-page-stats";
 
@@ -66,12 +65,8 @@ export default async function PaginaPage() {
       hasBottomNav={!(session.user as any)?.pageOnly}
       freePlan={freePlan}
       planLabel={planInfo.label}
-      results={
-        <>
-          <PlanoPagina plan={planInfo} />
-          <PaginaResultados summary={summary} adminDetailHref={asAdmin ? `/pagina/admin/${page.id}` : null} />
-        </>
-      }
+      plan={planInfo}
+      results={<PaginaResultados summary={summary} adminDetailHref={asAdmin ? `/pagina/admin/${page.id}` : null} />}
     />
   );
 }
