@@ -394,6 +394,10 @@ async function handleCommentEvent(account: ResolvedAccount, value: IgCommentValu
     if (a.triggerType === "ANY") return true;
     return a.keywords.some((k) => k && text.includes(k.toLowerCase()));
   });
+  // Palavra-chave vence "qualquer comentário": sem isso, uma automação ANY mais
+  // antiga engole o comentário "PÁGINA" e entrega o link errado. O sort é estável,
+  // então entre automações do mesmo tipo continua valendo a mais antiga.
+  matched.sort((a, b) => Number(a.triggerType === "ANY") - Number(b.triggerType === "ANY"));
   if (!matched.length) return;
 
   const token = decryptAccountToken(account.accessTokenEnc);
