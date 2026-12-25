@@ -34,7 +34,7 @@ const STEP_LABEL: Record<StepId, string> = {
   basics: "Sua página", blocks: "Botões e contato", quiz: "Perguntas", publish: "Publicar",
 };
 // Grátis: só o que dá pra preencher de graça. O formulário entra depois, como
-// sugestão de upgrade (PlanoPagina), quando a página já está no ar.
+// convite de upgrade na última etapa (PlanoPagina).
 const STEPS_FREE: StepId[] = ["basics", "blocks", "publish"];
 const STEPS_PAID: StepId[] = ["basics", "blocks", "quiz", "publish"];
 
@@ -445,7 +445,7 @@ export default function PaginaEditor({
               escolheu o plano no site (?assinar=…). */}
           {freePlan && (
             <div className="mt-6">
-              <PlanoPagina plan={plan} showOffers={saved.published} />
+              <PlanoPagina plan={plan} showOffers={step === steps.length - 1} />
             </div>
           )}
         </div>
