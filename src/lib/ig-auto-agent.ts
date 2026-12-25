@@ -493,9 +493,15 @@ export async function runIgAutoAgentNow(conversationId: string): Promise<void> {
       .updateMany({ where: { id: conv.id, leadId: null }, data: { leadId: lead.id } })
       .catch(() => {});
   }
+  // Manual que proíbe reunião ("NÃO MARCAR REUNIÃO"): o esqueleto abaixo foi
+  // escrito pra prospecção que termina em convite e contradizia o manual. Nesse
+  // caso sai o roteiro de convite e quem conduz a conversa é o manual.
+  const noMeeting = /N[ÃA]O MARCAR REUNI[ÃA]O/i.test(assistant.manual ?? "");
   const prospectBlock = lead
     ? `\n\n# ACHADOS DA EQUIPE SOBRE ESTE PROSPECT — é ESTE o material do "diagnóstico" que a abordagem prometeu.\n` +
-      `Use como CONTEÚDO da conversa, com as suas palavras: o que é POSITIVO vira o elogio de abertura; o que dá pra melhorar vira o ponto que você entrega de graça (UM só) e os demais são o motivo da conversa de 15 minutos. NÃO copie a ficha inteira, não leia como lista, não despeje tudo de uma vez e nunca diga que existe uma ficha.\n` +
+      (noMeeting
+        ? `Use só como contexto, com as suas palavras, quando ajudar a responder. NÃO copie a ficha, não leia como lista e nunca diga que existe uma ficha.\n`
+        : `Use como CONTEÚDO da conversa, com as suas palavras: o que é POSITIVO vira o elogio de abertura; o que dá pra melhorar vira o ponto que você entrega de graça (UM só) e os demais são o motivo da conversa de 15 minutos. NÃO copie a ficha inteira, não leia como lista, não despeje tudo de uma vez e nunca diga que existe uma ficha.\n`) +
       [
         lead.name ? `- Nome/negócio: ${lead.name}` : null,
         lead.segment ? `- Segmento: ${lead.segment}` : null,
@@ -517,7 +523,7 @@ export async function runIgAutoAgentNow(conversationId: string): Promise<void> {
   // ∩ horários de atendimento da empresa. Qualquer falha → fallback pro link.
   let igScheduling: IgScheduling | null = null;
   const calendarUserId = (assistant as any).calendarUserId as string | null;
-  if (calendarUserId) {
+  if (calendarUserId && !noMeeting) {
     try {
       const connCal = await getAgentCalendarConnection(calendarUserId);
       if (!connCal) {
@@ -539,7 +545,7 @@ export async function runIgAutoAgentNow(conversationId: string): Promise<void> {
   const meetingMin = igScheduling?.durationMin ?? 15;
   const scheduling = igScheduling
     ? igSchedulingBlock(igScheduling)
-    : assistant.schedulingLink?.trim()
+    : assistant.schedulingLink?.trim() && !noMeeting
       ? `\n\nLink de agendamento (copie EXATAMENTE quando for convidar para reunião): ${assistant.schedulingLink.trim()}`
       : "";
 
@@ -551,7 +557,7 @@ export async function runIgAutoAgentNow(conversationId: string): Promise<void> {
   const teamOffered = /\?|posso|quer que|te mostro|te mando|mostrar|vi (?:que|uma|algo)/i.test(lastTeamMsg?.text ?? "");
   const continuityBlock =
     contactAccepted && teamOffered
-      ? `\n# ⚠️ O CONTATO ACABOU DE ACEITAR (prioridade máxima)\nA última mensagem nossa fez uma oferta/pergunta e o contato respondeu que SIM. Siga o FLUXO abaixo a partir do passo que faz sentido — e NÃO pergunte "qual sua maior dificuldade" nem qualquer pergunta genérica de qualificação agora: quem acabou de dizer "pode mostrar" quer ver, não responder questionário.`
+      ? `\n# ⚠️ O CONTATO ACABOU DE ACEITAR (prioridade máxima)\nA última mensagem nossa fez uma oferta/pergunta e o contato respondeu que SIM. Siga o ${noMeeting ? "MANUAL" : "FLUXO"} abaixo a partir do passo que faz sentido — e NÃO pergunte "qual sua maior dificuldade" nem qualquer pergunta genérica de qualificação agora: quem acabou de dizer "pode mostrar" quer ver, não responder questionário.`
       : "";
 
   // Anti-alucinação: o modelo não abre perfil nenhum. Ele já afirmou "sua bio
@@ -574,7 +580,7 @@ Responda o que ela perguntou, seja útil de graça e ENCERRE com simpatia — ou
   // mais importante da prospecção — e era exatamente onde o agente desistia.
   const contactObjected =
     pendingTexts.some((t) => OBJECTION_RE.test(t)) && !pendingTexts.some((t) => NOT_LEAD_RE.test(t));
-  const objectionBlock = contactObjected
+  const objectionBlock = contactObjected && !noMeeting
     ? `\n# 💬 O CONTATO LEVANTOU UMA OBJEÇÃO (prioridade máxima — isto NÃO é handoff)
 "Já temos quem cuida", "já tenho agência", "temos equipe interna", "no momento não" é a resposta mais comum de quem recebe prospecção. NÃO significa que a conversa acabou, NÃO significa que ele não é lead e NÃO é assunto de humano: é aqui que a conversa começa.
 Como responder (1 a 2 bolhas curtas):
@@ -611,9 +617,14 @@ Você NÃO consegue abrir, ver, acessar ou analisar perfis do Instagram, sites, 
 Você também não sabe de que setores, mercados ou assuntos técnicos o Diego entende — só o que está no manual e no catálogo.
 - É PROIBIDO dizer que ele entende do ramo do contato, que já atendeu casos parecidos, ou citar experiência/números/cases que não estejam escritos aqui. JÁ ACONTECEU de afirmar que ele entendia de plantio, tomate e irrigação — ele não entende nada disso, e a pessoa percebe na hora.
 - O que o Diego domina é o DIGITAL do negócio (aparecer, atrair cliente, organizar a presença) — nunca a operação técnica do ramo dela.
-- Perguntaram "você entende do meu setor?": responda com honestidade e vantagem — "de [setor] quem entende é você; o que a gente domina é fazer teu negócio aparecer e atrair cliente. Na conversa vocês juntam as duas coisas."`;
+- Perguntaram "você entende do meu setor?": responda com honestidade e vantagem — "de [setor] quem entende é você; o que a gente domina é fazer teu negócio aparecer e atrair cliente.${noMeeting ? "" : " Na conversa vocês juntam as duas coisas."}"`;
 
-  const flowBlock = `\n# FLUXO DESTA CONVERSA (Direct de prospecção)
+  const flowBlock = noMeeting
+    ? `\n# FLUXO DESTA CONVERSA
+O roteiro é o do MANUAL DA EMPRESA, na ordem que ele define. Uma ideia por mensagem.
+- NÃO peça follow por conta própria: o sistema cuida disso sozinho. Se você está sendo chamado, esse passo já foi resolvido.
+- PROIBIDO convidar para reunião, conversa marcada, ligação ou chamada, oferecer horário ou mandar link de agenda, mesmo que alguma mensagem anterior nossa tenha convidado. Se o contato pedir, diga que vai passar pro time e use action "HANDOFF".`
+    : `\n# FLUXO DESTA CONVERSA (Direct de prospecção)
 Este é o roteiro, nesta ordem. Uma ideia por mensagem — ele se desenrola em várias trocas, não num textão só.
 1. FOLLOW — NÃO peça follow por conta própria: o sistema cuida disso sozinho (checa de verdade se a pessoa segue e manda o pedido oficial com botão). Se você está sendo chamado, esse passo já foi resolvido — vá pro passo 2.
 2. ELOGIO — abra reconhecendo algo CONCRETO e verdadeiro do negócio dele, tirado dos ACHADOS DA EQUIPE (um conteúdo bom, o cuidado com o produto, a frequência de posts). Elogio genérico ("adorei seu perfil") soa falso e queima a abertura. Sem nada concreto nos achados, reconheça o trabalho sem inventar característica.
@@ -660,7 +671,7 @@ Quando o contato aceitar ver o que encontramos ("quero ver", "pode mostrar", "ma
 - Perguntar "qual sua maior dificuldade" logo depois que o contato aceitou ver algo — primeiro entregue, depois pergunte.
 - Pedir dado que já está no histórico (@ do perfil, nome do negócio, link).
 - Tratar um link/perfil enviado pelo contato como pedido de follow.
-- Prometer análise para depois sem entregar nada agora: entregue pelo menos um ponto concreto na hora.`,
+- Prometer análise para depois${noMeeting ? "." : " sem entregar nada agora: entregue pelo menos um ponto concreto na hora."}`,
     `\n# NÃO PERGUNTE O QUE JÁ FOI RESPONDIDO
 - As mensagens marcadas [equipe] são NOSSAS (a abordagem de prospecção costuma ser uma delas). Uma pergunta feita ali JÁ FOI FEITA — se o contato respondeu, use a resposta e avance; NUNCA repita a pergunta, nem com outras palavras.
 - Antes de perguntar qualquer coisa, confira no histórico se o contato já disse aquilo. Respostas curtas contam ("os dois", "sim", "pelo Google").
