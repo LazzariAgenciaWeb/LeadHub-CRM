@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import { bioPublicUrl, canSeeBioAdmin } from "@/lib/bio-page-server";
 import { getAdminOverview } from "@/lib/bio-page-stats";
+import { getPlanInterest } from "@/lib/plan-interest-server";
+import InteressePlanos from "./InteressePlanos";
 
 // Painel da agência: todas as Páginas do Negócio com números de 30 dias.
 // O cliente do grátis vê só os totais dele; o detalhe mora aqui.
@@ -13,7 +15,7 @@ const DATE = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit"
 
 export default async function PaginasAdminPage() {
   if (!(await canSeeBioAdmin())) redirect("/dashboard");
-  const pages = await getAdminOverview();
+  const [pages, interest] = await Promise.all([getAdminOverview(), getPlanInterest()]);
 
   const totals = pages.reduce(
     (t, p) => ({ views: t.views + p.views30, leads: t.leads + p.leads30, referrals: t.referrals + p.referrals }),
@@ -89,6 +91,8 @@ export default async function PaginasAdminPage() {
           </tbody>
         </table>
       </div>
+
+      <InteressePlanos rows={interest} />
     </div>
   );
 }

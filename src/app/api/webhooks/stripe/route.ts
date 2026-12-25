@@ -156,6 +156,9 @@ async function handleSubscriptionUpsert(sub: Stripe.Subscription): Promise<void>
     update: {
       ...(plan && { plan }),
       status,
+      // Conta que nasceu no Grátis já tem Subscription sem cliente da Stripe. Sem
+      // gravar aqui, renovação, falha e cancelamento não achariam a empresa.
+      stripeCustomerId:     customerId,
       billingCycle:         item?.price?.recurring?.interval === "year" ? "annual" : "monthly",
       stripeSubscriptionId: sub.id,
       stripePriceId:        priceId,

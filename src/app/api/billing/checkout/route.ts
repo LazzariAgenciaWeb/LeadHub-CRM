@@ -4,6 +4,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getStripe } from "@/lib/stripe";
 import { PAGE_LINE_PAID, PLANS, PLAN_ORDER, type PlanTier } from "@/lib/plans";
+import { recordCheckoutFailed, recordCheckoutStarted } from "@/lib/plan-interest-server";
 import { isPixAnnualTier, pixAnnualCents, PIX_ANNUAL_KIND } from "@/lib/pix-annual";
 
 /**
@@ -56,9 +57,15 @@ export async function POST(req: NextRequest) {
   }
 
   const priceId = process.env[`STRIPE_PRICE_${tier}_${cycle === "annual" ? "ANNUAL" : "MONTHLY"}`];
+  // Quem clicou em contratar e no que deu (painel "Interesse nos planos").
+  const who = { companyId, userName: user.name as string | null, userEmail: user.email as string | null };
+  const method = pix ? "pix" as const : "cartao" as const;
+
   if (!pix && !priceId) {
+    const error = `Preço do plano ${tier} (${cycle}) não configurado. Rode scripts/stripe-setup.ts e preencha as envs.`;
+    await recordCheckoutFailed(who, tier, method, error);
     return NextResponse.json(
-      { error: `Preço do plano ${tier} (${cycle}) não configurado. Rode scripts/stripe-setup.ts e preencha as envs.` },
+      { error },
       { status: 503 }
     );
   }
@@ -105,6 +112,7 @@ export async function POST(req: NextRequest) {
         cancel_url: pageLine ? `${base}/pagina?assinatura=cancelada` : `${base}/precos?assinatura=cancelada`,
         locale: "pt-BR",
       });
+      await recordCheckoutStarted(who, tier, method);
       return NextResponse.json({ url: checkout.url, plan: PLANS[tier].label });
     }
 
@@ -125,9 +133,12 @@ export async function POST(req: NextRequest) {
       locale: "pt-BR",
     });
 
+    await recordCheckoutStarted(who, tier, method);
     return NextResponse.json({ url: checkout.url, plan: PLANS[tier].label });
   } catch (e: any) {
     console.error("[Stripe checkout]", e?.message);
-    return NextResponse.json({ error: e?.message ?? "Falha ao criar checkout" }, { status: 500 });
+    await recordCheckoutFailed(who, tier, method, e?.message ?? "Falha ao criar checkout");
+    // O texto da Stripe é técnico e em inglês: fica no painel, não para o cliente.
+    return NextResponse.json({ error: "O pagamento está indisponível agora. Já registramos o seu interesse e vamos falar com você." }, { status: 500 });
   }
 }

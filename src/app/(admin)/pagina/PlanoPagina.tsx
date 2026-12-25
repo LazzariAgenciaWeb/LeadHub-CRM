@@ -102,7 +102,11 @@ export default function PlanoPagina({ plan, showOffers = true }: { plan: PlanoPa
           <button
             type="button"
             aria-expanded={false}
-            onClick={() => setOpen(true)}
+            onClick={() => {
+              setOpen(true);
+              // Só para a agência saber quem se interessou; se falhar, nada muda.
+              void fetch("/api/billing/interesse", { method: "POST", keepalive: true }).catch(() => {});
+            }}
             className="mt-4 inline-flex items-center gap-2 rounded-lg border border-indigo-400/50 px-4 py-2 text-sm font-semibold text-indigo-200 hover:bg-indigo-500/15"
           >
             Conhecer os planos <ArrowRight className="h-4 w-4" />
