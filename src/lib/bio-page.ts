@@ -694,6 +694,8 @@ export interface BioSignupInput {
   phone: string;
   password: string;
   ref: string | null;
+  /** Código do link de rastreio (/r/CODE) por onde a pessoa chegou. */
+  linkCode: string | null;
 }
 
 /** `phone` sai normalizado (só dígitos com DDI). Telefone é validado por quem chama. */
@@ -718,5 +720,6 @@ export function parseBioSignup(body: unknown, normalizePhone: (raw: string) => s
   if (b.acceptTerms !== true) return { ok: false, error: "É preciso aceitar os termos para criar a conta." };
   const refRaw = typeof b.ref === "string" ? b.ref.trim().toLowerCase() : "";
   const ref = refRaw && !bioSlugProblem(refRaw) ? refRaw : null;
-  return { ok: true, data: { businessName, segment, city, name, email, phone, password, ref } };
+  const linkCode = typeof b.linkCode === "string" && /^[A-Za-z0-9]{4,20}$/.test(b.linkCode) ? b.linkCode : null;
+  return { ok: true, data: { businessName, segment, city, name, email, phone, password, ref, linkCode } };
 }

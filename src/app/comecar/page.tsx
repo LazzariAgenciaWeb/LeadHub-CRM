@@ -20,12 +20,12 @@ export const metadata: Metadata = {
 export default async function ComecarPage({
   searchParams,
 }: {
-  searchParams: Promise<{ ref?: string | string[]; plano?: string | string[] }>;
+  searchParams: Promise<{ ref?: string | string[]; plano?: string | string[]; lh_ref?: string | string[] }>;
 }) {
   const session = await getServerSession(authOptions);
   if (session) redirect("/");
 
-  const { ref, plano } = await searchParams;
+  const { ref, plano, lh_ref: linkRef } = await searchParams;
   // Veio por "Começar com o Pro"/"Escolher Mini Site" no site.
   const chosen = pageLinePlanFromSlug(typeof plano === "string" ? plano : null);
   const refSlug = typeof ref === "string" ? ref.trim().toLowerCase() : "";
@@ -43,6 +43,7 @@ export default async function ComecarPage({
       segments={[...BIO_SEGMENTS]}
       refSlug={referrer?.slug ?? null}
       refTitle={referrer?.title ?? null}
+      linkCode={typeof linkRef === "string" ? linkRef : null}
       appBase={appBase()}
       plan={chosen ? { slug: chosen.toLowerCase(), label: PLANS[chosen].label, price: PLANS[chosen].priceMonthly } : null}
     />

@@ -30,7 +30,7 @@ import {
  * conta não tem agente ativo com autoRespond vinculado.
  */
 
-export const IG_AUTO_AGENT_REV = "v13-agenda-no-direct";
+export const IG_AUTO_AGENT_REV = "v14-oferta-de-link";
 
 /**
  * Resposta automática do RÔBO de atendimento do contato (menus de opções,
@@ -58,6 +58,17 @@ const NOT_LEAD_RE =
 /** Texto vazio ou só pontuação ("—", ".") — o card sem texto que a inbox mostra como "—". */
 function isPlaceholderText(t: string): boolean {
   return !t || /^[\s\-–—.·•]*$/.test(t);
+}
+
+/**
+ * Prospect abordado com a oferta de um LINK grátis (ângulo D da prospecção). A
+ * marca vem nas notas ou na origem do lead. Nesse caso a promessa é "te mando
+ * o link": pedir follow antes de entregar já fez quem disse "sim" ficar sem o
+ * link, e o fluxo de diagnóstico/reunião não se aplica — vale o manual.
+ */
+export function isLinkOfferLead(lead: { notes?: string | null; source?: string | null } | null | undefined): boolean {
+  if (!lead) return false;
+  return /[âa]ngulo\s+D(?![a-zà-ú])/i.test(lead.notes ?? "") || /prospec[^|]*gohub/i.test(lead.source ?? "");
 }
 
 const DEBOUNCE_MS = 12_000;
@@ -458,12 +469,26 @@ export async function runIgAutoAgentNow(conversationId: string): Promise<void> {
   // Follow status (best-effort) — o manual da empresa decide o que fazer com isso.
   const follows = await getUserFollowStatus(conv.participantId, token);
 
+  // Dados do prospect levantados pela equipe (rotina de prospecção → webhook
+  // de leads com o @). Usa o vínculo direto quando existe; senão casa pelo @
+  // e faz o backfill do leadId.
+  const lead = conv.leadId
+    ? await prisma.lead.findUnique({ where: { id: conv.leadId } })
+    : await findLeadByIgUsername(conv.companyId, conv.participantUsername);
+  if (lead && !conv.leadId) {
+    await prisma.igConversation
+      .updateMany({ where: { id: conv.id, leadId: null }, data: { leadId: lead.id } })
+      .catch(() => {});
+  }
+  const linkOffer = isLinkOfferLead(lead);
+
   // FOLLOW-GATE: quando o contato aceita ver o diagnóstico mas ainda não segue,
   // quem pede o follow é a MESMA máquina das automações de post (checagem real
   // + botão "já te segui" + run AWAITING_FOLLOW) — não o texto improvisado do
   // modelo. Assim que o follow é confirmado, o agente é chamado de volta e
-  // entrega. Sem gate: pedido some no meio da conversa e ninguém confere nada.
-  if (follows === false && looksLikeAcceptance(lastIn.text ?? "")) {
+  // entrega. Exceção: oferta de link grátis (isLinkOfferLead) entrega na hora.
+  // Sem gate: pedido some no meio da conversa e ninguém confere nada.
+  if (!linkOffer && follows === false && looksLikeAcceptance(lastIn.text ?? "")) {
     const gate = await startDirectFollowGate(
       conv.account,
       conv.participantId,
@@ -482,17 +507,6 @@ export async function runIgAutoAgentNow(conversationId: string): Promise<void> {
     : follows === false ? "O contato AINDA NÃO SEGUE o perfil da empresa."
     : "Não foi possível verificar se o contato segue o perfil.";
 
-  // Dados do prospect levantados pela equipe (rotina de prospecção → webhook
-  // de leads com o @). Usa o vínculo direto quando existe; senão casa pelo @
-  // e faz o backfill do leadId.
-  const lead = conv.leadId
-    ? await prisma.lead.findUnique({ where: { id: conv.leadId } })
-    : await findLeadByIgUsername(conv.companyId, conv.participantUsername);
-  if (lead && !conv.leadId) {
-    await prisma.igConversation
-      .updateMany({ where: { id: conv.id, leadId: null }, data: { leadId: lead.id } })
-      .catch(() => {});
-  }
   const prospectBlock = lead
     ? `\n\n# ACHADOS DA EQUIPE SOBRE ESTE PROSPECT — é ESTE o material do "diagnóstico" que a abordagem prometeu.\n` +
       `Use como CONTEÚDO da conversa, com as suas palavras: o que é POSITIVO vira o elogio de abertura; o que dá pra melhorar vira o ponto que você entrega de graça (UM só) e os demais são o motivo da conversa de 15 minutos. NÃO copie a ficha inteira, não leia como lista, não despeje tudo de uma vez e nunca diga que existe uma ficha.\n` +
@@ -613,6 +627,12 @@ Você também não sabe de que setores, mercados ou assuntos técnicos o Diego e
 - O que o Diego domina é o DIGITAL do negócio (aparecer, atrair cliente, organizar a presença) — nunca a operação técnica do ramo dela.
 - Perguntaram "você entende do meu setor?": responda com honestidade e vantagem — "de [setor] quem entende é você; o que a gente domina é fazer teu negócio aparecer e atrair cliente. Na conversa vocês juntam as duas coisas."`;
 
+  const linkOfferBlock = `\n# FLUXO DESTA CONVERSA (oferta de link grátis)
+A abordagem ofereceu mandar um link grátis. Aqui NÃO vale o roteiro de diagnóstico: siga a parte do MANUAL DA EMPRESA que trata dessa oferta.
+- O contato aceitou ou pediu: mande o link do manual JÁ nesta resposta, copiado exatamente. Não peça follow, não faça pergunta antes, não ofereça reunião no lugar do link.
+- Ainda não aceitou: responda o que ele disse e ofereça o link em uma frase, sem mandar antes de ele querer.
+- Já recebeu o link: ajude no que travou. Oferta paga ou conversa só no momento que o manual indica.`;
+
   const flowBlock = `\n# FLUXO DESTA CONVERSA (Direct de prospecção)
 Este é o roteiro, nesta ordem. Uma ideia por mensagem — ele se desenrola em várias trocas, não num textão só.
 1. FOLLOW — NÃO peça follow por conta própria: o sistema cuida disso sozinho (checa de verdade se a pessoa segue e manda o pedido oficial com botão). Se você está sendo chamado, esse passo já foi resolvido — vá pro passo 2.
@@ -642,7 +662,7 @@ Quando o contato aceitar ver o que encontramos ("quero ver", "pode mostrar", "ma
     notLeadBlock,
     inviteGuard,
     groundingBlock,
-    flowBlock,
+    linkOffer ? linkOfferBlock : flowBlock,
     handleBlock,
     assistant.discloseAi
       ? "Você PODE se apresentar como assistente de IA, com leveza."
