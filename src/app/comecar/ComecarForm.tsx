@@ -15,11 +15,13 @@ const display = Inter_Tight({ subsets: ["latin"], weight: ["800"], display: "swa
 const OTHER = "__outro__";
 
 export default function ComecarForm({
-  segments, refSlug, refTitle, appBase, plan = null,
+  segments, refSlug, refTitle, linkCode = null, appBase, plan = null,
 }: {
   segments: string[];
   refSlug: string | null;
   refTitle: string | null;
+  /** Link de rastreio (/r/CODE) de origem: liga o cadastro à campanha. */
+  linkCode?: string | null;
   /** Painel (login/editor) — o cadastro pode abrir em outro domínio (gohub.com.br). */
   appBase: string;
   /** Plano escolhido no site: depois do cadastro o editor abre o pagamento. */
@@ -53,7 +55,7 @@ export default function ComecarForm({
       const res = await fetch("/api/comecar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...f, segment, acceptTerms, website, ref: refSlug, plano: plan?.slug ?? null }),
+        body: JSON.stringify({ ...f, segment, acceptTerms, website, ref: refSlug, linkCode, plano: plan?.slug ?? null }),
       });
       const j = await res.json().catch(() => ({}));
       if (!res.ok) {

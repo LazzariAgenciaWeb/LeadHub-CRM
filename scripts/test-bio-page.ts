@@ -101,6 +101,7 @@ ok("sem aceitar termos é recusado", !parseBioSignup({ ...signup, acceptTerms: f
 ok("senha curta é recusada", !parseBioSignup({ ...signup, password: "123" }, normalizeWaPhone).ok);
 ok("telefone sem DDD é recusado", !parseBioSignup({ ...signup, phone: "99999-0001" }, normalizeWaPhone).ok);
 ok("indicação inválida é ignorada", (() => { const r = parseBioSignup({ ...signup, ref: "admin" }, normalizeWaPhone); return r.ok && r.data.ref === null; })());
+ok("código do link de campanha entra; lixo é ignorado", (() => { const a = parseBioSignup({ ...signup, linkCode: "W9FS99G" }, normalizeWaPhone); const b = parseBioSignup({ ...signup, linkCode: "x y<z>" }, normalizeWaPhone); return a.ok && a.data.linkCode === "W9FS99G" && b.ok && b.data.linkCode === null; })());
 
 // ── Origem da visita ──
 ok("sem referrer é acesso direto", referrerLabel(null) === "Direto / app");

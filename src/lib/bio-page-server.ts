@@ -332,18 +332,27 @@ export async function createBioSignup(input: BioSignupInput, agencyId: string | 
 
 /** Lead no CRM da agência: quem se cadastra no grátis é quem tem interesse em site. */
 export async function recordSignupLead(agencyId: string, input: BioSignupInput, pageSlug: string, req: { ip: string | null; userAgent: string | null }) {
+  // Campanha do link /r/CODE. O lead NÃO recebe trackingLinkId: o link é um só
+  // para a campanha toda, e cada clique viraria tarefa quente em todos os leads.
+  const link = input.linkCode
+    ? await prisma.trackingLink.findFirst({
+        where: { code: input.linkCode, OR: [{ companyId: agencyId }, { campaign: { companyId: agencyId } }] },
+        select: { code: true, campaign: { select: { id: true, name: true, slug: true } } },
+      })
+    : null;
   const lines = [
     "Cadastrou-se na Página do Negócio (grátis).",
     `Negócio: ${input.businessName} — ${input.segment} — ${input.city}`,
     `Página: ${bioPublicUrl(pageSlug)}`,
     input.ref ? `Veio pelo selo da página /p/${input.ref}` : null,
+    link ? `Campanha: ${link.campaign?.name ?? "sem campanha"} (link ${link.code})` : null,
   ].filter(Boolean);
   const note = lines.join("\n");
 
   const existing = await prisma.lead.findFirst({
     where: { companyId: agencyId, phone: input.phone },
     orderBy: { createdAt: "desc" },
-    select: { id: true, notes: true, email: true },
+    select: { id: true, notes: true, email: true, campaignId: true },
   });
   if (existing) {
     await prisma.lead.update({
@@ -351,6 +360,7 @@ export async function recordSignupLead(agencyId: string, input: BioSignupInput, 
       data: {
         email: existing.email || input.email,
         notes: existing.notes ? `${existing.notes}\n\n${note}` : note,
+        ...(!existing.campaignId && link?.campaign ? { campaignId: link.campaign.id } : {}),
       },
     });
     return;
@@ -371,6 +381,7 @@ export async function recordSignupLead(agencyId: string, input: BioSignupInput, 
       pipeline: "LEADS",
       pipelineStage: firstStage?.name ?? null,
       notes: note,
+      ...(link ? { campaignId: link.campaign?.id ?? null, utmCampaign: link.campaign?.slug ?? null, utmContent: link.code } : {}),
       clientIp: req.ip,
       clientUserAgent: req.userAgent,
     },
